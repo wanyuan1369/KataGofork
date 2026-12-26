@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "1e80a1ed301f3a3c25351a39deb6c8b49c724e27",
+  "reviewed_candidate": "833b1ffe864484f67ddd6f00b5902f4493bf79ac",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -94,5 +94,10 @@
     "codeql": "Python completed; C/C++ pending at inspection",
     "agent": "Requested Copilot review on PR #1; connector returned null reviewers. No Agent report or accepted task."
   },
-  "proposed_checkpoint27": "Exact upstream shuffle window/permutation functions; trusted local search rerun before bounded multi-game training, independent numeric and alignment probes. Full two-phase shuffle, continuous training, production model/search, authenticated provenance and release gaps remain open."
+  "proposed_checkpoint27": "Exact upstream shuffle window/permutation functions; trusted local search rerun before bounded multi-game training, independent numeric and alignment probes. Full two-phase shuffle, continuous training, production model/search, authenticated provenance and release gaps remain open.",
+  "checkpoint27": {
+    "window": "300 window and 300 shuffle oracle cases passed, 24 aligned rows, forged root rejected; actual multi-game 12 samples trained; audit and Python CodeQL passed; C/C++ pending at inspection",
+    "agent": "No accepted Copilot reviewer or report; current connector has no agent launch tool"
+  },
+  "proposed_checkpoint28": "Two exact upstream V17 transformer configs with recommended fson-silu; differential against original Model with matched projection weights and synthetic masked input; actual tank gradient/evaluator smoke. V17 optimizer and checkpoint, GPU kernels, full production architecture/search/continuous actions and all release gaps remain open."
 }
