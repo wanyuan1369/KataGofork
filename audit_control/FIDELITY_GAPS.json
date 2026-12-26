@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "a0a258a107b562df6cacb817fa605ff947822a16",
+  "reviewed_candidate": "9e62e80c6c76bb11000a0cecccd991b9df9d5b93",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -66,5 +66,11 @@
     "codeql": "Python and C/C++ completed, PR comments include variable-length tuple and unused imports; scan completion is not zero findings",
     "review": "GitHub advanced security bot comments only; Code Tytor review of search_path.py returned one generic performance suggestion, no independent full fidelity review"
   },
-  "proposed_checkpoint22": "Experimental decoupled per-seat search, actual marginal visit targets, original scoring/recompute components, short-game replay and gradient integration. G01-G07 remain BLOCKED pending full original search/training/continuous action/production model/deployment/strength evidence."
+  "proposed_checkpoint22": "Experimental decoupled per-seat search, actual marginal visit targets, original scoring/recompute components, short-game replay and gradient integration. G01-G07 remain BLOCKED pending full original search/training/continuous action/production model/deployment/strength evidence.",
+  "checkpoint22": {
+    "native": "independent simultaneous probes passed 2/4/6; audit and neural tests completed; C/C++ CodeQL still running when inspected",
+    "neural": "34 rows,136 actual root visits, replay and policy/value gradient smoke passed",
+    "remaining": "all G01-G08 open"
+  },
+  "proposed_checkpoint23": "Original TD mixture and original TD loss; per-seat terminal sequence, provisional area 361; no full trainer. Owned workflow dependencies pinned to official Node 24 action commits. Full release BLOCKED."
 }

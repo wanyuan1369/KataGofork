@@ -1,5 +1,5 @@
 """Independent verifier: never import or execute candidate audit code."""
-import json, subprocess, sys
+import json, subprocess, sys, re
 from pathlib import Path
 
 BASE="7c2d949c89872bcb040e8ee1189cd3193ee4a3bb"
@@ -18,7 +18,8 @@ ALLOWED.update(["katatank/SEARCH_PATH.md","katatank/search_path.py","katatank/te
 ALLOWED.update(["katatank/NN_PORT.md","katatank/nn_features.py","katatank/nn_model.py","katatank/nn_smoke.py"])
 ALLOWED.update(["katatank/TRAJECTORY_PORT.md","katatank/trajectory.py","katatank/trajectory_smoke.py"])
 ALLOWED.update(["katatank/SIMULTANEOUS_PORT.md","katatank/simultaneous_search.py","katatank/test_simultaneous_search.py","katatank/simultaneous_nn_smoke.py"])
-FROZEN={"katatank/test_simultaneous_search.py":"fe8237626a41342deea6152374e4ef43fc1a429e","katatank/simultaneous_nn_smoke.py":"e7b4bf8a59c8bffb21827a89f72a353415da0659","katatank/trajectory_smoke.py":"dd4fa2a30073d5013ac927e52598883ec7ad96ee","katatank/nn_smoke.py":"4dd2d35e7de8b762e00d972bd5b37019ed3100c9","katatank/test_search_path.py":"ed2ab61ddbb31cc4d0380fccdf86a502187611d4","katatank/test_recompute_bridge.py":"ec2d439545a71b72a90c1f423c4dae2707097a48","katatank/test_backup_bridge.py":"8e090865febdbd984a0eae0e14b7f56ea1989de1","katatank/test_child_selection.py":"bd80359b9814d9a7b4720f3acbe3961c22cd40c0","katatank/test_joint_graph.py":"f3c47f075388c9a8446c97b56ce53e4ed97f74af","katatank/test_graph_bridge.py":"cb05524d642e01c30ecf29cefc58bfbdf640775f","katatank/test_node_stats_bridge.py":"a06cfcb9cf6be8242ce60539e932eedae511b84b","katatank/test_fpu_bridge.py":"38cafad432fdb82c462cbede89629e91da23a622","AGENTS.md":"bc12539a6daf09ccd02793200db63c1791337d7d",".github/copilot-instructions.md":"3cece8ef03ff066986060e4f91211519a7430cec","katatank/test_puct_bridge.py":"99511496a7ed710b74fcee3295ce4721d4db1e30","katatank/referee_build.py":"d6945baefe6cbf1f388ef38ef755104e193f0045","katatank/test_contract.py":"34a3943a1c92fc17af300cdae01923cc0adbe964","katatank/test_cpp_bridge.py":"d45c24a3551ef490c149c992ac6798921ffcdeff","katatank/test_environment.py":"b7a2969d67452669fbea7ba474557dad9a34e84d","katatank/test_native_arena.py":"3454753b76aea3d9c31d7d0d8c8d79cbcee1ff90","katatank/vendor/referee-source.zip":"8250cfa2b277200552a5b1e877679e600594cb14"}
+ALLOWED.update(["katatank/TD_PORT.md","katatank/td_targets.py","katatank/test_td_targets.py","katatank/td_nn_smoke.py"])
+FROZEN={"katatank/test_td_targets.py":"1b1da6e85c981668ad881c45f9fa42eb1a6d6834","katatank/td_nn_smoke.py":"d6b99d4c5ebd7e46f96c7ee2b63e5016ad83baed","katatank/test_simultaneous_search.py":"fe8237626a41342deea6152374e4ef43fc1a429e","katatank/simultaneous_nn_smoke.py":"e7b4bf8a59c8bffb21827a89f72a353415da0659","katatank/trajectory_smoke.py":"dd4fa2a30073d5013ac927e52598883ec7ad96ee","katatank/nn_smoke.py":"4dd2d35e7de8b762e00d972bd5b37019ed3100c9","katatank/test_search_path.py":"ed2ab61ddbb31cc4d0380fccdf86a502187611d4","katatank/test_recompute_bridge.py":"ec2d439545a71b72a90c1f423c4dae2707097a48","katatank/test_backup_bridge.py":"8e090865febdbd984a0eae0e14b7f56ea1989de1","katatank/test_child_selection.py":"bd80359b9814d9a7b4720f3acbe3961c22cd40c0","katatank/test_joint_graph.py":"f3c47f075388c9a8446c97b56ce53e4ed97f74af","katatank/test_graph_bridge.py":"cb05524d642e01c30ecf29cefc58bfbdf640775f","katatank/test_node_stats_bridge.py":"a06cfcb9cf6be8242ce60539e932eedae511b84b","katatank/test_fpu_bridge.py":"38cafad432fdb82c462cbede89629e91da23a622","AGENTS.md":"bc12539a6daf09ccd02793200db63c1791337d7d",".github/copilot-instructions.md":"3cece8ef03ff066986060e4f91211519a7430cec","katatank/test_puct_bridge.py":"99511496a7ed710b74fcee3295ce4721d4db1e30","katatank/referee_build.py":"d6945baefe6cbf1f388ef38ef755104e193f0045","katatank/test_contract.py":"34a3943a1c92fc17af300cdae01923cc0adbe964","katatank/test_cpp_bridge.py":"d45c24a3551ef490c149c992ac6798921ffcdeff","katatank/test_environment.py":"b7a2969d67452669fbea7ba474557dad9a34e84d","katatank/test_native_arena.py":"3454753b76aea3d9c31d7d0d8c8d79cbcee1ff90","katatank/vendor/referee-source.zip":"8250cfa2b277200552a5b1e877679e600594cb14"}
 REQUIRED_STAGES=("official_source","native_referee","cpp_state_bridge","search_integration","nn_integration","selfplay_training","export","strength_benchmark")
 
 def git(*args):
@@ -64,6 +65,17 @@ def verify(official,fork,port):
             errors.append("invalid manifest record: "+p)
         if p!="katatank/manifest.json" and record.get("object")!=candidate.get(p):
             errors.append("manifest object mismatch: "+p)
+    # Explicit official action commits verified to declare Node 24.
+    action_pins={"actions/checkout":"d23441a48e516b6c34aea4fa41551a30e30af803","actions/setup-python":"ece7cb06caefa5fff74198d8649806c4678c61a1","actions/upload-artifact":"b7c566a772e6b6bfb58ed0dc250532a479d7789f","github/codeql-action/init":"536ab0cf61cdc964bbc218ac93b5274e7c297b2c","github/codeql-action/analyze":"536ab0cf61cdc964bbc218ac93b5274e7c297b2c"}
+    workflow=git("show",port+":.github/workflows/katatank-audit.yml").decode()
+    uses=re.findall(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)",workflow,re.M)
+    for action,oid in action_pins.items():
+        matches=[u for u in uses if u.startswith(action+"@")]
+        if not matches or any(u!=action+"@"+oid for u in matches):
+            errors.append("unapproved action runtime or ref: "+action)
+    for u in uses:
+        if u.split("@")[0] not in action_pins and not re.fullmatch(r"wanyuan1369/KataGofork/\.github/workflows/katatank-independent\.yml@[a-f0-9]{40}",u):
+            errors.append("unapproved workflow dependency: "+u)
     progress=json.loads(git("show",port+":katatank/PROGRESS.json"))
     if progress.get("baseline")!=BASE:errors.append("progress baseline mismatch")
     stages=progress.get("stages",{})

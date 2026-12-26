@@ -10,7 +10,7 @@ jobs:
   independent:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -27,14 +27,14 @@ jobs:
           target="$CANDIDATE"
           if [ "$BRANCH" = "refs/heads/audit-control" ]; then target=refs/remotes/pristine/katatank; fi
           script="$(mktemp)"
-          git cat-file blob 51b823d352c46e855aa998880c2a890f3ebd1f96 > "$script"
-          test "$(git hash-object "$script")" = "51b823d352c46e855aa998880c2a890f3ebd1f96"
+          git cat-file blob de9b4711b3fdc21257e3ec321d46d11304acda1f > "$script"
+          test "$(git hash-object "$script")" = "de9b4711b3fdc21257e3ec321d46d11304acda1f"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
           test "$(git hash-object "$mutation")" = "1358fb006973901205600fe6c8266321df427e82"
           python "$mutation" "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee mutation-audit.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: independent-audit
@@ -46,11 +46,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.11'
       - run: python -m pip install numpy==2.2.6
@@ -58,7 +58,7 @@ jobs:
         run: |
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
-          git cat-file blob eae42ce4175acd0fbb71e325d1cb11664f2ec2d8 > fidelity-gaps.json
+          git cat-file blob acdb4e1df5219920a5614b3675c3b36af2ea4132 > fidelity-gaps.json
       - name: Reproduce eight undetected counterexamples on checkpoint 20
         run: |
           set -euo pipefail
@@ -74,10 +74,13 @@ jobs:
           if [ "$BRANCH" = refs/heads/audit-control ]; then target=refs/remotes/pristine/katatank; fi
           git worktree add --detach "$RUNNER_TEMP/candidate" "$target"
           git cat-file blob f78ede587421e06693d8f3d72abd128dc6f42dc5 > "$RUNNER_TEMP/simultaneous_probes.py"
+          git cat-file blob c1386fb99fa760eefd32666ca875e072e85f57e4 > "$RUNNER_TEMP/td_probes.py"
+          git cat-file blob 99a864aef75b83d555b5f8002af38c0c9ab4afa1 > action-runtime-lock.json
           cd "$RUNNER_TEMP/candidate"
           python "$RUNNER_TEMP/semantic_probes.py" fixed | tee "$GITHUB_WORKSPACE/after-probes.json"
           python "$RUNNER_TEMP/simultaneous_probes.py" | tee "$GITHUB_WORKSPACE/simultaneous-probes.json"
-      - uses: actions/upload-artifact@v4
+          python "$RUNNER_TEMP/td_probes.py" | tee "$GITHUB_WORKSPACE/td-probes.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: semantic-probes-and-open-gaps
@@ -86,3 +89,5 @@ jobs:
             before-probes.json
             after-probes.json
             simultaneous-probes.json
+            td-probes.json
+            action-runtime-lock.json
