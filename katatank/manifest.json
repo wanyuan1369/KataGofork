@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
-    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
+    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "32428054bc947e15a432d1b7ac82347e4087a99a"
+      "oid": "0e7d042710df3b1076fd1fa8a78c828d509e0011"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
-    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
+    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "888048b0ece313fef7d9dcd7c900bf7c5a7e7e6d"
+      "oid": "ee5c86d43e7fa9324b982fa4825cb8dbed6a7f62"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
-    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
+    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "f87a575a45f8a63a35663b09190107903aa3c99a"
+      "oid": "603957fc71390d6fadf12675d06eb619b22741cf"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
-    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
+    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3693f3a935e10b075824c7c6ef979e65e0873b9c"
+      "oid": "e7879f09cf9e629cc9c1b162f79c98c0df272fc6"
     }
   },
   "katatank/puct_bridge.py": {
@@ -442,6 +442,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "f3c47f075388c9a8446c97b56ce53e4ed97f74af"
+    }
+  },
+  "katatank/CHILD_SELECTION_PORT.md": {
+    "status": "A",
+    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
+    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f2c993a4312913600d56bbbc1dff4bbcbe70c8af"
+    }
+  },
+  "katatank/child_selection.py": {
+    "status": "A",
+    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
+    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "94e54ed13b52311e72fa637cb57fae2ddabce14f"
+    }
+  },
+  "katatank/test_child_selection.py": {
+    "status": "A",
+    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
+    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bd80359b9814d9a7b4720f3acbe3961c22cd40c0"
     }
   }
 }
