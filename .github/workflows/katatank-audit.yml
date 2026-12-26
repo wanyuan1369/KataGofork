@@ -60,6 +60,8 @@ jobs:
         run: python -m katatank.simultaneous_nn_smoke
       - name: Original TD value head on actual search trajectories
         run: python -m katatank.td_nn_smoke
+      - name: Original SGD and Lookahead on actual search data
+        run: python -m katatank.trainer_smoke
 
   codeql:
     name: CodeQL (${{ matrix.language }})
@@ -104,6 +106,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@5529467ec87b8c74b8ce2bba99e8e71b29d576c9
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@103032e973bf371da6516a011c9b51679c593ade
     permissions:
       contents: read

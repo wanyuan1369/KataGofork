@@ -155,6 +155,16 @@
       "oid": "17075ef29510328e10bbc9381b2e763559c685ae",
       "evidence": "Constructor defaults explicitly used for deterministic simultaneous marginal search; Go score utility disabled, no production tuning claim",
       "status": "original unchanged"
+    },
+    "python/train.py": {
+      "oid": "a425910d96c0c7f66940e212b7c976bb1babf7d3",
+      "evidence": "Exact get_is_muon_suitable/get_weight_decay/get_param_groups/update_and_return_lr_and_wd and Lookahead; original SGD branch and sum loss. Full program pending.",
+      "status": "original unchanged"
+    },
+    "python/katago/train/trainloop_helpers.py": {
+      "oid": "b19e74def8167f3ed1b4c8ff13564408db690420",
+      "evidence": "Original clip_gradients_and_record imported and hash verified",
+      "status": "original unchanged"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "a0a258a107b562df6cacb817fa605ff947822a16",
-  "controller_commit": "5529467ec87b8c74b8ce2bba99e8e71b29d576c9",
+  "last_verified_port": "5e96969f24a90ef5a109309ba62ce513a1076288",
+  "controller_commit": "103032e973bf371da6516a011c9b51679c593ade",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -25,7 +25,7 @@
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Original fillValueTDTargets and Metrics.loss_td_value_samplewise connected to real search value traces and final seat placement; pending independent oracle and neural smoke. Provisional effective area 361, not proven tank horizon. No original full metrics/optimizer/shuffle/checkpoint/gatekeeper."
+      "blocker": "Original TD value mixture and original loss passed 900 independent cases and 34-row actual search gradient. Added original train.py fixed version-15 fixup SGD parameter grouping/weight decay/warmup and Lookahead, actual policy/value/TD sum loss steps; CI pending. Full metrics, Q/aux, Muon/AdamW, shuffle/checkpoint/SWA/gatekeeper not integrated."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Check pinned Node24 jobs, independent TD oracle and actual search TD gradients. Address G01-G08, especially original training loop and production model. No release approval.",
+  "next": "Verify original optimizer against independent schedule/Lookahead oracle and actual-search steps; then checkpoint/reload and data pipeline, transformer and remaining G01-G08. No release approval.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "5529467ec87b8c74b8ce2bba99e8e71b29d576c9",
+    "controller": "103032e973bf371da6516a011c9b51679c593ade",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "checkpoint 22 per-seat search and previous eight probes passed; TD oracle pending",
-    "codeql": "checkpoint 22 Python completed, C/C++ still running at checkpoint inspection; new pinned runtime scan pending",
-    "actions": "Node24 verified official action.yml; immutable commits pinned, runtime execution pending"
+    "semantic_probes": "checkpoint 23 TD oracle passed 900 cases; optimizer oracle pending",
+    "codeql": "checkpoint 23 Python complete; C/C++ pending at inspection",
+    "actions": "Node24 fixed official SHAs, no Node20 warnings in completed checkpoint 23 logs"
   }
 }

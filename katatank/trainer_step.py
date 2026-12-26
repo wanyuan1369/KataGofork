@@ -1,0 +1,93 @@
+"""Bounded, single-device upstream SGD/Lookahead integration.
+Not the full train.py program: no shuffle, reload, SWA, Muon or gatekeeper.
+"""
+import ast
+import logging
+import math
+import subprocess
+import textwrap
+from typing import Dict,List
+from katatank.nn_model import ROOT,verify,forward
+from katatank.nn_features import ACTION_COUNT
+SOURCE="python/train.py"
+OID="a425910d96c0c7f66940e212b7c976bb1babf7d3"
+HELPER="python/katago/train/trainloop_helpers.py"
+HELPER_OID="b19e74def8167f3ed1b4c8ff13564408db690420"
+def upstream_functions(env):
+    for path,oid in ((SOURCE,OID),(HELPER,HELPER_OID)):
+        if subprocess.check_output(["git","-C",str(ROOT),"hash-object",str(ROOT/path)],text=True).strip()!=oid:
+            raise RuntimeError("upstream training source mismatch")
+    src=(ROOT/SOURCE).read_text();tree=ast.parse(src);lines=src.splitlines(keepends=True)
+    for name in ("get_is_muon_suitable","get_weight_decay","get_param_groups","update_and_return_lr_and_wd"):
+        nodes=[n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name==name]
+        if len(nodes)!=1:raise RuntimeError("upstream function identity")
+        n=nodes[0]
+        body=textwrap.dedent("".join(lines[n.lineno-1:n.end_lineno]))
+        exec(compile(body,SOURCE+":"+str(n.lineno),"exec"),env)
+    # Exact lookahead block, using its own existing state variables.
+    body=textwrap.dedent("".join(lines[1904:1918]))
+    if not body.startswith("in_between_lookaheads = False") or not body.rstrip().endswith("in_between_lookaheads = True"):
+        raise RuntimeError("lookahead boundary")
+    return compile(body,SOURCE+":1905","exec")
+
+def loss_parts(model,data,td,rows):
+    import torch
+    from katago.train.metrics_pytorch import Metrics
+    if data["schema"]!="katatank-search-visits-v1" or data["source"]!="simultaneous_marginal_search":
+        raise ValueError("search data required")
+    device=next(model.parameters()).device
+    sp,g,l,i,p=[torch.from_numpy(data[k][rows]).to(device) for k in ("spatial","global_input","legal","cell","prep")]
+    visits=torch.from_numpy(data["search_visits"][rows]).to(device)
+    if (visits<0).any() or (visits[~l]!=0).any() or (visits.sum(1)<=0).any():raise ValueError("invalid visits")
+    policy,value,raw=forward(model,sp,g,l,i,p)
+    target=visits.float()/visits.sum(1,keepdim=True)
+    pts=torch.from_numpy(data["terminal_points"][data["seat"][rows]]/100).to(device)
+    v=torch.stack((pts,1-pts,torch.zeros_like(pts)),1)
+    t=torch.as_tensor(td[rows],dtype=value.dtype,device=device)
+    if not torch.isfinite(v).all() or (v<0).any() or not torch.isfinite(t).all() or (t<0).any() or not torch.allclose(t.sum(2),torch.ones_like(t[:,:,0]),atol=1e-6,rtol=0):raise ValueError("invalid value targets")
+    m=Metrics(1,model);m.policy_len=ACTION_COUNT
+    w=torch.ones(len(rows),device=device)
+    policy_loss=m.loss_policy_player_samplewise(policy[:,0].masked_fill(~l,-5000.),target,w,w).sum()
+    value_loss=m.loss_value_samplewise(value,v,w,w).sum()
+    td_loss=m.loss_td_value_samplewise(model.postprocess_output(raw)[0][2],t,w,w).sum()
+    # Original version-15 policy coefficient and train.py default value/TD coefficients.
+    return policy_loss,value_loss,td_loss
+
+class TrainerStep:
+    def __init__(self,model,batch_size,lr_scale=1.0):
+        import torch
+        verify()
+        if model.config["version"]!=15 or model.get_norm_kind()!="fixup" or batch_size<1 or not math.isfinite(lr_scale) or lr_scale<=0:
+            raise ValueError("only verified version-15 fixup SGD branch")
+        self.model=model;self.batch_size=batch_size
+        self.state={"global_step_samples":0};self.running={}
+        self.env=dict(math=math,logging=logging,Dict=Dict,List=List,raw_model=model,train_state=self.state,running_metrics=self.running,
+            use_adamw=False,use_muon=False,world_size=1,batch_size=batch_size,input_wd_factor=1.,normal_wd_factor=1.,
+            normal_attn_wd_factor=1.,get_effective_lr_scale=lambda state:lr_scale,no_lr_warmup=False,
+            noreg_lr_factor=1.,head_lr_factor=.5,lookahead_alpha=.5,lookahead_k=6,lookahead_counter=0)
+        self.lookahead=upstream_functions(self.env)
+        groups=self.env["get_param_groups"](model,self.state,self.running)
+        flat=[id(p) for g in groups for p in g["params"]]
+        if len(flat)!=len(set(flat)) or set(flat)!={id(p) for p in model.parameters()}:raise RuntimeError("invalid upstream parameter grouping")
+        self.optimizer=torch.optim.SGD(groups,lr=1.,momentum=.9)
+        self.env["optimizer"]=self.optimizer
+        self.env["lookahead_cache"]={p:p.detach().clone() for p in model.parameters()}
+        self.lr_scale=lr_scale
+    def step(self,data,td,rows):
+        import torch
+        from katago.train.trainloop_helpers import clip_gradients_and_record
+        if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
+        self.model.train();self.optimizer.zero_grad(set_to_none=True)
+        self.env["update_and_return_lr_and_wd"]("never")
+        parts=loss_parts(self.model,data,td,rows)
+        loss=.930*parts[0]+.6*parts[1]+.6*parts[2]
+        if not torch.isfinite(loss):raise RuntimeError("nonfinite loss")
+        loss.backward()
+        if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in self.model.parameters()):raise RuntimeError("nonfinite gradient")
+        cap=2500.*math.sqrt(self.batch_size/256.)/math.sqrt(max(1e-7,self.lr_scale))
+        metrics={}
+        clip_gradients_and_record(self.model,cap,metrics,self.batch_size)
+        self.optimizer.step()
+        self.state["global_step_samples"]+=self.batch_size
+        exec(self.lookahead,self.env)
+        return {"loss_sum":float(loss.detach()),"samples":self.state["global_step_samples"],"lookahead_counter":self.env["lookahead_counter"]}

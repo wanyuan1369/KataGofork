@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Original TD targets and loss with explicit fixed seat values; official verified Node24 workflow pins; retain independent blockers",
-    "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473",
+    "reason": "Original optimizer branch and exact source functions, actual search data policy/value/TD steps, independent numerical oracle",
+    "reference": "train.py 706–859,1224–1332,1905–1918; trainloop_helpers.py 412–430; controller 103032e973bf371da6516a011c9b51679c593ade",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "4081c9f8b44c6ea85ddecbd61ceb0e099685c78d"
+      "oid": "fe580fdca132348bceee60bbdaf6c8cebe62a323"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Original TD targets and loss with explicit fixed seat values; official verified Node24 workflow pins; retain independent blockers",
-    "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473",
+    "reason": "Original optimizer branch and exact source functions, actual search data policy/value/TD steps, independent numerical oracle",
+    "reference": "train.py 706–859,1224–1332,1905–1918; trainloop_helpers.py 412–430; controller 103032e973bf371da6516a011c9b51679c593ade",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "7b374b4e216a1aa1219a033a405abaf4828ae0c3"
+      "oid": "092f03cfca8a33f81c5e4fc237666358180eb6ee"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Original TD targets and loss with explicit fixed seat values; official verified Node24 workflow pins; retain independent blockers",
-    "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473",
+    "reason": "Original optimizer branch and exact source functions, actual search data policy/value/TD steps, independent numerical oracle",
+    "reference": "train.py 706–859,1224–1332,1905–1918; trainloop_helpers.py 412–430; controller 103032e973bf371da6516a011c9b51679c593ade",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b0e3e755824ff40f4aa771a283463a02ee61ba10"
+      "oid": "32ca30f8b775c8bf7012e645ccf0d56cdc812e4f"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Original TD targets and loss with explicit fixed seat values; official verified Node24 workflow pins; retain independent blockers",
-    "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473",
+    "reason": "Original optimizer branch and exact source functions, actual search data policy/value/TD steps, independent numerical oracle",
+    "reference": "train.py 706–859,1224–1332,1905–1918; trainloop_helpers.py 412–430; controller 103032e973bf371da6516a011c9b51679c593ade",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "faf49a395b7b7fc2af66dd6c714842e537c83055"
+      "oid": "9ead87a2b342214037489054b40438f0d18fe965"
     }
   },
   "katatank/puct_bridge.py": {
@@ -722,6 +722,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "d6b99d4c5ebd7e46f96c7ee2b63e5016ad83baed"
+    }
+  },
+  "katatank/TRAINER_PORT.md": {
+    "status": "A",
+    "reason": "Original optimizer branch and exact source functions, actual search data policy/value/TD steps, independent numerical oracle",
+    "reference": "train.py 706–859,1224–1332,1905–1918; trainloop_helpers.py 412–430; controller 103032e973bf371da6516a011c9b51679c593ade",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5ba6d5f5b1eaa5336bb0c0736f24d1ed1cd2d13f"
+    }
+  },
+  "katatank/trainer_step.py": {
+    "status": "A",
+    "reason": "Original optimizer branch and exact source functions, actual search data policy/value/TD steps, independent numerical oracle",
+    "reference": "train.py 706–859,1224–1332,1905–1918; trainloop_helpers.py 412–430; controller 103032e973bf371da6516a011c9b51679c593ade",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "967665273a6069e8a9242944c9e02e259f828f28"
+    }
+  },
+  "katatank/trainer_smoke.py": {
+    "status": "A",
+    "reason": "Original optimizer branch and exact source functions, actual search data policy/value/TD steps, independent numerical oracle",
+    "reference": "train.py 706–859,1224–1332,1905–1918; trainloop_helpers.py 412–430; controller 103032e973bf371da6516a011c9b51679c593ade",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6686db1dc066311d6449d92c3125e5c20d48e44d"
     }
   }
 }
