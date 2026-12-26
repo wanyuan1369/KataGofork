@@ -18,7 +18,7 @@
     },
     "cpp/search/searchupdatehelpers.cpp": {
       "oid": "b4bca95c20cf1930d7a3845715ce3896b8795645",
-      "evidence": "whiteWinProb-whiteLossProb; scoreMean; weighted node values",
+      "evidence": "Exact lines 40–80 compiled for locked leaf statistics; earlier utility/bias and full recomputation pending",
       "status": "unchanged; multiplayer value semantics pending"
     },
     "cpp/neuralnet/nninputs.h": {
@@ -48,12 +48,17 @@
     },
     "cpp/search/searchnode.h": {
       "oid": "cedbae37d40246585a35a83a08fe47d6185fee25",
-      "evidence": "Atomic statistics and nextPla pending",
+      "evidence": "Exact lines 17–90 compiled: NodeStatsAtomic, NodeStats and edge weights",
       "status": "original unchanged"
     },
     "cpp/search/searchnodetable.h": {
       "oid": "8aa89aa296d732c75cb3a8d82b42469955249ab2",
       "evidence": "Original graph hash table pending",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchnode.cpp": {
+      "oid": "d9a40ae7b8e84353fd8ede57685eeb3e34b97828",
+      "evidence": "Exact lines 8–60 compiled: node statistics constructors and snapshots",
       "status": "original unchanged"
     }
   }

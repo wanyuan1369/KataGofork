@@ -32,6 +32,6 @@ jobs:
           path: audit.json
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@7933f1ba6a2e554c183785f36a2ea4ce0c595542
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@ca0d1512f645774c32dc707234821ff518ff944d
     permissions:
       contents: read

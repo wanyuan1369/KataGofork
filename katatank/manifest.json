@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
-    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "eb237f9b1e34f69daa503397bd09da96c575a094"
+      "oid": "303b4f4c0bb2fe8511e089913e067d2669d5a36d"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Fix exact upstream extraction boundary without altering function body or frozen test",
-    "reference": "Official searchexplorehelpers.cpp lines 9–80; failed CI 51895396322",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "415263461f142bcc56884f86dd3f8d00b7c2e3d9"
+      "oid": "657e4596890cc103aee5dd4e0a11628ed7ea0429"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
-    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "fc17e0f95bc4398c81a8077591ebf4fabb90a988"
+      "oid": "16113bfa2cba02614f0f38a1aec4e001722a57a3"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
-    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b282e50ff96428c1ec5ec115ecea21639a2f928e"
+      "oid": "e181d07d35821b1cb32a645d5691139921688085"
     }
   },
   "katatank/puct_bridge.py": {
@@ -322,6 +322,46 @@
       "mode": "100644",
       "type": "blob",
       "oid": "38cafad432fdb82c462cbede89629e91da23a622"
+    }
+  },
+  "katatank/NODE_STATS_PORT.md": {
+    "status": "A",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "75bca05679538a9ee99460de0f3996f038e74711"
+    }
+  },
+  "katatank/cpp/node_stats_bridge.cpp": {
+    "status": "A",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "441d069a248346fb6ebb759178e16a666df25495"
+    }
+  },
+  "katatank/node_stats_bridge.py": {
+    "status": "A",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c307a8d1f834797c77c4faaa90af740ec4f41b7b"
+    }
+  },
+  "katatank/test_node_stats_bridge.py": {
+    "status": "A",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a06cfcb9cf6be8242ce60539e932eedae511b84b"
     }
   }
 }
