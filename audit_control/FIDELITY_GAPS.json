@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "894f4a09274d73c0e88c576ef4b3c4397de9cef7",
+  "reviewed_candidate": "9a53fb8e776dffbf7f953149bb9f3341e16eebae",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -134,5 +134,11 @@
     "failure": "Independent cycle_probes.py L52 KeyError momentum_buffer on lazily uninitialized SGD state; not proof of failed restoration or verified full optimizer equivalence. Correct probe to compare complete per-parameter state presence and contents, explicitly enumerate inactive parameters; do not remove checks.",
     "codeql": "Python passed, C/C++ pending at inspection"
   },
-  "proposed_checkpoint34": "Repair independent resume oracle to include absent state and enumerate untrained heads; local paired 2P gatekeeper with original source/config pins and exact final inequality, actual model-specific search and replay. No automatic promotion, 4/6P gate, strength or deploy approval."
+  "proposed_checkpoint34": "Repair independent resume oracle to include absent state and enumerate untrained heads; local paired 2P gatekeeper with original source/config pins and exact final inequality, actual model-specific search and replay. No automatic promotion, 4/6P gate, strength or deploy approval.",
+  "checkpoint34": {
+    "resume": "86 active momentum tensors exact and 12 inactive tensors explicitly reported; V17 six-step continuation, SWA EMA and four corruption cases passed",
+    "gate": "3276 score oracle cases and actual paired games passed; candidate lost 0/2, no promotion",
+    "codeql": "Python passed, C/C++ pending at inspection"
+  },
+  "proposed_checkpoint35": "Explicit V17 optional Q flag, real root marginal Q float targets retained through replay/verified shuffle, original winloss Q loss, checkpoint support. Score Q and Go-specific auxiliary heads deliberately untrained; independent analytic BCE/gradient, leaf-return means and tamper probes. All release gaps remain open."
 }
