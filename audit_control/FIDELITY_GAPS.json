@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "f254c46f8e82ce73b2c9d9a7277a25e44f29335b",
+  "reviewed_candidate": "894f4a09274d73c0e88c576ef4b3c4397de9cef7",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -128,5 +128,11 @@
     "codeql": "Python passed, C/C++ pending at inspection",
     "agent": "Issue #2 updated to checkpoint 32, no agent report or direct launch tool"
   },
-  "proposed_checkpoint33": "Original workflow build/ONNX and synchronous loop source pins/defaults, exact original SWA update/EMA and explicit experimental V17 checkpoint restore; two successive research generations via real search, verified window, SGD, SWA, checkpoint/reload; independent resume/EMA/corruption probes. Not full production pipeline, disk shuffle, gating/export or strength verification. All gaps open."
+  "proposed_checkpoint33": "Original workflow build/ONNX and synchronous loop source pins/defaults, exact original SWA update/EMA and explicit experimental V17 checkpoint restore; two successive research generations via real search, verified window, SGD, SWA, checkpoint/reload; independent resume/EMA/corruption probes. Not full production pipeline, disk shuffle, gating/export or strength verification. All gaps open.",
+  "checkpoint33": {
+    "cycle": "Actual two V17 generations passed (24+24 samples and two SWA snapshots), all three neural jobs and regular audit passed.",
+    "failure": "Independent cycle_probes.py L52 KeyError momentum_buffer on lazily uninitialized SGD state; not proof of failed restoration or verified full optimizer equivalence. Correct probe to compare complete per-parameter state presence and contents, explicitly enumerate inactive parameters; do not remove checks.",
+    "codeql": "Python passed, C/C++ pending at inspection"
+  },
+  "proposed_checkpoint34": "Repair independent resume oracle to include absent state and enumerate untrained heads; local paired 2P gatekeeper with original source/config pins and exact final inequality, actual model-specific search and replay. No automatic promotion, 4/6P gate, strength or deploy approval."
 }

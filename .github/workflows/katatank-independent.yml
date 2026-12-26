@@ -54,8 +54,8 @@ jobs:
           git cat-file -e "$target^{commit}"
           git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
           script="$(mktemp)"
-          git cat-file blob 7245aff3811fd75487867be22e638ec60b13f4a6 > "$script"
-          test "$(git hash-object "$script")" = "7245aff3811fd75487867be22e638ec60b13f4a6"
+          git cat-file blob 9efb593684e409858a01074a8d34d3b1740ff5cf > "$script"
+          test "$(git hash-object "$script")" = "9efb593684e409858a01074a8d34d3b1740ff5cf"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
@@ -86,7 +86,7 @@ jobs:
         run: |
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
-          git cat-file blob de0531b359994010ab5ecbd1f74b22442c5bcacb > fidelity-gaps.json
+          git cat-file blob 286446e1f4e294e9366e6f699cfcfabfedfd4f4d > fidelity-gaps.json
       - name: Reproduce eight undetected counterexamples on checkpoint 20
         run: |
           set -euo pipefail
@@ -165,7 +165,8 @@ jobs:
           git cat-file blob 43304700ed02d850e50ae5cfa0db489e66f42c34 > "$RUNNER_TEMP/v17_optimizer_probes.py"
           git cat-file blob c2846c40266de3043d016c33e1049db5adfe365d > "$RUNNER_TEMP/cache_probes.py"
           git cat-file blob 8d9e51bbf87fa865169ab7e238513cee47e199cd > "$RUNNER_TEMP/wave_probes.py"
-          git cat-file blob 7e053fca883e1ecb4d44b752bb4ae3fa5d25bde6 > "$RUNNER_TEMP/cycle_probes.py"
+          git cat-file blob 9982c47aa6d8a2ead9c713a8aba4aa1bb2cfcf6b > "$RUNNER_TEMP/cycle_probes.py"
+          git cat-file blob 9a8a7af68815d287422859c75e417972944a6f9b > "$RUNNER_TEMP/gate_probes.py"
           target="$CANDIDATE"
           [[ "$target" =~ ^[0-9a-f]{40}$ ]]
           git cat-file -e "$target^{commit}"
@@ -181,6 +182,7 @@ jobs:
           python "$RUNNER_TEMP/cache_probes.py" | tee "$GITHUB_WORKSPACE/cache-probes.json"
           python "$RUNNER_TEMP/wave_probes.py" | tee "$GITHUB_WORKSPACE/wave-probes.json"
           python "$RUNNER_TEMP/cycle_probes.py" | tee "$GITHUB_WORKSPACE/cycle-probes.json"
+          python "$RUNNER_TEMP/gate_probes.py" | tee "$GITHUB_WORKSPACE/gate-probes.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
@@ -195,3 +197,4 @@ jobs:
             cache-probes.json
             wave-probes.json
             cycle-probes.json
+            gate-probes.json

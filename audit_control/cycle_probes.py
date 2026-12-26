@@ -47,9 +47,24 @@ def main():
             rows=np.array([j%2*2,j%2*2+1])
             assert t.step(data,td,rows)==u.step(data,td,rows)
         assert t.state==u.state and t.running==u.running and int(t.swa_model.n_averaged)==int(u.swa_model.n_averaged)==2
+        active=[];inactive=[]
         for (k,p),(k2,q) in zip(t.model.named_parameters(),u.model.named_parameters()):
             assert k==k2;torch.testing.assert_close(p,q,atol=0,rtol=0)
-            torch.testing.assert_close(t.optimizer.state[p]["momentum_buffer"],u.optimizer.state[q]["momentum_buffer"],atol=0,rtol=0)
+            # SGD lazily initializes state only on gradients. Compare presence,
+            # keys and every tensor, not just buffers that happen to exist.
+            x=t.optimizer.state.get(p,{});y=u.optimizer.state.get(q,{})
+            assert (p in t.optimizer.state)==(q in u.optimizer.state),k
+            assert set(x)==set(y),k
+            assert set(x)<= {"momentum_buffer"},k
+            if "momentum_buffer" in x:
+                torch.testing.assert_close(x["momentum_buffer"],y["momentum_buffer"],atol=0,rtol=0)
+                active.append(k)
+            else:
+                assert p.grad is None and q.grad is None,k
+                inactive.append(k)
+        assert active and inactive
+        assert "conv_spatial.weight" in active and "policy_head.conv2p.weight" in active and "value_head.linear_valuehead.weight" in active
+        print(json.dumps(dict(momentum_tensors=len(active),untrained_parameters=inactive)))
         raw=dict(t.model.named_parameters());other=dict(u.swa_model.module.named_parameters())
         for k,p in t.swa_model.module.named_parameters():
             torch.testing.assert_close(p,first[k]+.125*(raw[k]-first[k]),atol=0,rtol=0)
