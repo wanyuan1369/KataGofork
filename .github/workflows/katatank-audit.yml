@@ -74,6 +74,8 @@ jobs:
         run: python -m katatank.transformer_smoke
       - name: Original V17 adaptive SGD on actual short search data
         run: python -m katatank.v17_trainer_smoke
+      - name: Original native NN cache and real cross-search reuse
+        run: python -m katatank.nn_cache_smoke
 
   codeql:
     name: CodeQL (${{ matrix.language }})
@@ -118,6 +120,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@bbd4f322b765508b4e59beb8cb2c69deaaea3ea2
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@8e3fb22297f02bf19eb8dc325e66405da9687a4c
     permissions:
       contents: read

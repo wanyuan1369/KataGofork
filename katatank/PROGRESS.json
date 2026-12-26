@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
   "last_verified_port": "833b1ffe864484f67ddd6f00b5902f4493bf79ac",
-  "controller_commit": "bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+  "controller_commit": "8e3fb22297f02bf19eb8dc325e66405da9687a4c",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,15 +17,15 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Checkpoint 22 independent per-seat native terminal replay and visit counts passed; full original playoutDescend, persistent graph/cache/bias/cap and concurrent traversal pending."
+      "blocker": "Checkpoint 30 original native NNCacheTable optional evaluator reuse added, pending tests. SearchNode persistence, original search evalcache/bias/cap and concurrent traversal remain absent; no complete MCTS claim."
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "Checkpoint 28 V17 independent differential and actual tank gradient failed during upstream initialization (missing Triton). Official KATAGO_FUSED_SWIGLU_KERNEL=0 CPU fallback configured in both jobs; original frozen tests retained. V17 GPU fused kernels, Q/aux and continuous actions remain pending."
+      "blocker": "Checkpoint 29 both V17 actual tank gradient tests passed (867117 and 1444845 parameters); independent raw model parity failed 704/1684 score-belief elements. Checkpoint 30 reserves neutral last global feature, corrects synthetic parity mapping without changing tolerance, adds original native NNCacheTable and optional real cross-search cached evaluator. Tests pending. GPU fused kernels, Q/aux, continuous actions remain pending."
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 27 bounded verified multi-game training passed. Checkpoint 29 V17 fson SGD branch now reuses original adaptive decay and model norms/metrics; actual short-game SGD smoke and independent oracle pending. V17 checkpoint explicitly blocked; full optimizer alternatives, metrics/Q/aux, continuous training, SWA and gatekeeper pending."
+      "blocker": "Checkpoint 29 actual V17 six-step partial SGD trained 12 samples, independent adaptive decay oracle not reached because transformer parity failed. Checkpoint 30 new feature size 143; older checkpoints/NPZ incompatible. V17 resume, full metrics/Q/aux/Muon/AdamW/SWA/continuous trainer remain pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Check checkpoint 29 frozen Transformer parity and gradient reruns, adaptive decay oracle and real V17 optimizer results. Fix actual failures, then prioritize original concurrent search and continuous action semantics. All G01-G08 open.",
+  "next": "Verify fixed all-output V17 parity and independent adaptive SGD; run native NN cache LRU/collision and real cross-search equivalence. Prioritize original persistent search nodes and concurrency next; G01-G08 open.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+    "controller": "8e3fb22297f02bf19eb8dc325e66405da9687a4c",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 28 V17 tests failed missing Triton; official CPU fallback and independent V17 oracle pending",
-    "codeql": "Checkpoint 28 Python completed, C/C++ pending at inspection",
+    "semantic_probes": "Checkpoint 29 tank V17 and 12 samples SGD passed; independent score-belief parity failed. Corrected mapping and new cache tests pending",
+    "codeql": "Checkpoint 29 Python completed, C/C++ pending at inspection",
     "actions": "Node24 official pinned SHAs"
   }
 }

@@ -10,7 +10,7 @@ from katatank.native_arena import action
 POS_LEN=19
 SPATIAL=4+6*6
 TANK_FIELDS=21
-GLOBAL=16+6*TANK_FIELDS
+GLOBAL=16+6*TANK_FIELDS+1 # reserved neutral Go score-parity input (last column)
 ACTIONS=tuple([{}]+[{"tankType":t} for t in TANK_TYPES]+[
     dict(move=m,turn=t,fire=f) for m,t,f in BATTLE_ACTIONS])
 ACTION_COUNT=len(ACTIONS)

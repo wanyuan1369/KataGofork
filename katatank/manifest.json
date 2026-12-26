@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
-    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
+    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "96cbed1c25726588c4d5041647962150294e0183"
+      "oid": "21db44f86f614d281167d6a55fe48ae90fa92a22"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
-    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
+    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b29285e98a108727a4be7dce571f41bed5ee79f5"
+      "oid": "27d7743cb2eab59ba6be07d395c4b13d2c3f8f4f"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
-    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
+    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "9388365b82b9fc86dbdf85797da10fb986b7954b"
+      "oid": "360b86db935d27f322946cf31b6f07f186bfde4c"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
-    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
+    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "4858798201a8a2136964d05484328d1d8cd85944"
+      "oid": "474846272d4670ddd6cc17b42804197b171710f2"
     }
   },
   "katatank/puct_bridge.py": {
@@ -586,12 +586,12 @@
   },
   "katatank/nn_features.py": {
     "status": "A",
-    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
-    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
+    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
+    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "49b73c5edd53f36fe418581557ad8efba9a68f4c"
+      "oid": "2785f7ceb487d7674d17cf5ccf15797763610987"
     }
   },
   "katatank/nn_model.py": {
@@ -882,6 +882,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "5e6b0216f2264a695f72668f5e73a5995d53a987"
+    }
+  },
+  "katatank/nn_cache.py": {
+    "status": "A",
+    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
+    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0374caa4ed5eb31493cd7d04b4eaf517b4984458"
+    }
+  },
+  "katatank/nn_cache_smoke.py": {
+    "status": "A",
+    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
+    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "63e5ed7eb425665a97387454c09444f810e844d7"
+    }
+  },
+  "katatank/NN_CACHE_PORT.md": {
+    "status": "A",
+    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
+    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b896ff5e97c99c0f9791c7c0f5982999431ac454"
     }
   }
 }
