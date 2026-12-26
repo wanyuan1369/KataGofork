@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "833b1ffe864484f67ddd6f00b5902f4493bf79ac",
+  "reviewed_candidate": "95f418f502f5acf821d549232d8e9067b29eff6a",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -99,5 +99,11 @@
     "window": "300 window and 300 shuffle oracle cases passed, 24 aligned rows, forged root rejected; actual multi-game 12 samples trained; audit and Python CodeQL passed; C/C++ pending at inspection",
     "agent": "No accepted Copilot reviewer or report; current connector has no agent launch tool"
   },
-  "proposed_checkpoint28": "Two exact upstream V17 transformer configs with recommended fson-silu; differential against original Model with matched projection weights and synthetic masked input; actual tank gradient/evaluator smoke. V17 optimizer and checkpoint, GPU kernels, full production architecture/search/continuous actions and all release gaps remain open."
+  "proposed_checkpoint28": "Two exact upstream V17 transformer configs with recommended fson-silu; differential against original Model with matched projection weights and synthetic masked input; actual tank gradient/evaluator smoke. V17 optimizer and checkpoint, GPU kernels, full production architecture/search/continuous actions and all release gaps remain open.",
+  "checkpoint28": {
+    "transformer": "Both independent original-model and tank smoke failed during initialization: ModuleNotFoundError triton at upstream model_pytorch.py L2735. No gradient or parity verified.",
+    "codeql": "Python completed; C/C++ pending",
+    "agent": "No actual Copilot review, no Agent launch tool"
+  },
+  "proposed_checkpoint29": "Use official KATAGO_FUSED_SWIGLU_KERNEL=0 only in CPU jobs; preserve frozen tests, no upstream changes. V17 bounded fson SGD with original adaptive decay/metrics and real search six-step smoke; independent decay oracle. V17 checkpoint explicitly blocked; all G01-G08 remain open."
 }
