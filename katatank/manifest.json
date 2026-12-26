@@ -28,5 +28,20 @@
     "status": "A",
     "reason": "Initial arena contract or migration audit/ledger",
     "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+  },
+  "katatank/environment.py": {
+    "status": "A",
+    "reason": "Independent documented tank environment and synthetic verification",
+    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215"
+  },
+  "katatank/test_environment.py": {
+    "status": "A",
+    "reason": "Independent documented tank environment and synthetic verification",
+    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215"
+  },
+  "katatank/ENVIRONMENT.md": {
+    "status": "A",
+    "reason": "Independent documented tank environment and synthetic verification",
+    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215"
   }
 }
