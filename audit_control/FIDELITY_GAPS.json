@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "002733407ef8a2bc079c3b561e46a77df26b5fc5",
+  "reviewed_candidate": "1e80a1ed301f3a3c25351a39deb6c8b49c724e27",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -88,5 +88,11 @@
     "checkpoint": "independent 7 rejects, 6 resume steps; actual search continuation matches at 48 samples; regular audit and C/C++ CodeQL pending when inspected",
     "agent": "Issue #2 open; authenticated connector rejected Agents page and official agent task GET endpoint. No launch or quota consumed."
   },
-  "proposed_checkpoint26": "Root joint visit trace and replay-verified local search NPZ with same-evaluator check, independent tamper probes. Consistent fabricated logs/root values can pass; full deterministic search rerun, authenticated producer, original shuffle and enforced training ingestion remain unresolved."
+  "proposed_checkpoint26": "Root joint visit trace and replay-verified local search NPZ with same-evaluator check, independent tamper probes. Consistent fabricated logs/root values can pass; full deterministic search rerun, authenticated producer, original shuffle and enforced training ingestion remain unresolved.",
+  "checkpoint26": {
+    "data": "30 independent tamper rejects, real 34 rows/136 visits replay smoke and standard tests passed",
+    "codeql": "Python completed; C/C++ pending at inspection",
+    "agent": "Requested Copilot review on PR #1; connector returned null reviewers. No Agent report or accepted task."
+  },
+  "proposed_checkpoint27": "Exact upstream shuffle window/permutation functions; trusted local search rerun before bounded multi-game training, independent numeric and alignment probes. Full two-phase shuffle, continuous training, production model/search, authenticated provenance and release gaps remain open."
 }
