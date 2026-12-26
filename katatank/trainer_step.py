@@ -7,14 +7,15 @@ import math
 import subprocess
 import textwrap
 from typing import Dict,List
-from katatank.nn_model import ROOT,verify,forward
+from collections import defaultdict
+from katatank.nn_model import ROOT,verify,forward,TRANSFORMER_CONFIGS
 from katatank.nn_features import ACTION_COUNT
 SOURCE="python/train.py"
 OID="a425910d96c0c7f66940e212b7c976bb1babf7d3"
 HELPER="python/katago/train/trainloop_helpers.py"
 HELPER_OID="b19e74def8167f3ed1b4c8ff13564408db690420"
 def upstream_functions(env):
-    for path,oid in ((SOURCE,OID),(HELPER,HELPER_OID)):
+    for path,oid in ((SOURCE,OID),(HELPER,HELPER_OID),("python/katago/train/metrics_logging.py","d2f9d600f0916f9bcb684a3e85f2a25012f7d82f")):
         if subprocess.check_output(["git","-C",str(ROOT),"hash-object",str(ROOT/path)],text=True).strip()!=oid:
             raise RuntimeError("upstream training source mismatch")
     src=(ROOT/SOURCE).read_text();tree=ast.parse(src);lines=src.splitlines(keepends=True)
@@ -59,10 +60,21 @@ class TrainerStep:
     def __init__(self,model,batch_size,lr_scale=1.0):
         import torch
         verify()
-        if model.config["version"]!=15 or model.get_norm_kind()!="fixup" or batch_size<1 or not math.isfinite(lr_scale) or lr_scale<=0:
-            raise ValueError("only verified version-15 fixup SGD branch")
+        from katago.train import modelconfigs
+        from katago.train.metrics_pytorch import Metrics
+        v15=model.config["version"]==15 and model.get_norm_kind()=="fixup"
+        v17=any(model.config==modelconfigs.get_config(name) for name in TRANSFORMER_CONFIGS)
+        if not (v15 or v17) or batch_size<1 or not math.isfinite(lr_scale) or lr_scale<=0:
+            raise ValueError("only V15 fixup or explicit V17 fson SGD branches")
+        self.adaptive=v17
         self.model=model;self.batch_size=batch_size
         self.state={"global_step_samples":0};self.running={}
+        if self.adaptive:
+            norms=Metrics.get_model_norms(model)
+            self.state["modelnorm_normal_baseline"]=norms["normal"]
+            self.state["modelnorm_input_baseline"]=norms["input"]
+            if min(norms["normal"],norms["input"])<=0:raise ValueError("invalid initial model norms")
+            self.running={"sums":defaultdict(float),"weights":defaultdict(float)}
         self.env=dict(math=math,logging=logging,Dict=Dict,List=List,raw_model=model,train_state=self.state,running_metrics=self.running,
             use_adamw=False,use_muon=False,world_size=1,batch_size=batch_size,input_wd_factor=1.,normal_wd_factor=1.,
             normal_attn_wd_factor=1.,get_effective_lr_scale=lambda state:lr_scale,no_lr_warmup=False,
@@ -82,6 +94,10 @@ class TrainerStep:
         self.model.train();self.optimizer.zero_grad(set_to_none=True)
         self.env["update_and_return_lr_and_wd"]("never")
         parts=loss_parts(self.model,data,td,rows)
+        if self.adaptive:
+            from katago.train.metrics_pytorch import Metrics
+            from katago.train.metrics_logging import accumulate_metrics
+            norm_metrics=Metrics.get_model_norm_metrics(self.model)
         loss=.930*parts[0]+.6*parts[1]+.6*parts[2]
         if not torch.isfinite(loss):raise RuntimeError("nonfinite loss")
         loss.backward()
@@ -91,5 +107,10 @@ class TrainerStep:
         clip_gradients_and_record(self.model,cap,metrics,self.batch_size)
         self.optimizer.step()
         self.state["global_step_samples"]+=self.batch_size
+        if self.adaptive:
+            # Original no-lookahead-print accumulation branch. Norms are
+            # pre-update as in the original training metrics call. No epoch
+            # logging/reset in this bounded research step.
+            accumulate_metrics(self.running["sums"],self.running["weights"],norm_metrics,self.batch_size,decay=.995,new_weight=1.)
         exec(self.lookahead,self.env)
         return {"loss_sum":float(loss.detach()),"samples":self.state["global_step_samples"],"lookahead_counter":self.env["lookahead_counter"]}

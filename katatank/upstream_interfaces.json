@@ -128,7 +128,7 @@
     },
     "python/katago/train/model_pytorch.py": {
       "oid": "fb2a85c2d0595f74bac5ee538096441b52a34f4e",
-      "evidence": "Original Model and heads instantiated; only game-specific projection dimensions replaced in adapter Two original V17 transformer configs enabled, original attention/FFN/nested blocks untouched; original-model differential pending.",
+      "evidence": "Original Model and heads instantiated; only game-specific projection dimensions replaced in adapter Two original V17 transformer configs enabled, original attention/FFN/nested blocks untouched; original-model differential pending. CPU test jobs use documented KATAGO_FUSED_SWIGLU_KERNEL=0, original non-fused path; checkpoint 28 failed missing Triton.",
       "status": "original unchanged"
     },
     "python/katago/train/modelconfigs.py": {
@@ -158,7 +158,7 @@
     },
     "python/train.py": {
       "oid": "a425910d96c0c7f66940e212b7c976bb1babf7d3",
-      "evidence": "Exact get_is_muon_suitable/get_weight_decay/get_param_groups/update_and_return_lr_and_wd and Lookahead; original SGD branch and sum loss. Full program pending. Exact original save function 658–704 now executed at synchronized Lookahead boundary.",
+      "evidence": "Exact get_is_muon_suitable/get_weight_decay/get_param_groups/update_and_return_lr_and_wd and Lookahead; original SGD branch and sum loss. Full program pending. Exact original save function 658–704 now executed at synchronized Lookahead boundary. V17 fson bounded SGD adds original adaptive norm-based weight decay with original pre-update norm metrics; no full loop.",
       "status": "original unchanged"
     },
     "python/katago/train/trainloop_helpers.py": {
@@ -174,6 +174,11 @@
     "python/shuffle.py": {
       "oid": "25c11680e0a61f47c3863e8ebf67464505d30cd1",
       "evidence": "Exact assert/concatenate/joint permutation/window size functions; bounded tank row-reference ingestion. Original two-phase disk shuffle and continuous loop pending.",
+      "status": "original unchanged"
+    },
+    "python/katago/train/metrics_logging.py": {
+      "oid": "d2f9d600f0916f9bcb684a3e85f2a25012f7d82f",
+      "evidence": "Original accumulate_metrics used for V17 pre-update norm metrics, no-lookahead-print branch",
       "status": "original unchanged"
     }
   }

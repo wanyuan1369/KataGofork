@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
-    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
+    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
+    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "82cd7c55244b6a8cf0d8f00060101784f0c99a16"
+      "oid": "96cbed1c25726588c4d5041647962150294e0183"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
-    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
+    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
+    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "8639daeb65dc6335f06fcac652c3c76e1c929148"
+      "oid": "b29285e98a108727a4be7dce571f41bed5ee79f5"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
-    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
+    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
+    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "a88fc9db4dcd086e3fa46f16172f7fe7d7eb03b7"
+      "oid": "9388365b82b9fc86dbdf85797da10fb986b7954b"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
-    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
+    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
+    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "8f56262da8bf7b090142b3c311917b47d1da0eb2"
+      "oid": "4858798201a8a2136964d05484328d1d8cd85944"
     }
   },
   "katatank/puct_bridge.py": {
@@ -736,12 +736,12 @@
   },
   "katatank/trainer_step.py": {
     "status": "A",
-    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
-    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
+    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "9694539c911bb07b3d8b381610458b6ab185d309"
+      "oid": "7580ddaa610c52ad1174cce5cf13d9d228b87a4a"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -766,12 +766,12 @@
   },
   "katatank/checkpoint.py": {
     "status": "A",
-    "reason": "Reuse original atomic save and strict synchronized checkpoint restore; verify actual-data and independent continuation",
-    "reference": "train.py 658–704,1036–1098; load_model.py; controller d30078e04cab039363c536e7ab5bcb0b09fec039",
+    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
+    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "07bfd20261a91a207c73d46163e9717b238859f2"
+      "oid": "86144078168fbd5ecaf9c67ff8e4dc43a752a171"
     }
   },
   "katatank/checkpoint_smoke.py": {
@@ -862,6 +862,26 @@
       "mode": "100644",
       "type": "blob",
       "oid": "c4e466dbb1b27a581dc2c5a0c45f4c91dd8d4c1e"
+    }
+  },
+  "katatank/v17_trainer_smoke.py": {
+    "status": "A",
+    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
+    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "215a195206288c526fb5d93fa08a4938c3367495"
+    }
+  },
+  "katatank/V17_TRAINER_PORT.md": {
+    "status": "A",
+    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
+    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5e6b0216f2264a695f72668f5e73a5995d53a987"
     }
   }
 }

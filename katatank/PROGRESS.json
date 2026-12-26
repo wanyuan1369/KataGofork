@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
   "last_verified_port": "833b1ffe864484f67ddd6f00b5902f4493bf79ac",
-  "controller_commit": "0bae8e2f8cce60cc35bb5f063f436d2357262297",
+  "controller_commit": "bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -21,11 +21,11 @@
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "Original V15 network search and TD/optimizer passed. Two exact upstream V17 fson-silu transformer configs now enabled with existing game-only projection adapter; independent original-model differential and actual native tank smoke pending. V17 full optimization, checkpoints, GPU kernels, Q/auxiliary targets and continuous action semantics pending."
+      "blocker": "Checkpoint 28 V17 independent differential and actual tank gradient failed during upstream initialization (missing Triton). Official KATAGO_FUSED_SWIGLU_KERNEL=0 CPU fallback configured in both jobs; original frozen tests retained. V17 GPU fused kernels, Q/aux and continuous actions remain pending."
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 27 actual verified multi-game shuffled training, 300 window and 300 permutation oracle checks, deterministic forged root rejection and aligned labels passed. Original full two-phase disk shuffle, continuous trainer, V17 optimization, full metrics/Q/aux, SWA and gatekeeper pending."
+      "blocker": "Checkpoint 27 bounded verified multi-game training passed. Checkpoint 29 V17 fson SGD branch now reuses original adaptive decay and model norms/metrics; actual short-game SGD smoke and independent oracle pending. V17 checkpoint explicitly blocked; full optimizer alternatives, metrics/Q/aux, continuous training, SWA and gatekeeper pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify original V17 transformer differential and actual tank gradients; integrate original V17 optimizer path and full search/concurrent tree. All G01-G08 remain open.",
+  "next": "Check checkpoint 29 frozen Transformer parity and gradient reruns, adaptive decay oracle and real V17 optimizer results. Fix actual failures, then prioritize original concurrent search and continuous action semantics. All G01-G08 open.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "0bae8e2f8cce60cc35bb5f063f436d2357262297",
+    "controller": "bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 27 600 independent window/permutation oracle cases passed; new transformer parity pending",
-    "codeql": "Checkpoint 27 Python completed; C/C++ pending at inspection",
+    "semantic_probes": "Checkpoint 28 V17 tests failed missing Triton; official CPU fallback and independent V17 oracle pending",
+    "codeql": "Checkpoint 28 Python completed, C/C++ pending at inspection",
     "actions": "Node24 official pinned SHAs"
   }
 }

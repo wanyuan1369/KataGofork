@@ -41,6 +41,7 @@ def save_checkpoint(trainer,path,config_name):
     import torch
     from katago.train import modelconfigs
     from katago.train.metrics_pytorch import Metrics
+    if trainer.model.config['version']!=15:raise ValueError('V17 checkpoint state not yet verified')
     require_sync(trainer)
     if trainer.model.config!=modelconfigs.get_config(config_name):
         raise ValueError("checkpoint config mismatch")
@@ -74,6 +75,7 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None):
     if expected_config is not None and name!=expected_config or expected_batch is not None and batch!=expected_batch:
         raise ValueError("requested checkpoint config or batch mismatch")
     model=build_model(name)
+    if model.config["version"]!=15:raise ValueError("V17 checkpoint state not yet verified")
     if model.config!=ck["config"]:raise ValueError("checkpoint model config mismatch")
     model.load_state_dict(load_model.load_model_state_dict(ck),strict=True)
     if any(not torch.isfinite(v).all() for v in model.state_dict().values()) or model_fingerprint(model)!=s["tank_model_fingerprint"]:
