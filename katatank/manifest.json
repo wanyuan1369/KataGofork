@@ -1,0 +1,32 @@
+{
+  "katatank/contract.py": {
+    "status": "A",
+    "reason": "Initial arena contract or migration audit/ledger",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+  },
+  "katatank/test_contract.py": {
+    "status": "A",
+    "reason": "Initial arena contract or migration audit/ledger",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+  },
+  "katatank/audit.py": {
+    "status": "A",
+    "reason": "Initial arena contract or migration audit/ledger",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+  },
+  "katatank/README.md": {
+    "status": "A",
+    "reason": "Initial arena contract or migration audit/ledger",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+  },
+  ".github/workflows/katatank-audit.yml": {
+    "status": "A",
+    "reason": "Event-triggered three-way CI",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+  },
+  "katatank/manifest.json": {
+    "status": "A",
+    "reason": "Initial arena contract or migration audit/ledger",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+  }
+}

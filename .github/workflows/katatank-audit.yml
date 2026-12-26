@@ -1,0 +1,30 @@
+name: KataTank three-way audit
+on:
+  push:
+    branches: [katatank]
+  pull_request:
+    branches: [katatank]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare official, pristine fork and port
+        run: |
+          git fetch https://github.com/lightvector/KataGo.git master:refs/remotes/official/master
+          git fetch https://github.com/wanyuan1369/KataGofork.git master:refs/remotes/pristine/master
+          set -o pipefail
+          python katatank/audit.py refs/remotes/official/master refs/remotes/pristine/master HEAD | tee audit.json
+      - name: Interface tests
+        run: python -m unittest discover -s katatank -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: three-way-audit
+          path: audit.json

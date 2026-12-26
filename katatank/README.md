@@ -1,0 +1,16 @@
+# KataTank migration ledger
+Status: stage 1, interface contract only. No trained model, no official-physics parity, no strength claim.
+Baseline: lightvector/KataGo commit 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb, tree 9c56d5aea46a5d1721f45141cec5fd6f3102033b.
+Reference: saved PYTHON-ARENA.md (public arena https://117.72.210.134/tanks/); live server version not verified.
+Preserve master exactly. Do not merge port back into master.
+Stages:
+1. Arena boundary (implemented); synthetic tests are not replay validation.
+2. Acquire official simulator or authorized replay + actions; differential test every physics tick, map, collision, bullets, zone, pickup, ranking. Unknown fields remain blockers.
+3. Adapt C++ game state and simultaneous-action multi-player search (cpp/game, cpp/search); do not reuse alternating Go zero-sum backup for 4/6 players unchanged.
+4. Adapt neural inputs/outputs and training targets (cpp/neuralnet, cpp/dataio, python/katago/train); distinguish Go-specific auxiliary targets from transferable losses. No inherited Go weights claimed useful.
+5. Retain selfplay/shuffle/train/export/gatekeeper lifecycle; regression test baseline and train only after physical validation.
+6. Export <=10 MB single Python file, test 100 ms decision budget, 2/4/6 player strength with fixed seeds and held-out opponents.
+Every modification requires path/status, rationale, official reference and tests. Audit does not prove behavioral equivalence; review every diff including existing registered paths.
+Local audit: git fetch https://github.com/lightvector/KataGo.git master; python katatank/audit.py FETCH_HEAD origin/master HEAD
+Tests: python -m unittest discover -s katatank -v
+No account credentials, automatic arena submissions, or private opponent code.
