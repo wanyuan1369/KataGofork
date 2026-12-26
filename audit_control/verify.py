@@ -4,9 +4,10 @@ from pathlib import Path
 
 BASE="7c2d949c89872bcb040e8ee1189cd3193ee4a3bb"
 TREE="9c56d5aea46a5d1721f45141cec5fd6f3102033b"
-LAST_VERIFIED="da27a4e19ec2e946e85691f19d8a6047dccafcef"
+LAST_VERIFIED="375679dfa3db6efc0ad6f979a669db38feb0fb94"
 ALLOWED=set([".github/workflows/katatank-audit.yml","katatank/BENCHMARK.md","katatank/ENVIRONMENT.md","katatank/README.md","katatank/REFEREE_SOURCE.md","katatank/STATE_BRIDGE.md","katatank/audit.py","katatank/bench_archive.py","katatank/contract.py","katatank/cpp/tank_state.cpp","katatank/cpp/tank_state.hpp","katatank/cpp_bridge.py","katatank/environment.py","katatank/manifest.json","katatank/native_arena.py","katatank/preflight.sh","katatank/referee_build.py","katatank/test_contract.py","katatank/test_cpp_bridge.py","katatank/test_environment.py","katatank/test_native_arena.py","katatank/upstream_interfaces.json","katatank/vendor/referee-source.zip","katatank/INDEPENDENT_AUDIT.md","katatank/PROGRESS.json"])
-FROZEN={"katatank/referee_build.py":"d6945baefe6cbf1f388ef38ef755104e193f0045","katatank/test_contract.py":"34a3943a1c92fc17af300cdae01923cc0adbe964","katatank/test_cpp_bridge.py":"d45c24a3551ef490c149c992ac6798921ffcdeff","katatank/test_environment.py":"b7a2969d67452669fbea7ba474557dad9a34e84d","katatank/test_native_arena.py":"3454753b76aea3d9c31d7d0d8c8d79cbcee1ff90","katatank/vendor/referee-source.zip":"8250cfa2b277200552a5b1e877679e600594cb14"}
+ALLOWED.update(["katatank/puct_bridge.py","katatank/test_puct_bridge.py","katatank/PUCT_PORT.md"])
+FROZEN={"katatank/test_puct_bridge.py":"99511496a7ed710b74fcee3295ce4721d4db1e30","katatank/referee_build.py":"d6945baefe6cbf1f388ef38ef755104e193f0045","katatank/test_contract.py":"34a3943a1c92fc17af300cdae01923cc0adbe964","katatank/test_cpp_bridge.py":"d45c24a3551ef490c149c992ac6798921ffcdeff","katatank/test_environment.py":"b7a2969d67452669fbea7ba474557dad9a34e84d","katatank/test_native_arena.py":"3454753b76aea3d9c31d7d0d8c8d79cbcee1ff90","katatank/vendor/referee-source.zip":"8250cfa2b277200552a5b1e877679e600594cb14"}
 REQUIRED_STAGES=("official_source","native_referee","cpp_state_bridge","search_integration","nn_integration","selfplay_training","export","strength_benchmark")
 
 def git(*args):

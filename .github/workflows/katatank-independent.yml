@@ -27,11 +27,17 @@ jobs:
           target="$CANDIDATE"
           if [ "$BRANCH" = "refs/heads/audit-control" ]; then target=refs/remotes/pristine/katatank; fi
           script="$(mktemp)"
-          git cat-file blob 904f3dff290d906a66ddbe64e2ee8eddb70d865d > "$script"
-          test "$(git hash-object "$script")" = "904f3dff290d906a66ddbe64e2ee8eddb70d865d"
+          git cat-file blob 25862f3d528c2fa785e2c9090b7e410f9db60ec6 > "$script"
+          test "$(git hash-object "$script")" = "25862f3d528c2fa785e2c9090b7e410f9db60ec6"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
+          mutation="$(mktemp)"
+          git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
+          test "$(git hash-object "$mutation")" = "1358fb006973901205600fe6c8266321df427e82"
+          python "$mutation" "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee mutation-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: independent-audit
-          path: independent-audit.json
+          path: |
+            independent-audit.json
+            mutation-audit.json

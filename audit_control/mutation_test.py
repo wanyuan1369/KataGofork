@@ -1,0 +1,43 @@
+"""Mutation tests against the independent verifier; create no persistent refs."""
+import json,os,subprocess,sys,tempfile
+from pathlib import Path
+
+def run(args,env=None,data=None):
+    return subprocess.check_output(args,env=env,input=data).decode().strip()
+
+def mutate(port, edits):
+    with tempfile.TemporaryDirectory() as d:
+        env=dict(os.environ,GIT_INDEX_FILE=str(Path(d)/"index"),
+                 GIT_AUTHOR_NAME="Audit test",GIT_AUTHOR_EMAIL="audit@example.invalid",
+                 GIT_COMMITTER_NAME="Audit test",GIT_COMMITTER_EMAIL="audit@example.invalid")
+        run(["git","read-tree",port],env)
+        for path,data in edits.items():
+            if data is None:run(["git","update-index","--force-remove",path],env)
+            else:
+                oid=run(["git","hash-object","-w","--stdin"],env,data)
+                run(["git","update-index","--add","--cacheinfo",f"100644,{oid},{path}"],env)
+        tree=run(["git","write-tree"],env)
+        return run(["git","commit-tree",tree,"-p",port,"-m","synthetic audit mutation"],env)
+def main():
+    verifier,official,fork,port=sys.argv[1:5]
+    p="katatank/PROGRESS.json"
+    progress=json.loads(run(["git","show",f"{port}:{p}"]))
+    progress["stages"]["selfplay_training"]["status"]="passed"
+    cases=[
+      ("upstream edit",{"cpp/search/searchexplorehelpers.cpp":b"// changed\n"},"upstream file modified/deleted"),
+      ("weaken test",{"katatank/test_cpp_bridge.py":b"pass\n"},"frozen regression test"),
+      ("missing file",{"katatank/bench_archive.py":None},"candidate path set differs"),
+      ("unknown file",{"katatank/unregistered.py":b"pass\n"},"candidate path set differs"),
+      ("false completion",{p:json.dumps(progress).encode()},"unapproved completion claim: selfplay_training"),
+    ]
+    reports=[]
+    for name,edits,expected in cases:
+        bad=mutate(port,edits)
+        r=subprocess.run([sys.executable,verifier,official,fork,bad],capture_output=True,text=True)
+        try:errors=json.loads(r.stdout)["errors"]
+        except Exception:raise RuntimeError(f"{name}: invalid verifier output: {r.stderr}")
+        passed=r.returncode!=0 and any(expected in e for e in errors)
+        reports.append({"case":name,"detected":passed,"errors":errors})
+    print(json.dumps(reports,indent=2))
+    return int(not all(r["detected"] for r in reports))
+if __name__=="__main__":sys.exit(main())
