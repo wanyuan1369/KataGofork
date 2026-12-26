@@ -21,14 +21,26 @@ def verify():
 # Explicit upstream configurations, not a custom reduced transformer.
 TRANSFORMER_CONFIGS=("b7c96h3tfrs-fson-silu","b5c192h3nbttfrs-fson-silu")
 
+# Local names for the original optional V17 Q-head flag.
+Q_CONFIGS=tuple(name+"-ktq" for name in TRANSFORMER_CONFIGS)
+
+def tank_model_config(name):
+    from copy import deepcopy
+    from katago.train import modelconfigs
+    if name in Q_CONFIGS:
+        cfg=deepcopy(modelconfigs.get_config(name[:-4]))
+        cfg["predict_q_values"]=True
+        return cfg
+    return modelconfigs.get_config(name)
+
 def build_model(config_name):
     verify()
     import torch
     from katago.train import modelconfigs,model_pytorch
     from katatank.nn_features import POS_LEN,SPATIAL,GLOBAL,ACTION_COUNT
-    cfg=modelconfigs.get_config(config_name)
+    cfg=tank_model_config(config_name)
     conv=cfg["version"]==15 and all(b[1] in ("regular","regulargpool") for b in cfg["block_kind"])
-    transformer=cfg["version"]==17 and config_name in TRANSFORMER_CONFIGS
+    transformer=cfg["version"]==17 and config_name in TRANSFORMER_CONFIGS+Q_CONFIGS
     if not (conv or transformer) or cfg.get("has_intermediate_head") or cfg.get("metadata_encoder"):
         raise ValueError("unverified model configuration for this boundary")
     m=model_pytorch.Model(cfg,POS_LEN)

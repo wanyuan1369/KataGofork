@@ -99,6 +99,9 @@ jobs:
       - name: Original two-player gatekeeper score and actual paired tank games
         if: matrix.suite == 'pipeline'
         run: python -m katatank.gatekeeper_smoke
+      - name: Original optional V17 Q head on real verified search data
+        if: matrix.suite == 'optimizer'
+        run: python -m katatank.q_smoke
 
   # Match the upstream ONNX CI fast/slow separation: expensive complete
   # original Go build is manual, not a substitute for each tank regression.
@@ -169,6 +172,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@78e6cbafa9f16a64dc73061f12f04f77cbaa266b
     permissions:
       contents: read

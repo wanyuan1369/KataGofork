@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
   "last_verified_port": "f254c46f8e82ce73b2c9d9a7277a25e44f29335b",
-  "controller_commit": "06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+  "controller_commit": "78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -21,11 +21,11 @@
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "Checkpoint 30 both original V17 all-nine-output parity and 63/120 trunk gradient tensor comparisons passed, actual native tank tests and cached evaluator passed. Controlled projection mapping is not proof of tank feature sufficiency. GPU fused kernels, continuous actions and Q/aux targets pending."
+      "blocker": "Checkpoint 30 original V17 parity passed; checkpoint 35 explicit original optional eight-output Q configs added alongside existing six-output configs, actual gradient test pending. Score Q is not trained. Public feature parity, continuous actions and GPU kernels remain unresolved."
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 33 actual two V17 research generations passed (24+24 samples), three neural suites and standard tests passed; independent restore oracle failed KeyError momentum_buffer on parameters with no initialized SGD state. Checkpoint 34 compares presence/keys/every buffer, records inactive parameters, no assumption that all heads trained. Original 2P gatekeeper score boundary and paired native model games added, pending tests. Full metrics/Q/aux, Muon/AdamW, disk shuffle, async pipeline, multiplayer gating and production export pending."
+      "blocker": "Checkpoint 34 V17 six-step resume matched all 86 initialized momentum tensors, 12 inactive parameter tensors documented; SWA reference and 4 corruption probes passed; original gatekeeper 3276 independent score cases and paired actual games passed. Checkpoint 35 explicit V17 original Q-head flag and actual root marginal win/loss Q labels through replay/verified shuffle and original Q loss added, pending independent tests. Score Q and Go-specific auxiliary labels remain unsupported. Full metrics, Muon/AdamW, disk shuffle, async pipeline, multiplayer gating and production export pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify corrected V17 resume and SWA oracle and actual paired 2P gate. Then original graph catch-up, public features and continuous action representation, missing auxiliary targets, complete gate/export and strength benchmark.",
+  "next": "Verify actual Q training, independent loss and leaf value provenance; then original graph catch-up, public features/continuous action semantics, real game-specific auxiliary targets and deployment. No full release.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -52,7 +52,7 @@
   "latest_failure": {
     "run": 51912464625,
     "issue": "Independent cycle_probes.py line 52 KeyError momentum_buffer; some parameters not used by current loss",
-    "resolution": "Checkpoint 34 oracle compares complete optimizer state presence and contents, requires active trunk/policy/value and explicitly enumerates inactive parameters; rerun pending."
+    "resolution": "Checkpoint 34 corrected independent resume oracle passed: 86 active momentum tensors, 12 inactive tensors, four corruptions rejected and SWA exact."
   },
   "review": {
     "pr": 1,
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+    "controller": "78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 33 independent restore failed KeyError; two real generations passed. Corrected full-state oracle and paired gate probes pending.",
-    "codeql": "Checkpoint 33 Python passed; C/C++ pending at inspection",
-    "actions": "Node24 pinned actions; three parallel neural suites completed; manual original CMake build not yet executed"
+    "semantic_probes": "Checkpoint 34 independent resume and gate oracle passed; new Q targets/analytic gradient probes pending",
+    "codeql": "Checkpoint 34 Python passed; C/C++ pending at inspection",
+    "actions": "Node24 fixed official SHA, three parallel neural groups retained, original manual CMake not executed"
   }
 }

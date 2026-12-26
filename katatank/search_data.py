@@ -9,7 +9,7 @@ import numpy as np
 from katatank.nn_features import encode,ACTIONS,ACTION_COUNT,SPATIAL,GLOBAL,POS_LEN
 SCHEMA="katatank-search-visits-v1"
 SCALARS=set("schema source model_fingerprint seed playouts initial_state_sha256 end_tick terminal_state_sha256".split())
-ARRAYS=set("tick seat spatial global_input legal cell prep search_visits chosen joint_replay terminal_points root_values root_joint_offsets root_joint_actions root_joint_counts".split())
+ARRAYS=set("tick seat spatial global_input legal cell prep search_visits search_q_wl chosen joint_replay terminal_points root_values root_joint_offsets root_joint_actions root_joint_counts".split())
 def digest(arena):
     raw,changes=arena.native_state_bytes()
     return hashlib.sha256(raw+bytes(changes)).hexdigest()
@@ -31,7 +31,7 @@ def validate(data,initial,expected_fingerprint):
     m=len(data["seat"]);steps=len(data["joint_replay"]);j=len(data["root_joint_counts"])
     if not 1<=steps<=1800 or not 1<=m<=n*steps or not 1<=j<=steps*budget:raise ValueError("record count")
     shapes={"tick":(m,),"seat":(m,),"spatial":(m,SPATIAL,POS_LEN,POS_LEN),"global_input":(m,GLOBAL),
-        "legal":(m,ACTION_COUNT),"cell":(m,),"prep":(m,),"search_visits":(m,ACTION_COUNT),"chosen":(m,),
+        "legal":(m,ACTION_COUNT),"cell":(m,),"prep":(m,),"search_visits":(m,ACTION_COUNT),"search_q_wl":(m,ACTION_COUNT),"chosen":(m,),
         "joint_replay":(steps,n),"terminal_points":(n,),"root_values":(steps,n,2),
         "root_joint_offsets":(steps+1,),"root_joint_actions":(j,n),"root_joint_counts":(j,)}
     for k,shape in shapes.items():
@@ -46,6 +46,8 @@ def validate(data,initial,expected_fingerprint):
     if (acts<-1).any() or (acts>=ACTION_COUNT).any() or (data["joint_replay"]<-1).any() or (data["joint_replay"]>=ACTION_COUNT).any():
         raise ValueError("action range")
     if (data["search_visits"]<0).any() or (data["search_visits"]>budget).any():raise ValueError("visit range")
+    q=data["search_q_wl"]
+    if q.dtype!=np.float32 or (np.abs(q)>1).any() or (q[data["search_visits"]==0]!=0).any():raise ValueError("invalid Q targets")
     rng=np.random.default_rng(seed);row=0
     for step,joint in enumerate(data["joint_replay"]):
         if a.terminal:raise ValueError("extra decision after terminal")

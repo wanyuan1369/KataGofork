@@ -14,7 +14,7 @@ from katatank.td_targets import targets
 
 SOURCE="python/shuffle.py"
 OID="25c11680e0a61f47c3863e8ebf67464505d30cd1"
-ROW_FIELDS=("spatial","global_input","legal","cell","prep","search_visits")
+ROW_FIELDS=("spatial","global_input","legal","cell","prep","search_visits","search_q_wl")
 def upstream(seed):
     if type(seed)!=int or not 0<=seed<2**32:raise ValueError("shuffle seed")
     path=ROOT/SOURCE

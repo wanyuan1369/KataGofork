@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
-    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "92416c4ce22c44b348472ba5e37a13a15e9fb966"
+      "oid": "2716cdd072a265d772ab66163cb4540464b9cdb4"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
-    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "8845d5dc2173dcaaa6f6c3b3d40fe2257f6b8f1b"
+      "oid": "4f2bfd6c86d79433b5ec7d82caa48f4c5b470c2a"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
-    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "45af34ecf3b98306c204c3aa33f99a5678825142"
+      "oid": "23dc650d1d323e604e4107e804d47f503e573afb"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
-    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "2a5d4306e366bffa4de28f3a4c0a400dc739746c"
+      "oid": "195fbe68b6f55c182a89cc42150c6435d2463b1a"
     }
   },
   "katatank/puct_bridge.py": {
@@ -596,12 +596,12 @@
   },
   "katatank/nn_model.py": {
     "status": "A",
-    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
-    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "86dddc4f0474f974f8fcfd7b8fccf2aafa80e7eb"
+      "oid": "20491c76cd737aed4b82463beaf889a02002390a"
     }
   },
   "katatank/nn_smoke.py": {
@@ -656,12 +656,12 @@
   },
   "katatank/simultaneous_search.py": {
     "status": "A",
-    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
-    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "bacce4af498e6ab0efa88d98e44cd7f33dc2d4a5"
+      "oid": "927d6cdc8ff39f5e513901710e5c21b7aff29f34"
     }
   },
   "katatank/test_simultaneous_search.py": {
@@ -736,12 +736,12 @@
   },
   "katatank/trainer_step.py": {
     "status": "A",
-    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
-    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "42c9bb2d645b719aded1cf89bf997f29757911a5"
+      "oid": "e5260e60988a16eb64f9c9717d96612ead9386b1"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -766,12 +766,12 @@
   },
   "katatank/checkpoint.py": {
     "status": "A",
-    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
-    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b2c575fc06ba758485aedc1b4011118d0d2b1de4"
+      "oid": "344c656aefb0ab3601a8bddec78089cc2d1b8d5f"
     }
   },
   "katatank/checkpoint_smoke.py": {
@@ -796,12 +796,12 @@
   },
   "katatank/search_data.py": {
     "status": "A",
-    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
-    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ea34982d803ac12bd37b07a7062c9570a92f2000"
+      "oid": "1b6ec59e6df118fd2b70e660c3d2a5dc74df4fcd"
     }
   },
   "katatank/search_data_smoke.py": {
@@ -826,12 +826,12 @@
   },
   "katatank/training_window.py": {
     "status": "A",
-    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
-    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "5a6d51d97d3953b29aebe265060480ddc16b1fce"
+      "oid": "7a8708b52f6240e573e026420ac64eef37619782"
     }
   },
   "katatank/window_smoke.py": {
@@ -1022,6 +1022,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "35ea1e3cfffe9762a4838810127cc9e046b6cd2b"
+    }
+  },
+  "katatank/Q_PORT.md": {
+    "status": "A",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4c9daa5ae46c03a3b368b58500261b15c48b5fc1"
+    }
+  },
+  "katatank/q_targets.py": {
+    "status": "A",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "76c5b7be6c0819140c5a9e926d4e7e7e1d201c86"
+    }
+  },
+  "katatank/q_smoke.py": {
+    "status": "A",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2b60ca554ca58ad66e92f5dd9f4f47be0552cd6b"
     }
   }
 }

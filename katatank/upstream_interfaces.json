@@ -128,7 +128,7 @@
     },
     "python/katago/train/model_pytorch.py": {
       "oid": "fb2a85c2d0595f74bac5ee538096441b52a34f4e",
-      "evidence": "Original Model and heads instantiated; only game-specific projection dimensions replaced in adapter Two original V17 transformer configs enabled, original attention/FFN/nested blocks untouched; original-model differential pending. CPU test jobs use documented KATAGO_FUSED_SWIGLU_KERNEL=0, original non-fused path; checkpoint 28 failed missing Triton. ValueHead forward uses final global score-parity input; reserved neutral tank slot, corrected synthetic differential mapping. Previous parity failed, retest pending.",
+      "evidence": "Original Model and heads instantiated; only game-specific projection dimensions replaced in adapter Two original V17 transformer configs enabled, original attention/FFN/nested blocks untouched; original-model differential pending. CPU test jobs use documented KATAGO_FUSED_SWIGLU_KERNEL=0, original non-fused path; checkpoint 28 failed missing Triton. ValueHead forward uses final global score-parity input; reserved neutral tank slot, corrected synthetic differential mapping. Previous parity failed, retest pending. Optional original V17 predict_q_values flag enables 8 outputs for explicit tank -ktq names; no upstream code edit.",
       "status": "original unchanged"
     },
     "python/katago/train/modelconfigs.py": {
@@ -138,7 +138,7 @@
     },
     "python/katago/train/metrics_pytorch.py": {
       "oid": "ef32c0345743e222777e1765b1c73cc7418c5821",
-      "evidence": "Original cross_entropy and Metrics.loss_td_value_samplewise used; full training metrics/optimizer pending",
+      "evidence": "Original cross_entropy and Metrics.loss_td_value_samplewise used; full training metrics/optimizer pending Original loss_qvalues_samplewise L90–118 winloss return directly used; score return intentionally not trained.",
       "status": "original unchanged"
     },
     "python/katago/train/data_processing_pytorch.py": {
@@ -148,7 +148,7 @@
     },
     "cpp/dataio/trainingwrite.cpp": {
       "oid": "8a77a7efc101252bf66ae3f16a36f65fc0d71294",
-      "evidence": "Exact fillValueTDTargets lines 412–448 compiled; original three coefficients 578–580, fixed-seat game adapter and provisional area. Full writer pending.",
+      "evidence": "Exact fillValueTDTargets lines 412–448 compiled; original three coefficients 578–580, fixed-seat game adapter and provisional area. Full writer pending. Original fillQValueTarget 386–411 inspected; float tank labels avoid original int16 stochastic rounding; no score Q labels.",
       "status": "original unchanged"
     },
     "cpp/search/searchparams.cpp": {
@@ -229,6 +229,11 @@
     "cpp/configs/training/gatekeeper1.cfg": {
       "oid": "03eb535eb7d66539b17c4235b17aa45d6700d645",
       "evidence": "Original 200 games, 150 visits and one search thread pinned",
+      "status": "original unchanged"
+    },
+    "cpp/program/play.cpp": {
+      "oid": "0cf3f02e5c6cdfec4a1d42574006e51169e41010",
+      "evidence": "Original extractQValueTargets L966–995 inspected; tank marginal arms use actual winloss mean and visit count, not a unique Go child; float targets and no score label",
       "status": "original unchanged"
     }
   }

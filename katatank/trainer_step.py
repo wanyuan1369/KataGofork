@@ -8,7 +8,7 @@ import subprocess
 import textwrap
 from typing import Dict,List
 from collections import defaultdict
-from katatank.nn_model import ROOT,verify,forward,TRANSFORMER_CONFIGS
+from katatank.nn_model import ROOT,verify,forward,TRANSFORMER_CONFIGS,Q_CONFIGS,tank_model_config
 from katatank.nn_features import ACTION_COUNT
 SOURCE="python/train.py"
 OID="a425910d96c0c7f66940e212b7c976bb1babf7d3"
@@ -54,6 +54,11 @@ def loss_parts(model,data,td,rows):
     value_loss=m.loss_value_samplewise(value,v,w,w).sum()
     td_loss=m.loss_td_value_samplewise(model.postprocess_output(raw)[0][2],t,w,w).sum()
     # Original version-15 policy coefficient and train.py default value/TD coefficients.
+    if model.config.get("predict_q_values"):
+        from katatank.q_targets import winloss_loss
+        q=torch.from_numpy(data["search_q_wl"][rows]).to(device)
+        q_loss=winloss_loss(m,policy,q,visits,l,w).sum()
+        return policy_loss,value_loss,td_loss,q_loss
     return policy_loss,value_loss,td_loss
 
 class TrainerStep:
@@ -63,7 +68,7 @@ class TrainerStep:
         from katago.train import modelconfigs
         from katago.train.metrics_pytorch import Metrics
         v15=model.config["version"]==15 and model.get_norm_kind()=="fixup"
-        v17=any(model.config==modelconfigs.get_config(name) for name in TRANSFORMER_CONFIGS)
+        v17=any(model.config==tank_model_config(name) for name in TRANSFORMER_CONFIGS+Q_CONFIGS)
         if not (v15 or v17) or batch_size<1 or not math.isfinite(lr_scale) or lr_scale<=0:
             raise ValueError("only V15 fixup or explicit V17 fson SGD branches")
         self.adaptive=v17
@@ -113,7 +118,7 @@ class TrainerStep:
             from katago.train.metrics_pytorch import Metrics
             from katago.train.metrics_logging import accumulate_metrics
             norm_metrics=Metrics.get_model_norm_metrics(self.model)
-        loss=.930*parts[0]+.6*parts[1]+.6*parts[2]
+        loss=.930*parts[0]+.6*parts[1]+.6*parts[2]+sum(parts[3:])
         if not torch.isfinite(loss):raise RuntimeError("nonfinite loss")
         loss.backward()
         if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in self.model.parameters()):raise RuntimeError("nonfinite gradient")

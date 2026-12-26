@@ -8,7 +8,7 @@ import logging,os,time,subprocess,textwrap
 from pathlib import Path
 import math
 from katatank.trainer_step import TrainerStep,ROOT,SOURCE,OID
-from katatank.nn_model import build_model,verify
+from katatank.nn_model import build_model,verify,tank_model_config
 from katatank.nn_features import ACTION_COUNT,SPATIAL,GLOBAL,POS_LEN
 from katatank.trajectory import model_fingerprint
 LOAD="python/katago/train/load_model.py"
@@ -43,7 +43,7 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
     from katago.train.metrics_pytorch import Metrics
     if trainer.model.config['version']!=15 and not allow_v17:raise ValueError('V17 checkpoint requires explicit experimental opt-in')
     require_sync(trainer)
-    if trainer.model.config!=modelconfigs.get_config(config_name):
+    if trainer.model.config!=tank_model_config(config_name):
         raise ValueError("checkpoint config mismatch")
     path=Path(path).resolve()
     if not path.parent.is_dir():raise ValueError("checkpoint parent missing")
