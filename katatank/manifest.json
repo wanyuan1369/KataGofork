@@ -2,27 +2,52 @@
   "katatank/contract.py": {
     "status": "A",
     "reason": "Initial arena contract or migration audit/ledger",
-    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "87f0affd0eafe8bfe80a5fba563e821f2a7a0655"
+    }
   },
   "katatank/test_contract.py": {
     "status": "A",
     "reason": "Initial arena contract or migration audit/ledger",
-    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "34a3943a1c92fc17af300cdae01923cc0adbe964"
+    }
   },
   "katatank/audit.py": {
     "status": "A",
-    "reason": "Initial arena contract or migration audit/ledger",
-    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+    "reason": "Enforce committed object fingerprints for registered paths and evidence metadata",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "64134dc8d50da3d01a0db302813150a3b50d17d4"
+    }
   },
   "katatank/README.md": {
     "status": "A",
-    "reason": "Initial arena contract or migration audit/ledger",
-    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+    "reason": "Persist owner continuity and training acceptance requirements",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "044d5eacb8025dd6beca930256324e6590da4257"
+    }
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
     "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
-    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d12d3fb617c859c1d7cfe74eb8439b69ed192899"
+    }
   },
   "katatank/manifest.json": {
     "status": "A",
@@ -32,41 +57,81 @@
   "katatank/environment.py": {
     "status": "A",
     "reason": "Independent documented tank environment and synthetic verification",
-    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215"
+    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e091926ac729fc6cc4e936f30f803ca9f3952c65"
+    }
   },
   "katatank/test_environment.py": {
     "status": "A",
     "reason": "Independent documented tank environment and synthetic verification",
-    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215"
+    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b7a2969d67452669fbea7ba474557dad9a34e84d"
+    }
   },
   "katatank/ENVIRONMENT.md": {
     "status": "A",
     "reason": "Independent documented tank environment and synthetic verification",
-    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215"
+    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "28dee74043987dab32e90dbc4ccd2374924d7576"
+    }
   },
   "katatank/referee_build.py": {
     "status": "A",
     "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
-    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d6945baefe6cbf1f388ef38ef755104e193f0045"
+    }
   },
   "katatank/native_arena.py": {
     "status": "A",
     "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
-    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "102cc67dae086b50d18ac01698ec7df568b43285"
+    }
   },
   "katatank/test_native_arena.py": {
     "status": "A",
     "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
-    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3454753b76aea3d9c31d7d0d8c8d79cbcee1ff90"
+    }
   },
   "katatank/REFEREE_SOURCE.md": {
     "status": "A",
     "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
-    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "36b305b182ef6e7948b3cba53904b0ca5ce8092d"
+    }
   },
   "katatank/vendor/referee-source.zip": {
     "status": "A",
     "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
-    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8250cfa2b277200552a5b1e877679e600594cb14"
+    }
   }
 }
