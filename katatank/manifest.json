@@ -21,12 +21,12 @@
   },
   "katatank/audit.py": {
     "status": "A",
-    "reason": "Enforce committed object fingerprints for registered paths and evidence metadata",
-    "reference": "Pinned KataGo and saved PYTHON-ARENA.md",
+    "reason": "Require current official/fork equality and pin verified upstream dependency anchors",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "64134dc8d50da3d01a0db302813150a3b50d17d4"
+      "oid": "a3882937af57d13ec18814491e7c1c9b2936282a"
     }
   },
   "katatank/README.md": {
@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
-    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "d12d3fb617c859c1d7cfe74eb8439b69ed192899"
+      "oid": "6739c1b55ef8996fd9821e87a727154087da1ef6"
     }
   },
   "katatank/manifest.json": {
@@ -132,6 +132,76 @@
       "mode": "100644",
       "type": "blob",
       "oid": "8250cfa2b277200552a5b1e877679e600594cb14"
+    }
+  },
+  "katatank/cpp/tank_state.hpp": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5f6d70dfd78e617dc0f09de5243eff065e7c19ab"
+    }
+  },
+  "katatank/cpp/tank_state.cpp": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "627c62cae14ae0593954064170fc43700bac6b47"
+    }
+  },
+  "katatank/cpp_bridge.py": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6b7975e92b7d4cb3c56f7a0615b731750e55a758"
+    }
+  },
+  "katatank/test_cpp_bridge.py": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d45c24a3551ef490c149c992ac6798921ffcdeff"
+    }
+  },
+  "katatank/upstream_interfaces.json": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "36a2df77fbbf9c64dc3af7367a05aba9367fc0a0"
+    }
+  },
+  "katatank/preflight.sh": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c7f719a1da956779755348c279dff7bfd5da8ea5"
+    }
+  },
+  "katatank/STATE_BRIDGE.md": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "20b637ba888a57c7c05107fc4125e8befcfe94ff"
     }
   }
 }

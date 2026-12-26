@@ -43,15 +43,23 @@ def main():
         expected_obj=record.get("object")
         if actual!=expected_obj or ("object" not in record):
             fingerprints[p]={"expected":expected_obj,"actual":actual}
+    anchors=json.loads(git("show",port+":katatank/upstream_interfaces.json"))
+    anchor_errors={}
+    if anchors["baseline"]!=BASE: anchor_errors["baseline"]="wrong pinned baseline"
+    for p,record in anchors["interfaces"].items():
+        actual=git("rev-parse",BASE+":"+p).decode().strip()
+        if actual!=record["oid"]: anchor_errors[p]={"expected":record["oid"],"actual":actual}
+    official_fork_delta=changes(fork,official)
     upstream=changes(BASE,official)
     overlap=sorted(set(delta)&set(upstream))
     report={"base":BASE,"official":git("rev-parse",official).decode().strip(),
             "fork":git("rev-parse",fork).decode().strip(),
             "port":git("rev-parse",port).decode().strip(),
             "fingerprint_mismatches":fingerprints,"invalid_records":invalid_records,
+            "official_fork_delta":official_fork_delta,"upstream_anchor_errors":anchor_errors,
             "port_delta":delta,"upstream_delta":upstream,"overlap":overlap,
             "unregistered":{p:s for p,s in delta.items() if expected.get(p)!=s},
             "missing":{p:s for p,s in expected.items() if delta.get(p)!=s}}
     print(json.dumps(report,indent=2,ensure_ascii=False))
-    return int(bool(report["unregistered"] or report["missing"] or overlap or fingerprints or invalid_records))
+    return int(bool(report["unregistered"] or report["missing"] or overlap or fingerprints or invalid_records or official_fork_delta or anchor_errors))
 if __name__=="__main__": sys.exit(main())

@@ -1,0 +1,40 @@
+{
+  "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
+  "interfaces": {
+    "cpp/search/search.h": {
+      "oid": "aecb21aea58ddf8287a74d7d66ffb8e50487eebc",
+      "evidence": "SearchThread Board and BoardHistory; rootPla; setPosition",
+      "status": "unchanged; pending state integration"
+    },
+    "cpp/search/search.cpp": {
+      "oid": "739bbe61fb2556fb71a5c77335f1c1cd664dc817",
+      "evidence": "rootPla(P_BLACK); Go-dependent root/history",
+      "status": "unchanged; pending"
+    },
+    "cpp/search/searchpuct.cpp": {
+      "oid": "8c675c3db5974e9b825ae891a2e260c21b3d9046",
+      "evidence": "upstream PUCT file, no replacement",
+      "status": "unchanged"
+    },
+    "cpp/search/searchupdatehelpers.cpp": {
+      "oid": "b4bca95c20cf1930d7a3845715ce3896b8795645",
+      "evidence": "whiteWinProb-whiteLossProb; scoreMean; weighted node values",
+      "status": "unchanged; multiplayer value semantics pending"
+    },
+    "cpp/neuralnet/nninputs.h": {
+      "oid": "59e7549f0854c8df579eafce95cb2b97b7e25169",
+      "evidence": "Board, BoardHistory, nextPlayer, NNOutput",
+      "status": "unchanged; tank features pending"
+    },
+    "cpp/program/play.h": {
+      "oid": "f8d772429fd59e7ba0b9fff84105cffef425e58f",
+      "evidence": "InitialPosition, onEachMove board/history/Loc",
+      "status": "unchanged; joint-action selfplay pending"
+    },
+    "cpp/dataio/trainingwrite.h": {
+      "oid": "7a250f4fe5ad4f966205cf3d827222e8f01fee92",
+      "evidence": "whiteScoreMean, BoardHistory, TrainingDataWriter",
+      "status": "unchanged; target schema pending"
+    }
+  }
+}
