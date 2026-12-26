@@ -175,12 +175,16 @@ class SimultaneousSearch:
         if isinstance(self.evaluator,NetworkEvaluator):self.evaluator.verify()
         return counts
 
-def search_decision(arena,make_search,playouts,rng,root_values=None):
+def search_decision(arena,make_search,playouts,rng,root_values=None,root_trace=None,expected_evaluator=None):
     """Sample actual marginal visit counts, not network priors.
     Return a joint action only for local self-play, not a competition agent.
     """
     with make_search() as search:
+        if expected_evaluator is not None and search.evaluator is not expected_evaluator:
+            raise ValueError('search evaluator does not match collection model')
         visits=search.run(arena,playouts)
+        if root_trace is not None:
+            root_trace.append(sorted(search.root_joint_visits.items()))
         if root_values is not None:
             root_values.append(np.array([[v['winLossValueAvg'],v['noResultValueAvg']] for v in search.root.stats],np.float64))
     chosen=np.full(arena.n,-1,np.int16);joint=[{} for _ in range(arena.n)]
@@ -198,10 +202,13 @@ def collect_search_game(arena,evaluator,make_search,playouts,seed):
     import hashlib
     if arena.tick!=0 or arena.terminal:raise ValueError("initial live game required")
     evaluator.verify()
-    a=arena.clone();rng=np.random.default_rng(seed);records=[];replay=[];root_values=[]
+    if type(seed)!=int or not 0<=seed<2**63 or not 1<=playouts<=10000:raise ValueError('seed or budget')
+    a=arena.clone();rng=np.random.default_rng(seed);records=[];replay=[];root_values=[];root_trace=[]
+    initial_raw,initial_changes=a.native_state_bytes()
+    initial_hash=hashlib.sha256(initial_raw+bytes(initial_changes)).hexdigest()
     while not a.terminal:
         rows={i:encode(a,i) for i in range(a.n) if a.match.S.tanks[i].alive}
-        joint,visits,chosen=search_decision(a,make_search,playouts,rng,root_values)
+        joint,visits,chosen=search_decision(a,make_search,playouts,rng,root_values,root_trace,evaluator)
         for i,row in rows.items():
             v=visits[i]
             if v.sum()!=playouts or (v[~row[2]]!=0).any() or v[chosen[i]]<=0:
@@ -213,7 +220,11 @@ def collect_search_game(arena,evaluator,make_search,playouts,seed):
     tick,seat,rows,counts,chosen=zip(*records)
     spatial,g,legal,cell,prep=map(np.stack,zip(*rows))
     raw,changes=a.native_state_bytes()
-    return dict(schema="katatank-search-visits-v1",source="simultaneous_marginal_search",model_fingerprint=evaluator.fingerprint,
+    offsets=np.array([0]+list(np.cumsum([len(t) for t in root_trace])),np.int64)
+    flattened=[item for t in root_trace for item in t]
+    return dict(seed=seed,playouts=playouts,initial_state_sha256=initial_hash,root_joint_offsets=offsets,
+        root_joint_actions=np.array([x[0] for x in flattened],np.int16),root_joint_counts=np.array([x[1] for x in flattened],np.int32),
+        schema="katatank-search-visits-v1",source="simultaneous_marginal_search",model_fingerprint=evaluator.fingerprint,
         tick=np.array(tick,np.int32),seat=np.array(seat,np.int16),spatial=spatial,global_input=g,legal=legal,cell=cell,prep=prep,
         search_visits=np.stack(counts),chosen=np.array(chosen,np.int16),joint_replay=np.stack(replay),
         terminal_points=np.array([points[i] for i in range(a.n)],np.float32),root_values=np.stack(root_values),end_tick=a.tick,

@@ -64,6 +64,8 @@ jobs:
         run: python -m katatank.trainer_smoke
       - name: Original checkpoint save and real-data resume equivalence
         run: python -m katatank.checkpoint_smoke
+      - name: Search data persistence and native replay verification
+        run: python -m katatank.search_data_smoke
 
   codeql:
     name: CodeQL (${{ matrix.language }})
@@ -108,6 +110,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@d30078e04cab039363c536e7ab5bcb0b09fec039
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@9f3c56edaaf0d272ed260f581fb565de75d7de52
     permissions:
       contents: read

@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Reuse original atomic save and strict synchronized checkpoint restore; verify actual-data and independent continuation",
-    "reference": "train.py 658–704,1036–1098; load_model.py; controller d30078e04cab039363c536e7ab5bcb0b09fec039",
+    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
+    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "87c0a58626b524cc3065b9e284d9da068d2fe3df"
+      "oid": "bc0dbab5b974a0b2fc71372a4572d3c8c1b87dca"
     }
   },
   "katatank/manifest.json": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Reuse original atomic save and strict synchronized checkpoint restore; verify actual-data and independent continuation",
-    "reference": "train.py 658–704,1036–1098; load_model.py; controller d30078e04cab039363c536e7ab5bcb0b09fec039",
+    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
+    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "2eec32906b62233324cf2dbbe55db7b02681e19f"
+      "oid": "a542c847cbed955c405e7c8ebee3ee9ba6210ee3"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Reuse original atomic save and strict synchronized checkpoint restore; verify actual-data and independent continuation",
-    "reference": "train.py 658–704,1036–1098; load_model.py; controller d30078e04cab039363c536e7ab5bcb0b09fec039",
+    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
+    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "11b16fe260c645956df9baaca896b4f139574e04"
+      "oid": "3aae678c5a58fd252590f5413e813386d8afb4d2"
     }
   },
   "katatank/puct_bridge.py": {
@@ -656,12 +656,12 @@
   },
   "katatank/simultaneous_search.py": {
     "status": "A",
-    "reason": "Original TD targets and loss with explicit fixed seat values; official verified Node24 workflow pins; retain independent blockers",
-    "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473",
+    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
+    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "4e8224ece90e4a02ba0411db6c1de3d48cd5c2c4"
+      "oid": "eb020276f256e839d20cd2cb01f6eeceddd0730f"
     }
   },
   "katatank/test_simultaneous_search.py": {
@@ -782,6 +782,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "b06a674e8e4919e69e9e418ae1aba5db087dc91d"
+    }
+  },
+  "katatank/SEARCH_DATA_PORT.md": {
+    "status": "A",
+    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
+    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d8c62db7d7cbee4c167a13578092cdf5c13bcc50"
+    }
+  },
+  "katatank/search_data.py": {
+    "status": "A",
+    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
+    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ea34982d803ac12bd37b07a7062c9570a92f2000"
+    }
+  },
+  "katatank/search_data_smoke.py": {
+    "status": "A",
+    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
+    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6203918663e1eea7e85f6ec5e21648cb0ca4c94d"
     }
   }
 }

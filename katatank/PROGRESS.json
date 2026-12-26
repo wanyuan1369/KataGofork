@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
   "last_verified_port": "807f76319c2caf45ca5c5d40d77fa19f72bdb6b7",
-  "controller_commit": "d30078e04cab039363c536e7ab5bcb0b09fec039",
+  "controller_commit": "9f3c56edaaf0d272ed260f581fb565de75d7de52",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -25,7 +25,7 @@
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 24 optimizer 54 independent schedule checks, Lookahead oracle, real search optimization and regular tests passed; C/C++ CodeQL pending at inspection. Added original save and strict load state, synchronized CPU SGD continuation tests pending. Original full metrics, Q/aux, Muon/AdamW, shuffle/reload, SWA and gatekeeper pending."
+      "blocker": "Checkpoint 25 independent checkpoint corruption/resume and real-data continuation passed. New root joint trace, same-evaluator provenance and replay-verified NPZ pending CI. Authentic search rerun, enforced trainer ingestion, original shuffle/full metrics/Q/aux/Muon/AdamW/SWA/gatekeeper pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify checkpoint continuation and corruption tests; connect real verified data replay, shuffle/reload and production model; resolve all G01-G08 with independent evidence.",
+  "next": "Verify data replay and independent tamper probes; integrate verified data ingestion and original shuffle; address original full search and production network. All release gaps remain open.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -57,15 +57,15 @@
   "review": {
     "pr": 1,
     "base": "review-baseline",
-    "status": "Issues enabled; Issue #2 created for one independent read-only Agent research session. User must launch from Agents tab; no session/report confirmed. CodeQL comments only.",
+    "status": "Issue #2 open for a single read-only audit. Connector rejected both Agents UI URL and official agent tasks GET endpoint; no direct task launch action. No Agent report or confirmed quota usage.",
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "d30078e04cab039363c536e7ab5bcb0b09fec039",
+    "controller": "9f3c56edaaf0d272ed260f581fb565de75d7de52",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 24 optimizer and previous probes passed; checkpoint corruption/resume oracle pending",
-    "codeql": "Checkpoint 24 Python passed, C/C++ pending at inspection",
-    "actions": "Node24 fixed official SHAs"
+    "semantic_probes": "checkpoint 25 seven corruption probes and six-step restore passed; independent search data replay pending",
+    "codeql": "checkpoint 25 Python complete; C/C++ pending at inspection",
+    "actions": "Node24 official pinned SHAs"
   }
 }
