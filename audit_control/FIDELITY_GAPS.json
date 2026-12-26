@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "5e96969f24a90ef5a109309ba62ce513a1076288",
+  "reviewed_candidate": "807f76319c2caf45ca5c5d40d77fa19f72bdb6b7",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -77,5 +77,11 @@
     "td": "900 independent cases; actual network TD gradient 34 rows; normal tests 57/57; C/C++ CodeQL pending at inspection",
     "runtime": "Node24 fixed SHA completed jobs no deprecated warning"
   },
-  "proposed_checkpoint24": "Original fixed version-15 fixup SGD parameter grouping/weight decay/warmup and Lookahead plus actual search/TD loss steps. Full trainer remains absent, optimizer alternatives and all release blockers remain open."
+  "proposed_checkpoint24": "Original fixed version-15 fixup SGD parameter grouping/weight decay/warmup and Lookahead plus actual search/TD loss steps. Full trainer remains absent, optimizer alternatives and all release blockers remain open.",
+  "checkpoint24": {
+    "optimizer": "54 group schedule checks and independent six-step numerical reference passed; real search SGD/Lookahead smoke and regular audit passed",
+    "codeql": "C/C++ scan pending at inspection",
+    "agent": "Issue #2 created for one read-only research session; user starts from Agents UI, no actual Agent result yet"
+  },
+  "proposed_checkpoint25": "Original checkpoint save and loader state restore at synchronized Lookahead boundaries; independent corruption and continuation tests. Does not close full training, data provenance, export or other gaps."
 }

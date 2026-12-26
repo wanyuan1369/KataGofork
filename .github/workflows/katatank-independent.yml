@@ -27,8 +27,8 @@ jobs:
           target="$CANDIDATE"
           if [ "$BRANCH" = "refs/heads/audit-control" ]; then target=refs/remotes/pristine/katatank; fi
           script="$(mktemp)"
-          git cat-file blob 2e28bac1f1f70e655cf7f12fd2f8029df270f051 > "$script"
-          test "$(git hash-object "$script")" = "2e28bac1f1f70e655cf7f12fd2f8029df270f051"
+          git cat-file blob e3dc596f80e132023909b6ddffe33159bb37785c > "$script"
+          test "$(git hash-object "$script")" = "e3dc596f80e132023909b6ddffe33159bb37785c"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
@@ -58,7 +58,7 @@ jobs:
         run: |
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
-          git cat-file blob 48537d6efa026568fca8d595be4e7a6f0e648d39 > fidelity-gaps.json
+          git cat-file blob 3e5ab7986b7d044d356abcee7f66dd1f43699796 > fidelity-gaps.json
       - name: Reproduce eight undetected counterexamples on checkpoint 20
         run: |
           set -euo pipefail
@@ -113,13 +113,17 @@ jobs:
           set -euo pipefail
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob 32aba473affa82d9808cad064eb72ee10e63b192 > "$RUNNER_TEMP/optimizer_probes.py"
+          git cat-file blob 7de4e784c0beedc0b500d44446521a5365e3de3a > "$RUNNER_TEMP/checkpoint_probes.py"
           target=HEAD
           if [ "$BRANCH" = refs/heads/audit-control ]; then target=refs/remotes/pristine/katatank; fi
           git worktree add --detach "$RUNNER_TEMP/optimizer-candidate" "$target"
           cd "$RUNNER_TEMP/optimizer-candidate"
           python "$RUNNER_TEMP/optimizer_probes.py" | tee "$GITHUB_WORKSPACE/optimizer-probes.json"
+          python "$RUNNER_TEMP/checkpoint_probes.py" | tee "$GITHUB_WORKSPACE/checkpoint-probes.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: independent-optimizer-probes
-          path: optimizer-probes.json
+          path: |
+            optimizer-probes.json
+            checkpoint-probes.json
