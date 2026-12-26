@@ -9,7 +9,7 @@ from pathlib import Path
 import math
 from katatank.trainer_step import TrainerStep,ROOT,SOURCE,OID
 from katatank.nn_model import build_model,verify,tank_model_config
-from katatank.nn_features import ACTION_COUNT,SPATIAL,GLOBAL,POS_LEN
+from katatank.nn_features import ACTION_COUNT,SPATIAL,GLOBAL,POS_LEN,FEATURE_SCHEMA
 from katatank.trajectory import model_fingerprint
 LOAD="python/katago/train/load_model.py"
 LOAD_OID="3c086efb77d63122d659cccfeee1331f4a45a03f"
@@ -48,7 +48,7 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
     path=Path(path).resolve()
     if not path.parent.is_dir():raise ValueError("checkpoint parent missing")
     state=dict(trainer.state,optimizer_name="SGD",tank_schema=SCHEMA,tank_config_name=config_name,
-               tank_io=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT],tank_batch_size=trainer.batch_size,
+               tank_io=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT],tank_feature_schema=FEATURE_SCHEMA,tank_batch_size=trainer.batch_size,
                tank_lr_scale=trainer.lr_scale,tank_source=OID,tank_model_fingerprint=model_fingerprint(trainer.model))
     if trainer.swa_model is not None:
         state.update(tank_swa_period=trainer.swa_period,tank_swa_fingerprint=model_fingerprint(trainer.swa_model))
@@ -69,7 +69,7 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     required={"model","optimizer","metrics","running_metrics","train_state","last_val_metrics","config"}
     if not isinstance(ck,dict) or set(ck) not in (required,required|{"swa_model"}):raise ValueError("unexpected checkpoint fields")
     s=ck["train_state"]
-    if s.get("tank_schema")!=SCHEMA or s.get("tank_source")!=OID or s.get("optimizer_name")!="SGD" or s.get("tank_io")!=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT]:
+    if s.get("tank_schema")!=SCHEMA or s.get("tank_source")!=OID or s.get("optimizer_name")!="SGD" or s.get("tank_io")!=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT] or s.get("tank_feature_schema")!=FEATURE_SCHEMA:
         raise ValueError("checkpoint schema/source/IO")
     name=s["tank_config_name"];batch=s["tank_batch_size"];lr=s["tank_lr_scale"];samples=s["global_step_samples"]
     if type(batch)!=int or batch<=0 or type(samples)!=int or samples<0 or samples%(6*batch) or not math.isfinite(lr) or lr<=0:

@@ -86,6 +86,9 @@ jobs:
       - name: Original V17 transformer tank feature and gradient checks
         if: matrix.suite == 'network'
         run: python -m katatank.transformer_smoke
+      - name: Public observation feature parity and hidden-state noninterference
+        if: matrix.suite == 'network'
+        run: python -m katatank.public_smoke
       - name: Original V17 adaptive SGD on actual short search data
         if: matrix.suite == 'optimizer'
         run: python -m katatank.v17_trainer_smoke
@@ -172,6 +175,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@78e6cbafa9f16a64dc73061f12f04f77cbaa266b
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@578d375f100f77e5a64632870da3a603c7781f73
     permissions:
       contents: read

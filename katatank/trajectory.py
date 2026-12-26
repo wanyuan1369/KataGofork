@@ -4,7 +4,7 @@ Policy priors are deliberately NOT recorded as search visit targets.
 import hashlib
 import json
 import numpy as np
-from katatank.nn_features import encode,ACTIONS,ACTION_COUNT
+from katatank.nn_features import encode,ACTIONS,ACTION_COUNT,FEATURE_SCHEMA
 from katatank.native_arena import NativeArena
 from katatank.bench_archive import ARCHIVE_SHA,split_maps
 import zipfile,gzip
@@ -24,7 +24,7 @@ def archive_arena(path,mode,map_index):
     return NativeArena(row["map"],row["spawns"],["scout"]*mode,seed=int(row["seed"][:12],16)),ident
 
 def model_fingerprint(model):
-    h=hashlib.sha256()
+    h=hashlib.sha256(FEATURE_SCHEMA.encode()+b'\0')
     for name,t in sorted(model.state_dict().items()):
         a=t.detach().cpu().contiguous().numpy()
         h.update(name.encode()+b"\0"+str(a.dtype).encode()+b"\0"+str(a.shape).encode()+b"\0"+a.tobytes())

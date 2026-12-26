@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
-    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "2716cdd072a265d772ab66163cb4540464b9cdb4"
+      "oid": "03c30b748857818be7478acd67f37f4877e6a10e"
     }
   },
   "katatank/manifest.json": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
-    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "23dc650d1d323e604e4107e804d47f503e573afb"
+      "oid": "108f914caec8ef38f4460e350cd89cf9788af54a"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
-    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "195fbe68b6f55c182a89cc42150c6435d2463b1a"
+      "oid": "e7b8ed862adc181efb4295c5588b56301e88f2cd"
     }
   },
   "katatank/puct_bridge.py": {
@@ -586,12 +586,12 @@
   },
   "katatank/nn_features.py": {
     "status": "A",
-    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
-    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "2785f7ceb487d7674d17cf5ccf15797763610987"
+      "oid": "eb42881d1d5743b7e463d1609331dcf767ab04ee"
     }
   },
   "katatank/nn_model.py": {
@@ -626,12 +626,12 @@
   },
   "katatank/trajectory.py": {
     "status": "A",
-    "reason": "Correct missed training data integrity/provenance defects and independently reproduce counterexamples; add third-party static analysis",
-    "reference": "controller 408ed8d36065d12a6d2a9a4f52f1745d404a629a; checkpoint CI 51900701787; original trainingwrite.cpp and metrics_pytorch.py unchanged",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "50fa774a29803c842360a82f28728c0e07cb4c82"
+      "oid": "7b8bd2e6566e0245832958ad2c5831b13db58949"
     }
   },
   "katatank/trajectory_smoke.py": {
@@ -766,12 +766,12 @@
   },
   "katatank/checkpoint.py": {
     "status": "A",
-    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
-    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "344c656aefb0ab3601a8bddec78089cc2d1b8d5f"
+      "oid": "1727e45be429dce8c2a122dea3856f8e7d72646c"
     }
   },
   "katatank/checkpoint_smoke.py": {
@@ -1052,6 +1052,26 @@
       "mode": "100644",
       "type": "blob",
       "oid": "2b60ca554ca58ad66e92f5dd9f4f47be0552cd6b"
+    }
+  },
+  "katatank/public_smoke.py": {
+    "status": "A",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bb42d296cbce5ba4c0e24982bfdd2b1df5deac7d"
+    }
+  },
+  "katatank/PUBLIC_FEATURES_PORT.md": {
+    "status": "A",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "51707a1b1bf1c292008e5b70b3bfc7fa4a7372e5"
     }
   }
 }
