@@ -170,6 +170,11 @@
       "oid": "3c086efb77d63122d659cccfeee1331f4a45a03f",
       "evidence": "Original load_model_state_dict imported with strict tank I/O model and optimizer restore; no general resume claim",
       "status": "original unchanged"
+    },
+    "python/shuffle.py": {
+      "oid": "25c11680e0a61f47c3863e8ebf67464505d30cd1",
+      "evidence": "Exact assert/concatenate/joint permutation/window size functions; bounded tank row-reference ingestion. Original two-phase disk shuffle and continuous loop pending.",
+      "status": "original unchanged"
     }
   }
 }

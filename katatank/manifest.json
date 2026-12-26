@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
-    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
+    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
+    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "bc0dbab5b974a0b2fc71372a4572d3c8c1b87dca"
+      "oid": "3c04ed1d604a68a1ddc5bd1e0c6036c37764a017"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Reuse original atomic save and strict synchronized checkpoint restore; verify actual-data and independent continuation",
-    "reference": "train.py 658–704,1036–1098; load_model.py; controller d30078e04cab039363c536e7ab5bcb0b09fec039",
+    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
+    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "47a94db43e5241ae796d38e04f3a1faa8bde2362"
+      "oid": "b8259d6d0492ad63f7673233afd8234f6121bcf1"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
-    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
+    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
+    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "a542c847cbed955c405e7c8ebee3ee9ba6210ee3"
+      "oid": "0dda091a4a8a67ee9c6668e96b1c5ea4be71f4f2"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
-    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
+    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
+    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3aae678c5a58fd252590f5413e813386d8afb4d2"
+      "oid": "bbe98b02c0669317618284fb86f638a2ef05c1cb"
     }
   },
   "katatank/puct_bridge.py": {
@@ -736,12 +736,12 @@
   },
   "katatank/trainer_step.py": {
     "status": "A",
-    "reason": "Original optimizer branch and exact source functions, actual search data policy/value/TD steps, independent numerical oracle",
-    "reference": "train.py 706–859,1224–1332,1905–1918; trainloop_helpers.py 412–430; controller 103032e973bf371da6516a011c9b51679c593ade",
+    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
+    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "967665273a6069e8a9242944c9e02e259f828f28"
+      "oid": "9694539c911bb07b3d8b381610458b6ab185d309"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -812,6 +812,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "6203918663e1eea7e85f6ec5e21648cb0ca4c94d"
+    }
+  },
+  "katatank/WINDOW_PORT.md": {
+    "status": "A",
+    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
+    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "aaf9195bcd2bb5f26d4aff4cb3782ba1db338a94"
+    }
+  },
+  "katatank/training_window.py": {
+    "status": "A",
+    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
+    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5a6d51d97d3953b29aebe265060480ddc16b1fce"
+    }
+  },
+  "katatank/window_smoke.py": {
+    "status": "A",
+    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
+    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "21849186394b78dce85a14127965be4db3f8e495"
     }
   }
 }

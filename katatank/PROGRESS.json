@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "807f76319c2caf45ca5c5d40d77fa19f72bdb6b7",
-  "controller_commit": "9f3c56edaaf0d272ed260f581fb565de75d7de52",
+  "last_verified_port": "1e80a1ed301f3a3c25351a39deb6c8b49c724e27",
+  "controller_commit": "13312d91f7144ee4b68091bb0eb81bf157d52ff8",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -25,7 +25,7 @@
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 25 independent checkpoint corruption/resume and real-data continuation passed. New root joint trace, same-evaluator provenance and replay-verified NPZ pending CI. Authentic search rerun, enforced trainer ingestion, original shuffle/full metrics/Q/aux/Muon/AdamW/SWA/gatekeeper pending."
+      "blocker": "Checkpoint 26 independent 30 data tamper rejects and real data replay passed, standard tests passed, C/C++ CodeQL pending at inspection. Added exact upstream window/permutation functions, deterministic search rerun, bounded verified multi-game training entry; tests pending. Original full two-phase disk shuffle, continuous trainer, Q/aux/full metrics, Muon/AdamW/SWA/gatekeeper pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify data replay and independent tamper probes; integrate verified data ingestion and original shuffle; address original full search and production network. All release gaps remain open.",
+  "next": "Verify actual multi-game optimization, independent window/shuffle oracle and search rerun rejection; prioritize production search and Transformer/model adaptation alongside original continuous training. All gaps remain open.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -57,15 +57,15 @@
   "review": {
     "pr": 1,
     "base": "review-baseline",
-    "status": "Issue #2 open for a single read-only audit. Connector rejected both Agents UI URL and official agent tasks GET endpoint; no direct task launch action. No Agent report or confirmed quota usage.",
+    "status": "Issue #2 remains open for one read-only Agent audit. Requested Copilot review on PR #1 again; connector returned null reviewers. No Agent task launch action or confirmed report; Agent UI requires authenticated browser outside this connector.",
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "9f3c56edaaf0d272ed260f581fb565de75d7de52",
+    "controller": "13312d91f7144ee4b68091bb0eb81bf157d52ff8",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "checkpoint 25 seven corruption probes and six-step restore passed; independent search data replay pending",
-    "codeql": "checkpoint 25 Python complete; C/C++ pending at inspection",
+    "semantic_probes": "Checkpoint 26 30 independent tamper cases and real 34 rows/136 visits verified; new window and search rerun probes pending",
+    "codeql": "Checkpoint 26 Python complete; C/C++ pending",
     "actions": "Node24 official pinned SHAs"
   }
 }

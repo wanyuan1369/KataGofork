@@ -33,7 +33,8 @@ def upstream_functions(env):
 def loss_parts(model,data,td,rows):
     import torch
     from katago.train.metrics_pytorch import Metrics
-    if data["schema"]!="katatank-search-visits-v1" or data["source"]!="simultaneous_marginal_search":
+    source=(data["schema"],data["source"])
+    if source not in (("katatank-search-visits-v1","simultaneous_marginal_search"),("katatank-shuffled-rows-v1","verified_search_window")):
         raise ValueError("search data required")
     device=next(model.parameters()).device
     sp,g,l,i,p=[torch.from_numpy(data[k][rows]).to(device) for k in ("spatial","global_input","legal","cell","prep")]
@@ -41,7 +42,8 @@ def loss_parts(model,data,td,rows):
     if (visits<0).any() or (visits[~l]!=0).any() or (visits.sum(1)<=0).any():raise ValueError("invalid visits")
     policy,value,raw=forward(model,sp,g,l,i,p)
     target=visits.float()/visits.sum(1,keepdim=True)
-    pts=torch.from_numpy(data["terminal_points"][data["seat"][rows]]/100).to(device)
+    points=data["row_terminal_points"][rows] if source[0]=="katatank-shuffled-rows-v1" else data["terminal_points"][data["seat"][rows]]
+    pts=torch.from_numpy(points/100).to(device)
     v=torch.stack((pts,1-pts,torch.zeros_like(pts)),1)
     t=torch.as_tensor(td[rows],dtype=value.dtype,device=device)
     if not torch.isfinite(v).all() or (v<0).any() or not torch.isfinite(t).all() or (t<0).any() or not torch.allclose(t.sum(2),torch.ones_like(t[:,:,0]),atol=1e-6,rtol=0):raise ValueError("invalid value targets")
