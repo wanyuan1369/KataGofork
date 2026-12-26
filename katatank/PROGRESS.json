@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
   "last_verified_port": "9a53fb8e776dffbf7f953149bb9f3341e16eebae",
-  "controller_commit": "578d375f100f77e5a64632870da3a603c7781f73",
+  "controller_commit": "ae3b19f2377f8675d83dd6f68cc25073ca65836c",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -21,11 +21,11 @@
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "Checkpoint 35 actual optional V17 Q training passed (34 rows,102 visits,24 samples), independent 300 Q losses and 11100 gradient elements and 2/4/6 leaf provenance passed. Checkpoint 36 all neural input now derives solely from documented public observation/configuration; private slots neutral, feature schema in model fingerprints and checkpoints. Actual serialized JSON and independent geometry/hidden noninterference pending. Native physics rollout still uses private state; official public-belief reconstruction, continuous actions, GPU and other auxiliary heads unresolved."
+      "blocker": "Checkpoint 36 public observation 96 rows, 34656 geometry cells and hidden-state invariance passed all behavioral tests. Checkpoint 37 explicit retained Go loss reference and active/pending/disabled registry; independent inventory and original auxiliary loss backward pending. Native search hidden-state reconstruction, continuous actions and GPU parity unresolved."
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 34 entire workflow success. Checkpoint 35 real Q training and independent analytic gradients/forgery passed. Checkpoint 36 public feature schema invalidates older checkpoint/data, full regression pending. Q score, opponent/optimistic/Go-specific auxiliary targets, full metrics, Muon/AdamW, disk shuffle, async pipeline and multiplayer gate/export pending."
+      "blocker": "Original 18 Metrics loss methods and 25 final loss terms explicitly enumerated, with 5 active terms and one conditional Q winloss term; disabled Go-specific implementations retained, 8 pending terms. No synthetic Go labels in tank training. Full original metrics callable in original reference, not tank trainer; retained original loss backward and runtime guards pending. Full graph, optimizers, dataset pipeline, multiplayer gate and deployment remain incomplete."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify public observation geometry and hidden noninterference, then implement public belief or bounded deployment, continuous action and original full graph/async search, actual game-specific auxiliary targets and real strength benchmark.",
+  "next": "Check full upstream path inventory and loss term classification against official AST, retained Go loss backward, and runtime guards. Expand functional inventory to search/game/optimizer/export and adapt pending reusable terms; original disabled modules must remain intact. No full release.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "578d375f100f77e5a64632870da3a603c7781f73",
+    "controller": "ae3b19f2377f8675d83dd6f68cc25073ca65836c",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 34 all jobs success; checkpoint 35 Q closed-form 300 and gradient 11100 elements, 2/4/6 actual leaf provenance and forgery passed; public schema probes pending",
-    "codeql": "Checkpoint 35 Python passed, C/C++ pending at inspection",
-    "actions": "Node24 pinned, all 3 parallel neural groups preserved; controller staging separate"
+    "semantic_probes": "Checkpoint 36 all behavior checks passed; new retained loss and full original path inventory pending",
+    "codeql": "Checkpoint 36 Python passed, C/C++ pending at inspection",
+    "actions": "Node24 pinned, 3 parallel neural groups; original build manual not executed"
   }
 }

@@ -89,6 +89,9 @@ jobs:
       - name: Public observation feature parity and hidden-state noninterference
         if: matrix.suite == 'network'
         run: python -m katatank.public_smoke
+      - name: Retain and execute original Go auxiliary loss functions separately
+        if: matrix.suite == 'network'
+        run: python -m katatank.loss_policy_smoke
       - name: Original V17 adaptive SGD on actual short search data
         if: matrix.suite == 'optimizer'
         run: python -m katatank.v17_trainer_smoke
@@ -175,6 +178,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@578d375f100f77e5a64632870da3a603c7781f73
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@ae3b19f2377f8675d83dd6f68cc25073ca65836c
     permissions:
       contents: read

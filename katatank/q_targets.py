@@ -10,5 +10,5 @@ def winloss_loss(metrics,policy,q,visits,legal,weight):
     pred=policy[:,6,:].masked_fill(~legal,0.)
     if not torch.isfinite(pred).all():raise ValueError("nonfinite Q prediction")
     unused=torch.zeros_like(q)
-    wl,_=metrics.loss_qvalues_samplewise(pred,unused,q,unused,visits.to(q.dtype),weight)
-    return wl
+    from katatank.loss_policy import original_q_winloss
+    return original_q_winloss(metrics,pred,unused,q,unused,visits.to(q.dtype),weight)

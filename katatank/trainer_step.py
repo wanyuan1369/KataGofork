@@ -50,9 +50,10 @@ def loss_parts(model,data,td,rows):
     if not torch.isfinite(v).all() or (v<0).any() or not torch.isfinite(t).all() or (t<0).any() or not torch.allclose(t.sum(2),torch.ones_like(t[:,:,0]),atol=1e-6,rtol=0):raise ValueError("invalid value targets")
     m=Metrics(1,model);m.policy_len=ACTION_COUNT
     w=torch.ones(len(rows),device=device)
-    policy_loss=m.loss_policy_player_samplewise(policy[:,0].masked_fill(~l,-5000.),target,w,w).sum()
-    value_loss=m.loss_value_samplewise(value,v,w,w).sum()
-    td_loss=m.loss_td_value_samplewise(model.postprocess_output(raw)[0][2],t,w,w).sum()
+    from katatank.loss_policy import tank_loss
+    policy_loss=tank_loss(m,"loss_policy_player_samplewise",policy[:,0].masked_fill(~l,-5000.),target,w,w).sum()
+    value_loss=tank_loss(m,"loss_value_samplewise",value,v,w,w).sum()
+    td_loss=tank_loss(m,"loss_td_value_samplewise",model.postprocess_output(raw)[0][2],t,w,w).sum()
     # Original version-15 policy coefficient and train.py default value/TD coefficients.
     if model.config.get("predict_q_values"):
         from katatank.q_targets import winloss_loss
@@ -71,6 +72,9 @@ class TrainerStep:
         v17=any(model.config==tank_model_config(name) for name in TRANSFORMER_CONFIGS+Q_CONFIGS)
         if not (v15 or v17) or batch_size<1 or not math.isfinite(lr_scale) or lr_scale<=0:
             raise ValueError("only V15 fixup or explicit V17 fson SGD branches")
+        from katatank.nn_features import SPATIAL,GLOBAL,POS_LEN
+        if model.bin_input_shape!=[SPATIAL,POS_LEN,POS_LEN] or model.global_input_shape!=[GLOBAL] or model.policy_head.conv2p.out_channels!=model.policy_head.num_policy_outputs*ACTION_COUNT:
+            raise ValueError("tank projection boundary required")
         self.adaptive=v17
         self.model=model;self.batch_size=batch_size
         self.state={"global_step_samples":0};self.running={}

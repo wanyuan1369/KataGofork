@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
-    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
+    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
+    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "03c30b748857818be7478acd67f37f4877e6a10e"
+      "oid": "ff1272ee84feb0440976c6bd99be96fdfcf3bb44"
     }
   },
   "katatank/manifest.json": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
-    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
+    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
+    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "108f914caec8ef38f4460e350cd89cf9788af54a"
+      "oid": "824cab7b0395a411b5f3cc5b059648842878440f"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
-    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
+    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
+    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "e7b8ed862adc181efb4295c5588b56301e88f2cd"
+      "oid": "01a52ef245f4e2b27ecdc6410b3ec6a1558a4adf"
     }
   },
   "katatank/puct_bridge.py": {
@@ -736,12 +736,12 @@
   },
   "katatank/trainer_step.py": {
     "status": "A",
-    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
-    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
+    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "e5260e60988a16eb64f9c9717d96612ead9386b1"
+      "oid": "cd41282cc652f257b395fa7db74ed93b5929b540"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -1036,12 +1036,12 @@
   },
   "katatank/q_targets.py": {
     "status": "A",
-    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
-    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
+    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "76c5b7be6c0819140c5a9e926d4e7e7e1d201c86"
+      "oid": "fb73569097fd5ea5d72c14c2bb84dee8fcda87b9"
     }
   },
   "katatank/q_smoke.py": {
@@ -1072,6 +1072,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "51707a1b1bf1c292008e5b70b3bfc7fa4a7372e5"
+    }
+  },
+  "katatank/loss_policy.py": {
+    "status": "A",
+    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
+    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3ea915633352cae4eb504c3a3f1898fc69c24cc6"
+    }
+  },
+  "katatank/loss_policy_smoke.py": {
+    "status": "A",
+    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
+    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "969a22eafa5b79552cd05deff1591449c564639a"
+    }
+  },
+  "katatank/LOSS_PRESERVATION.md": {
+    "status": "A",
+    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
+    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ccd7bc1cd7cb0de4fbb15a36c895a40d80e2deaa"
     }
   }
 }
