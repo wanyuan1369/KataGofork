@@ -56,6 +56,8 @@ def collect(arena,policy,seed,map_id,sample_stride=1):
         raise ValueError("expected initial nonterminal game, map ID and positive stride")
     if policy.source not in ("network_prior","uniform_fixture"):
         raise ValueError("unsupported policy source; never label priors as search visits")
+    if isinstance(policy,ModelPrior) and model_fingerprint(policy.model)!=policy.fingerprint:
+        raise ValueError("stale model fingerprint; create a new ModelPrior")
     a=arena.clone();n=a.n;rng=np.random.default_rng(seed)
     records=[];decision=0
     raw,changes=a.native_state_bytes()
@@ -80,6 +82,8 @@ def collect(arena,policy,seed,map_id,sample_stride=1):
         before=a.tick;a.advance(joint)
         if a.tick<=before and not a.terminal:raise RuntimeError("nonprogressing referee")
         decision+=1
+    if isinstance(policy,ModelPrior) and model_fingerprint(policy.model)!=policy.fingerprint:
+        raise RuntimeError("model weights changed during collection")
     points,results=a.scores()
     ranks={r["seat"]:r["rank"] for r in results}
     outcome=np.zeros((n,3),np.float32)
@@ -101,13 +105,45 @@ def collect(arena,policy,seed,map_id,sample_stride=1):
         terminal_points=np.array([points[i] for i in range(n)],np.float32),
         terminal_ranks=np.array([ranks[i] for i in range(n)],np.int16),pairwise_outcome=outcome[indices])
 
+def validate(data):
+    """Fail closed on malformed or inconsistent data; not cryptographic proof
+    of origin. Replaying actions is a separate requirement."""
+    from katatank.nn_features import SPATIAL,GLOBAL,POS_LEN
+    expected=set("schema game_id map_id mode source model_fingerprint seed end_tick decisions sample_stride tick seat spatial global_input legal cell prep prior chosen terminal_points terminal_ranks pairwise_outcome".split())
+    if set(data)!=expected or str(data["schema"])!=SCHEMA:raise ValueError("trajectory schema")
+    n=int(data["mode"]);end=int(data["end_tick"]);stride=int(data["sample_stride"])
+    if n not in (2,4,6) or not 0<end<=7200 or stride<1 or int(data["decisions"])<1:raise ValueError("game metadata")
+    source=str(data["source"]);fp=str(data["model_fingerprint"])
+    if source not in ("uniform_fixture","network_prior") or (source=="uniform_fixture" and fp!="not-a-model") or (source=="network_prior" and (len(fp)!=64 or any(c not in "0123456789abcdef" for c in fp))):raise ValueError("policy provenance")
+    seat=data["seat"];tick=data["tick"];m=len(seat)
+    if not m:raise ValueError("empty trajectory")
+    shapes={"seat":(m,),"tick":(m,),"spatial":(m,SPATIAL,POS_LEN,POS_LEN),"global_input":(m,GLOBAL),"legal":(m,ACTION_COUNT),"cell":(m,),"prep":(m,),"prior":(m,ACTION_COUNT),"chosen":(m,),"terminal_points":(n,),"terminal_ranks":(n,),"pairwise_outcome":(m,3)}
+    for k,shape in shapes.items():
+        if data[k].shape!=shape or not np.isfinite(data[k]).all():raise ValueError("shape or nonfinite: "+k)
+    for k in ("seat","tick","cell","chosen","terminal_ranks"):
+        if data[k].dtype.kind not in "iu":raise ValueError("integer field: "+k)
+    if data["legal"].dtype!=np.bool_ or data["prep"].dtype!=np.bool_:raise ValueError("boolean field")
+    if (seat<0).any() or (seat>=n).any() or (tick<0).any() or (tick>=end).any() or (tick%4!=0).any() or (tick//4%stride!=0).any() or np.any(tick[1:]<tick[:-1]) or len(set(zip(tick.tolist(),seat.tolist())))!=m:raise ValueError("row identity")
+    chosen=data["chosen"];legal=data["legal"];prior=data["prior"];cell=data["cell"];prep=data["prep"]
+    if (chosen<0).any() or (chosen>=ACTION_COUNT).any() or not legal[np.arange(m),chosen].all():raise ValueError("illegal chosen action")
+    if (prior<0).any() or (prior[~legal]!=0).any() or not np.allclose(prior.sum(1),1,atol=1e-6,rtol=0) or (prior[np.arange(m),chosen]<=0).any():raise ValueError("invalid prior")
+    if (cell<0).any() or (cell>=POS_LEN*POS_LEN).any() or not np.all(prep==(tick<60)) or (legal[prep,7:]).any() or (legal[~prep,:7]).any():raise ValueError("phase or cell")
+    if not np.all(data["spatial"][:,0].reshape(m,-1)[np.arange(m),cell]==1):raise ValueError("cell outside board mask")
+    rank=data["terminal_ranks"];points=data["terminal_points"]
+    if (rank<1).any() or (rank>n).any():raise ValueError("rank range")
+    pair=np.zeros((n,3),np.float64)
+    for i in range(n):
+        for j in range(n):
+            if i!=j:pair[i,0 if rank[i]<rank[j] else 1 if rank[i]>rank[j] else 2]+=1/(n-1)
+    if not np.allclose(points,100*(pair[:,0]+pair[:,2]/2),atol=1e-4,rtol=0) or not np.allclose(data["pairwise_outcome"],pair[seat],atol=1e-6,rtol=0):raise ValueError("terminal labels disagree")
+    return data
+
 def save(path,data):
-    # Exclusive creation avoids overwriting previously collected evidence.
+    validate(data)
     with open(path,"xb") as f:np.savez_compressed(f,**data)
 def read(path):
     with np.load(path,allow_pickle=False) as z:
-        if str(z["schema"])!=SCHEMA:raise ValueError("unknown schema")
-        return {k:z[k] for k in z.files}
+        return validate({k:z[k] for k in z.files})
 
 def value_smoke_loss(model,data):
     """Original cross_entropy on actual terminal placement-derived target.
@@ -115,6 +151,7 @@ def value_smoke_loss(model,data):
     ties equally into win and loss, leave noResult zero. Provisional tank
     objective only. No policy loss from priors or sampled actions.
     """
+    validate(data)
     import torch
     from katatank.nn_model import forward,verify
     verify()

@@ -55,7 +55,48 @@ jobs:
       - name: Native terminal trajectories and original value loss smoke
         run: python -m katatank.trajectory_smoke
 
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: python
+            build-mode: none
+          - language: c-cpp
+            build-mode: manual
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-and-quality
+      - name: Compile and run native components for extraction
+        if: matrix.language == 'c-cpp'
+        run: |
+          python -m katatank.referee_build
+          python -m unittest discover -s katatank -v
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
+          output: codeql-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codeql-${{ matrix.language }}
+          path: codeql-results
+
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@e825793dda92a292c5a13df0d9f201d1aececea6
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@408ed8d36065d12a6d2a9a4f52f1745d404a629a
     permissions:
       contents: read

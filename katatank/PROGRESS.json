@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "c08286c4f01e9f2723df161458e76424d026e69b",
-  "controller_commit": "e825793dda92a292c5a13df0d9f201d1aececea6",
+  "last_verified_port": "25264b961b631bc3dc705f22563261742e3a4435",
+  "controller_commit": "408ed8d36065d12a6d2a9a4f52f1745d404a629a",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -25,7 +25,7 @@
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Native full-game trajectory collector and real terminal value-gradient smoke added, pending CI. Explicit network priors are not MCTS policy targets; full original trainer, shuffle/TD/aux targets, optimizer, checkpoint evaluation and export remain pending."
+      "blocker": "Checkpoint 20 CI 51900701787 passed 73 checks and produced terminal data on synthetic 2/4/6 maps, but independent review found schema-only NPZ ingestion and stale model fingerprint. Fix and external adversarial probes pending CI. No MCTS visits, TD/aux, original optimization/shuffle/gatekeeper."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify real terminal trajectory collection, add simultaneous per-seat search visit generation with auditable opponent sampling, wire original training targets and optimization. No full training or strength claim.",
+  "next": "Resolve all release-blocking gaps in pinned controller ledger; verify independent before/after probes and CodeQL findings; then implement genuine per-seat simultaneous search with actual visit targets. Never infer completeness from green unit tests.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -57,7 +57,14 @@
   "review": {
     "pr": 1,
     "base": "review-baseline",
-    "status": "PR #1 open; live reviews empty; owner must enable Copilot.",
+    "status": "PR #1 open; no actual reviewer/review; all own branches unprotected. New external CodeQL scans pending. Independent controller is same-owner, not a third-party human review.",
     "no_merge": true
+  },
+  "fidelity_audit": {
+    "controller": "408ed8d36065d12a6d2a9a4f52f1745d404a629a",
+    "ledger": "audit_control/FIDELITY_GAPS.json",
+    "release": "BLOCKED",
+    "semantic_probes": "pending CI; eight before/after tests",
+    "codeql": "pending CI; static analysis only"
   }
 }

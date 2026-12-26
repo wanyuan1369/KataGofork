@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Collect actual simultaneous native trajectories and terminal outcome evidence; original cross entropy value smoke only",
-    "reference": "trainingwrite.h/cpp; metrics_pytorch.py cross_entropy; controller e825793dda92a292c5a13df0d9f201d1aececea6; CI 51900258848",
+    "reason": "Correct missed training data integrity/provenance defects and independently reproduce counterexamples; add third-party static analysis",
+    "reference": "controller 408ed8d36065d12a6d2a9a4f52f1745d404a629a; checkpoint CI 51900701787; original trainingwrite.cpp and metrics_pytorch.py unchanged",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "e9413140a07ec17403c4b5d7748475bffe91c9ba"
+      "oid": "fb7315e12df70f4d292cba7f6e333150448fa39b"
     }
   },
   "katatank/manifest.json": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Collect actual simultaneous native trajectories and terminal outcome evidence; original cross entropy value smoke only",
-    "reference": "trainingwrite.h/cpp; metrics_pytorch.py cross_entropy; controller e825793dda92a292c5a13df0d9f201d1aececea6; CI 51900258848",
+    "reason": "Correct missed training data integrity/provenance defects and independently reproduce counterexamples; add third-party static analysis",
+    "reference": "controller 408ed8d36065d12a6d2a9a4f52f1745d404a629a; checkpoint CI 51900701787; original trainingwrite.cpp and metrics_pytorch.py unchanged",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "a642bf3a00803ed82333d6756bdfbbc168e7630b"
+      "oid": "ce91718b1769c4354e1a4f41e66d7dd260e46f39"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Collect actual simultaneous native trajectories and terminal outcome evidence; original cross entropy value smoke only",
-    "reference": "trainingwrite.h/cpp; metrics_pytorch.py cross_entropy; controller e825793dda92a292c5a13df0d9f201d1aececea6; CI 51900258848",
+    "reason": "Correct missed training data integrity/provenance defects and independently reproduce counterexamples; add third-party static analysis",
+    "reference": "controller 408ed8d36065d12a6d2a9a4f52f1745d404a629a; checkpoint CI 51900701787; original trainingwrite.cpp and metrics_pytorch.py unchanged",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "86433e512ac33d59bf1c69f2c0be22cb8c3d53f3"
+      "oid": "7b25b36c80df9b9a42143fd5b709bf36055fc518"
     }
   },
   "katatank/puct_bridge.py": {
@@ -616,22 +616,22 @@
   },
   "katatank/TRAJECTORY_PORT.md": {
     "status": "A",
-    "reason": "Collect actual simultaneous native trajectories and terminal outcome evidence; original cross entropy value smoke only",
-    "reference": "trainingwrite.h/cpp; metrics_pytorch.py cross_entropy; controller e825793dda92a292c5a13df0d9f201d1aececea6; CI 51900258848",
+    "reason": "Correct missed training data integrity/provenance defects and independently reproduce counterexamples; add third-party static analysis",
+    "reference": "controller 408ed8d36065d12a6d2a9a4f52f1745d404a629a; checkpoint CI 51900701787; original trainingwrite.cpp and metrics_pytorch.py unchanged",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3220807fff2f35b5337ee222cb1de7c41d1bfd5e"
+      "oid": "fbca14676ecd63927b76fc019cfe95a9f1c239ba"
     }
   },
   "katatank/trajectory.py": {
     "status": "A",
-    "reason": "Collect actual simultaneous native trajectories and terminal outcome evidence; original cross entropy value smoke only",
-    "reference": "trainingwrite.h/cpp; metrics_pytorch.py cross_entropy; controller e825793dda92a292c5a13df0d9f201d1aececea6; CI 51900258848",
+    "reason": "Correct missed training data integrity/provenance defects and independently reproduce counterexamples; add third-party static analysis",
+    "reference": "controller 408ed8d36065d12a6d2a9a4f52f1745d404a629a; checkpoint CI 51900701787; original trainingwrite.cpp and metrics_pytorch.py unchanged",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3045fe3238313c631ba33eb44145fb3dfdcb499a"
+      "oid": "50fa774a29803c842360a82f28728c0e07cb4c82"
     }
   },
   "katatank/trajectory_smoke.py": {
