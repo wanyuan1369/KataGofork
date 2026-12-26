@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "5e96969f24a90ef5a109309ba62ce513a1076288",
-  "controller_commit": "103032e973bf371da6516a011c9b51679c593ade",
+  "last_verified_port": "807f76319c2caf45ca5c5d40d77fa19f72bdb6b7",
+  "controller_commit": "d30078e04cab039363c536e7ab5bcb0b09fec039",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -25,7 +25,7 @@
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Original TD value mixture and original loss passed 900 independent cases and 34-row actual search gradient. Added original train.py fixed version-15 fixup SGD parameter grouping/weight decay/warmup and Lookahead, actual policy/value/TD sum loss steps; CI pending. Full metrics, Q/aux, Muon/AdamW, shuffle/checkpoint/SWA/gatekeeper not integrated."
+      "blocker": "Checkpoint 24 optimizer 54 independent schedule checks, Lookahead oracle, real search optimization and regular tests passed; C/C++ CodeQL pending at inspection. Added original save and strict load state, synchronized CPU SGD continuation tests pending. Original full metrics, Q/aux, Muon/AdamW, shuffle/reload, SWA and gatekeeper pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify original optimizer against independent schedule/Lookahead oracle and actual-search steps; then checkpoint/reload and data pipeline, transformer and remaining G01-G08. No release approval.",
+  "next": "Verify checkpoint continuation and corruption tests; connect real verified data replay, shuffle/reload and production model; resolve all G01-G08 with independent evidence.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -57,15 +57,15 @@
   "review": {
     "pr": 1,
     "base": "review-baseline",
-    "status": "PR #1 contains GitHub advanced-security bot CodeQL review only (5 inline quality comments at checkpoint inspection); no confirmed Copilot review. Code Tytor generic performance suggestion is not a full independent fidelity review.",
+    "status": "Issues enabled; Issue #2 created for one independent read-only Agent research session. User must launch from Agents tab; no session/report confirmed. CodeQL comments only.",
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "103032e973bf371da6516a011c9b51679c593ade",
+    "controller": "d30078e04cab039363c536e7ab5bcb0b09fec039",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "checkpoint 23 TD oracle passed 900 cases; optimizer oracle pending",
-    "codeql": "checkpoint 23 Python complete; C/C++ pending at inspection",
-    "actions": "Node24 fixed official SHAs, no Node20 warnings in completed checkpoint 23 logs"
+    "semantic_probes": "Checkpoint 24 optimizer and previous probes passed; checkpoint corruption/resume oracle pending",
+    "codeql": "Checkpoint 24 Python passed, C/C++ pending at inspection",
+    "actions": "Node24 fixed official SHAs"
   }
 }

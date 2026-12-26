@@ -158,12 +158,17 @@
     },
     "python/train.py": {
       "oid": "a425910d96c0c7f66940e212b7c976bb1babf7d3",
-      "evidence": "Exact get_is_muon_suitable/get_weight_decay/get_param_groups/update_and_return_lr_and_wd and Lookahead; original SGD branch and sum loss. Full program pending.",
+      "evidence": "Exact get_is_muon_suitable/get_weight_decay/get_param_groups/update_and_return_lr_and_wd and Lookahead; original SGD branch and sum loss. Full program pending. Exact original save function 658–704 now executed at synchronized Lookahead boundary.",
       "status": "original unchanged"
     },
     "python/katago/train/trainloop_helpers.py": {
       "oid": "b19e74def8167f3ed1b4c8ff13564408db690420",
       "evidence": "Original clip_gradients_and_record imported and hash verified",
+      "status": "original unchanged"
+    },
+    "python/katago/train/load_model.py": {
+      "oid": "3c086efb77d63122d659cccfeee1331f4a45a03f",
+      "evidence": "Original load_model_state_dict imported with strict tank I/O model and optimizer restore; no general resume claim",
       "status": "original unchanged"
     }
   }
