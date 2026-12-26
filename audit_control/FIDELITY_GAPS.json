@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "95f418f502f5acf821d549232d8e9067b29eff6a",
+  "reviewed_candidate": "18ec558ccf26ce4353063444baa9a5df95d5c89d",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -105,5 +105,11 @@
     "codeql": "Python completed; C/C++ pending",
     "agent": "No actual Copilot review, no Agent launch tool"
   },
-  "proposed_checkpoint29": "Use official KATAGO_FUSED_SWIGLU_KERNEL=0 only in CPU jobs; preserve frozen tests, no upstream changes. V17 bounded fson SGD with original adaptive decay/metrics and real search six-step smoke; independent decay oracle. V17 checkpoint explicitly blocked; all G01-G08 remain open."
+  "proposed_checkpoint29": "Use official KATAGO_FUSED_SWIGLU_KERNEL=0 only in CPU jobs; preserve frozen tests, no upstream changes. V17 bounded fson SGD with original adaptive decay/metrics and real search six-step smoke; independent decay oracle. V17 checkpoint explicitly blocked; all G01-G08 remain open.",
+  "checkpoint29": {
+    "transformer": "Both tank models and actual V17 six-step SGD succeeded; independent original-model parity failed 704/1684 score-belief values. V17 adaptive oracle not reached.",
+    "cause": "Original ValueHead score-belief uses input_global[:,-1:]. Previous synthetic mapping placed original parity in column 18, not last. Actual tank last input was sixth-seat presence, unintended Go parity. Correct mapping without changing tolerance, reserve neutral last feature; old records incompatible.",
+    "agent": "No Copilot report; no launch action"
+  },
+  "proposed_checkpoint30": "Neutral score-parity feature, corrected all-output comparison mapping, original NNCacheTable native bucket/LRU and actual optional cached evaluator across searches. This is not full persistent concurrent MCTS. All G01-G08 remain blocked."
 }

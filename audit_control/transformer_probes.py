@@ -13,6 +13,7 @@ def main():
     torch.manual_seed(190);torch.set_num_threads(2)
     names=("b7c96h3tfrs-fson-silu","b5c192h3nbttfrs-fson-silu")
     results=[]
+    assert GLOBAL==16+6*21+1 # original score-belief directly reads last global feature
     for name in names:
         original=model_pytorch.Model(modelconfigs.get_config(name),POS_LEN);original.initialize()
         adapted=build_model(name)
@@ -24,7 +25,7 @@ def main():
             elif k=="conv_spatial.weight":
                 ns[k].zero_();ns[k][:,:22].copy_(v);changed.add(k)
             elif k=="linear_global.weight":
-                ns[k].zero_();ns[k][:,:19].copy_(v);changed.add(k)
+                ns[k].zero_();ns[k][:,:18].copy_(v[:,:18]);ns[k][:,-1].copy_(v[:,-1]);changed.add(k)
             elif k in ("policy_head.conv2p.weight","policy_head.linear_pass2.weight"):
                 ns[k]=v.repeat_interleave(ACTION_COUNT,dim=0);changed.add(k)
             else:raise AssertionError("unexpected shape change: "+k)
@@ -36,11 +37,13 @@ def main():
         x=x*x[:,0:1]
         g=torch.randn(2,19)*.1
         xx=torch.zeros(2,SPATIAL,POS_LEN,POS_LEN);xx[:,:22]=x
-        gg=torch.zeros(2,GLOBAL);gg[:,:19]=g
+        gg=torch.zeros(2,GLOBAL);gg[:,:18]=g[:,:18];gg[:,-1]=g[:,-1]
         a=original(x,g)[0];b=adapted(xx,gg)[0]
         expanded=b[0].reshape(2,a[0].shape[1],ACTION_COUNT,POS_LEN*POS_LEN+1)
         torch.testing.assert_close(expanded,a[0].unsqueeze(2).expand_as(expanded),rtol=2e-4,atol=2e-4)
-        for z,y in zip(a[1:],b[1:]):torch.testing.assert_close(z,y,rtol=2e-4,atol=2e-4)
+        assert len(a)==len(b)==9
+        for index,(z,y) in enumerate(zip(a[1:],b[1:]),1):
+            torch.testing.assert_close(z,y,rtol=2e-4,atol=2e-4,msg=lambda msg:f"raw output {index}: {msg}")
         # Identical scalar objective through original policy/value heads.
         (a[0][:,:,-1].square().mean()+a[1].square().mean()).backward()
         (expanded[:,:,0,-1].square().mean()+b[1].square().mean()).backward()
