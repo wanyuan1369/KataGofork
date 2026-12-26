@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "c5931416fbfec15bbb61fdc18af908314c5d13ac",
-  "controller_commit": "e61f3d3e699bcecef2f62cba8799882eee3e1631",
+  "last_verified_port": "c802b063bfe4ad2865ffd4422523de6a1ace9cf7",
+  "controller_commit": "936d113a9a0ea311ec0cfa674184bab6dc2b611e",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -25,7 +25,7 @@
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 39 entire workflow green, 12 loss terms connected and verified. Checkpoint 40 pipeline pilot/resume to 24 samples and all neural suites passed; remaining jobs checked separately. Checkpoint 41 adds opt-in original win/loss branches of both optimistic policy objectives, requires trained auxiliary error head, keeps original Go score branches disabled. All 14 non-Go objective routes now implemented (2 new conditional partial adaptations pending independent verification); 11 Go-only terms retained disabled. Full disk window, throughput, Muon/AdamW, original async search, multiplayer gate/export remain incomplete."
+      "blocker": "Checkpoint 40 all jobs passed. Checkpoint 41 four training jobs failed NameError due omitted optimistic constructor parameter; no optimistic behavior verification. Checkpoint 42 repairs parameter and implements opt-in same-process disk verified row cache, original window/permutation, one exact search verification per game rather than historical rerun, memory-mapped batches and budget/sha checks. All 14 non-Go objective routes implemented, 2 pending behavior verification. Full upstream two-phase multi-process disk shuffle, cross-process cache recovery, full CUDA/archive throughput, Muon/AdamW, async search, multiplayer gate and export remain incomplete."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify actual all-enabled Q-model optimization and optimistic numerical gradients; prioritize disk-backed verified windows and actual full-length archive training throughput, original graph/async search and deployment. All G01-G08 open.",
+  "next": "Verify checkpoint 41 regression fix and all-enabled objective training, disk row/optimizer equivalence and two generations; then actual full archive throughput and original optimizer/search integration. All G01-G08 open.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "controller": "936d113a9a0ea311ec0cfa674184bab6dc2b611e",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 39 fully passed; checkpoint 40 all neural suites and pilot passed at initial inspection. Checkpoint 41 optimistic oracle pending",
-    "codeql": "Checkpoint 39 both passed; checkpoint 40 Python passed, C/C++ pending at initial inspection",
-    "actions": "Node24 pinned, existing tests retained"
+    "semantic_probes": "Checkpoint 40 fully passed, 41 four training failures due missing constructor argument; checkpoint 42 fixes and disk probes pending",
+    "codeql": "Checkpoint 41 both passed",
+    "actions": "Node24 pinned; every old test preserved"
   }
 }

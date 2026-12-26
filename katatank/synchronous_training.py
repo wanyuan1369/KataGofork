@@ -36,7 +36,7 @@ def upstream_defaults():
     return {k:int(re.search(r"^"+k+r"=(\d+)\b",src,re.M).group(1)) for k in names}
 def sha(path):
     with open(path,"rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
-def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,max_samples,keep_rows,seed=123,max_memory_bytes=512*1024*1024,progress=False):
+def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,max_samples,keep_rows,seed=123,max_memory_bytes=512*1024*1024,progress=False,disk_window=False,max_disk_bytes=100*1024**3):
     """provider(cycle) -> trusted (initial arena, map identifier, game seed).
     Local only; one pass through each selected row per cycle. Prior model
     snapshots are retained to reverify previous data. No auto gate acceptance.
@@ -50,6 +50,10 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
     d=out/"native";d.mkdir()
     g=build_graph(d);libs=(build_node_stats(d),build_puct(d),build_fpu(d),build_selection(d),build_recompute(d));td=build_td(d)
     sources=[];reports=[];seen=set()
+    store=None
+    if disk_window:
+        from katatank.disk_window import DiskStore
+        store=DiskStore(out/"verified-rows",td,trajectory_auxiliary=trainer.trajectory_auxiliary,max_memory_bytes=max_memory_bytes,max_disk_bytes=max_disk_bytes)
     commit=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
     for cycle in range(cycles):
         started=time.monotonic()
@@ -70,11 +74,18 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
             data=collect_search_game(initial,evaluator,factory,playouts,game_seed)
             path=folder/f"game-{idx:06d}.npz";save(path,data,initial,evaluator.fingerprint)
             entries.append(dict(map_id=map_id,seed=game_seed,rows=len(data["seat"]),sha256=sha(path),mode=initial.n))
-            sources.append(GameSource(path,initial.clone(),evaluator,factory))
-            if progress:print(f"cycle={cycle} game={idx} rows={len(data['seat'])} saved",file=sys.stderr,flush=True)
+            rows=len(data["seat"])
+            del data
+            source=GameSource(path,initial.clone(),evaluator,factory)
+            if store is None:sources.append(source)
+            else:store.add(source)
+            if progress:print(f"cycle={cycle} game={idx} rows={rows} saved",file=sys.stderr,flush=True)
         if not entries:raise ValueError("empty generation")
-        if progress:print(f"cycle={cycle} verifying {len(sources)} games",file=sys.stderr,flush=True)
-        window=VerifiedWindow(sources,td,seed=seed+cycle,min_rows=min_rows,keep_rows=keep_rows,max_memory_bytes=max_memory_bytes,trajectory_auxiliary=trainer.trajectory_auxiliary)
+        if progress:print(f"cycle={cycle} preparing window",file=sys.stderr,flush=True)
+        if store is None:
+            window=VerifiedWindow(sources,td,seed=seed+cycle,min_rows=min_rows,keep_rows=keep_rows,max_memory_bytes=max_memory_bytes,trajectory_auxiliary=trainer.trajectory_auxiliary)
+        else:
+            window=store.window(seed=seed+cycle,min_rows=min_rows,keep_rows=keep_rows)
         # Original synchronous script caps training per cycle; retain whole
         # Lookahead cycles and no row repeats within this pass. No full
         # original train-bucket/epoch or disk shuffle claim.
@@ -96,7 +107,7 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
             producer_kind="swa" if use_swa else "raw",next_producer_fingerprint=next_fp,next_producer_kind="swa" if next_swa else "raw",
             raw_before=before,raw_after=after,new_games=entries,window_rows=window.used,trained_samples=last["samples"]-sample_before,
             cumulative_samples=last["samples"],checkpoint_sha256=sha(ckpt),swa_snapshots=int(restored.swa_model.n_averaged) if restored.swa_model is not None else 0,
-            elapsed_seconds=time.monotonic()-started,status="RESEARCH_CANDIDATE_NOT_GATED")
+            elapsed_seconds=time.monotonic()-started,window_storage="disk" if store is not None else "memory",verified_disk_bytes=store.disk_bytes if store is not None else 0,status="RESEARCH_CANDIDATE_NOT_GATED")
         tmp=folder/"report.json.tmp";tmp.write_text(json.dumps(record,indent=2)+"\n");tmp.replace(folder/"report.json")
         reports.append(record);trainer=restored
     return trainer,reports
@@ -114,12 +125,15 @@ def parser():
     p.add_argument("--modes",nargs="+",type=int,choices=(2,4,6),default=[2,4,6])
     p.add_argument("--map-start",type=int,default=0)
     p.add_argument("--max-memory-mib",type=int,default=512,help="Verified data array budget, not total process RAM")
+    p.add_argument("--disk-window",action="store_true",help="Verify each game once and retain row arrays on disk during this run")
+    p.add_argument("--max-disk-gib",type=int,default=100,help="Verified row cache budget only")
     p.add_argument("--resume",help="Restore synchronized checkpoint into a NEW window/output directory")
     return p
 
 def validate_launch(a):
     if not 1<=a.threads<=32 or not 1<=a.games_per_mode<=500 or not 1<=a.cycles<=100:raise ValueError("thread/game/cycle budget")
     if len(set(a.modes))!=len(a.modes) or a.map_start<0 or not 64<=a.max_memory_mib<=65536:raise ValueError("mode/map/memory budget")
+    if not 1<=a.max_disk_gib<=16384:raise ValueError("disk budget")
     if a.optimistic and not a.auxiliary:raise ValueError("optimistic requires --auxiliary")
     if a.resume and a.map_start==0:raise ValueError("resume requires explicit nonzero map-start to avoid accidental map reuse")
     if not 1<=a.playouts<=10000 or not 1<=a.depth<=32 or a.batch<1 or a.swa_period<1 or a.min_rows<1 or a.keep_rows<6*a.batch or a.max_samples<6*a.batch:raise ValueError("search/training budget")
@@ -143,6 +157,6 @@ def main():
                 idx=a.map_start+cycle*a.games_per_mode+j
                 arena,ident=archive_arena(a.archive,n,idx)
                 yield arena,ident,a.seed+idx*6+n
-    _,reports=run_cycles(trainer,a.model,a.out,provider,cycles=a.cycles,playouts=a.playouts,depth=a.depth,min_rows=a.min_rows,max_samples=a.max_samples,keep_rows=a.keep_rows,seed=a.seed,max_memory_bytes=a.max_memory_mib*1024*1024,progress=True)
+    _,reports=run_cycles(trainer,a.model,a.out,provider,cycles=a.cycles,playouts=a.playouts,depth=a.depth,min_rows=a.min_rows,max_samples=a.max_samples,keep_rows=a.keep_rows,seed=a.seed,max_memory_bytes=a.max_memory_mib*1024*1024,progress=True,disk_window=a.disk_window,max_disk_bytes=a.max_disk_gib*1024**3)
     print(json.dumps(reports,indent=2))
 if __name__=="__main__":main()

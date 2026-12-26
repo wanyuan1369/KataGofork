@@ -83,6 +83,9 @@ jobs:
       - name: Verified multi-game search data and original window shuffle training
         if: matrix.suite == 'pipeline'
         run: python -m katatank.window_smoke
+      - name: Disk-backed verified rows and exact optimizer equivalence
+        if: matrix.suite == 'pipeline'
+        run: python -m katatank.disk_smoke
       - name: Original V17 transformer tank feature and gradient checks
         if: matrix.suite == 'network'
         run: python -m katatank.transformer_smoke
@@ -190,6 +193,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@e61f3d3e699bcecef2f62cba8799882eee3e1631
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@936d113a9a0ea311ec0cfa674184bab6dc2b611e
     permissions:
       contents: read

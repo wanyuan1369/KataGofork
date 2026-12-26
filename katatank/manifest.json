@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
-    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
+    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "0f174af5e3096f96d35825e3b5e171fee4c65b98"
+      "oid": "c3a0c78820aa17604c5614cf97bc650ece72a5fb"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
-    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
+    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "d858feb3a5deec4bd994772d6b3fbceb147bdbd7"
+      "oid": "9bf11d4c3e9bc5f6f48ee46ec71bd66f1f6fd86a"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
-    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
+    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "1efd15ff679ea79fec9634980023e77e18152d9b"
+      "oid": "2914b7298f7835fcedf5d084cc27bc0d280cb3d0"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
-    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
+    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "52dcbba044ea512b45e8b570493e862e8223df64"
+      "oid": "1e0fcbd6b9cfc1765a0b3bef9cb2ece575196abb"
     }
   },
   "katatank/puct_bridge.py": {
@@ -736,12 +736,12 @@
   },
   "katatank/trainer_step.py": {
     "status": "A",
-    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
-    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
+    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "449cb69bb0448750565b377114d0bc2df0f6844e"
+      "oid": "8392180bae37366551dc1cbaf655c6bf185dc176"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -966,12 +966,12 @@
   },
   "katatank/synchronous_training.py": {
     "status": "A",
-    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
-    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
+    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "7c728fa576dae680d9f3b8dad36ce469591e48cc"
+      "oid": "b6d9d62782b4a040933985dda268fa448ff34f05"
     }
   },
   "katatank/cycle_smoke.py": {
@@ -1202,6 +1202,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "190bdcc4d9de6ee097d6cc4ab4e079653c7c0668"
+    }
+  },
+  "katatank/disk_window.py": {
+    "status": "A",
+    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
+    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "550cd4b0b5b1d136a7ddc8f6691eab7b7bad996e"
+    }
+  },
+  "katatank/disk_smoke.py": {
+    "status": "A",
+    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
+    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b130c1d61f2175c881d993fede95c273b38bf889"
+    }
+  },
+  "katatank/DISK_WINDOW_PORT.md": {
+    "status": "A",
+    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
+    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9b3fc8ed8496f15aba8ae951b5e4adad93b66443"
     }
   }
 }

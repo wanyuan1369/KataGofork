@@ -173,7 +173,7 @@
     },
     "python/shuffle.py": {
       "oid": "25c11680e0a61f47c3863e8ebf67464505d30cd1",
-      "evidence": "Exact assert/concatenate/joint permutation/window size functions; bounded tank row-reference ingestion. Original two-phase disk shuffle and continuous loop pending.",
+      "evidence": "Exact assert/concatenate/joint permutation/window size functions; bounded tank row-reference ingestion. Original two-phase disk shuffle and continuous loop pending. Same-process disk-backed verified row cache uses exact existing window/permutation functions; original shardify/merge preserved but not fully integrated.",
       "status": "original unchanged"
     },
     "python/katago/train/metrics_logging.py": {
