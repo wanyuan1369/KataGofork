@@ -2,12 +2,37 @@ name: KataTank independent controller
 on:
   workflow_call:
   workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: 'Exact katatank commit SHA to audit'
+        required: true
+        type: string
   push:
     branches: [audit-control]
 permissions:
   contents: read
 jobs:
+  controller-staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/audit-control'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate staged controller objects (not candidate approval)
+        run: |
+          set -euo pipefail
+          python -m compileall -q audit_control
+          python -m json.tool audit_control/FIDELITY_GAPS.json >/dev/null
+          python -m json.tool audit_control/ACTION_RUNTIME_LOCK.json >/dev/null
+          for oid in $(grep -oE 'git cat-file blob [a-f0-9]{40}' .github/workflows/katatank-independent.yml | awk '{print $4}'); do
+            test "$(git cat-file -t "$oid")" = blob
+          done
+          echo 'Controller staging only; full candidate audit runs automatically on katatank push.'
+
   independent:
+    if: github.event_name != 'push' || github.ref != 'refs/heads/audit-control'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -20,15 +45,17 @@ jobs:
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +master:refs/remotes/pristine/master +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
       - name: Verify candidate with pinned controller object
         env:
-          CANDIDATE: ${{ github.sha }}
+          CANDIDATE: ${{ inputs.candidate_sha || github.sha }}
           BRANCH: ${{ github.ref }}
         run: |
           set -euo pipefail
           target="$CANDIDATE"
-          if [ "$BRANCH" = "refs/heads/audit-control" ]; then target=refs/remotes/pristine/katatank; fi
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$target^{commit}"
+          git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
           script="$(mktemp)"
-          git cat-file blob 7f6913c4255a4d09b15c6ab88e135001161dab3d > "$script"
-          test "$(git hash-object "$script")" = "7f6913c4255a4d09b15c6ab88e135001161dab3d"
+          git cat-file blob e0cdcd9da1a35509ac195c75322da16d3cbe9b82 > "$script"
+          test "$(git hash-object "$script")" = "e0cdcd9da1a35509ac195c75322da16d3cbe9b82"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
@@ -43,6 +70,7 @@ jobs:
             mutation-audit.json
 
   semantic-probes:
+    if: github.event_name != 'push' || github.ref != 'refs/heads/audit-control'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -58,7 +86,7 @@ jobs:
         run: |
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
-          git cat-file blob ece2bd6c64da0cc149e955b12cca0992ccb55373 > fidelity-gaps.json
+          git cat-file blob 11812aa49f0b6fdea1cfa95db5e8c5bea6a72fe9 > fidelity-gaps.json
       - name: Reproduce eight undetected counterexamples on checkpoint 20
         run: |
           set -euo pipefail
@@ -67,11 +95,14 @@ jobs:
           python "$RUNNER_TEMP/semantic_probes.py" vulnerable | tee "$GITHUB_WORKSPACE/before-probes.json"
       - name: Require corrected candidate to reject all eight counterexamples
         env:
+          CANDIDATE: ${{ inputs.candidate_sha || github.sha }}
           BRANCH: ${{ github.ref }}
         run: |
           set -euo pipefail
-          target=HEAD
-          if [ "$BRANCH" = refs/heads/audit-control ]; then target=refs/remotes/pristine/katatank; fi
+          target="$CANDIDATE"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$target^{commit}"
+          git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
           git worktree add --detach "$RUNNER_TEMP/candidate" "$target"
           git cat-file blob f78ede587421e06693d8f3d72abd128dc6f42dc5 > "$RUNNER_TEMP/simultaneous_probes.py"
           git cat-file blob c1386fb99fa760eefd32666ca875e072e85f57e4 > "$RUNNER_TEMP/td_probes.py"
@@ -80,6 +111,13 @@ jobs:
           python "$RUNNER_TEMP/semantic_probes.py" fixed | tee "$GITHUB_WORKSPACE/after-probes.json"
           python "$RUNNER_TEMP/simultaneous_probes.py" | tee "$GITHUB_WORKSPACE/simultaneous-probes.json"
           python "$RUNNER_TEMP/td_probes.py" | tee "$GITHUB_WORKSPACE/td-probes.json"
+          git cat-file blob f916f25a133ff02eea7237b5ad538c4c44c6c91f > "$RUNNER_TEMP/persistent_probes.py"
+          git worktree add --detach "$RUNNER_TEMP/backup-reference" ab6e70ae7d392567f075e96dd363989468a528bb
+          cd "$RUNNER_TEMP/backup-reference"
+          python "$RUNNER_TEMP/persistent_probes.py" snapshot > "$GITHUB_WORKSPACE/backup-before.json"
+          cd "$RUNNER_TEMP/candidate"
+          python "$RUNNER_TEMP/persistent_probes.py" snapshot > "$GITHUB_WORKSPACE/backup-after.json"
+          python "$RUNNER_TEMP/persistent_probes.py" compare "$GITHUB_WORKSPACE/backup-before.json" "$GITHUB_WORKSPACE/backup-after.json" | tee "$GITHUB_WORKSPACE/backup-comparison.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
@@ -90,9 +128,13 @@ jobs:
             after-probes.json
             simultaneous-probes.json
             td-probes.json
+            backup-before.json
+            backup-after.json
+            backup-comparison.json
             action-runtime-lock.json
 
   optimizer-probes:
+    if: github.event_name != 'push' || github.ref != 'refs/heads/audit-control'
     runs-on: ubuntu-latest
     env:
       KATAGO_FUSED_SWIGLU_KERNEL: '0'
@@ -110,6 +152,7 @@ jobs:
           python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
       - name: Independent optimizer reference
         env:
+          CANDIDATE: ${{ inputs.candidate_sha || github.sha }}
           BRANCH: ${{ github.ref }}
         run: |
           set -euo pipefail
@@ -121,8 +164,10 @@ jobs:
           git cat-file blob 2e87e5dd36baf4381bdb44038b193d99d1111282 > "$RUNNER_TEMP/transformer_probes.py"
           git cat-file blob 43304700ed02d850e50ae5cfa0db489e66f42c34 > "$RUNNER_TEMP/v17_optimizer_probes.py"
           git cat-file blob c2846c40266de3043d016c33e1049db5adfe365d > "$RUNNER_TEMP/cache_probes.py"
-          target=HEAD
-          if [ "$BRANCH" = refs/heads/audit-control ]; then target=refs/remotes/pristine/katatank; fi
+          target="$CANDIDATE"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$target^{commit}"
+          git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
           git worktree add --detach "$RUNNER_TEMP/optimizer-candidate" "$target"
           cd "$RUNNER_TEMP/optimizer-candidate"
           python "$RUNNER_TEMP/optimizer_probes.py" | tee "$GITHUB_WORKSPACE/optimizer-probes.json"

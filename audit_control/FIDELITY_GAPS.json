@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "18ec558ccf26ce4353063444baa9a5df95d5c89d",
+  "reviewed_candidate": "ab6e70ae7d392567f075e96dd363989468a528bb",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -111,5 +111,11 @@
     "cause": "Original ValueHead score-belief uses input_global[:,-1:]. Previous synthetic mapping placed original parity in column 18, not last. Actual tank last input was sixth-seat presence, unintended Go parity. Correct mapping without changing tolerance, reserve neutral last feature; old records incompatible.",
     "agent": "No Copilot report; no launch action"
   },
-  "proposed_checkpoint30": "Neutral score-parity feature, corrected all-output comparison mapping, original NNCacheTable native bucket/LRU and actual optional cached evaluator across searches. This is not full persistent concurrent MCTS. All G01-G08 remain blocked."
+  "proposed_checkpoint30": "Neutral score-parity feature, corrected all-output comparison mapping, original NNCacheTable native bucket/LRU and actual optional cached evaluator across searches. This is not full persistent concurrent MCTS. All G01-G08 remain blocked.",
+  "checkpoint30": {
+    "transformer": "Both all-nine-output comparisons passed, 63/120 trunk gradient tensors, 117 adaptive decay checks; actual tank tests passed",
+    "cache": "1000 LRU reference ops, forced collision rejected, real cross-search hits/misses 8/8",
+    "audit": "Controller initially ran ahead of candidate and failed; rerun all three jobs passed. Candidate all behavioral jobs passed, C/C++ CodeQL pending at inspection."
+  },
+  "proposed_checkpoint31": "Native persistent single-writer marginal backup retains atomic parent stats and dirty counter, shares original immutable distribution table. Independent prior-checkpoint differential. Controller push stages policy objects only, every candidate triggers full immutable SHA audit; manual dispatch requires candidate SHA. No complete concurrent search or release claim."
 }
