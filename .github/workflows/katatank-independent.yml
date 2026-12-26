@@ -1,0 +1,37 @@
+name: KataTank independent controller
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [audit-control]
+permissions:
+  contents: read
+jobs:
+  independent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch independent sources
+        run: |
+          git fetch --no-tags https://github.com/lightvector/KataGo.git +master:refs/remotes/official/master
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +master:refs/remotes/pristine/master +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
+      - name: Verify candidate with pinned controller object
+        env:
+          CANDIDATE: ${{ github.sha }}
+          BRANCH: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          target="$CANDIDATE"
+          if [ "$BRANCH" = "refs/heads/audit-control" ]; then target=refs/remotes/pristine/katatank; fi
+          script="$(mktemp)"
+          git cat-file blob 904f3dff290d906a66ddbe64e2ee8eddb70d865d > "$script"
+          test "$(git hash-object "$script")" = "904f3dff290d906a66ddbe64e2ee8eddb70d865d"
+          python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-audit
+          path: independent-audit.json

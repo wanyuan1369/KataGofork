@@ -1,0 +1,74 @@
+"""Independent verifier: never import or execute candidate audit code."""
+import json, subprocess, sys
+from pathlib import Path
+
+BASE="7c2d949c89872bcb040e8ee1189cd3193ee4a3bb"
+TREE="9c56d5aea46a5d1721f45141cec5fd6f3102033b"
+LAST_VERIFIED="da27a4e19ec2e946e85691f19d8a6047dccafcef"
+ALLOWED=set([".github/workflows/katatank-audit.yml","katatank/BENCHMARK.md","katatank/ENVIRONMENT.md","katatank/README.md","katatank/REFEREE_SOURCE.md","katatank/STATE_BRIDGE.md","katatank/audit.py","katatank/bench_archive.py","katatank/contract.py","katatank/cpp/tank_state.cpp","katatank/cpp/tank_state.hpp","katatank/cpp_bridge.py","katatank/environment.py","katatank/manifest.json","katatank/native_arena.py","katatank/preflight.sh","katatank/referee_build.py","katatank/test_contract.py","katatank/test_cpp_bridge.py","katatank/test_environment.py","katatank/test_native_arena.py","katatank/upstream_interfaces.json","katatank/vendor/referee-source.zip","katatank/INDEPENDENT_AUDIT.md","katatank/PROGRESS.json"])
+FROZEN={"katatank/referee_build.py":"d6945baefe6cbf1f388ef38ef755104e193f0045","katatank/test_contract.py":"34a3943a1c92fc17af300cdae01923cc0adbe964","katatank/test_cpp_bridge.py":"d45c24a3551ef490c149c992ac6798921ffcdeff","katatank/test_environment.py":"b7a2969d67452669fbea7ba474557dad9a34e84d","katatank/test_native_arena.py":"3454753b76aea3d9c31d7d0d8c8d79cbcee1ff90","katatank/vendor/referee-source.zip":"8250cfa2b277200552a5b1e877679e600594cb14"}
+REQUIRED_STAGES=("official_source","native_referee","cpp_state_bridge","search_integration","nn_integration","selfplay_training","export","strength_benchmark")
+
+def git(*args):
+    return subprocess.check_output(["git",*args])
+
+def resolve(ref):
+    return git("rev-parse",ref).decode().strip()
+
+def objects(ref):
+    out={}
+    for line in git("ls-tree","-r","-z",ref).split(b"\0"):
+        if not line:continue
+        meta,path=line.split(b"\t",1)
+        mode,kind,oid=meta.decode("ascii").split()
+        out[path.decode("utf8")]={"mode":mode,"type":kind,"oid":oid}
+    return out
+
+def delta(a,b):
+    return {p:{"before":a.get(p),"after":b.get(p)} for p in sorted(set(a)|set(b)) if a.get(p)!=b.get(p)}
+
+def verify(official,fork,port):
+    refs={k:resolve(v) for k,v in [("official",official),("fork",fork),("candidate",port)]}
+    baseline=objects(BASE);up=objects(official);pristine=objects(fork);candidate=objects(port)
+    errors=[]
+    if resolve(BASE+"^{tree}")!=TREE:errors.append("wrong official baseline tree")
+    if refs["official"]!=refs["fork"]:errors.append("live official and fork commit differ")
+    if refs["fork"]!=BASE:errors.append("frozen fork commit changed; explicit rebaseline needed")
+    if git("merge-base",BASE,port).decode().strip()!=BASE:errors.append("candidate lacks baseline ancestry")
+    if subprocess.run(["git","merge-base","--is-ancestor",LAST_VERIFIED,port]).returncode!=0:
+        errors.append("candidate discards last independently recorded checkpoint")
+    official_diff=delta(up,pristine)
+    changed_original={p:v for p,v in delta(baseline,candidate).items() if p in baseline}
+    added=set(candidate)-set(baseline)
+    unknown=sorted(added-ALLOWED);missing=sorted(ALLOWED-added)
+    if changed_original:errors.append("upstream file modified/deleted without independent scope approval")
+    if unknown or missing:errors.append("candidate path set differs from independent allowlist")
+    altered_tests={p:{"expected":oid,"actual":candidate.get(p,{}).get("oid")} for p,oid in FROZEN.items() if candidate.get(p,{}).get("oid")!=oid}
+    if altered_tests:errors.append("frozen regression test, referee source or compiler adapter changed")
+    manifest=json.loads(git("show",port+":katatank/manifest.json"))
+    if set(manifest)!=added:errors.append("manifest coverage differs from actual added paths")
+    for p,record in manifest.items():
+        if record.get("status")!="A" or not record.get("reference") or not record.get("reason"):
+            errors.append("invalid manifest record: "+p)
+        if p!="katatank/manifest.json" and record.get("object")!=candidate.get(p):
+            errors.append("manifest object mismatch: "+p)
+    progress=json.loads(git("show",port+":katatank/PROGRESS.json"))
+    if progress.get("baseline")!=BASE:errors.append("progress baseline mismatch")
+    stages=progress.get("stages",{})
+    if set(stages)!=set(REQUIRED_STAGES):errors.append("missing or unknown progress stage")
+    # Stage 2 scope: no false claims of complete search, training or strength.
+    for name in REQUIRED_STAGES[3:]:
+        if stages.get(name,{}).get("status")!="pending":
+            errors.append("unapproved completion claim: "+name)
+    for name in REQUIRED_STAGES[:3]:
+        if stages.get(name,{}).get("status")!="passed" or not stages.get(name,{}).get("evidence"):
+            errors.append("missing prior test evidence: "+name)
+    report={"refs":refs,"official_fork_diff":official_diff,"original_changes":changed_original,
+            "added":sorted(added),"unexpected":unknown,"missing":missing,
+            "frozen_regression_mismatches":altered_tests,"errors":errors,
+            "scope":"source integrity and milestone claim checks only; not behavioral equivalence"}
+    print(json.dumps(report,indent=2))
+    return int(bool(errors or official_diff))
+
+if __name__=="__main__":
+    sys.exit(verify(*sys.argv[1:4]))
