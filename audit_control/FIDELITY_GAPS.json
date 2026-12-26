@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "15aa0f7b22239a172b6c735d12210740169a0b67",
+  "reviewed_candidate": "64797c705392c322b3d3e8ff04d5a3dfedd777d4",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -149,5 +149,10 @@
     "public": "96 public rows, 34656 geometry cells, hidden invariance, visible HP sensitivity, legacy checkpoint rejection; all behavior tests passed; C/C++ CodeQL pending.",
     "run": 51916197807
   },
-  "proposed_checkpoint37": "User requires all Go-specific code retained and explicitly disabled, not deleted. Full original path inventory from live official/fork/candidate, all original Metrics loss methods and objective terms enumerated from AST. Tank loss dispatch guards disabled/pending methods; original unadapted Go model/metrics callable with synthetic full loss backward. No completion credit for preserved/unclassified paths; all G01-G08 remain open."
+  "proposed_checkpoint37": "User requires all Go-specific code retained and explicitly disabled, not deleted. Full original path inventory from live official/fork/candidate, all original Metrics loss methods and objective terms enumerated from AST. Tank loss dispatch guards disabled/pending methods; original unadapted Go model/metrics callable with synthetic full loss backward. No completion credit for preserved/unclassified paths; all G01-G08 remain open.",
+  "checkpoint37": {
+    "inventory": "1952 paths identical, 18 loss methods and 25 terms; all original Go losses finite backward; independent 15 inactive calls blocked and original projection rejected. All behavioral checks passed; C/C++ pending.",
+    "run": 51917451562
+  },
+  "proposed_checkpoint38": "Opt-in soft player policy and short-term value error using actual search visits and TD targets, exact original formulas/coefficients. Six pending loss terms remain, 11 Go-only disabled, all retained. Actual training/restore and independent 300-row gradient checks pending. No full release."
 }

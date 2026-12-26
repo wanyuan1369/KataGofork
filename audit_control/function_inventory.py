@@ -35,9 +35,10 @@ def main(official,fork,candidate,output):
     assert terms==set(t),(terms-set(t),set(t)-terms)
     assert {k for k,v in m.items() if v=="active"}=={"loss_policy_player_samplewise","loss_value_samplewise","loss_td_value_samplewise"}
     assert {k for k,v in t.items() if v=="active"}=={"loss_policy_player","loss_value","loss_td_value1","loss_td_value2","loss_td_value3"}
-    assert {k for k,v in t.items() if v=="conditional_active"}=={"loss_qvalues_winloss"}
+    assert {k for k,v in t.items() if v=="conditional_active"}=={"loss_qvalues_winloss","loss_policy_player_soft","loss_shortterm_value_error"}
+    assert {k for k,v in m.items() if v=="conditional_active"}=={"loss_shortterm_value_error_samplewise"}
     assert t["loss_qvalues_score"]=="disabled_go"
-    assert set(m.values())<={"active","pending","disabled_go","partial_q_winloss"}
+    assert set(m.values())<={"active","pending","disabled_go","partial_q_winloss","conditional_active"}
     assert set(t.values())<={"active","pending","disabled_go","conditional_active"}
     summary=dict(original_paths=len(entries),changed_original_paths=0,path_adaptation=dict(collections.Counter(x["adaptation"] for x in entries)),loss_methods=dict(collections.Counter(m.values())),loss_terms=dict(collections.Counter(t.values())),release="BLOCKED")
     Path(output).write_text(json.dumps(dict(summary=summary,paths=entries,methods=m,terms=t),indent=2)+"\n")
