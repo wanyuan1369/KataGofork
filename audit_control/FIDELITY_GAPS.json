@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "c5931416fbfec15bbb61fdc18af908314c5d13ac",
+  "reviewed_candidate": "c802b063bfe4ad2865ffd4422523de6a1ace9cf7",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -222,5 +222,10 @@
     "run": 51919301159,
     "trajectory": "Actual 24 samples trained; independent 70/12/18 rows for 2/4/6, original losses and terminal replay matched; all completed behavioral jobs passed, C/C++ pending."
   },
-  "proposed_checkpoint40": "Bounded pilot CLI supports 2P-only, map offset, data-array memory budget, progress and new-window checkpoint resume. CPU fixture verification pending. Full archive/CUDA throughput and strength remain unverified; old history preserved, no gap closed."
+  "proposed_checkpoint40": "Bounded pilot CLI supports 2P-only, map offset, data-array memory budget, progress and new-window checkpoint resume. CPU fixture verification pending. Full archive/CUDA throughput and strength remain unverified; old history preserved, no gap closed.",
+  "checkpoint40": {
+    "run": 51921070070,
+    "pilot": "Pipeline passed actual new-window continuation to 24 samples, all three neural groups passed; remaining independent and C++ scan still running at initial inspection."
+  },
+  "proposed_checkpoint41": "Connect original win/loss branches of long and short optimistic policy, keep undefined Go score branches untouched but disabled in tank. Explicit --optimistic requires error-head auxiliary, persisted profile; independent 300-row gradient oracle and real all-enabled Q-model training pending. All 14 non-Go loss terms now have a tank route (two new conditional partial semantics), 11 Go-specific retained disabled. All release gaps remain open."
 }

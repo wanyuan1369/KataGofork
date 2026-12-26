@@ -35,7 +35,7 @@ def main(official,fork,candidate,output):
     assert terms==set(t),(terms-set(t),set(t)-terms)
     assert {k for k,v in m.items() if v=="active"}=={"loss_policy_player_samplewise","loss_value_samplewise","loss_td_value_samplewise"}
     assert {k for k,v in t.items() if v=="active"}=={"loss_policy_player","loss_value","loss_td_value1","loss_td_value2","loss_td_value3"}
-    assert {k for k,v in t.items() if v=="conditional_active"}=={"loss_qvalues_winloss","loss_policy_player_soft","loss_shortterm_value_error","loss_policy_opponent","loss_policy_opponent_soft","loss_futurepos","loss_variance_time"}
+    assert {k for k,v in t.items() if v=="conditional_active"}=={"loss_qvalues_winloss","loss_policy_player_soft","loss_shortterm_value_error","loss_policy_opponent","loss_policy_opponent_soft","loss_futurepos","loss_variance_time","loss_longoptimistic_policy","loss_shortoptimistic_policy"}
     assert {k for k,v in m.items() if v=="conditional_active"}=={"loss_shortterm_value_error_samplewise","loss_policy_opponent_samplewise","loss_futurepos_samplewise","loss_variance_time_samplewise"}
     assert t["loss_qvalues_score"]=="disabled_go"
     assert set(m.values())<={"active","pending","disabled_go","partial_q_winloss","conditional_active"}
