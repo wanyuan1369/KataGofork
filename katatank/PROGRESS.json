@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "03e10071195facc16d704db895e899d7c3bdebe8",
-  "controller_commit": "0dbc204ce1ca0f5543d1938607794ff6a9f331d5",
+  "last_verified_port": "c5931416fbfec15bbb61fdc18af908314c5d13ac",
+  "controller_commit": "e61f3d3e699bcecef2f62cba8799882eee3e1631",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -25,7 +25,7 @@
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 39 actual 24 samples and independent 100 trajectory rows passed. 12/25 terms connected and behavior verified, 2 optimistic terms pending, 11 Go-specific retained disabled. Checkpoint 40 bounded pilot CLI with mode selection, map start, array budget, progress and new-window resume pending regression. Full archive/CUDA throughput, disk shuffle, complete optimizer/async pipeline, multiplayer gate and restart history pending."
+      "blocker": "Checkpoint 39 entire workflow green, 12 loss terms connected and verified. Checkpoint 40 pipeline pilot/resume to 24 samples and all neural suites passed; remaining jobs checked separately. Checkpoint 41 adds opt-in original win/loss branches of both optimistic policy objectives, requires trained auxiliary error head, keeps original Go score branches disabled. All 14 non-Go objective routes now implemented (2 new conditional partial adaptations pending independent verification); 11 Go-only terms retained disabled. Full disk window, throughput, Muon/AdamW, original async search, multiplayer gate/export remain incomplete."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify bounded pilot/new-window resume. Measure full-length archive 2P on local CPU/GPU before bulk training. Complete optimistic policy, full graph/async search, optimizers and deployability.",
+  "next": "Verify actual all-enabled Q-model optimization and optimistic numerical gradients; prioritize disk-backed verified windows and actual full-length archive training throughput, original graph/async search and deployment. All G01-G08 open.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "0dbc204ce1ca0f5543d1938607794ff6a9f331d5",
+    "controller": "e61f3d3e699bcecef2f62cba8799882eee3e1631",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 39 all behavioral jobs passed, 100 independent rows. Checkpoint 40 pilot pending.",
-    "codeql": "Checkpoint 38 fully green; checkpoint 39 C/C++ pending at inspection",
-    "actions": "Node24 pinned; all previous checks retained"
+    "semantic_probes": "Checkpoint 39 fully passed; checkpoint 40 all neural suites and pilot passed at initial inspection. Checkpoint 41 optimistic oracle pending",
+    "codeql": "Checkpoint 39 both passed; checkpoint 40 Python passed, C/C++ pending at initial inspection",
+    "actions": "Node24 pinned, existing tests retained"
   }
 }

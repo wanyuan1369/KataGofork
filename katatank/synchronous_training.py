@@ -92,7 +92,7 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
         if model_fingerprint(restored.model)!=after:raise RuntimeError("checkpoint identity")
         next_swa=restored.swa_model is not None and int(restored.swa_model.n_averaged)>0
         next_fp=model_fingerprint(restored.swa_model.module if next_swa else restored.model)
-        record=dict(cycle=cycle,source_commit=commit,official_defaults=defaults,model=config,auxiliary=trainer.auxiliary,trajectory_auxiliary=trainer.trajectory_auxiliary,producer_fingerprint=evaluator.fingerprint,
+        record=dict(cycle=cycle,source_commit=commit,official_defaults=defaults,model=config,auxiliary=trainer.auxiliary,trajectory_auxiliary=trainer.trajectory_auxiliary,optimistic=trainer.optimistic,producer_fingerprint=evaluator.fingerprint,
             producer_kind="swa" if use_swa else "raw",next_producer_fingerprint=next_fp,next_producer_kind="swa" if next_swa else "raw",
             raw_before=before,raw_after=after,new_games=entries,window_rows=window.used,trained_samples=last["samples"]-sample_before,
             cumulative_samples=last["samples"],checkpoint_sha256=sha(ckpt),swa_snapshots=int(restored.swa_model.n_averaged) if restored.swa_model is not None else 0,
@@ -108,6 +108,7 @@ def parser():
     p.add_argument("--min-rows",type=int,required=True);p.add_argument("--max-samples",type=int,required=True);p.add_argument("--keep-rows",type=int,required=True)
     p.add_argument("--batch",type=int,default=128);p.add_argument("--swa-period",type=int,default=80000);p.add_argument("--seed",type=int,default=123)
     p.add_argument("--trajectory-auxiliary",action="store_true",help="Enable opponent policy, future position and variance-time objectives")
+    p.add_argument("--optimistic",action="store_true",help="Enable original win/loss branches of optimistic policy; requires --auxiliary")
     p.add_argument("--auxiliary",action="store_true",help="Enable original soft player policy and shortterm value error losses")
     p.add_argument("--device",choices=("cpu","cuda"),default="cpu");p.add_argument("--threads",type=int,default=2)
     p.add_argument("--modes",nargs="+",type=int,choices=(2,4,6),default=[2,4,6])
@@ -119,6 +120,7 @@ def parser():
 def validate_launch(a):
     if not 1<=a.threads<=32 or not 1<=a.games_per_mode<=500 or not 1<=a.cycles<=100:raise ValueError("thread/game/cycle budget")
     if len(set(a.modes))!=len(a.modes) or a.map_start<0 or not 64<=a.max_memory_mib<=65536:raise ValueError("mode/map/memory budget")
+    if a.optimistic and not a.auxiliary:raise ValueError("optimistic requires --auxiliary")
     if a.resume and a.map_start==0:raise ValueError("resume requires explicit nonzero map-start to avoid accidental map reuse")
     if not 1<=a.playouts<=10000 or not 1<=a.depth<=32 or a.batch<1 or a.swa_period<1 or a.min_rows<1 or a.keep_rows<6*a.batch or a.max_samples<6*a.batch:raise ValueError("search/training budget")
     if not 0<=a.seed<2**32-a.cycles or a.seed+(a.map_start+a.cycles*a.games_per_mode)*6+6>=2**63:raise ValueError("seed budget")
@@ -131,9 +133,9 @@ def main():
     if a.device=="cuda" and not torch.cuda.is_available():raise RuntimeError("CUDA explicitly requested but unavailable")
     if a.resume:
         trainer=load_checkpoint(a.resume,device=a.device,expected_config=a.model,expected_batch=a.batch,allow_v17=True)
-        if (trainer.auxiliary,trainer.trajectory_auxiliary,trainer.swa_period)!=(a.auxiliary,a.trajectory_auxiliary,a.swa_period):raise ValueError("resume profile mismatch")
+        if (trainer.auxiliary,trainer.trajectory_auxiliary,trainer.optimistic,trainer.swa_period)!=(a.auxiliary,a.trajectory_auxiliary,a.optimistic,a.swa_period):raise ValueError("resume profile mismatch")
     else:
-        model=build_model(a.model).to(a.device);trainer=TrainerStep(model,a.batch,swa_period=a.swa_period,auxiliary=a.auxiliary,trajectory_auxiliary=a.trajectory_auxiliary)
+        model=build_model(a.model).to(a.device);trainer=TrainerStep(model,a.batch,swa_period=a.swa_period,auxiliary=a.auxiliary,trajectory_auxiliary=a.trajectory_auxiliary,optimistic=a.optimistic)
     print(json.dumps(dict(device=str(next(trainer.model.parameters()).device),cuda_available=torch.cuda.is_available(),modes=a.modes,map_start=a.map_start,restored_samples=trainer.state["global_step_samples"],data_memory_mib=a.max_memory_mib,window="new")),file=sys.stderr,flush=True)
     def provider(cycle):
         for n in a.modes:

@@ -31,7 +31,7 @@ def upstream_functions(env):
         raise RuntimeError("lookahead boundary")
     return compile(body,SOURCE+":1905","exec")
 
-def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False):
+def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,optimistic=False):
     import torch
     from katago.train.metrics_pytorch import Metrics
     source=(data["schema"],data["source"])
@@ -68,6 +68,10 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False):
     if trajectory_auxiliary:
         from katatank.trajectory_targets import trajectory_losses
         parts+=trajectory_losses(m,model,raw,sp,i,p,data,rows,w)
+    if optimistic:
+        if not auxiliary:raise ValueError("optimistic requires error-head auxiliary training")
+        from katatank.optimistic_targets import optimistic_losses
+        parts+=optimistic_losses(m,policy,l,target,v,t,model.postprocess_output(raw)[0],w)
     return parts
 
 class TrainerStep:
@@ -85,6 +89,8 @@ class TrainerStep:
             raise ValueError("tank projection boundary required")
         if type(auxiliary)!=bool:raise ValueError("auxiliary profile must be boolean")
         if type(trajectory_auxiliary)!=bool:raise ValueError("trajectory auxiliary profile must be boolean")
+        if type(optimistic)!=bool or (optimistic and not auxiliary):raise ValueError("optimistic requires error-head auxiliary training")
+        self.optimistic=optimistic
         self.trajectory_auxiliary=trajectory_auxiliary
         self.auxiliary=auxiliary
         self.adaptive=v17
@@ -129,7 +135,7 @@ class TrainerStep:
         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
         self.model.train();self.optimizer.zero_grad(set_to_none=True)
         self.env["update_and_return_lr_and_wd"]("never")
-        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary)
+        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary,optimistic=self.optimistic)
         if self.adaptive:
             from katago.train.metrics_pytorch import Metrics
             from katago.train.metrics_logging import accumulate_metrics

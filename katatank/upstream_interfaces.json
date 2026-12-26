@@ -138,7 +138,7 @@
     },
     "python/katago/train/metrics_pytorch.py": {
       "oid": "ef32c0345743e222777e1765b1c73cc7418c5821",
-      "evidence": "Original cross_entropy and Metrics.loss_td_value_samplewise used; full training metrics/optimizer pending Original loss_qvalues_samplewise L90–118 winloss return directly used; score return intentionally not trained. Conditional opponent hard/soft, future position and variance-time losses reuse original methods, pending independent oracle.",
+      "evidence": "Original cross_entropy and Metrics.loss_td_value_samplewise used; full training metrics/optimizer pending Original loss_qvalues_samplewise L90–118 winloss return directly used; score return intentionally not trained. Conditional opponent hard/soft, future position and variance-time losses reuse original methods, pending independent oracle. Optimistic policies L695–776 and coefficients L643–656: reuse win/loss weighting, no fabricated Go score bonus, original complete source remains callable.",
       "status": "original unchanged"
     },
     "python/katago/train/data_processing_pytorch.py": {

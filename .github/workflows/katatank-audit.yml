@@ -101,6 +101,9 @@ jobs:
       - name: Actual multiplayer trajectory auxiliary training and checkpoint
         if: matrix.suite == 'optimizer'
         run: python -m katatank.trajectory_aux_smoke
+      - name: All adapted policy objectives actual training and checkpoint
+        if: matrix.suite == 'optimizer'
+        run: python -m katatank.optimistic_smoke
       - name: Original native NN cache and real cross-search reuse
         if: matrix.suite == 'network'
         run: python -m katatank.nn_cache_smoke
@@ -187,6 +190,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@0dbc204ce1ca0f5543d1938607794ff6a9f331d5
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@e61f3d3e699bcecef2f62cba8799882eee3e1631
     permissions:
       contents: read

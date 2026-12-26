@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Bounded local pilot launcher, explicit new-window resume and current fidelity blockers; original training algorithms unchanged",
-    "reference": "python/selfplay/synchronous_loop.sh; controller 0dbc204ce1ca0f5543d1938607794ff6a9f331d5",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "cdafdd56b0e2977ca51c04954a095c4da797059c"
+      "oid": "0f174af5e3096f96d35825e3b5e171fee4c65b98"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
-    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "44be70f0973fdf8f5886af7c53f10372d949cd86"
+      "oid": "d858feb3a5deec4bd994772d6b3fbceb147bdbd7"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Bounded local pilot launcher, explicit new-window resume and current fidelity blockers; original training algorithms unchanged",
-    "reference": "python/selfplay/synchronous_loop.sh; controller 0dbc204ce1ca0f5543d1938607794ff6a9f331d5",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "f0c9a56a9f66424e984e604d12e4f1cb8b069445"
+      "oid": "1efd15ff679ea79fec9634980023e77e18152d9b"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Bounded local pilot launcher, explicit new-window resume and current fidelity blockers; original training algorithms unchanged",
-    "reference": "python/selfplay/synchronous_loop.sh; controller 0dbc204ce1ca0f5543d1938607794ff6a9f331d5",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "87a57becc943804cad044a4367639111ebe37c83"
+      "oid": "52dcbba044ea512b45e8b570493e862e8223df64"
     }
   },
   "katatank/puct_bridge.py": {
@@ -736,12 +736,12 @@
   },
   "katatank/trainer_step.py": {
     "status": "A",
-    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
-    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3c0ef6d71fb462c2149b807fe04b0d1bc7648724"
+      "oid": "449cb69bb0448750565b377114d0bc2df0f6844e"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -766,12 +766,12 @@
   },
   "katatank/checkpoint.py": {
     "status": "A",
-    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
-    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3e1e467199cdf5aa4cd0f4d81cf8c665dc31ee5e"
+      "oid": "c0e2dad4e72314b49297ce312f2bdc6e5bdbcbc9"
     }
   },
   "katatank/checkpoint_smoke.py": {
@@ -966,12 +966,12 @@
   },
   "katatank/synchronous_training.py": {
     "status": "A",
-    "reason": "Bounded local pilot launcher, explicit new-window resume and current fidelity blockers; original training algorithms unchanged",
-    "reference": "python/selfplay/synchronous_loop.sh; controller 0dbc204ce1ca0f5543d1938607794ff6a9f331d5",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "9f838c5bcc8b912af915b1af338623020e5559f0"
+      "oid": "7c728fa576dae680d9f3b8dad36ce469591e48cc"
     }
   },
   "katatank/cycle_smoke.py": {
@@ -1076,12 +1076,12 @@
   },
   "katatank/loss_policy.py": {
     "status": "A",
-    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
-    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "bbd5ef0521dbd8faf66357becaa391960fb8b971"
+      "oid": "663406655a60ec93e2a2224de6fc67beb3989cfb"
     }
   },
   "katatank/loss_policy_smoke.py": {
@@ -1096,12 +1096,12 @@
   },
   "katatank/LOSS_PRESERVATION.md": {
     "status": "A",
-    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
-    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "6df9c3bb5ed33864ba7fd6693fe1b8b0ca5e082d"
+      "oid": "36ab53067a9d12e0a56aae21bf31065cdd08bda0"
     }
   },
   "katatank/auxiliary_targets.py": {
@@ -1172,6 +1172,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "0815dcad69e8449052ba6580b8a8cb4199f20bf7"
+    }
+  },
+  "katatank/optimistic_targets.py": {
+    "status": "A",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8a94d759fc9d58dee4c2c1277fafda682543470a"
+    }
+  },
+  "katatank/optimistic_smoke.py": {
+    "status": "A",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cc3ccff856055c734adb701e9d59317e22b0c142"
+    }
+  },
+  "katatank/OPTIMISTIC_PORT.md": {
+    "status": "A",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "190bdcc4d9de6ee097d6cc4ab4e079653c7c0668"
     }
   }
 }

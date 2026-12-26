@@ -6,3 +6,6 @@ Checkpoint 38: soft player policy and shortterm value error are conditionally en
 
 
 Checkpoint 39: opponent hard/soft policy, future position and variance time conditionally connected via --trajectory-auxiliary. Same-tick average live opponent targets, signed occupancy and per-seat placement-value trajectory are documented tank adaptations. Two optimistic terms remain pending; verification pending.
+
+
+Checkpoint 41: long/short optimistic W/L branches conditionally connected; original Go score bonus branches retained in original Metrics, not enabled in tank. 14 applicable terms have routes, 2 new routes pending verification and not full Go semantic equivalence. 11 Go-specific terms remain retained/disabled.
