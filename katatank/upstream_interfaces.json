@@ -8,7 +8,7 @@
     },
     "cpp/search/search.cpp": {
       "oid": "739bbe61fb2556fb71a5c77335f1c1cd664dc817",
-      "evidence": "rootPla(P_BLACK); Go-dependent root/history",
+      "evidence": "Exact lines 1570–1607 compiled for graph edge catch-up; full recursion pending",
       "status": "unchanged; pending"
     },
     "cpp/search/searchpuct.cpp": {
@@ -48,7 +48,7 @@
     },
     "cpp/search/searchnode.h": {
       "oid": "cedbae37d40246585a35a83a08fe47d6185fee25",
-      "evidence": "Exact lines 17–90 compiled: NodeStatsAtomic, NodeStats and edge weights",
+      "evidence": "Exact lines 17–90 stats and 109–142 original SearchChildPointer",
       "status": "original unchanged"
     },
     "cpp/search/searchnodetable.h": {
@@ -58,7 +58,7 @@
     },
     "cpp/search/searchnode.cpp": {
       "oid": "d9a40ae7b8e84353fd8ede57685eeb3e34b97828",
-      "evidence": "Exact lines 8–60 compiled: node statistics constructors and snapshots",
+      "evidence": "Exact lines 8–60 statistics and 79–100 edge atomic methods",
       "status": "original unchanged"
     },
     "cpp/search/searchnodetable.cpp": {

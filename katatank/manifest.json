@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
-    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "2fec2f4f8f0a6ee4a953d7b4b8f4811e3b71fff2"
+      "oid": "32428054bc947e15a432d1b7ac82347e4087a99a"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
-    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "4fed2a1d42a8770edf18750cc008657324cbe4c1"
+      "oid": "888048b0ece313fef7d9dcd7c900bf7c5a7e7e6d"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
-    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "83d895754da1b71bca89ae2f994a289f3bce2d2a"
+      "oid": "f87a575a45f8a63a35663b09190107903aa3c99a"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
-    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "de7661fda2d6f6d9c56ce21f0d429e591e7ff028"
+      "oid": "3693f3a935e10b075824c7c6ef979e65e0873b9c"
     }
   },
   "katatank/puct_bridge.py": {
@@ -402,6 +402,46 @@
       "mode": "100644",
       "type": "blob",
       "oid": "cb05524d642e01c30ecf29cefc58bfbdf640775f"
+    }
+  },
+  "katatank/JOINT_GRAPH_PORT.md": {
+    "status": "A",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a2be9abc741f39179cf7447b1d80e233511653ef"
+    }
+  },
+  "katatank/edge_bridge.py": {
+    "status": "A",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c8fa72826d9662789e548136c55b1c2092ccb0e6"
+    }
+  },
+  "katatank/joint_graph.py": {
+    "status": "A",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "05f8ef557a24b6fba9d796c87e96c8e953064889"
+    }
+  },
+  "katatank/test_joint_graph.py": {
+    "status": "A",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f3c47f075388c9a8446c97b56ce53e4ed97f74af"
     }
   }
 }

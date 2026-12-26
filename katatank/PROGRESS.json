@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "8c34b21119d40c6fe587c3fd4e8b23ddbaf7f605",
-  "controller_commit": "2056fdb620e1e4eae461549624505927c1e7c2c4",
+  "last_verified_port": "09af28a04aea7b084b37bc73b918bf17a6ea37ba",
+  "controller_commit": "0f5790d31a42fa0faee73753ba96a5d71587fba2",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,7 +17,7 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Original PUCT, FPU and weighted node stats passed CI 51896597491; full original node-table/MutexPool/SHA source and conservative tank state-key bridge added, pending CI. Full child traversal, simultaneous action semantics, graph catch-up/backup/eviction, utility and NN remain pending."
+      "blocker": "Graph table and UBSan passed CI 51897202227. Original SearchChildPointer and graph catch-up plus joint transition boundary added, pending verification. Full child selection, weighted backup recomputation, native concurrent search, NN and multiplayer policy semantics remain pending."
     },
     "nn_integration": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify native graph table, concurrent reuse, state distinction and UBSan tests; then connect actual child selection, graph catch-up and backup to native state. No full MCTS claim.",
+  "next": "Verify joint transition against direct referee, catch-up cases and independent audit; integrate actual original child selection and backup. No full MCTS claim.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
