@@ -108,6 +108,9 @@ jobs:
       - name: Two successive actual V17 selfplay training generations
         if: matrix.suite == 'pipeline'
         run: python -m katatank.cycle_smoke
+      - name: Bounded pilot launch and actual new-window resume
+        if: matrix.suite == 'pipeline'
+        run: python -m katatank.pilot_smoke
       - name: Original two-player gatekeeper score and actual paired tank games
         if: matrix.suite == 'pipeline'
         run: python -m katatank.gatekeeper_smoke
@@ -184,6 +187,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@48a388c8a81248ed0c14f4d5ee8a427e2bfde997
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@0dbc204ce1ca0f5543d1938607794ff6a9f331d5
     permissions:
       contents: read

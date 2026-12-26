@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "9a53fb8e776dffbf7f953149bb9f3341e16eebae",
-  "controller_commit": "48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+  "last_verified_port": "03e10071195facc16d704db895e899d7c3bdebe8",
+  "controller_commit": "0dbc204ce1ca0f5543d1938607794ff6a9f331d5",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -21,15 +21,15 @@
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "Checkpoint 36 public observation 96 rows, 34656 geometry cells and hidden-state invariance passed all behavioral tests. Checkpoint 37 explicit retained Go loss reference and active/pending/disabled registry; independent inventory and original auxiliary loss backward pending. Native search hidden-state reconstruction, continuous actions and GPU parity unresolved."
+      "blocker": "V15 and two V17 original architecture differential, optional Q and public observation encoding verified. Full GPU/backend, continuous actions and hidden state reconstruction pending."
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 38 actual soft policy and shortterm value error training/restore passed; 300 independent loss/gradient rows. Checkpoint 39 adds opt-in opponent policy, opponent soft policy, futurepos and variance-time objectives with verified same-tick rival distributions, signed future occupancy and terminal W/L trajectory. 5 active, 7 conditional, 2 pending optimistic terms, 11 Go-only disabled. New actual training and independent target/loss oracle pending. Full optimizer, async graph search, disk pipeline, multiplayer gate/export remain incomplete."
+      "blocker": "Checkpoint 39 actual 24 samples and independent 100 trajectory rows passed. 12/25 terms connected and behavior verified, 2 optimistic terms pending, 11 Go-specific retained disabled. Checkpoint 40 bounded pilot CLI with mode selection, map start, array budget, progress and new-window resume pending regression. Full archive/CUDA throughput, disk shuffle, complete optimizer/async pipeline, multiplayer gate and restart history pending."
     },
     "export": {
       "status": "pending",
-      "blocker": "Public-only neural input implemented pending tests; full native search still requires hidden state. No public belief estimator, single Python <=10MB, CPU latency or online referee parity proof."
+      "blocker": "Public network inputs verified; native search still privileged. No <=10MB single Python or 100ms/online parity proof."
     },
     "strength_benchmark": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify four trajectory objectives. Complete explicitly adapted optimistic policy and remaining optimizer/graph/search/deployment gaps; do not mistake loss term counts for full KataGo fidelity.",
+  "next": "Verify bounded pilot/new-window resume. Measure full-length archive 2P on local CPU/GPU before bulk training. Complete optimistic policy, full graph/async search, optimizers and deployability.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "controller": "0dbc204ce1ca0f5543d1938607794ff6a9f331d5",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 38 all behavioral jobs passed, 300 analytic rows. Checkpoint 39 trajectory objective probes pending.",
-    "codeql": "Checkpoint 38 Python passed, C/C++ pending at inspection",
-    "actions": "Node24 pinned actions; all previous regression tests retained"
+    "semantic_probes": "Checkpoint 39 all behavioral jobs passed, 100 independent rows. Checkpoint 40 pilot pending.",
+    "codeql": "Checkpoint 38 fully green; checkpoint 39 C/C++ pending at inspection",
+    "actions": "Node24 pinned; all previous checks retained"
   }
 }

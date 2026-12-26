@@ -1,7 +1,7 @@
 """Bounded synchronous local training cycles based on upstream synchronous_loop.sh.
 No automatic competition submission, no strength or gatekeeper claim.
 """
-import argparse,copy,hashlib,json,subprocess,re
+import argparse,copy,hashlib,json,subprocess,re,sys,time
 from pathlib import Path
 from contextlib import contextmanager
 import numpy as np
@@ -36,7 +36,7 @@ def upstream_defaults():
     return {k:int(re.search(r"^"+k+r"=(\d+)\b",src,re.M).group(1)) for k in names}
 def sha(path):
     with open(path,"rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
-def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,max_samples,keep_rows,seed=123,max_memory_bytes=512*1024*1024):
+def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,max_samples,keep_rows,seed=123,max_memory_bytes=512*1024*1024,progress=False):
     """provider(cycle) -> trusted (initial arena, map identifier, game seed).
     Local only; one pass through each selected row per cycle. Prior model
     snapshots are retained to reverify previous data. No auto gate acceptance.
@@ -52,6 +52,7 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
     sources=[];reports=[];seen=set()
     commit=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
     for cycle in range(cycles):
+        started=time.monotonic()
         folder=out/f"cycle-{cycle:04d}";folder.mkdir()
         use_swa=trainer.swa_model is not None and int(trainer.swa_model.n_averaged)>0
         frozen=copy.deepcopy(trainer.swa_model.module if use_swa else trainer.model).eval()
@@ -65,11 +66,14 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
         for idx,(initial,map_id,game_seed) in enumerate(provider(cycle)):
             if not isinstance(map_id,str) or not map_id or (map_id,game_seed,evaluator.fingerprint) in seen:raise ValueError("invalid or repeated game manifest")
             seen.add((map_id,game_seed,evaluator.fingerprint))
+            if progress:print(f"cycle={cycle} mode={initial.n} map={map_id} collecting",file=sys.stderr,flush=True)
             data=collect_search_game(initial,evaluator,factory,playouts,game_seed)
             path=folder/f"game-{idx:06d}.npz";save(path,data,initial,evaluator.fingerprint)
             entries.append(dict(map_id=map_id,seed=game_seed,rows=len(data["seat"]),sha256=sha(path),mode=initial.n))
             sources.append(GameSource(path,initial.clone(),evaluator,factory))
+            if progress:print(f"cycle={cycle} game={idx} rows={len(data['seat'])} saved",file=sys.stderr,flush=True)
         if not entries:raise ValueError("empty generation")
+        if progress:print(f"cycle={cycle} verifying {len(sources)} games",file=sys.stderr,flush=True)
         window=VerifiedWindow(sources,td,seed=seed+cycle,min_rows=min_rows,keep_rows=keep_rows,max_memory_bytes=max_memory_bytes,trajectory_auxiliary=trainer.trajectory_auxiliary)
         # Original synchronous script caps training per cycle; retain whole
         # Lookahead cycles and no row repeats within this pass. No full
@@ -77,7 +81,9 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
         steps=(min(window.kept,max_samples)//(6*trainer.batch_size))*6
         if steps<6:raise ValueError("insufficient rows for one complete Lookahead cycle")
         before=model_fingerprint(trainer.model);sample_before=trainer.state["global_step_samples"]
-        for _ in range(steps):last=window.train_next(trainer)
+        for step in range(steps):
+            last=window.train_next(trainer)
+            if progress and (step%6==5 or step==steps-1):print(f"cycle={cycle} step={step+1}/{steps} samples={last['samples']} loss_sum={last['loss_sum']:.6g}",file=sys.stderr,flush=True)
         after=model_fingerprint(trainer.model)
         if before==after:raise RuntimeError("no model update")
         ckpt=folder/"candidate.ckpt"
@@ -90,13 +96,12 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
             producer_kind="swa" if use_swa else "raw",next_producer_fingerprint=next_fp,next_producer_kind="swa" if next_swa else "raw",
             raw_before=before,raw_after=after,new_games=entries,window_rows=window.used,trained_samples=last["samples"]-sample_before,
             cumulative_samples=last["samples"],checkpoint_sha256=sha(ckpt),swa_snapshots=int(restored.swa_model.n_averaged) if restored.swa_model is not None else 0,
-            status="RESEARCH_CANDIDATE_NOT_GATED")
+            elapsed_seconds=time.monotonic()-started,status="RESEARCH_CANDIDATE_NOT_GATED")
         tmp=folder/"report.json.tmp";tmp.write_text(json.dumps(record,indent=2)+"\n");tmp.replace(folder/"report.json")
         reports.append(record);trainer=restored
     return trainer,reports
 
-def main():
-    import torch
+def parser():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",required=True);p.add_argument("--out",required=True);p.add_argument("--model",default="b7c96h3tfrs-fson-silu")
     p.add_argument("--cycles",type=int,required=True);p.add_argument("--games-per-mode",type=int,required=True);p.add_argument("--playouts",type=int,required=True);p.add_argument("--depth",type=int,required=True)
@@ -105,17 +110,37 @@ def main():
     p.add_argument("--trajectory-auxiliary",action="store_true",help="Enable opponent policy, future position and variance-time objectives")
     p.add_argument("--auxiliary",action="store_true",help="Enable original soft player policy and shortterm value error losses")
     p.add_argument("--device",choices=("cpu","cuda"),default="cpu");p.add_argument("--threads",type=int,default=2)
-    a=p.parse_args()
-    if not 1<=a.threads<=32 or not 1<=a.games_per_mode<=500:raise ValueError("thread/game budget")
+    p.add_argument("--modes",nargs="+",type=int,choices=(2,4,6),default=[2,4,6])
+    p.add_argument("--map-start",type=int,default=0)
+    p.add_argument("--max-memory-mib",type=int,default=512,help="Verified data array budget, not total process RAM")
+    p.add_argument("--resume",help="Restore synchronized checkpoint into a NEW window/output directory")
+    return p
+
+def validate_launch(a):
+    if not 1<=a.threads<=32 or not 1<=a.games_per_mode<=500 or not 1<=a.cycles<=100:raise ValueError("thread/game/cycle budget")
+    if len(set(a.modes))!=len(a.modes) or a.map_start<0 or not 64<=a.max_memory_mib<=65536:raise ValueError("mode/map/memory budget")
+    if a.resume and a.map_start==0:raise ValueError("resume requires explicit nonzero map-start to avoid accidental map reuse")
+    if not 1<=a.playouts<=10000 or not 1<=a.depth<=32 or a.batch<1 or a.swa_period<1 or a.min_rows<1 or a.keep_rows<6*a.batch or a.max_samples<6*a.batch:raise ValueError("search/training budget")
+    if not 0<=a.seed<2**32-a.cycles or a.seed+(a.map_start+a.cycles*a.games_per_mode)*6+6>=2**63:raise ValueError("seed budget")
+    return a
+
+def main():
+    import torch
+    a=validate_launch(parser().parse_args())
     torch.manual_seed(a.seed);torch.set_num_threads(a.threads)
     if a.device=="cuda" and not torch.cuda.is_available():raise RuntimeError("CUDA explicitly requested but unavailable")
-    model=build_model(a.model).to(a.device);trainer=TrainerStep(model,a.batch,swa_period=a.swa_period,auxiliary=a.auxiliary,trajectory_auxiliary=a.trajectory_auxiliary)
+    if a.resume:
+        trainer=load_checkpoint(a.resume,device=a.device,expected_config=a.model,expected_batch=a.batch,allow_v17=True)
+        if (trainer.auxiliary,trainer.trajectory_auxiliary,trainer.swa_period)!=(a.auxiliary,a.trajectory_auxiliary,a.swa_period):raise ValueError("resume profile mismatch")
+    else:
+        model=build_model(a.model).to(a.device);trainer=TrainerStep(model,a.batch,swa_period=a.swa_period,auxiliary=a.auxiliary,trajectory_auxiliary=a.trajectory_auxiliary)
+    print(json.dumps(dict(device=str(next(trainer.model.parameters()).device),cuda_available=torch.cuda.is_available(),modes=a.modes,map_start=a.map_start,restored_samples=trainer.state["global_step_samples"],data_memory_mib=a.max_memory_mib,window="new")),file=sys.stderr,flush=True)
     def provider(cycle):
-        for n in (2,4,6):
+        for n in a.modes:
             for j in range(a.games_per_mode):
-                idx=cycle*a.games_per_mode+j
+                idx=a.map_start+cycle*a.games_per_mode+j
                 arena,ident=archive_arena(a.archive,n,idx)
                 yield arena,ident,a.seed+idx*6+n
-    _,reports=run_cycles(trainer,a.model,a.out,provider,cycles=a.cycles,playouts=a.playouts,depth=a.depth,min_rows=a.min_rows,max_samples=a.max_samples,keep_rows=a.keep_rows,seed=a.seed)
+    _,reports=run_cycles(trainer,a.model,a.out,provider,cycles=a.cycles,playouts=a.playouts,depth=a.depth,min_rows=a.min_rows,max_samples=a.max_samples,keep_rows=a.keep_rows,seed=a.seed,max_memory_bytes=a.max_memory_mib*1024*1024,progress=True)
     print(json.dumps(reports,indent=2))
 if __name__=="__main__":main()
