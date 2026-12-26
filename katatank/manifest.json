@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
-    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
+    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
+    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "6e986801490f1816b2c035247e93329698c6dfcd"
+      "oid": "575d2dee21d086d0b45ba0e43d1dd373bf983dc0"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
-    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
+    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
+    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "8c3cf74ca47e5396cb4efe508da5c5a38a750730"
+      "oid": "1c9ae4d140dad8fa5b9dec693e8efdebab574a79"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
-    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
+    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
+    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "12503a9e0f04a0c5f0e61464fc24bb774ce61376"
+      "oid": "2fb01324f488b00027ceb52d1f73980c069d3676"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
-    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
+    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
+    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "9b54e08c87275e9e503a8b62b87851c9e72fc9de"
+      "oid": "5d0a35c945b26b52e38fd82ae79ac208c5e1906f"
     }
   },
   "katatank/puct_bridge.py": {
@@ -572,6 +572,46 @@
       "mode": "100644",
       "type": "blob",
       "oid": "ed2ab61ddbb31cc4d0380fccdf86a502187611d4"
+    }
+  },
+  "katatank/NN_PORT.md": {
+    "status": "A",
+    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
+    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a3824526c4120e7a1b6ed655cac1b03d9080eaf0"
+    }
+  },
+  "katatank/nn_features.py": {
+    "status": "A",
+    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
+    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "49b73c5edd53f36fe418581557ad8efba9a68f4c"
+    }
+  },
+  "katatank/nn_model.py": {
+    "status": "A",
+    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
+    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6c05869b489d34a2a230899bde58090fb665726a"
+    }
+  },
+  "katatank/nn_smoke.py": {
+    "status": "A",
+    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
+    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4dd2d35e7de8b762e00d972bd5b37019ed3100c9"
     }
   }
 }

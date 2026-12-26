@@ -1,5 +1,5 @@
 # Independent audit and continuity contract
-Controller: wanyuan1369/KataGofork audit-control, immutable commit 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726.
+Controller: wanyuan1369/KataGofork audit-control, immutable commit b9b84de0cf60343adfa5da828b17490cfd1adc3e.
 Every port push/PR runs both existing audit/tests and a separately defined reusable verifier pinned to the controller commit. It retrieves live official master, pristine fork, and the exact candidate Git commit. It checks the complete Git object inventory, original source files, allowed scope, frozen test/referee objects, manifest and progress status. It does not import candidate audit.py or trust the candidate's self-reported file list. The controller also runs on its own branch push, comparing the live candidate.
 The current approved scope is stage 2 only: no original upstream files edited, no search/network/training/strength completion claims. New paths and edits to upstream require a deliberate independent controller update; do not alter the regression tests to pass.
 Progress.json is the durable handoff record. Read it and run preflight before future changes. The 29-opponent archive remains local; do not confuse opponent smoke results with KataTank strength.
@@ -22,3 +22,4 @@ Controller v8 permits the exact original child reweighting and aggregate compone
 Controller v9 allows the original complete node recomputation boundary and freezes its regression tests. Previous aggregate CI 51898440171 passed all checks (9 vendor, 45 port, 3 UBSan, 5 mutations). New recomputation tests pending. No confirmed Copilot review on PR #1.
 
 Controller v10 permits the bounded recursive native path harness and freezes its tests. Previous full recompute CI 51898989333 passed 9 referee,49 port,3 UBSan,5 mutations. New orchestration is explicitly not the original complete search or a simultaneous multiplayer policy. No confirmed Copilot review.
+Controller v11 permits only the game-specific neural I/O prototype and freezes its dedicated smoke test. Previous bounded recursive path CI 51899728285 passed 9 referee,52 port,3 UBSan,5 mutations. New CPU PyTorch job must pass before claiming neural I/O verified. The original Go trainer, targets and export are not connected; no confirmed Copilot review.

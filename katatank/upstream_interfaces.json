@@ -125,6 +125,26 @@
       "oid": "669897841277dbd733e653c228693da5f853115c",
       "evidence": "Bias entry fields, actual table lookup pending",
       "status": "original unchanged"
+    },
+    "python/katago/train/model_pytorch.py": {
+      "oid": "fb2a85c2d0595f74bac5ee538096441b52a34f4e",
+      "evidence": "Original Model and heads instantiated; only game-specific projection dimensions replaced in adapter",
+      "status": "original unchanged"
+    },
+    "python/katago/train/modelconfigs.py": {
+      "oid": "3e09f3f581f38ea009c8eb3f61c51def202fb80a",
+      "evidence": "Original b2c16 CPU smoke config only; no production size selected",
+      "status": "original unchanged"
+    },
+    "python/katago/train/metrics_pytorch.py": {
+      "oid": "ef32c0345743e222777e1765b1c73cc7418c5821",
+      "evidence": "Original metrics preserved; tank targets not connected",
+      "status": "original unchanged"
+    },
+    "python/katago/train/data_processing_pytorch.py": {
+      "oid": "d0f8dfe4c928a38514718b69da8087e1f778eaa3",
+      "evidence": "Original data reader preserved; game-specific history and symmetry adaptation pending",
+      "status": "original unchanged"
     }
   }
 }

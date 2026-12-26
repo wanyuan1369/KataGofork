@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "c9edd5ef89e06335103883bca11f2a4d2bb4449e",
-  "controller_commit": "3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726",
+  "last_verified_port": "eda00f76d65a8a3e752026f6ff4c629ff9d831b5",
+  "controller_commit": "b9b84de0cf60343adfa5da828b17490cfd1adc3e",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,11 +17,11 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Complete original recompute/update passed CI 51898989333. Bounded executable recursive harness connects native state, graph, selection and backup, pending CI. Fixed-seat external joint candidates/evaluation only; live bias/cache/cap, original concurrent search and true simultaneous individual-action policy remain pending."
+      "blocker": "Bounded recursive native search path passed CI 51899728285. True simultaneous individual-action policy, full upstream recursion, persistent live cache/bias/cap and concurrent traversal pending."
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "Tank features and policy/value targets not connected"
+      "blocker": "Original Model with explicit tank-specific input/output projection adapter, experimental raster features and 37-action legal mask added; CPU forward/backward smoke pending. Original training targets, evaluator integration and final action/utility design remain pending."
     },
     "selfplay_training": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify recursive path and transpositions; integrate real per-seat simultaneous policies and NN features, persistent native node state, original recursion and cache; no full MCTS claim.",
+  "next": "Verify neural smoke; define true per-seat self-play policy and value/auxiliary targets from actual game outcomes; connect evaluator to search and original training/export pipeline. No training completion claim.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -57,7 +57,7 @@
   "review": {
     "pr": 1,
     "base": "review-baseline",
-    "status": "PR #1 open; reviews empty as of live check; owner must enable Copilot.",
+    "status": "PR #1 open; actual reviews list empty; owner must enable Copilot.",
     "no_merge": true
   }
 }
