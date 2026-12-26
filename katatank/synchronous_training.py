@@ -1,0 +1,119 @@
+"""Bounded synchronous local training cycles based on upstream synchronous_loop.sh.
+No automatic competition submission, no strength or gatekeeper claim.
+"""
+import argparse,copy,hashlib,json,subprocess,re
+from pathlib import Path
+from contextlib import contextmanager
+import numpy as np
+from katatank.nn_model import ROOT,build_model
+from katatank.trajectory import model_fingerprint,archive_arena
+from katatank.simultaneous_search import NetworkEvaluator,SimultaneousSearch,collect_search_game
+from katatank.search_data import save
+from katatank.training_window import GameSource,VerifiedWindow
+from katatank.trainer_step import TrainerStep
+from katatank.checkpoint import save_checkpoint,load_checkpoint
+from katatank.td_targets import build_td
+from katatank.graph_bridge import build_graph,GraphTable
+from katatank.node_stats_bridge import build_node_stats
+from katatank.puct_bridge import build_puct
+from katatank.fpu_bridge import build_fpu
+from katatank.child_selection import build_selection
+from katatank.recompute_bridge import build_recompute
+
+UPSTREAM={
+ ".github/workflows/build.yml":"301e79e9fbb71c531ddb3023dd24e9e5761d8ef3",
+ ".github/workflows/onnx-backend.yml":"1646b19ecffcc75e8362e061f5841cc5e0fb5688",
+ "python/selfplay/synchronous_loop.sh":"2120a2abd04517811b1b66db2436533359ea0c19",
+ "python/selfplay/train.sh":"eb57ce4920cc02c525ca4257ebd77404918ef98d",
+ "python/selfplay/shuffle_and_export_loop.sh":"b1c307f9c152f5463d6835ee43ce9711c1234bd7",
+ "python/selfplay/export_model_for_selfplay.sh":"3d2e9061136d0ec766cc4eb806f4b6c36d86cfef"}
+def upstream_defaults():
+    for path,oid in UPSTREAM.items():
+        if subprocess.check_output(["git","-C",str(ROOT),"hash-object",str(ROOT/path)],text=True).strip()!=oid:
+            raise RuntimeError("official workflow or loop drift: "+path)
+    src=(ROOT/"python/selfplay/synchronous_loop.sh").read_text()
+    names=("NUM_GAMES_PER_CYCLE","NUM_THREADS_FOR_SHUFFLING","NUM_TRAIN_SAMPLES_PER_EPOCH","MAX_TRAIN_PER_DATA","NUM_TRAIN_SAMPLES_PER_SWA","BATCHSIZE","SHUFFLE_MINROWS","MAX_TRAIN_SAMPLES_PER_CYCLE","TAPER_WINDOW_SCALE","SHUFFLE_KEEPROWS")
+    return {k:int(re.search(r"^"+k+r"=(\d+)\b",src,re.M).group(1)) for k in names}
+def sha(path):
+    with open(path,"rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,max_samples,keep_rows,seed=123,max_memory_bytes=512*1024*1024):
+    """provider(cycle) -> trusted (initial arena, map identifier, game seed).
+    Local only; one pass through each selected row per cycle. Prior model
+    snapshots are retained to reverify previous data. No auto gate acceptance.
+    """
+    import torch
+    defaults=upstream_defaults()
+    if type(cycles)!=int or not 1<=cycles<=100 or type(playouts)!=int or not 1<=playouts<=10000 or type(depth)!=int or not 1<=depth<=32:raise ValueError("cycle/search limits")
+    if type(seed)!=int or not 0<=seed<2**32-cycles or max_samples<6*trainer.batch_size:raise ValueError("seed or training budget")
+    if trainer.env["lookahead_counter"]!=0:raise ValueError("start at synchronized boundary")
+    out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)
+    d=out/"native";d.mkdir()
+    g=build_graph(d);libs=(build_node_stats(d),build_puct(d),build_fpu(d),build_selection(d),build_recompute(d));td=build_td(d)
+    sources=[];reports=[];seen=set()
+    commit=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
+    for cycle in range(cycles):
+        folder=out/f"cycle-{cycle:04d}";folder.mkdir()
+        use_swa=trainer.swa_model is not None and int(trainer.swa_model.n_averaged)>0
+        frozen=copy.deepcopy(trainer.swa_model.module if use_swa else trainer.model).eval()
+        evaluator=NetworkEvaluator(frozen)
+        def factory(e=evaluator):
+            @contextmanager
+            def ctx():
+                with GraphTable(g) as table,SimultaneousSearch(table,*libs,e,e.fingerprint.encode(),depth) as search:yield search
+            return ctx()
+        entries=[]
+        for idx,(initial,map_id,game_seed) in enumerate(provider(cycle)):
+            if not isinstance(map_id,str) or not map_id or (map_id,game_seed,evaluator.fingerprint) in seen:raise ValueError("invalid or repeated game manifest")
+            seen.add((map_id,game_seed,evaluator.fingerprint))
+            data=collect_search_game(initial,evaluator,factory,playouts,game_seed)
+            path=folder/f"game-{idx:06d}.npz";save(path,data,initial,evaluator.fingerprint)
+            entries.append(dict(map_id=map_id,seed=game_seed,rows=len(data["seat"]),sha256=sha(path),mode=initial.n))
+            sources.append(GameSource(path,initial.clone(),evaluator,factory))
+        if not entries:raise ValueError("empty generation")
+        window=VerifiedWindow(sources,td,seed=seed+cycle,min_rows=min_rows,keep_rows=keep_rows,max_memory_bytes=max_memory_bytes)
+        # Original synchronous script caps training per cycle; retain whole
+        # Lookahead cycles and no row repeats within this pass. No full
+        # original train-bucket/epoch or disk shuffle claim.
+        steps=(min(window.kept,max_samples)//(6*trainer.batch_size))*6
+        if steps<6:raise ValueError("insufficient rows for one complete Lookahead cycle")
+        before=model_fingerprint(trainer.model);sample_before=trainer.state["global_step_samples"]
+        for _ in range(steps):last=window.train_next(trainer)
+        after=model_fingerprint(trainer.model)
+        if before==after:raise RuntimeError("no model update")
+        ckpt=folder/"candidate.ckpt"
+        save_checkpoint(trainer,ckpt,config,allow_v17=True)
+        restored=load_checkpoint(ckpt,device=str(next(trainer.model.parameters()).device),expected_config=config,expected_batch=trainer.batch_size,allow_v17=True)
+        if model_fingerprint(restored.model)!=after:raise RuntimeError("checkpoint identity")
+        next_swa=restored.swa_model is not None and int(restored.swa_model.n_averaged)>0
+        next_fp=model_fingerprint(restored.swa_model.module if next_swa else restored.model)
+        record=dict(cycle=cycle,source_commit=commit,official_defaults=defaults,model=config,producer_fingerprint=evaluator.fingerprint,
+            producer_kind="swa" if use_swa else "raw",next_producer_fingerprint=next_fp,next_producer_kind="swa" if next_swa else "raw",
+            raw_before=before,raw_after=after,new_games=entries,window_rows=window.used,trained_samples=last["samples"]-sample_before,
+            cumulative_samples=last["samples"],checkpoint_sha256=sha(ckpt),swa_snapshots=int(restored.swa_model.n_averaged) if restored.swa_model is not None else 0,
+            status="RESEARCH_CANDIDATE_NOT_GATED")
+        tmp=folder/"report.json.tmp";tmp.write_text(json.dumps(record,indent=2)+"\n");tmp.replace(folder/"report.json")
+        reports.append(record);trainer=restored
+    return trainer,reports
+
+def main():
+    import torch
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--archive",required=True);p.add_argument("--out",required=True);p.add_argument("--model",default="b7c96h3tfrs-fson-silu")
+    p.add_argument("--cycles",type=int,required=True);p.add_argument("--games-per-mode",type=int,required=True);p.add_argument("--playouts",type=int,required=True);p.add_argument("--depth",type=int,required=True)
+    p.add_argument("--min-rows",type=int,required=True);p.add_argument("--max-samples",type=int,required=True);p.add_argument("--keep-rows",type=int,required=True)
+    p.add_argument("--batch",type=int,default=128);p.add_argument("--swa-period",type=int,default=80000);p.add_argument("--seed",type=int,default=123)
+    p.add_argument("--device",choices=("cpu","cuda"),default="cpu");p.add_argument("--threads",type=int,default=2)
+    a=p.parse_args()
+    if not 1<=a.threads<=32 or not 1<=a.games_per_mode<=500:raise ValueError("thread/game budget")
+    torch.manual_seed(a.seed);torch.set_num_threads(a.threads)
+    if a.device=="cuda" and not torch.cuda.is_available():raise RuntimeError("CUDA explicitly requested but unavailable")
+    model=build_model(a.model).to(a.device);trainer=TrainerStep(model,a.batch,swa_period=a.swa_period)
+    def provider(cycle):
+        for n in (2,4,6):
+            for j in range(a.games_per_mode):
+                idx=cycle*a.games_per_mode+j
+                arena,ident=archive_arena(a.archive,n,idx)
+                yield arena,ident,a.seed+idx*6+n
+    _,reports=run_cycles(trainer,a.model,a.out,provider,cycles=a.cycles,playouts=a.playouts,depth=a.depth,min_rows=a.min_rows,max_samples=a.max_samples,keep_rows=a.keep_rows,seed=a.seed)
+    print(json.dumps(reports,indent=2))
+if __name__=="__main__":main()

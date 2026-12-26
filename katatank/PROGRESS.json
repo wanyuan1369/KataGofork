@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "0fab390638ea476fefe5c6db6debe8c6fb85ab34",
-  "controller_commit": "76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+  "last_verified_port": "f254c46f8e82ce73b2c9d9a7277a25e44f29335b",
+  "controller_commit": "f9384acd5410febdc4a7d222f44a271ce60b9056",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,7 +17,7 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Checkpoint 31 persistent single-writer original atomic parent backup matched previous native search in 2/4/6 modes. Checkpoint 32 opt-in wave-parallel native transitions and read-only neural leaf evaluation, upstream virtual-loss child selection with per-seat marginal reservations, deterministic ordered publication/backup. Independent overlap, abort and real-network repeat probes pending. Original asynchronous playoutDescend, atomic child expansion, SearchThread lifecycle, graph catch-up, live search evalcache/bias/cap and production timing remain absent."
+      "blocker": "Checkpoint 32 opt-in wave parallel native transitions and read-only leaf evaluation passed independent actual two-thread overlap, abort cleanup and real network 2/4/6 repeat checks. Full original asynchronous search, transposition catch-up, atomic child lifecycle, live search cache/bias/cap, continuous actions and production timing remain pending."
     },
     "nn_integration": {
       "status": "pending",
@@ -25,7 +25,7 @@
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 30 V17 adaptive decay independent 117 checks and real search training passed. V17 checkpoint restore, full metrics/Q/aux, full disk shuffle, continuous trainer, Muon/AdamW/SWA and gatekeeper pending."
+      "blocker": "Checkpoint 33 exact original EMA/SWA init/update and explicit V17 checkpoint restore added. Bounded synchronous local cycle integrates actual search, deterministic data re-verification, original window shuffle, SGD/Lookahead, SWA, checkpoint/reload and next producer. Two-generation and independent resume/EMA tests pending. Full original disk shuffle, training bucket scheduling, metrics/Q/aux, Muon/AdamW, asynchronous training, gatekeeper and production export pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify actual worker overlap and all-player real network waves, including original sequential differential; then implement original graph/async lifecycle, continuous action semantics and production training. All G01-G08 open.",
+  "next": "Verify V17 resume and two successive research generations, then prioritize original graph catch-up and public observation/action representation, full auxiliary targets and actual benchmark. All G01-G08 remain open.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "controller": "f9384acd5410febdc4a7d222f44a271ce60b9056",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 31 real 2/4/6 search differential and 9+58+3 tests, neural and independent jobs passed. Wave parallel tests pending.",
-    "codeql": "Checkpoint 31 Python passed; C/C++ still in progress at inspection",
-    "actions": "Node24 official pinned SHAs; controller staging distinct from full candidate audit"
+    "semantic_probes": "Checkpoint 32 independent actual worker overlap, abort cleanup and real 2/4/6 network waves passed. New V17 resume/SWA/loop probes pending.",
+    "codeql": "Checkpoint 32 Python passed, C/C++ pending at inspection",
+    "actions": "Official pinned Node24 actions; split all existing neural tests across 3 parallel groups; expensive original CMake build manually triggered, not claimed run"
   }
 }

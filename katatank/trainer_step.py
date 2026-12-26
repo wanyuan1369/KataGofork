@@ -57,7 +57,7 @@ def loss_parts(model,data,td,rows):
     return policy_loss,value_loss,td_loss
 
 class TrainerStep:
-    def __init__(self,model,batch_size,lr_scale=1.0):
+    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None):
         import torch
         verify()
         from katago.train import modelconfigs
@@ -87,6 +87,21 @@ class TrainerStep:
         self.env["optimizer"]=self.optimizer
         self.env["lookahead_cache"]={p:p.detach().clone() for p in model.parameters()}
         self.lr_scale=lr_scale
+        self.swa_model=None;self.swa_period=swa_period
+        if swa_period is not None:self._enable_swa(swa_period)
+    def _enable_swa(self,period):
+        from torch.optim.swa_utils import AveragedModel
+        if type(period)!=int or period<1:raise ValueError("SWA period")
+        lines=(ROOT/SOURCE).read_text().splitlines(keepends=True)
+        init=textwrap.dedent("".join(lines[938:941]))
+        update=textwrap.dedent("".join(lines[1919:1926]))
+        if not init.startswith("new_factor = 1.0 / swa_scale") or not update.startswith("if swa_model is not None and swa_scale is not None:") or not update.rstrip().endswith("swa_model.update_parameters(raw_model)"):
+            raise RuntimeError("upstream SWA boundary")
+        self.state["swa_sample_accum"]=0.0
+        self.env.update(AveragedModel=AveragedModel,swa_scale=8.,swa_period_samples=period)
+        exec(compile(init,SOURCE+":939","exec"),self.env)
+        self.swa_model=self.env["swa_model"]
+        self.swa_update=compile(update,SOURCE+":1920","exec")
     def step(self,data,td,rows):
         import torch
         from katago.train.trainloop_helpers import clip_gradients_and_record
@@ -113,4 +128,5 @@ class TrainerStep:
             # logging/reset in this bounded research step.
             accumulate_metrics(self.running["sums"],self.running["weights"],norm_metrics,self.batch_size,decay=.995,new_weight=1.)
         exec(self.lookahead,self.env)
+        if self.swa_model is not None:exec(self.swa_update,self.env)
         return {"loss_sum":float(loss.detach()),"samples":self.state["global_step_samples"],"lookahead_counter":self.env["lookahead_counter"]}

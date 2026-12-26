@@ -158,7 +158,7 @@
     },
     "python/train.py": {
       "oid": "a425910d96c0c7f66940e212b7c976bb1babf7d3",
-      "evidence": "Exact get_is_muon_suitable/get_weight_decay/get_param_groups/update_and_return_lr_and_wd and Lookahead; original SGD branch and sum loss. Full program pending. Exact original save function 658–704 now executed at synchronized Lookahead boundary. V17 fson bounded SGD adds original adaptive norm-based weight decay with original pre-update norm metrics; no full loop.",
+      "evidence": "Exact get_is_muon_suitable/get_weight_decay/get_param_groups/update_and_return_lr_and_wd and Lookahead; original SGD branch and sum loss. Full program pending. Exact original save function 658–704 now executed at synchronized Lookahead boundary. V17 fson bounded SGD adds original adaptive norm-based weight decay with original pre-update norm metrics; no full loop. Exact original SWA initialization and synchronized update at 939–941 and 1920–1926; experimental V17 norm state and SWA restoration pending independent tests.",
       "status": "original unchanged"
     },
     "python/katago/train/trainloop_helpers.py": {
@@ -189,6 +189,36 @@
     "cpp/neuralnet/nneval.cpp": {
       "oid": "048eaa04bf36517afa60df9a32d67c5ebf6def5a",
       "evidence": "Exact NNCacheTable methods 1589–1735 compiled with original MutexPool; optional real cross-search evaluator cache, pending tests",
+      "status": "original unchanged"
+    },
+    ".github/workflows/build.yml": {
+      "oid": "301e79e9fbb71c531ddb3023dd24e9e5761d8ef3",
+      "evidence": "Linux OpenCL CMake/runtests recipe referenced in manual baseline job",
+      "status": "original unchanged"
+    },
+    ".github/workflows/onnx-backend.yml": {
+      "oid": "1646b19ecffcc75e8362e061f5841cc5e0fb5688",
+      "evidence": "Fast versus expensive manual checks pattern; not ONNX port",
+      "status": "original unchanged"
+    },
+    "python/selfplay/synchronous_loop.sh": {
+      "oid": "2120a2abd04517811b1b66db2436533359ea0c19",
+      "evidence": "Original stage order and 10 defaults pinned; bounded local research loop, no gatekeeper/export",
+      "status": "original unchanged"
+    },
+    "python/selfplay/train.sh": {
+      "oid": "eb57ce4920cc02c525ca4257ebd77404918ef98d",
+      "evidence": "Original training launch and archival convention inspected",
+      "status": "original unchanged"
+    },
+    "python/selfplay/shuffle_and_export_loop.sh": {
+      "oid": "b1c307f9c152f5463d6835ee43ce9711c1234bd7",
+      "evidence": "Original asynchronous pipeline reference; pending",
+      "status": "original unchanged"
+    },
+    "python/selfplay/export_model_for_selfplay.sh": {
+      "oid": "3d2e9061136d0ec766cc4eb806f4b6c36d86cfef",
+      "evidence": "Original SWA export and gatekeeper staging inspected; deployment pending",
       "status": "original unchanged"
     }
   }

@@ -38,6 +38,11 @@ jobs:
           path: audit.json
 
   nn-smoke:
+    name: NN smoke (${{ matrix.suite }})
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [network, optimizer, pipeline]
     runs-on: ubuntu-latest
     env:
       KATAGO_FUSED_SWIGLU_KERNEL: '0'
@@ -55,27 +60,68 @@ jobs:
           python -m pip install numpy==2.2.6 packaging==25.0
           python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
       - name: Original model tank feature and gradient checks
+        if: matrix.suite == 'network'
         run: python -m katatank.nn_smoke
       - name: Native terminal trajectories and original value loss smoke
+        if: matrix.suite == 'network'
         run: python -m katatank.trajectory_smoke
       - name: Real network search visits, replay and gradient smoke
+        if: matrix.suite == 'network'
         run: python -m katatank.simultaneous_nn_smoke
       - name: Original TD value head on actual search trajectories
+        if: matrix.suite == 'network'
         run: python -m katatank.td_nn_smoke
       - name: Original SGD and Lookahead on actual search data
+        if: matrix.suite == 'optimizer'
         run: python -m katatank.trainer_smoke
       - name: Original checkpoint save and real-data resume equivalence
+        if: matrix.suite == 'optimizer'
         run: python -m katatank.checkpoint_smoke
       - name: Search data persistence and native replay verification
+        if: matrix.suite == 'pipeline'
         run: python -m katatank.search_data_smoke
       - name: Verified multi-game search data and original window shuffle training
+        if: matrix.suite == 'pipeline'
         run: python -m katatank.window_smoke
       - name: Original V17 transformer tank feature and gradient checks
+        if: matrix.suite == 'network'
         run: python -m katatank.transformer_smoke
       - name: Original V17 adaptive SGD on actual short search data
+        if: matrix.suite == 'optimizer'
         run: python -m katatank.v17_trainer_smoke
       - name: Original native NN cache and real cross-search reuse
+        if: matrix.suite == 'network'
         run: python -m katatank.nn_cache_smoke
+
+      - name: Two successive actual V17 selfplay training generations
+        if: matrix.suite == 'pipeline'
+        run: python -m katatank.cycle_smoke
+
+  # Match the upstream ONNX CI fast/slow separation: expensive complete
+  # original Go build is manual, not a substitute for each tank regression.
+  official-build-reference:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact official build recipe
+        run: test "$(git hash-object .github/workflows/build.yml)" = 301e79e9fbb71c531ddb3023dd24e9e5761d8ef3
+      - name: Install original Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake build-essential zlib1g-dev libzip-dev opencl-headers ocl-icd-opencl-dev
+      - name: Configure and build original KataGo OpenCL
+        working-directory: cpp
+        run: |
+          cmake . -DUSE_BACKEND=OPENCL -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-s"
+          make -j$(nproc)
+      - name: Execute original KataGo test suite
+        working-directory: cpp
+        run: ./katago runtests
 
   codeql:
     name: CodeQL (${{ matrix.language }})
@@ -120,6 +166,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@76a6951ee2d9fa9ccf16736d0bef2f928fae9304
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@f9384acd5410febdc4a7d222f44a271ce60b9056
     permissions:
       contents: read

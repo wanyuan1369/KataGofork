@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
-    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
+    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b5dfdc217c6b53e6c9d8b29918886fde3f80f02b"
+      "oid": "c584792fdcda4651fb0aab866e826b36f26362a3"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
-    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
+    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "c268a7c50f8b9c83fb2bbdfbb7899ccb03dfaafc"
+      "oid": "ef3f34a167da58686369397fa87481569cfc7d4a"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
-    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
+    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "aa8fdfcc67fda1bb67c5fc9e58640b3af4f8859e"
+      "oid": "b23c47abd6c61464fecfc1a577044d93dd56db16"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
-    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
+    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "89c7dbacffaf5835e95716b9f677c47f7f7eab43"
+      "oid": "d8cd31b0b03db9ffd35f00ef172ccafc3f7b2e04"
     }
   },
   "katatank/puct_bridge.py": {
@@ -736,12 +736,12 @@
   },
   "katatank/trainer_step.py": {
     "status": "A",
-    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
-    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
+    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "7580ddaa610c52ad1174cce5cf13d9d228b87a4a"
+      "oid": "42c9bb2d645b719aded1cf89bf997f29757911a5"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -766,12 +766,12 @@
   },
   "katatank/checkpoint.py": {
     "status": "A",
-    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
-    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
+    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "86144078168fbd5ecaf9c67ff8e4dc43a752a171"
+      "oid": "b2c575fc06ba758485aedc1b4011118d0d2b1de4"
     }
   },
   "katatank/checkpoint_smoke.py": {
@@ -962,6 +962,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "202826aca14ce5f3024157fe349770423f5c0786"
+    }
+  },
+  "katatank/synchronous_training.py": {
+    "status": "A",
+    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
+    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9dec2a081e3d4da79db2f6f3fc813d9053711b3a"
+    }
+  },
+  "katatank/cycle_smoke.py": {
+    "status": "A",
+    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
+    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "616277a3ded43dcb42fe81924735bb5b0847e645"
+    }
+  },
+  "katatank/SYNCHRONOUS_PORT.md": {
+    "status": "A",
+    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
+    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ce3822bfead15ffc6c862925b105fb81e17a5752"
     }
   }
 }
