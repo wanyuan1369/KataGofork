@@ -14,3 +14,7 @@ Every modification requires path/status, rationale, official reference and tests
 Local audit: git fetch https://github.com/lightvector/KataGo.git master; python katatank/audit.py FETCH_HEAD origin/master HEAD
 Tests: python -m unittest discover -s katatank -v
 No account credentials, automatic arena submissions, or private opponent code.
+
+
+## Owner's strict scope (2026-12-26)
+Only replace the game environment with the official Tank Arena environment, retaining KataGo's upstream architecture. No independent AI redesign, algorithm substitutions, new tuning, or simplifications. Preserve original search selection, graph/cache infrastructure, neural architecture and optimization/training pipeline wherever game-independent. Only necessary changes to game-dependent data types, legal actions, state transition, simultaneous-player semantics, features and targets may be proposed, with source evidence and tests. Keep upstream original files unchanged until a specific incompatibility is demonstrated. Do not call any environment official-equivalent without official simulator or differential evidence. Current audit PASS verifies source inventory and interface unit tests, not simulator parity or full training.
