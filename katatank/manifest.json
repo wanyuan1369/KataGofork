@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
-    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ff1272ee84feb0440976c6bd99be96fdfcf3bb44"
+      "oid": "c715eaa463109d79e2cbb89dfcb9767cad0d084b"
     }
   },
   "katatank/manifest.json": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
-    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "824cab7b0395a411b5f3cc5b059648842878440f"
+      "oid": "b4c7198a29dfe438d02db3ad91eedd0b1b8522c6"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
-    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "01a52ef245f4e2b27ecdc6410b3ec6a1558a4adf"
+      "oid": "b4837d167322f48c74916d23b052a3993354b6f5"
     }
   },
   "katatank/puct_bridge.py": {
@@ -736,12 +736,12 @@
   },
   "katatank/trainer_step.py": {
     "status": "A",
-    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
-    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "cd41282cc652f257b395fa7db74ed93b5929b540"
+      "oid": "4a2fbe1f09fdfd0e6a55e3e69cf88a28d93adbe2"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -766,12 +766,12 @@
   },
   "katatank/checkpoint.py": {
     "status": "A",
-    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
-    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "1727e45be429dce8c2a122dea3856f8e7d72646c"
+      "oid": "8bb9515b4b12ae62200dc77dcdebec8c3d6a71be"
     }
   },
   "katatank/checkpoint_smoke.py": {
@@ -966,12 +966,12 @@
   },
   "katatank/synchronous_training.py": {
     "status": "A",
-    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
-    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "9dec2a081e3d4da79db2f6f3fc813d9053711b3a"
+      "oid": "ed0a6198dc575482a892f2dce3886ccd8e73b4c7"
     }
   },
   "katatank/cycle_smoke.py": {
@@ -1076,12 +1076,12 @@
   },
   "katatank/loss_policy.py": {
     "status": "A",
-    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
-    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3ea915633352cae4eb504c3a3f1898fc69c24cc6"
+      "oid": "6cb1416ece7b6a4704dbe86e86e88b5aae2f0b01"
     }
   },
   "katatank/loss_policy_smoke.py": {
@@ -1096,12 +1096,42 @@
   },
   "katatank/LOSS_PRESERVATION.md": {
     "status": "A",
-    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
-    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ccd7bc1cd7cb0de4fbb15a36c895a40d80e2deaa"
+      "oid": "65615381fb3b111f7dc0c6cecb9bb58afb69318a"
+    }
+  },
+  "katatank/auxiliary_targets.py": {
+    "status": "A",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5bba7c199872b81350573c2cae98b2ea04417fca"
+    }
+  },
+  "katatank/auxiliary_smoke.py": {
+    "status": "A",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9880df8bdcf3c4558be13fa60eb5211a332bcffe"
+    }
+  },
+  "katatank/AUXILIARY_PORT.md": {
+    "status": "A",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bb2e001a065c560b673b178d66c509b3d62041d0"
     }
   }
 }

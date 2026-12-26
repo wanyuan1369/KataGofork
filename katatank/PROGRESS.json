@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
   "last_verified_port": "9a53fb8e776dffbf7f953149bb9f3341e16eebae",
-  "controller_commit": "ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+  "controller_commit": "6a8c43900f4fc902842193416af9512059059a5e",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -25,7 +25,7 @@
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Original 18 Metrics loss methods and 25 final loss terms explicitly enumerated, with 5 active terms and one conditional Q winloss term; disabled Go-specific implementations retained, 8 pending terms. No synthetic Go labels in tank training. Full original metrics callable in original reference, not tank trainer; retained original loss backward and runtime guards pending. Full graph, optimizers, dataset pipeline, multiplayer gate and deployment remain incomplete."
+      "blocker": "Checkpoint 37 original 18 loss functions and 25 terms retained, all behavioral checks passed. Checkpoint 38 adds opt-in original soft player policy (coefficient 8) and shortterm value error using actual search visits and TD; profile persisted in checkpoint and CLI. 5 active terms, 3 conditional terms, 6 pending terms, 11 Go-only disabled. Actual training and independent formula/gradient checks pending. Full optimizer, graph search, disk pipeline, multiplayer gate/export pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Check full upstream path inventory and loss term classification against official AST, retained Go loss backward, and runtime guards. Expand functional inventory to search/game/optimizer/export and adapt pending reusable terms; original disabled modules must remain intact. No full release.",
+  "next": "Verify new actual auxiliary training and independent numeric probes. Adapt opponent policy and soft opponent policy only with explicit multiplayer target semantics; futurepos, optimistic policy, variance time, original graph and async search remain pending.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "controller": "6a8c43900f4fc902842193416af9512059059a5e",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 36 all behavior checks passed; new retained loss and full original path inventory pending",
-    "codeql": "Checkpoint 36 Python passed, C/C++ pending at inspection",
-    "actions": "Node24 pinned, 3 parallel neural groups; original build manual not executed"
+    "semantic_probes": "Checkpoint 37 all behavior and original loss retention passed; checkpoint 38 auxiliary probes pending",
+    "codeql": "Checkpoint 37 Python passed, C/C++ pending at inspection",
+    "actions": "Node24 pinned actions; all previous regression tests retained"
   }
 }

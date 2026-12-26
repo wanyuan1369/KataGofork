@@ -48,7 +48,7 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
     path=Path(path).resolve()
     if not path.parent.is_dir():raise ValueError("checkpoint parent missing")
     state=dict(trainer.state,optimizer_name="SGD",tank_schema=SCHEMA,tank_config_name=config_name,
-               tank_io=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT],tank_feature_schema=FEATURE_SCHEMA,tank_batch_size=trainer.batch_size,
+               tank_io=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT],tank_feature_schema=FEATURE_SCHEMA,tank_auxiliary=trainer.auxiliary,tank_batch_size=trainer.batch_size,
                tank_lr_scale=trainer.lr_scale,tank_source=OID,tank_model_fingerprint=model_fingerprint(trainer.model))
     if trainer.swa_model is not None:
         state.update(tank_swa_period=trainer.swa_period,tank_swa_fingerprint=model_fingerprint(trainer.swa_model))
@@ -85,7 +85,9 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     model.to(device)
     period=s.get("tank_swa_period")
     if ("swa_model" in ck)!=(period is not None):raise ValueError("SWA state missing or unexpected")
-    t=TrainerStep(model,batch,lr,swa_period=period)
+    auxiliary=s.get("tank_auxiliary",False)
+    if type(auxiliary)!=bool:raise ValueError("invalid auxiliary profile")
+    t=TrainerStep(model,batch,lr,swa_period=period,auxiliary=auxiliary)
     if t.adaptive:
         for k in ("modelnorm_normal_baseline","modelnorm_input_baseline"):
             if k not in s or not math.isfinite(s[k]) or s[k]<=0:raise ValueError("invalid adaptive norm baseline")

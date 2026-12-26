@@ -95,6 +95,9 @@ jobs:
       - name: Original V17 adaptive SGD on actual short search data
         if: matrix.suite == 'optimizer'
         run: python -m katatank.v17_trainer_smoke
+      - name: Actual original auxiliary objective training and restore
+        if: matrix.suite == 'optimizer'
+        run: python -m katatank.auxiliary_smoke
       - name: Original native NN cache and real cross-search reuse
         if: matrix.suite == 'network'
         run: python -m katatank.nn_cache_smoke
@@ -178,6 +181,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@ae3b19f2377f8675d83dd6f68cc25073ca65836c
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@6a8c43900f4fc902842193416af9512059059a5e
     permissions:
       contents: read

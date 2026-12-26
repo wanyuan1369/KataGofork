@@ -31,7 +31,7 @@ def upstream_functions(env):
         raise RuntimeError("lookahead boundary")
     return compile(body,SOURCE+":1905","exec")
 
-def loss_parts(model,data,td,rows):
+def loss_parts(model,data,td,rows,*,auxiliary=False):
     import torch
     from katago.train.metrics_pytorch import Metrics
     source=(data["schema"],data["source"])
@@ -54,16 +54,21 @@ def loss_parts(model,data,td,rows):
     policy_loss=tank_loss(m,"loss_policy_player_samplewise",policy[:,0].masked_fill(~l,-5000.),target,w,w).sum()
     value_loss=tank_loss(m,"loss_value_samplewise",value,v,w,w).sum()
     td_loss=tank_loss(m,"loss_td_value_samplewise",model.postprocess_output(raw)[0][2],t,w,w).sum()
+    parts=(policy_loss,value_loss,td_loss)
     # Original version-15 policy coefficient and train.py default value/TD coefficients.
     if model.config.get("predict_q_values"):
         from katatank.q_targets import winloss_loss
         q=torch.from_numpy(data["search_q_wl"][rows]).to(device)
         q_loss=winloss_loss(m,policy,q,visits,l,w).sum()
-        return policy_loss,value_loss,td_loss,q_loss
-    return policy_loss,value_loss,td_loss
+        parts+=(q_loss,)
+    if auxiliary:
+        from katatank.auxiliary_targets import auxiliary_losses
+        soft,error=auxiliary_losses(m,policy,l,visits,model.postprocess_output(raw)[0],t,w)
+        parts+=(8.*soft,error) # original train.py default soft policy coefficient
+    return parts
 
 class TrainerStep:
-    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None):
+    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False):
         import torch
         verify()
         from katago.train import modelconfigs
@@ -75,6 +80,8 @@ class TrainerStep:
         from katatank.nn_features import SPATIAL,GLOBAL,POS_LEN
         if model.bin_input_shape!=[SPATIAL,POS_LEN,POS_LEN] or model.global_input_shape!=[GLOBAL] or model.policy_head.conv2p.out_channels!=model.policy_head.num_policy_outputs*ACTION_COUNT:
             raise ValueError("tank projection boundary required")
+        if type(auxiliary)!=bool:raise ValueError("auxiliary profile must be boolean")
+        self.auxiliary=auxiliary
         self.adaptive=v17
         self.model=model;self.batch_size=batch_size
         self.state={"global_step_samples":0};self.running={}
@@ -117,7 +124,7 @@ class TrainerStep:
         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
         self.model.train();self.optimizer.zero_grad(set_to_none=True)
         self.env["update_and_return_lr_and_wd"]("never")
-        parts=loss_parts(self.model,data,td,rows)
+        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary)
         if self.adaptive:
             from katago.train.metrics_pytorch import Metrics
             from katago.train.metrics_logging import accumulate_metrics

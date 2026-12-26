@@ -21,11 +21,11 @@ METHODS={
     "loss_scorestdev_samplewise":"disabled_go",
     "loss_lead_samplewise":"disabled_go",
     "loss_variance_time_samplewise":"pending",
-    "loss_shortterm_value_error_samplewise":"pending",
+    "loss_shortterm_value_error_samplewise":"conditional_active",
     "loss_shortterm_score_error_samplewise":"disabled_go",
 }
-def tank_loss(metrics,name,*args,**kwargs):
-    if METHODS.get(name)!="active":raise ValueError("loss not enabled for tank: "+name)
+def tank_loss(metrics,name,*args,auxiliary=False,**kwargs):
+    if METHODS.get(name)!="active" and not (auxiliary is True and name=="loss_shortterm_value_error_samplewise"):raise ValueError("loss not enabled for tank: "+name)
     return getattr(metrics,name)(*args,**kwargs)
 
 def original_q_winloss(metrics,*args):
@@ -49,7 +49,7 @@ def original_go_reference(config_name="b2c16",pos_len=9):
 TERMS={
     "loss_policy_player":"active",
     "loss_policy_opponent":"pending",
-    "loss_policy_player_soft":"pending",
+    "loss_policy_player_soft":"conditional_active",
     "loss_policy_opponent_soft":"pending",
     "loss_longoptimistic_policy":"pending",
     "loss_shortoptimistic_policy":"pending",
@@ -68,7 +68,7 @@ TERMS={
     "loss_scorestdev":"disabled_go",
     "loss_lead":"disabled_go",
     "loss_variance_time":"pending",
-    "loss_shortterm_value_error":"pending",
+    "loss_shortterm_value_error":"conditional_active",
     "loss_shortterm_score_error":"disabled_go",
     "loss_qvalues_winloss":"conditional_active",
     "loss_qvalues_score":"disabled_go",
