@@ -1,5 +1,5 @@
 """Disk-backed, same-process verified training rows; original window/permutation.
-Not upstream's complete multi-process two-phase disk shuffle. Raw game files
+Optional upstream two-phase and wave dispatch on row references. Raw game files
 and row-cache files are local trusted data; no reopening untrusted manifests.
 """
 from dataclasses import dataclass
@@ -73,11 +73,13 @@ class DiskStore:
         self._records.append(record);self._identities.add(identity);self.disk_bytes+=actual
         return record
 
-    def window(self,*,seed,min_rows=250000,max_rows=None,keep_rows=None):
-        return DiskWindow(self,seed=seed,min_rows=min_rows,max_rows=max_rows,keep_rows=keep_rows)
+    def window(self,*,seed,min_rows=250000,max_rows=None,keep_rows=None,shuffle_workers=0,shuffle_waves=1):
+        return DiskWindow(self,seed=seed,min_rows=min_rows,max_rows=max_rows,keep_rows=keep_rows,shuffle_workers=shuffle_workers,shuffle_waves=shuffle_waves)
 
 class DiskWindow:
-    def __init__(self,store,*,seed,min_rows,max_rows,keep_rows):
+    def __init__(self,store,*,seed,min_rows,max_rows,keep_rows,shuffle_workers=0,shuffle_waves=1):
+        from katatank.two_phase_shuffle import validate_shuffle,shuffle_refs
+        validate_shuffle(shuffle_workers,shuffle_waves,True)
         self.records=tuple(store._records)
         self.trajectory_auxiliary=store.trajectory_auxiliary;self.max_memory_bytes=store.max_memory_bytes
         self.indices,self.desired,self.used=select_window([r.rows for r in self.records],min_rows,max_rows)
@@ -88,9 +90,17 @@ class DiskWindow:
         for i in self.indices:
             r=self.records[i]
             if digest(r.path)!=r.sha256:raise ValueError("verified row cache changed")
-        env=upstream(seed)
-        refs=[np.column_stack((np.full(self.records[i].rows,i,np.int64),np.arange(self.records[i].rows,dtype=np.int64))) for i in self.indices]
-        self._refs=env["joint_shuffle_take_first_n"](self.kept,[env["joint_concatenate"]([refs])[0]])[0]
+        if shuffle_workers:
+            counts={i:self.records[i].rows for i in self.indices}
+            self._refs=shuffle_refs(store.root,counts,seed,self.kept,shuffle_workers,
+                memory_bytes=self.max_memory_bytes,disk_bytes=store.max_disk_bytes-store.disk_bytes,
+                waves=shuffle_waves,desired_rows=self.desired)
+            # Upstream rounds the keep probability independently per group.
+            self.kept=len(self._refs)
+        else:
+            env=upstream(seed)
+            refs=[np.column_stack((np.full(self.records[i].rows,i,np.int64),np.arange(self.records[i].rows,dtype=np.int64))) for i in self.indices]
+            self._refs=env["joint_shuffle_take_first_n"](self.kept,[env["joint_concatenate"]([refs])[0]])[0]
         self._refs.setflags(write=False);self.cursor=0
 
     def train_next(self,trainer):

@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Run frozen feedback regression and pinned external-to-candidate probes",
-    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "reason": "Run frozen disk shuffle regression, publish per-scope static findings and recheck live refs after long jobs.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ba4d1733bd6fa5965a844cc22507f3af4ce96d22"
+      "oid": "353797c5b744f436e68a7055b16ae196fc74b0db"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Pin Muon, schedule, grouped inference and gate references",
-    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "reason": "Record the original two-phase dispatch integration boundary.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "4759a151329556cec419a515d94c2742a62bd51f"
+      "oid": "f5193b22af637d04d5de28b55c463b77c3cf2524"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Record checkpoint 42 evidence and open fidelity gaps",
-    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "reason": "Record checkpoint 43 cloud evidence and open gaps without advancing release.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3a6cad577b6b8b46e0ec57c1d0c181233c9aebc1"
+      "oid": "76740789ef6fe8bf5fa3c9f1f2c1084ccfe4f143"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Track controller policy and shared ownership limitations",
-    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "reason": "Document current controller bindings, source inventory, differential probes and observer scope.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "bcf8487963af2e6a14e2228f7baeff50a017eca6"
+      "oid": "e58fd621baf6e116b4295f1eb36663f468a4f567"
     }
   },
   "katatank/puct_bridge.py": {
@@ -966,12 +966,12 @@
   },
   "katatank/synchronous_training.py": {
     "status": "A",
-    "reason": "Expose optional optimizer, batched waves and paired continuation with rollback",
-    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "reason": "Propagate the bounded shuffle configuration and count actual rows after per-group rounding.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "d32463696b995a6601ee6fcfdc33e223d0339a46"
+      "oid": "61a0ab438d38f68b9b426e2c19db822ade2c2cf5"
     }
   },
   "katatank/cycle_smoke.py": {
@@ -1206,12 +1206,12 @@
   },
   "katatank/disk_window.py": {
     "status": "A",
-    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
-    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "reason": "Preserve simple mode and enable verified parallel shuffle in the disk store.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "550cd4b0b5b1d136a7ddc8f6691eab7b7bad996e"
+      "oid": "b4acfb68f8a917a6e1097d1ad13f80068900a64f"
     }
   },
   "katatank/disk_smoke.py": {
@@ -1226,12 +1226,12 @@
   },
   "katatank/DISK_WINDOW_PORT.md": {
     "status": "A",
-    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
-    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "reason": "Describe row-index payload, deterministic entropy, resource estimates and remaining queue gaps.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "9b3fc8ed8496f15aba8ae951b5e4adad93b66443"
+      "oid": "9211bc4c858bcaa789142da53fbac07eb69df8c9"
     }
   },
   "katatank/feedback_smoke.py": {
@@ -1242,6 +1242,26 @@
       "mode": "100644",
       "type": "blob",
       "oid": "94ec317bb7dea1442b69de156d335df0cff4d09b"
+    }
+  },
+  "katatank/shuffle_smoke.py": {
+    "status": "A",
+    "reason": "Freeze worker-count, waves, sampling, budget and labeled training regression.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "57e6e529eb396b1d8092206e2c2d369590ae6209"
+    }
+  },
+  "katatank/two_phase_shuffle.py": {
+    "status": "A",
+    "reason": "Execute original normal and wave shuffle dispatch over verified tank row references.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "379f72417a0a437e9037f5261a576807b3f9a14d"
     }
   }
 }

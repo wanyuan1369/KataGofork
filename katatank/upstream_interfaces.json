@@ -173,7 +173,7 @@
     },
     "python/shuffle.py": {
       "oid": "25c11680e0a61f47c3863e8ebf67464505d30cd1",
-      "evidence": "Exact assert/concatenate/joint permutation/window size functions; bounded tank row-reference ingestion. Original two-phase disk shuffle and continuous loop pending. Same-process disk-backed verified row cache uses exact existing window/permutation functions; original shardify/merge preserved but not fully integrated.",
+      "evidence": "Pinned original group, shard, merge, output split, two-phase driver and both CLI dispatch branches (1205 onward). Optional disk mode shuffles verified row references with task-specific deterministic entropy. Independent serial original NPZ comparison includes legacy padding, optional metadata and Q. Directory discovery, raw reanalysis and persistent queues remain outside this adapter.",
       "status": "original unchanged"
     },
     "python/katago/train/metrics_logging.py": {

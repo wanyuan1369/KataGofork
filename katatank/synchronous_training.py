@@ -4,7 +4,6 @@ No automatic competition submission, no strength or gatekeeper claim.
 import argparse,copy,hashlib,json,subprocess,re,sys,time
 from pathlib import Path
 from contextlib import contextmanager
-import numpy as np
 from katatank.nn_model import ROOT,build_model
 from katatank.trajectory import model_fingerprint,archive_arena
 from katatank.simultaneous_search import NetworkEvaluator,collect_search_game
@@ -12,6 +11,7 @@ from katatank.wave_search import WaveSearch
 from katatank.gatekeeper import evaluate_pairs,verify_pairs
 from katatank.search_data import save
 from katatank.training_window import GameSource,VerifiedWindow
+from katatank.two_phase_shuffle import validate_shuffle
 from katatank.trainer_step import TrainerStep,OPTIMIZERS
 from katatank.checkpoint import save_checkpoint,load_checkpoint
 from katatank.td_targets import build_td
@@ -38,7 +38,7 @@ def upstream_defaults():
     return {k:int(re.search(r"^"+k+r"=(\d+)\b",src,re.M).group(1)) for k in names}
 def sha(path):
     with open(path,"rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
-def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,max_samples,keep_rows,seed=123,max_memory_bytes=512*1024*1024,progress=False,disk_window=False,max_disk_bytes=100*1024**3,leaf_batch=1,gate_maps=()):
+def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,max_samples,keep_rows,seed=123,max_memory_bytes=512*1024*1024,progress=False,disk_window=False,max_disk_bytes=100*1024**3,leaf_batch=1,gate_maps=(),shuffle_workers=0,shuffle_waves=1):
     """provider(cycle) -> trusted (initial arena, map identifier, game seed).
     Local only; one pass through each selected row per cycle. Prior model
     snapshots are retained to reverify previous data in memory mode.
@@ -50,6 +50,7 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
     if type(seed)!=int or not 0<=seed<2**32-cycles or max_samples<6*trainer.batch_size:raise ValueError("seed or training budget")
     if trainer.env["lookahead_counter"]!=0:raise ValueError("start at synchronized boundary")
     if type(leaf_batch)!=int or not 1<=leaf_batch<=min(16,playouts):raise ValueError("leaf batch budget")
+    validate_shuffle(shuffle_workers,shuffle_waves,disk_window)
     gate_maps=tuple(gate_maps)
     reserved={m for m,a in gate_maps}
     if len(reserved)!=len(gate_maps) or any(a.n!=2 or a.terminal or a.tick!=0 for _,a in gate_maps):
@@ -108,10 +109,11 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
         if store is None:
             window=VerifiedWindow(sources,td,seed=seed+cycle,min_rows=min_rows,keep_rows=keep_rows,max_memory_bytes=max_memory_bytes,trajectory_auxiliary=trainer.trajectory_auxiliary)
         else:
-            window=store.window(seed=seed+cycle,min_rows=min_rows,keep_rows=keep_rows)
+            window=store.window(seed=seed+cycle,min_rows=min_rows,keep_rows=keep_rows,
+                                shuffle_workers=shuffle_workers,shuffle_waves=shuffle_waves)
         # Original synchronous script caps training per cycle; retain whole
         # Lookahead cycles and no row repeats within this pass. No full
-        # original train-bucket/epoch or disk shuffle claim.
+        # original train-bucket/epoch claim.
         steps=(min(window.kept,max_samples)//(6*trainer.batch_size))*6
         if steps<6:raise ValueError("insufficient rows for one complete Lookahead cycle")
         before=model_fingerprint(trainer.model);sample_before=trainer.state["global_step_samples"]
@@ -135,6 +137,7 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
             optimizer=trainer.optimizer_name,device=device,playouts=playouts,depth=depth,leaf_batch=leaf_batch,
             max_live_batch_rows=evaluator.max_batch_rows,batch_size=trainer.batch_size,seed=seed+cycle,
             producer_kind="swa" if use_swa else "raw",next_producer_fingerprint=next_fp,next_producer_kind="swa" if next_swa else "raw",
+            shuffle_workers=shuffle_workers,shuffle_waves=shuffle_waves,shuffled_rows=window.kept,
             raw_before=before,raw_after=after,new_games=entries,window_rows=window.used,trained_samples=last["samples"]-sample_before,
             cumulative_samples=last["samples"],checkpoint_sha256=sha(ckpt),swa_snapshots=int(restored.swa_model.n_averaged) if restored.swa_model is not None else 0,
             elapsed_seconds=time.monotonic()-started,window_storage="disk" if store is not None else "memory",verified_disk_bytes=store.disk_bytes if store is not None else 0,status="RESEARCH_CANDIDATE_NOT_GATED")
@@ -174,7 +177,9 @@ def parser():
     p.add_argument("--map-start",type=int,default=0)
     p.add_argument("--max-memory-mib",type=int,default=512,help="Verified data array budget, not total process RAM")
     p.add_argument("--disk-window",action="store_true",help="Verify each game once and retain row arrays on disk during this run")
-    p.add_argument("--max-disk-gib",type=int,default=100,help="Verified row cache budget only")
+    p.add_argument("--shuffle-workers",type=int,default=0,help="1-12 processes for original disk shuffle, 0 keeps single permutation")
+    p.add_argument("--shuffle-waves",type=int,default=1,help="Scatter rows into waves before two-phase shuffle when >1")
+    p.add_argument("--max-disk-gib",type=int,default=100,help="Verified row cache plus estimated shuffle scratch")
     p.add_argument("--resume",help="Restore synchronized checkpoint into a NEW window/output directory")
     p.add_argument("--optimizer",choices=OPTIMIZERS,help="Fresh run defaults to SGD. Resume inherits the saved optimizer.")
     p.add_argument("--leaf-batch",type=int,default=1,help="Unique joint leaves per wave, 1 for serial traversal")
@@ -183,6 +188,7 @@ def parser():
     return p
 
 def validate_launch(a):
+    validate_shuffle(a.shuffle_workers,a.shuffle_waves,a.disk_window)
     if not 1<=a.leaf_batch<=min(16,a.playouts):raise ValueError("leaf batch budget")
     if not 0<=a.gate_maps<=500 or bool(a.gate_maps)!=(a.gate_map_start is not None):raise ValueError("gate map range")
     if a.gate_maps:
@@ -219,6 +225,6 @@ def main():
     for j in range(a.gate_maps):
         arena,ident=archive_arena(a.archive,2,a.gate_map_start+j)
         gates.append((ident,arena))
-    _,reports=run_cycles(trainer,a.model,a.out,provider,cycles=a.cycles,playouts=a.playouts,depth=a.depth,min_rows=a.min_rows,max_samples=a.max_samples,keep_rows=a.keep_rows,seed=a.seed,max_memory_bytes=a.max_memory_mib*1024*1024,progress=True,disk_window=a.disk_window,max_disk_bytes=a.max_disk_gib*1024**3,leaf_batch=a.leaf_batch,gate_maps=gates)
+    _,reports=run_cycles(trainer,a.model,a.out,provider,cycles=a.cycles,playouts=a.playouts,depth=a.depth,min_rows=a.min_rows,max_samples=a.max_samples,keep_rows=a.keep_rows,seed=a.seed,max_memory_bytes=a.max_memory_mib*1024*1024,progress=True,disk_window=a.disk_window,max_disk_bytes=a.max_disk_gib*1024**3,leaf_batch=a.leaf_batch,gate_maps=gates,shuffle_workers=a.shuffle_workers,shuffle_waves=a.shuffle_waves)
     print(json.dumps(reports,indent=2))
 if __name__=="__main__":main()
