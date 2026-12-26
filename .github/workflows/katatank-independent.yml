@@ -27,8 +27,8 @@ jobs:
           target="$CANDIDATE"
           if [ "$BRANCH" = "refs/heads/audit-control" ]; then target=refs/remotes/pristine/katatank; fi
           script="$(mktemp)"
-          git cat-file blob c20a309a29af6750be2505a661dc9c4aee3e37d0 > "$script"
-          test "$(git hash-object "$script")" = "c20a309a29af6750be2505a661dc9c4aee3e37d0"
+          git cat-file blob f9eed6c7f35692cc0629fa0fc66e84e51139ce1e > "$script"
+          test "$(git hash-object "$script")" = "f9eed6c7f35692cc0629fa0fc66e84e51139ce1e"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
