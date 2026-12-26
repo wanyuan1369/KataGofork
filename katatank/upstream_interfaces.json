@@ -1,0 +1,250 @@
+{
+  "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
+  "interfaces": {
+    "cpp/search/search.h": {
+      "oid": "aecb21aea58ddf8287a74d7d66ffb8e50487eebc",
+      "evidence": "SearchThread Board and BoardHistory; rootPla; setPosition",
+      "status": "unchanged; pending state integration"
+    },
+    "cpp/search/search.cpp": {
+      "oid": "739bbe61fb2556fb71a5c77335f1c1cd664dc817",
+      "evidence": "Exact 1570–1607 catch-up; original 1330–1409 and 1510–1565 anchor bounded game-specific recursive harness (not original full body) Original virtualLosses acquire/release lifecycle inspected (1457–1565); wave scheduler adapts reservations to simultaneous marginal arms, not original asynchronous traversal or atomic child lifecycle.",
+      "status": "unchanged; pending"
+    },
+    "cpp/search/searchpuct.cpp": {
+      "oid": "8c675c3db5974e9b825ae891a2e260c21b3d9046",
+      "evidence": "upstream PUCT file, no replacement",
+      "status": "unchanged"
+    },
+    "cpp/search/searchupdatehelpers.cpp": {
+      "oid": "b4bca95c20cf1930d7a3845715ce3896b8795645",
+      "evidence": "Exact 40–80 leaf block; complete 114–136,139–425,428–565 recompute/update/cache/uncertainty/reweighting bodies in isolated native ABI; live search wiring pending Persistent marginal native parent retains exact updateStatsAfterPlayout/recomputeNodeStats and atomic statistics across updates; fixed single-writer tank action slots, pending differential. Full graph/concurrency pending.",
+      "status": "unchanged; multiplayer value semantics pending"
+    },
+    "cpp/neuralnet/nninputs.h": {
+      "oid": "59e7549f0854c8df579eafce95cb2b97b7e25169",
+      "evidence": "Board, BoardHistory, nextPlayer, NNOutput",
+      "status": "unchanged; tank features pending"
+    },
+    "cpp/program/play.h": {
+      "oid": "f8d772429fd59e7ba0b9fff84105cffef425e58f",
+      "evidence": "InitialPosition, onEachMove board/history/Loc",
+      "status": "unchanged; joint-action selfplay pending"
+    },
+    "cpp/dataio/trainingwrite.h": {
+      "oid": "7a250f4fe5ad4f966205cf3d827222e8f01fee92",
+      "evidence": "Original PolicyTargetMove/ValueTargets separate policy visit and terminal value sources; distinct tank trajectory boundary",
+      "status": "unchanged; target schema pending"
+    },
+    "cpp/search/searchexplorehelpers.cpp": {
+      "oid": "e650110f411ff325e064ab428953e32578e3f016",
+      "evidence": "Exact original PUCT/FPU/child scoring slices; 550–646 guides bounded harness enumeration; full original traversal pending Virtual-loss weight and utility calculation reused via original child scoring for pending marginal action reservations.",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchparams.h": {
+      "oid": "c08b8a75c182ffa0b0f4daee2c95655b856ae7c4",
+      "evidence": "Original exploration parameters and game-specific dependencies",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchnode.h": {
+      "oid": "cedbae37d40246585a35a83a08fe47d6185fee25",
+      "evidence": "Exact lines 17–90 stats and 109–142 original SearchChildPointer",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchnodetable.h": {
+      "oid": "8aa89aa296d732c75cb3a8d82b42469955249ab2",
+      "evidence": "Whole original header used by graph bridge",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchnode.cpp": {
+      "oid": "d9a40ae7b8e84353fd8ede57685eeb3e34b97828",
+      "evidence": "Exact lines 8–60 statistics and 79–100 edge atomic methods",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchnodetable.cpp": {
+      "oid": "b3b06e300e3cf1b63ba1e4e33e02b2fbabcffc0d",
+      "evidence": "Whole original source compiled",
+      "status": "original unchanged"
+    },
+    "cpp/search/mutexpool.h": {
+      "oid": "454dd96b040ee085aca099fb686dd7986308a4f4",
+      "evidence": "Whole original header used",
+      "status": "original unchanged"
+    },
+    "cpp/search/mutexpool.cpp": {
+      "oid": "3bed32e553933256dd166a40dd8ef5e0b4329d4d",
+      "evidence": "Whole original source compiled",
+      "status": "original unchanged"
+    },
+    "cpp/core/hash.h": {
+      "oid": "bbfb8c0dd7149ad970603f090f2c54b40a0215cf",
+      "evidence": "Original Hash128 type",
+      "status": "original unchanged"
+    },
+    "cpp/core/sha2.h": {
+      "oid": "ae40447bfb3b70a5260cc0fe880e504d37f69be6",
+      "evidence": "Original SHA256 interface",
+      "status": "original unchanged"
+    },
+    "cpp/core/sha2.cpp": {
+      "oid": "38c8070f542fc272e40f6f73eb594bef8d399e4d",
+      "evidence": "Whole original source compiled",
+      "status": "original unchanged"
+    },
+    "cpp/search/distributiontable.h": {
+      "oid": "4866f200e57889052ecec41cf4407be93cf4e538",
+      "evidence": "Original distribution interpolation header",
+      "status": "original unchanged"
+    },
+    "cpp/search/distributiontable.cpp": {
+      "oid": "81168464b296d4e117e9fc84d575d57cc311b80a",
+      "evidence": "Whole original distribution implementation",
+      "status": "original unchanged"
+    },
+    "cpp/core/fancymath.h": {
+      "oid": "5155450ac95f79198425ddd412e98c4f5d45157d",
+      "evidence": "Original Student-t declaration",
+      "status": "original unchanged"
+    },
+    "cpp/core/fancymath.cpp": {
+      "oid": "4481ae4636bf4a191d748dc663041aca7bfd010c",
+      "evidence": "Original beta/Student-t functions 11–116",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchhelpers.cpp": {
+      "oid": "45c467c60df3667795e88111a7c7c3a6e50c3d0c",
+      "evidence": "Original result utility 259–264; Go-dependent score hook external",
+      "status": "original unchanged"
+    },
+    "cpp/search/evalcache.h": {
+      "oid": "5b13115c9ae4265a16b4b2162e5836ebcdd701d2",
+      "evidence": "Cache entry interface, actual table lookup pending",
+      "status": "original unchanged"
+    },
+    "cpp/search/subtreevaluebiastable.h": {
+      "oid": "669897841277dbd733e653c228693da5f853115c",
+      "evidence": "Bias entry fields, actual table lookup pending",
+      "status": "original unchanged"
+    },
+    "python/katago/train/model_pytorch.py": {
+      "oid": "fb2a85c2d0595f74bac5ee538096441b52a34f4e",
+      "evidence": "Original Model and heads instantiated; only game-specific projection dimensions replaced in adapter Two original V17 transformer configs enabled, original attention/FFN/nested blocks untouched; original-model differential pending. CPU test jobs use documented KATAGO_FUSED_SWIGLU_KERNEL=0, original non-fused path; checkpoint 28 failed missing Triton. ValueHead forward uses final global score-parity input; reserved neutral tank slot, corrected synthetic differential mapping. Previous parity failed, retest pending. Optional original V17 predict_q_values flag enables 8 outputs for explicit tank -ktq names; no upstream code edit.",
+      "status": "original unchanged"
+    },
+    "python/katago/train/modelconfigs.py": {
+      "oid": "3e09f3f581f38ea009c8eb3f61c51def202fb80a",
+      "evidence": "Original b2c16 CPU smoke config only; no production size selected Exact b7c96h3tfrs-fson-silu and b5c192h3nbttfrs-fson-silu added; no production size decision.",
+      "status": "original unchanged"
+    },
+    "python/katago/train/metrics_pytorch.py": {
+      "oid": "ef32c0345743e222777e1765b1c73cc7418c5821",
+      "evidence": "Original cross_entropy and Metrics.loss_td_value_samplewise used; full training metrics/optimizer pending Original loss_qvalues_samplewise L90–118 winloss return directly used; score return intentionally not trained. Conditional opponent hard/soft, future position and variance-time losses reuse original methods, pending independent oracle. Optimistic policies L695–776 and coefficients L643–656: reuse win/loss weighting, no fabricated Go score bonus, original complete source remains callable.",
+      "status": "original unchanged"
+    },
+    "python/katago/train/data_processing_pytorch.py": {
+      "oid": "d0f8dfe4c928a38514718b69da8087e1f778eaa3",
+      "evidence": "Original data reader preserved; game-specific history and symmetry adaptation pending",
+      "status": "original unchanged"
+    },
+    "cpp/dataio/trainingwrite.cpp": {
+      "oid": "8a77a7efc101252bf66ae3f16a36f65fc0d71294",
+      "evidence": "Exact fillValueTDTargets lines 412–448 compiled; original three coefficients 578–580, fixed-seat game adapter and provisional area. Full writer pending. Original fillQValueTarget 386–411 inspected; float tank labels avoid original int16 stochastic rounding; no score Q labels. Original variance-time weighted squared value changes and futurepos 8/32 horizon/end clamp adapted to verified tank trajectory, pending tests.",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchparams.cpp": {
+      "oid": "17075ef29510328e10bbc9381b2e763559c685ae",
+      "evidence": "Constructor defaults explicitly used for deterministic simultaneous marginal search; Go score utility disabled, no production tuning claim",
+      "status": "original unchanged"
+    },
+    "python/train.py": {
+      "oid": "a425910d96c0c7f66940e212b7c976bb1babf7d3",
+      "evidence": "Exact get_is_muon_suitable/get_weight_decay/get_param_groups/update_and_return_lr_and_wd and Lookahead; original SGD branch and sum loss. Full program pending. Exact original save function 658–704 now executed at synchronized Lookahead boundary. V17 fson bounded SGD adds original adaptive norm-based weight decay with original pre-update norm metrics; no full loop. Exact original SWA initialization and synchronized update at 939–941 and 1920–1926; experimental V17 norm state and SWA restoration pending independent tests. 960-968 single-device SGD, AdamW and Muon constructors, 1777-1803 default clipping, 1895-1898 schedule refresh. One bounded epoch, no DDP.",
+      "status": "original unchanged"
+    },
+    "python/katago/train/trainloop_helpers.py": {
+      "oid": "b19e74def8167f3ed1b4c8ff13564408db690420",
+      "evidence": "Original clip_gradients_and_record imported and hash verified",
+      "status": "original unchanged"
+    },
+    "python/katago/train/load_model.py": {
+      "oid": "3c086efb77d63122d659cccfeee1331f4a45a03f",
+      "evidence": "Original load_model_state_dict imported with strict tank I/O model and optimizer restore; no general resume claim",
+      "status": "original unchanged"
+    },
+    "python/shuffle.py": {
+      "oid": "25c11680e0a61f47c3863e8ebf67464505d30cd1",
+      "evidence": "Pinned original group, shard, merge, output split, two-phase driver and both CLI dispatch branches (1205 onward). Optional disk mode shuffles verified row references with task-specific deterministic entropy. Independent serial original NPZ comparison includes legacy padding, optional metadata and Q. Directory discovery, raw reanalysis and persistent queues remain outside this adapter.",
+      "status": "original unchanged"
+    },
+    "python/katago/train/metrics_logging.py": {
+      "oid": "d2f9d600f0916f9bcb684a3e85f2a25012f7d82f",
+      "evidence": "Original accumulate_metrics used for V17 pre-update norm metrics, no-lookahead-print branch",
+      "status": "original unchanged"
+    },
+    "cpp/neuralnet/nneval.h": {
+      "oid": "0e9ab5791f9db8bb6740290b8cf9649495830fe4",
+      "evidence": "Exact NNCacheTable class compiled with tank payload, not original full NNEvaluator ABI",
+      "status": "original unchanged"
+    },
+    "cpp/neuralnet/nneval.cpp": {
+      "oid": "048eaa04bf36517afa60df9a32d67c5ebf6def5a",
+      "evidence": "Exact NNCacheTable methods 1589–1735 compiled with original MutexPool; optional real cross-search evaluator cache, pending tests 865-1033 serve() row ordering and getOutput guide the packed PyTorch wave adapter. Native queue and server not ported.",
+      "status": "original unchanged"
+    },
+    ".github/workflows/build.yml": {
+      "oid": "301e79e9fbb71c531ddb3023dd24e9e5761d8ef3",
+      "evidence": "Linux OpenCL CMake/runtests recipe referenced in manual baseline job",
+      "status": "original unchanged"
+    },
+    ".github/workflows/onnx-backend.yml": {
+      "oid": "1646b19ecffcc75e8362e061f5841cc5e0fb5688",
+      "evidence": "Fast versus expensive manual checks pattern; not ONNX port",
+      "status": "original unchanged"
+    },
+    "python/selfplay/synchronous_loop.sh": {
+      "oid": "2120a2abd04517811b1b66db2436533359ea0c19",
+      "evidence": "Original stage order and 10 defaults pinned; bounded local research loop, no gatekeeper/export",
+      "status": "original unchanged"
+    },
+    "python/selfplay/train.sh": {
+      "oid": "eb57ce4920cc02c525ca4257ebd77404918ef98d",
+      "evidence": "Original training launch and archival convention inspected",
+      "status": "original unchanged"
+    },
+    "python/selfplay/shuffle_and_export_loop.sh": {
+      "oid": "b1c307f9c152f5463d6835ee43ce9711c1234bd7",
+      "evidence": "Original asynchronous pipeline reference; pending",
+      "status": "original unchanged"
+    },
+    "python/selfplay/export_model_for_selfplay.sh": {
+      "oid": "3d2e9061136d0ec766cc4eb806f4b6c36d86cfef",
+      "evidence": "Original SWA export and gatekeeper staging inspected; deployment pending",
+      "status": "original unchanged"
+    },
+    "cpp/command/gatekeeper.cpp": {
+      "oid": "9b7ab4c38cb8708e4c85ded48c1f6f664c9fa743",
+      "evidence": "Original final candidate score inequality L590 and L130–192 tally; translated 2P paired tank gate, complete schedule, no original full queue/export claim Local optional continuation separately requires a strict improvement after same-seed paired replay.",
+      "status": "original unchanged"
+    },
+    "cpp/configs/training/gatekeeper1.cfg": {
+      "oid": "03eb535eb7d66539b17c4235b17aa45d6700d645",
+      "evidence": "Original 200 games, 150 visits and one search thread pinned",
+      "status": "original unchanged"
+    },
+    "cpp/program/play.cpp": {
+      "oid": "0cf3f02e5c6cdfec4a1d42574006e51169e41010",
+      "evidence": "Original extractQValueTargets L966–995 inspected; tank marginal arms use actual winloss mean and visit count, not a unique Go child; float targets and no score label",
+      "status": "original unchanged"
+    },
+    "python/muon/muon.py": {
+      "oid": "25527ec4e39369f0accaa6fadbbbb3cf8623ad84",
+      "evidence": "SingleDeviceMuonWithAuxAdam at L1207, sorted groups, Newton-Schulz and auxiliary Adam. Verify state before load.",
+      "status": "original unchanged"
+    },
+    "python/katago/train/perf_config.py": {
+      "oid": "c65b2baddf320273270c068ba6e4f22c427d15b6",
+      "evidence": "Original Muon runtime settings, CPU regression selects scalar NS.",
+      "status": "original unchanged"
+    }
+  }
+}

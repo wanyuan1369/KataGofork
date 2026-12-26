@@ -1,0 +1,84 @@
+{
+  "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
+  "last_verified_port": "1bf1186cb65ee02d0a595dc5c84d0649877b50e3",
+  "controller_commit": "27fd3badfe90f3f8547c5b0dbf6e188c4461839b",
+  "stages": {
+    "official_source": {
+      "status": "passed",
+      "evidence": "official and pristine fork identical commit and tree; CI 51894492685"
+    },
+    "native_referee": {
+      "status": "passed",
+      "evidence": "CI 51894492685: 9 vendor tests; user-provided calibrated referee, not website equivalence"
+    },
+    "cpp_state_bridge": {
+      "status": "passed",
+      "evidence": "CI 51894492685: 24 port tests including byte-equal full idle and random games on synthetic maps; not upstream search integration"
+    },
+    "search_integration": {
+      "status": "pending",
+      "blocker": "Checkpoint 32 opt-in wave parallel native transitions and read-only leaf evaluation passed independent actual two-thread overlap, abort cleanup and real network 2/4/6 repeat checks. Full original asynchronous search, transposition catch-up, atomic child lifecycle, live search cache/bias/cap, continuous actions and production timing remain pending."
+    },
+    "nn_integration": {
+      "status": "pending",
+      "blocker": "V15 and two V17 architectures, optional Q and public encoding exercised. Grouped mixed-seat inference checked against individual model calls. No native backend parity, continuous-action or hidden-state reconstruction claim."
+    },
+    "selfplay_training": {
+      "status": "pending",
+      "blocker": "Checkpoint 43 passed all 9 executed jobs. Single-device AdamW and Muon, optimizer-state validation, batched inference and local paired continuation tested. Verified row-reference two-phase and wave shuffle under cloud audit. File-queue restart, train bucket accounting, asynchronous training, multiplayer selection and production export remain incomplete."
+    },
+    "export": {
+      "status": "pending",
+      "blocker": "Public network inputs verified; native search still privileged. No <=10MB single Python or 100ms/online parity proof."
+    },
+    "strength_benchmark": {
+      "status": "pending",
+      "blocker": "Local experimental checkpoints exist. No verified strength improvement, public deployment or 5000-game evidence."
+    }
+  },
+  "last_failure": {
+    "run": 51894110895,
+    "issue": "C++ random state mismatch at tick 64",
+    "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
+  },
+  "next": "Review the live read-only snapshot, current SHA, Actions, per-source inventory, and open gaps before editing. Prioritize search graph lifecycle and crash-safe queue recovery. Avoid strength trials and automatic promotion.",
+  "constraints": [
+    "Keep original master byte-identical to upstream pinned commit",
+    "No simplification of KataGo algorithms",
+    "Report evidence and blockers on every commit",
+    "No private opponent sources or credentials in public repo",
+    "No automatic official arena submission"
+  ],
+  "latest_failure": {
+    "run": 51921657094,
+    "issue": "Checkpoint 41 omitted optimistic constructor parameter, four training jobs failed.",
+    "resolution": "Checkpoint 42 run 51925460715 passed both CodeQL analyses and all executed behavioral jobs."
+  },
+  "review": {
+    "pr": 1,
+    "base": "review-baseline",
+    "status": "No confirmed Copilot report on issue 2 or PR 1. Same-owner controller and external static analysis alone cannot certify algorithm fidelity.",
+    "no_merge": true
+  },
+  "fidelity_audit": {
+    "controller": "27fd3badfe90f3f8547c5b0dbf6e188c4461839b",
+    "ledger": "audit_control/FIDELITY_GAPS.json",
+    "release": "BLOCKED",
+    "semantic_probes": "Checkpoint 43 run 51932222717 compared 564 parameter updates per optimizer and mixed-seat inference. Rejected ten corruptions and seven audit mutations. Checkpoint 44 local original NPZ comparison passed five cases and 170 rows. Require the matching GitHub run before recording cloud verification.",
+    "codeql": "Checkpoint 43 Python and C/C++ SARIF reviewed. 13 Python and 0 C++ findings under katatank. Remove unused numpy import from the touched training driver. Continue reporting findings separately from job conclusions.",
+    "actions": "Continuous checks on push, pull request and final ref comparison. Controller 27fd3ba passed staging run 51934882000. Optional read-only live_watch.py checks all three trees and current jobs outside CI.",
+    "retention": "Source identity and parsed function inventory do not establish runtime parity. Scope excludes external C++ headers and GPU dialects from definition parsing. Inspect parse_warnings in upstream-inventory.json."
+  },
+  "previous_failure": {
+    "run": 51912464625,
+    "issue": "Independent cycle_probes.py line 52 KeyError momentum_buffer; some parameters not used by current loss",
+    "resolution": "Checkpoint 34 corrected independent resume oracle passed: 86 active momentum tensors, 12 inactive tensors, four corruptions rejected and SWA exact."
+  },
+  "checkpoint43": {
+    "run": 51932222717,
+    "executed": 9,
+    "skipped": 2,
+    "status": "success",
+    "known_issue": "Earlier controller exported an outdated gap ledger. The new staging check binds every probe, inventory, verifier, runtime lock and ledger to its own tree."
+  }
+}

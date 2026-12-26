@@ -1,0 +1,250 @@
+name: KataTank three-way audit
+on:
+  push:
+    branches: [katatank]
+  pull_request:
+    branches: [katatank]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare official, pristine fork and port
+        run: |
+          git fetch --no-tags https://github.com/lightvector/KataGo.git +master:refs/remotes/official/master
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +master:refs/remotes/pristine/master
+          set -o pipefail
+          python katatank/audit.py refs/remotes/official/master refs/remotes/pristine/master HEAD | tee audit.json
+      - name: Build supplied referee and run its original rule checks
+        run: python -m katatank.referee_build
+      - name: Install numeric test dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Interface tests
+        run: python -m unittest discover -s katatank -v
+      - name: UndefinedBehaviorSanitizer for original graph table bridge
+        env:
+          KATATANK_GRAPH_UBSAN: '1'
+        run: python -m unittest katatank.test_graph_bridge -v
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: three-way-audit
+          path: audit.json
+
+  nn-smoke:
+    name: NN smoke (${{ matrix.suite }})
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [network, optimizer, pipeline]
+    runs-on: ubuntu-latest
+    env:
+      KATAGO_FUSED_SWIGLU_KERNEL: '0'
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+      - name: Install explicit CPU test dependencies
+        run: |
+          python -m pip install numpy==2.2.6 packaging==25.0
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Original model tank feature and gradient checks
+        if: matrix.suite == 'network'
+        run: python -m katatank.nn_smoke
+      - name: Native terminal trajectories and original value loss smoke
+        if: matrix.suite == 'network'
+        run: python -m katatank.trajectory_smoke
+      - name: Real network search visits, replay and gradient smoke
+        if: matrix.suite == 'network'
+        run: python -m katatank.simultaneous_nn_smoke
+      - name: Original TD value head on actual search trajectories
+        if: matrix.suite == 'network'
+        run: python -m katatank.td_nn_smoke
+      - name: Original SGD and Lookahead on actual search data
+        if: matrix.suite == 'optimizer'
+        run: python -m katatank.trainer_smoke
+      - name: Original checkpoint save and real-data resume equivalence
+        if: matrix.suite == 'optimizer'
+        run: python -m katatank.checkpoint_smoke
+      - name: Search data persistence and native replay verification
+        if: matrix.suite == 'pipeline'
+        run: python -m katatank.search_data_smoke
+      - name: Verified multi-game search data and original window shuffle training
+        if: matrix.suite == 'pipeline'
+        run: python -m katatank.window_smoke
+      - name: Disk-backed verified rows and exact optimizer equivalence
+        if: matrix.suite == 'pipeline'
+        run: python -m katatank.disk_smoke
+      - name: Upstream two-phase and wave shuffle under spawn
+        run: python -m katatank.shuffle_smoke
+      - name: AdamW and single-device Muon resume, batched leaves and paired feedback
+        if: matrix.suite == 'pipeline'
+        env:
+          KATAGO_MUON_BATCHED_NS: '0'
+        run: python -m katatank.feedback_smoke
+      - name: Original V17 transformer tank feature and gradient checks
+        if: matrix.suite == 'network'
+        run: python -m katatank.transformer_smoke
+      - name: Public observation feature parity and hidden-state noninterference
+        if: matrix.suite == 'network'
+        run: python -m katatank.public_smoke
+      - name: Retain and execute original Go auxiliary loss functions separately
+        if: matrix.suite == 'network'
+        run: python -m katatank.loss_policy_smoke
+      - name: Original V17 adaptive SGD on actual short search data
+        if: matrix.suite == 'optimizer'
+        run: python -m katatank.v17_trainer_smoke
+      - name: Actual original auxiliary objective training and restore
+        if: matrix.suite == 'optimizer'
+        run: python -m katatank.auxiliary_smoke
+      - name: Actual multiplayer trajectory auxiliary training and checkpoint
+        if: matrix.suite == 'optimizer'
+        run: python -m katatank.trajectory_aux_smoke
+      - name: All adapted policy objectives actual training and checkpoint
+        if: matrix.suite == 'optimizer'
+        run: python -m katatank.optimistic_smoke
+      - name: Original native NN cache and real cross-search reuse
+        if: matrix.suite == 'network'
+        run: python -m katatank.nn_cache_smoke
+
+      - name: Two successive actual V17 selfplay training generations
+        if: matrix.suite == 'pipeline'
+        run: python -m katatank.cycle_smoke
+      - name: Bounded pilot launch and actual new-window resume
+        if: matrix.suite == 'pipeline'
+        run: python -m katatank.pilot_smoke
+      - name: Original two-player gatekeeper score and actual paired tank games
+        if: matrix.suite == 'pipeline'
+        run: python -m katatank.gatekeeper_smoke
+      - name: Original optional V17 Q head on real verified search data
+        if: matrix.suite == 'optimizer'
+        run: python -m katatank.q_smoke
+
+  # Match the upstream ONNX CI fast/slow separation: expensive complete
+  # original Go build is manual, not a substitute for each tank regression.
+  official-build-reference:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact official build recipe
+        run: test "$(git hash-object .github/workflows/build.yml)" = 301e79e9fbb71c531ddb3023dd24e9e5761d8ef3
+      - name: Install original Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake build-essential zlib1g-dev libzip-dev opencl-headers ocl-icd-opencl-dev
+      - name: Configure and build original KataGo OpenCL
+        working-directory: cpp
+        run: |
+          cmake . -DUSE_BACKEND=OPENCL -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-s"
+          make -j$(nproc)
+      - name: Execute original KataGo test suite
+        working-directory: cpp
+        run: ./katago runtests
+
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: python
+            build-mode: none
+          - language: c-cpp
+            build-mode: manual
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-and-quality
+      - name: Compile and run native components for extraction
+        if: matrix.language == 'c-cpp'
+        run: |
+          python -m pip install numpy==2.2.6
+          python -m katatank.referee_build
+          python -m unittest discover -s katatank -v
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        with:
+          category: /language:${{ matrix.language }}
+          output: codeql-results
+      - name: Distinguish CodeQL completion from reported findings
+        run: |
+          python - <<'PY'
+          import collections,json,os,pathlib
+          files=list(pathlib.Path("codeql-results").rglob("*.sarif"))
+          if not files:raise SystemExit("missing CodeQL results")
+          hits=collections.Counter()
+          for f in files:
+              for run in json.loads(f.read_bytes())["runs"]:
+                  for result in run.get("results",[]):
+                      paths=[x.get("physicalLocation",{}).get("artifactLocation",{}).get("uri","") for x in result.get("locations",[])]
+                      scope="katatank" if any("katatank/" in p for p in paths) else "other"
+                      hits[scope,result["ruleId"]]+=1
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as report:
+              print("### CodeQL findings by scope and rule",file=report)
+              for (scope,rule),count in sorted(hits.items()):print(f"- {scope} `{rule}` × {count}",file=report)
+              print("KataTank findings",sum(n for (scope,_),n in hits.items() if scope=="katatank"),file=report)
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: codeql-${{ matrix.language }}
+          path: codeql-results
+
+  independent:
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@27fd3badfe90f3f8547c5b0dbf6e188c4461839b
+    permissions:
+      contents: read
+
+  live-recheck:
+    name: Recheck live GitHub refs
+    needs: [audit, nn-smoke, codeql, independent]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Block stale evidence after long-running checks
+        run: |
+          set -euo pipefail
+          official=$(git ls-remote --exit-code https://github.com/lightvector/KataGo.git refs/heads/master | cut -f1)
+          refs=$(git ls-remote --exit-code https://github.com/wanyuan1369/KataGofork.git refs/heads/{master,katatank,audit-control})
+          echo "official $official"
+          echo "$refs"
+          echo "audited $GITHUB_SHA"
+          test "$official" = 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb
+          test "$official" = "$(awk '$2=="refs/heads/master" {print $1}' <<< "$refs")"
+          control=$(awk '$2=="refs/heads/audit-control" {print $1}' <<< "$refs")
+          test -n "$control"
+          test "$control" = "$(jq -er .controller_commit katatank/PROGRESS.json)"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            test "$GITHUB_SHA" = "$(awk '$2=="refs/heads/katatank" {print $1}' <<< "$refs")"
+          fi

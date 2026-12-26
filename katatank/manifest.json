@@ -1,0 +1,1267 @@
+{
+  "katatank/contract.py": {
+    "status": "A",
+    "reason": "Initial arena contract or migration audit/ledger",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "87f0affd0eafe8bfe80a5fba563e821f2a7a0655"
+    }
+  },
+  "katatank/test_contract.py": {
+    "status": "A",
+    "reason": "Initial arena contract or migration audit/ledger",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "34a3943a1c92fc17af300cdae01923cc0adbe964"
+    }
+  },
+  "katatank/audit.py": {
+    "status": "A",
+    "reason": "Reject even same-tree commit drift and changes to original paths under optimized Python",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8762175df906cf6cb751df5ff25f08b1949196d4"
+    }
+  },
+  "katatank/README.md": {
+    "status": "A",
+    "reason": "Persist owner continuity and training acceptance requirements",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "044d5eacb8025dd6beca930256324e6590da4257"
+    }
+  },
+  ".github/workflows/katatank-audit.yml": {
+    "status": "A",
+    "reason": "Run frozen disk shuffle regression, publish per-scope static findings and recheck live refs after long jobs.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "353797c5b744f436e68a7055b16ae196fc74b0db"
+    }
+  },
+  "katatank/manifest.json": {
+    "status": "A",
+    "reason": "Initial arena contract or migration audit/ledger",
+    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+  },
+  "katatank/environment.py": {
+    "status": "A",
+    "reason": "Independent documented tank environment and synthetic verification",
+    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e091926ac729fc6cc4e936f30f803ca9f3952c65"
+    }
+  },
+  "katatank/test_environment.py": {
+    "status": "A",
+    "reason": "Independent documented tank environment and synthetic verification",
+    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b7a2969d67452669fbea7ba474557dad9a34e84d"
+    }
+  },
+  "katatank/ENVIRONMENT.md": {
+    "status": "A",
+    "reason": "Independent documented tank environment and synthetic verification",
+    "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "28dee74043987dab32e90dbc4ccd2374924d7576"
+    }
+  },
+  "katatank/referee_build.py": {
+    "status": "A",
+    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d6945baefe6cbf1f388ef38ef755104e193f0045"
+    }
+  },
+  "katatank/native_arena.py": {
+    "status": "A",
+    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "102cc67dae086b50d18ac01698ec7df568b43285"
+    }
+  },
+  "katatank/test_native_arena.py": {
+    "status": "A",
+    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3454753b76aea3d9c31d7d0d8c8d79cbcee1ff90"
+    }
+  },
+  "katatank/REFEREE_SOURCE.md": {
+    "status": "A",
+    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "36b305b182ef6e7948b3cba53904b0ca5ce8092d"
+    }
+  },
+  "katatank/vendor/referee-source.zip": {
+    "status": "A",
+    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8250cfa2b277200552a5b1e877679e600594cb14"
+    }
+  },
+  "katatank/cpp/tank_state.hpp": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5f6d70dfd78e617dc0f09de5243eff065e7c19ab"
+    }
+  },
+  "katatank/cpp/tank_state.cpp": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "627c62cae14ae0593954064170fc43700bac6b47"
+    }
+  },
+  "katatank/cpp_bridge.py": {
+    "status": "A",
+    "reason": "Fix detected bit-level physics divergence by sharing identical compiled referee",
+    "reference": "1_work.zip and CI run 51894110895",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cf255e60764cdf7095d03911fd068219d1a1ba66"
+    }
+  },
+  "katatank/test_cpp_bridge.py": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d45c24a3551ef490c149c992ac6798921ffcdeff"
+    }
+  },
+  "katatank/upstream_interfaces.json": {
+    "status": "A",
+    "reason": "Record the original two-phase dispatch integration boundary.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f5193b22af637d04d5de28b55c463b77c3cf2524"
+    }
+  },
+  "katatank/preflight.sh": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c7f719a1da956779755348c279dff7bfd5da8ea5"
+    }
+  },
+  "katatank/STATE_BRIDGE.md": {
+    "status": "A",
+    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
+    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "20b637ba888a57c7c05107fc4125e8befcfe94ff"
+    }
+  },
+  "katatank/bench_archive.py": {
+    "status": "A",
+    "reason": "Reproducible private archive benchmark and evidence ledger",
+    "reference": "1_work.zip and CI run 51894110895",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6deaa1f7418979ed6915517b8f50ce1bd99e3c12"
+    }
+  },
+  "katatank/BENCHMARK.md": {
+    "status": "A",
+    "reason": "Reproducible private archive benchmark and evidence ledger",
+    "reference": "1_work.zip and CI run 51894110895",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3c0734701a5ff8dcf5454cee64f0ee2fed386f96"
+    }
+  },
+  "katatank/PROGRESS.json": {
+    "status": "A",
+    "reason": "Record checkpoint 43 cloud evidence and open gaps without advancing release.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "76740789ef6fe8bf5fa3c9f1f2c1084ccfe4f143"
+    }
+  },
+  "katatank/INDEPENDENT_AUDIT.md": {
+    "status": "A",
+    "reason": "Document current controller bindings, source inventory, differential probes and observer scope.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e58fd621baf6e116b4295f1eb36663f468a4f567"
+    }
+  },
+  "katatank/puct_bridge.py": {
+    "status": "A",
+    "reason": "Fix exact upstream extraction boundary without altering function body or frozen test",
+    "reference": "Official searchexplorehelpers.cpp lines 9–80; failed CI 51895396322",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3d0959a27c517ab42f6b37eaff14ef4822a25f9c"
+    }
+  },
+  "katatank/test_puct_bridge.py": {
+    "status": "A",
+    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
+    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "99511496a7ed710b74fcee3295ce4721d4db1e30"
+    }
+  },
+  "katatank/PUCT_PORT.md": {
+    "status": "A",
+    "reason": "Fix exact upstream extraction boundary without altering function body or frozen test",
+    "reference": "Official searchexplorehelpers.cpp lines 9–80; failed CI 51895396322",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0b5629c673f2c3bc719d9b3793de21be0af31bde"
+    }
+  },
+  ".github/copilot-instructions.md": {
+    "status": "A",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3cece8ef03ff066986060e4f91211519a7430cec"
+    }
+  },
+  "AGENTS.md": {
+    "status": "A",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bc12539a6daf09ccd02793200db63c1791337d7d"
+    }
+  },
+  "katatank/FPU_PORT.md": {
+    "status": "A",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1a2e9a275dbecd0a0022bee56b1c0db1878d59b0"
+    }
+  },
+  "katatank/fpu_bridge.py": {
+    "status": "A",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0c4a32ca4860eb35ae2ba006948c2261e8e70e5f"
+    }
+  },
+  "katatank/test_fpu_bridge.py": {
+    "status": "A",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "38cafad432fdb82c462cbede89629e91da23a622"
+    }
+  },
+  "katatank/NODE_STATS_PORT.md": {
+    "status": "A",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "75bca05679538a9ee99460de0f3996f038e74711"
+    }
+  },
+  "katatank/cpp/node_stats_bridge.cpp": {
+    "status": "A",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "441d069a248346fb6ebb759178e16a666df25495"
+    }
+  },
+  "katatank/node_stats_bridge.py": {
+    "status": "A",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c307a8d1f834797c77c4faaa90af740ec4f41b7b"
+    }
+  },
+  "katatank/test_node_stats_bridge.py": {
+    "status": "A",
+    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
+    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a06cfcb9cf6be8242ce60539e932eedae511b84b"
+    }
+  },
+  "katatank/GRAPH_PORT.md": {
+    "status": "A",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5b9ffb6749bbb038f0da07113c8d64c489e4524f"
+    }
+  },
+  "katatank/cpp/graph_bridge.cpp": {
+    "status": "A",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7ea4ec9f6412c1be65f15368242cdd447e26ff6d"
+    }
+  },
+  "katatank/graph_bridge.py": {
+    "status": "A",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "50d09836e4002bcead35fe692e71c2104bd49ff8"
+    }
+  },
+  "katatank/test_graph_bridge.py": {
+    "status": "A",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cb05524d642e01c30ecf29cefc58bfbdf640775f"
+    }
+  },
+  "katatank/JOINT_GRAPH_PORT.md": {
+    "status": "A",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a2be9abc741f39179cf7447b1d80e233511653ef"
+    }
+  },
+  "katatank/edge_bridge.py": {
+    "status": "A",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c8fa72826d9662789e548136c55b1c2092ccb0e6"
+    }
+  },
+  "katatank/joint_graph.py": {
+    "status": "A",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "05f8ef557a24b6fba9d796c87e96c8e953064889"
+    }
+  },
+  "katatank/test_joint_graph.py": {
+    "status": "A",
+    "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
+    "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f3c47f075388c9a8446c97b56ce53e4ed97f74af"
+    }
+  },
+  "katatank/CHILD_SELECTION_PORT.md": {
+    "status": "A",
+    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
+    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f2c993a4312913600d56bbbc1dff4bbcbe70c8af"
+    }
+  },
+  "katatank/child_selection.py": {
+    "status": "A",
+    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
+    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "94e54ed13b52311e72fa637cb57fae2ddabce14f"
+    }
+  },
+  "katatank/test_child_selection.py": {
+    "status": "A",
+    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
+    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bd80359b9814d9a7b4720f3acbe3961c22cd40c0"
+    }
+  },
+  "katatank/BACKUP_PORT.md": {
+    "status": "A",
+    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
+    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a3cd2893f7000af788e62f7561d7b131863b1ff5"
+    }
+  },
+  "katatank/backup_bridge.py": {
+    "status": "A",
+    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
+    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "86d5105be644aff12f4a93e12b3ee1e8bbfd200e"
+    }
+  },
+  "katatank/test_backup_bridge.py": {
+    "status": "A",
+    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
+    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8e090865febdbd984a0eae0e14b7f56ea1989de1"
+    }
+  },
+  "katatank/RECOMPUTE_PORT.md": {
+    "status": "A",
+    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
+    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7e47000e7d619d7e59d1e5bb94d9f3b67e59464c"
+    }
+  },
+  "katatank/cpp/recompute_bridge.cpp": {
+    "status": "A",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f5448573e80cda1adc3f52605af4942870cbbc71"
+    }
+  },
+  "katatank/recompute_bridge.py": {
+    "status": "A",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7a013224e9f9feb2459729e0d94eaaf8a3592b63"
+    }
+  },
+  "katatank/test_recompute_bridge.py": {
+    "status": "A",
+    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
+    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ec2d439545a71b72a90c1f423c4dae2707097a48"
+    }
+  },
+  "katatank/SEARCH_PATH.md": {
+    "status": "A",
+    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
+    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2850c92262cc84f5c6afefa8672059611da76743"
+    }
+  },
+  "katatank/search_path.py": {
+    "status": "A",
+    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
+    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c07db38208bc07f350782871838ab1e55abe5672"
+    }
+  },
+  "katatank/test_search_path.py": {
+    "status": "A",
+    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
+    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ed2ab61ddbb31cc4d0380fccdf86a502187611d4"
+    }
+  },
+  "katatank/NN_PORT.md": {
+    "status": "A",
+    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
+    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a3824526c4120e7a1b6ed655cac1b03d9080eaf0"
+    }
+  },
+  "katatank/nn_features.py": {
+    "status": "A",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "eb42881d1d5743b7e463d1609331dcf767ab04ee"
+    }
+  },
+  "katatank/nn_model.py": {
+    "status": "A",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "20491c76cd737aed4b82463beaf889a02002390a"
+    }
+  },
+  "katatank/nn_smoke.py": {
+    "status": "A",
+    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
+    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4dd2d35e7de8b762e00d972bd5b37019ed3100c9"
+    }
+  },
+  "katatank/TRAJECTORY_PORT.md": {
+    "status": "A",
+    "reason": "Correct missed training data integrity/provenance defects and independently reproduce counterexamples; add third-party static analysis",
+    "reference": "controller 408ed8d36065d12a6d2a9a4f52f1745d404a629a; checkpoint CI 51900701787; original trainingwrite.cpp and metrics_pytorch.py unchanged",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fbca14676ecd63927b76fc019cfe95a9f1c239ba"
+    }
+  },
+  "katatank/trajectory.py": {
+    "status": "A",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7b8bd2e6566e0245832958ad2c5831b13db58949"
+    }
+  },
+  "katatank/trajectory_smoke.py": {
+    "status": "A",
+    "reason": "Collect actual simultaneous native trajectories and terminal outcome evidence; original cross entropy value smoke only",
+    "reference": "trainingwrite.h/cpp; metrics_pytorch.py cross_entropy; controller e825793dda92a292c5a13df0d9f201d1aececea6; CI 51900258848",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dd4fa2a30073d5013ac927e52598883ec7ad96ee"
+    }
+  },
+  "katatank/SIMULTANEOUS_PORT.md": {
+    "status": "A",
+    "reason": "Experimental game-facing separate-seat synchronous search, actual marginal visits and replay; independent fidelity probes and retained blockers",
+    "reference": "searchparams.cpp constructor; original FPU/PUCT/recompute/NodeStats; controller 25e4c375f6c4d7daabbfeed528db6b9e258dc303; prior CI 51902561699",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7034329e0b120b7e42904bec836cf972b5622d1a"
+    }
+  },
+  "katatank/simultaneous_search.py": {
+    "status": "A",
+    "reason": "Pack independent seat rows into network inference in request order",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bb02601ca1767004872af392e606aaae7c504b2e"
+    }
+  },
+  "katatank/test_simultaneous_search.py": {
+    "status": "A",
+    "reason": "Experimental game-facing separate-seat synchronous search, actual marginal visits and replay; independent fidelity probes and retained blockers",
+    "reference": "searchparams.cpp constructor; original FPU/PUCT/recompute/NodeStats; controller 25e4c375f6c4d7daabbfeed528db6b9e258dc303; prior CI 51902561699",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fe8237626a41342deea6152374e4ef43fc1a429e"
+    }
+  },
+  "katatank/simultaneous_nn_smoke.py": {
+    "status": "A",
+    "reason": "Experimental game-facing separate-seat synchronous search, actual marginal visits and replay; independent fidelity probes and retained blockers",
+    "reference": "searchparams.cpp constructor; original FPU/PUCT/recompute/NodeStats; controller 25e4c375f6c4d7daabbfeed528db6b9e258dc303; prior CI 51902561699",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e7b4bf8a59c8bffb21827a89f72a353415da0659"
+    }
+  },
+  "katatank/TD_PORT.md": {
+    "status": "A",
+    "reason": "Original TD targets and loss with explicit fixed seat values; official verified Node24 workflow pins; retain independent blockers",
+    "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "80101e2f96088466c31cde711891363060639c39"
+    }
+  },
+  "katatank/td_targets.py": {
+    "status": "A",
+    "reason": "Original TD targets and loss with explicit fixed seat values; official verified Node24 workflow pins; retain independent blockers",
+    "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2721d30dadddaa6ee1de73e4ead750998eaae088"
+    }
+  },
+  "katatank/test_td_targets.py": {
+    "status": "A",
+    "reason": "Original TD targets and loss with explicit fixed seat values; official verified Node24 workflow pins; retain independent blockers",
+    "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1b1da6e85c981668ad881c45f9fa42eb1a6d6834"
+    }
+  },
+  "katatank/td_nn_smoke.py": {
+    "status": "A",
+    "reason": "Original TD targets and loss with explicit fixed seat values; official verified Node24 workflow pins; retain independent blockers",
+    "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d6b99d4c5ebd7e46f96c7ee2b63e5016ad83baed"
+    }
+  },
+  "katatank/TRAINER_PORT.md": {
+    "status": "A",
+    "reason": "Document optimizer and restore scope",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "85b2dc06d838725e6d6eccdfc7b093fddc201a79"
+    }
+  },
+  "katatank/trainer_step.py": {
+    "status": "A",
+    "reason": "Execute upstream single-device optimizer constructors and schedule refresh",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5b1de11af22e4bdac26bed2b2f43acc5a06df56a"
+    }
+  },
+  "katatank/trainer_smoke.py": {
+    "status": "A",
+    "reason": "Original optimizer branch and exact source functions, actual search data policy/value/TD steps, independent numerical oracle",
+    "reference": "train.py 706–859,1224–1332,1905–1918; trainloop_helpers.py 412–430; controller 103032e973bf371da6516a011c9b51679c593ade",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6686db1dc066311d6449d92c3125e5c20d48e44d"
+    }
+  },
+  "katatank/CHECKPOINT_PORT.md": {
+    "status": "A",
+    "reason": "Reuse original atomic save and strict synchronized checkpoint restore; verify actual-data and independent continuation",
+    "reference": "train.py 658–704,1036–1098; load_model.py; controller d30078e04cab039363c536e7ab5bcb0b09fec039",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c1ec7ed6fbbfa9dff4f5bf058fffb4a66d8bfab5"
+    }
+  },
+  "katatank/checkpoint.py": {
+    "status": "A",
+    "reason": "Verify optimizer layouts, slot integrity, steps and map provenance before restore",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "eaa5462d0e82fac18e0580c484a84a992aa49054"
+    }
+  },
+  "katatank/checkpoint_smoke.py": {
+    "status": "A",
+    "reason": "Reuse original atomic save and strict synchronized checkpoint restore; verify actual-data and independent continuation",
+    "reference": "train.py 658–704,1036–1098; load_model.py; controller d30078e04cab039363c536e7ab5bcb0b09fec039",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b06a674e8e4919e69e9e418ae1aba5db087dc91d"
+    }
+  },
+  "katatank/SEARCH_DATA_PORT.md": {
+    "status": "A",
+    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
+    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d8c62db7d7cbee4c167a13578092cdf5c13bcc50"
+    }
+  },
+  "katatank/search_data.py": {
+    "status": "A",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1b6ec59e6df118fd2b70e660c3d2a5dc74df4fcd"
+    }
+  },
+  "katatank/search_data_smoke.py": {
+    "status": "A",
+    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
+    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6203918663e1eea7e85f6ec5e21648cb0ca4c94d"
+    }
+  },
+  "katatank/WINDOW_PORT.md": {
+    "status": "A",
+    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
+    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "aaf9195bcd2bb5f26d4aff4cb3782ba1db338a94"
+    }
+  },
+  "katatank/training_window.py": {
+    "status": "A",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "163bea6fe7a93a1acf2359e1ce44864254648dc3"
+    }
+  },
+  "katatank/window_smoke.py": {
+    "status": "A",
+    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
+    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "21849186394b78dce85a14127965be4db3f8e495"
+    }
+  },
+  "katatank/TRANSFORMER_PORT.md": {
+    "status": "A",
+    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
+    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bcf5af34904fcdd4309971a4e3d16b907029220f"
+    }
+  },
+  "katatank/transformer_smoke.py": {
+    "status": "A",
+    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
+    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c4e466dbb1b27a581dc2c5a0c45f4c91dd8d4c1e"
+    }
+  },
+  "katatank/v17_trainer_smoke.py": {
+    "status": "A",
+    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
+    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "215a195206288c526fb5d93fa08a4938c3367495"
+    }
+  },
+  "katatank/V17_TRAINER_PORT.md": {
+    "status": "A",
+    "reason": "Correct actual CPU kernel dependency failure using upstream switch; reuse original V17 adaptive SGD and norm metrics, block unsupported checkpoint",
+    "reference": "model_pytorch.py 31–36,2732–2739; train.py 714–859,938–959,1224–1332,1837–1846; metrics_pytorch.py 335–357; controller bbd4f322b765508b4e59beb8cb2c69deaaea3ea2",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5e6b0216f2264a695f72668f5e73a5995d53a987"
+    }
+  },
+  "katatank/nn_cache.py": {
+    "status": "A",
+    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
+    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0374caa4ed5eb31493cd7d04b4eaf517b4984458"
+    }
+  },
+  "katatank/nn_cache_smoke.py": {
+    "status": "A",
+    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
+    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "63e5ed7eb425665a97387454c09444f810e844d7"
+    }
+  },
+  "katatank/NN_CACHE_PORT.md": {
+    "status": "A",
+    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
+    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b896ff5e97c99c0f9791c7c0f5982999431ac454"
+    }
+  },
+  "katatank/test_persistent_marginal.py": {
+    "status": "A",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2de5452d31179491816fbe633bd8c898a9acd31b"
+    }
+  },
+  "katatank/PERSISTENT_BACKUP_PORT.md": {
+    "status": "A",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b94cc70df0916e3588a021277e98fb51cacb7e30"
+    }
+  },
+  "katatank/wave_search.py": {
+    "status": "A",
+    "reason": "Evaluate unique pending leaves as one ordered batch and bypass terminal nodes",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "edef1f0d762321305c4671fb14886df6a9013f79"
+    }
+  },
+  "katatank/test_wave_search.py": {
+    "status": "A",
+    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
+    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0b1d727e7651c8eecced949bc6511d91f81cc6db"
+    }
+  },
+  "katatank/WAVE_SEARCH_PORT.md": {
+    "status": "A",
+    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
+    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "202826aca14ce5f3024157fe349770423f5c0786"
+    }
+  },
+  "katatank/synchronous_training.py": {
+    "status": "A",
+    "reason": "Propagate the bounded shuffle configuration and count actual rows after per-group rounding.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "61a0ab438d38f68b9b426e2c19db822ade2c2cf5"
+    }
+  },
+  "katatank/cycle_smoke.py": {
+    "status": "A",
+    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
+    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "616277a3ded43dcb42fe81924735bb5b0847e645"
+    }
+  },
+  "katatank/SYNCHRONOUS_PORT.md": {
+    "status": "A",
+    "reason": "Document paired selection, continuity and validation split",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1e1f6ac7934c911e04e2d68e1f24abb60dfe7d64"
+    }
+  },
+  "katatank/gatekeeper.py": {
+    "status": "A",
+    "reason": "Check paired seat identities and native terminal replay before local continuation",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ded3513c75ceecf84e796a82e3281af3c354c3ce"
+    }
+  },
+  "katatank/gatekeeper_smoke.py": {
+    "status": "A",
+    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
+    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "54dadeba7c647bcd499a5d5ddf53fc7cb4248a5c"
+    }
+  },
+  "katatank/GATEKEEPER_PORT.md": {
+    "status": "A",
+    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
+    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "35ea1e3cfffe9762a4838810127cc9e046b6cd2b"
+    }
+  },
+  "katatank/Q_PORT.md": {
+    "status": "A",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4c9daa5ae46c03a3b368b58500261b15c48b5fc1"
+    }
+  },
+  "katatank/q_targets.py": {
+    "status": "A",
+    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
+    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fb73569097fd5ea5d72c14c2bb84dee8fcda87b9"
+    }
+  },
+  "katatank/q_smoke.py": {
+    "status": "A",
+    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2b60ca554ca58ad66e92f5dd9f4f47be0552cd6b"
+    }
+  },
+  "katatank/public_smoke.py": {
+    "status": "A",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bb42d296cbce5ba4c0e24982bfdd2b1df5deac7d"
+    }
+  },
+  "katatank/PUBLIC_FEATURES_PORT.md": {
+    "status": "A",
+    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "51707a1b1bf1c292008e5b70b3bfc7fa4a7372e5"
+    }
+  },
+  "katatank/loss_policy.py": {
+    "status": "A",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "663406655a60ec93e2a2224de6fc67beb3989cfb"
+    }
+  },
+  "katatank/loss_policy_smoke.py": {
+    "status": "A",
+    "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
+    "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "969a22eafa5b79552cd05deff1591449c564639a"
+    }
+  },
+  "katatank/LOSS_PRESERVATION.md": {
+    "status": "A",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "36ab53067a9d12e0a56aae21bf31065cdd08bda0"
+    }
+  },
+  "katatank/auxiliary_targets.py": {
+    "status": "A",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5bba7c199872b81350573c2cae98b2ea04417fca"
+    }
+  },
+  "katatank/auxiliary_smoke.py": {
+    "status": "A",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9880df8bdcf3c4558be13fa60eb5211a332bcffe"
+    }
+  },
+  "katatank/AUXILIARY_PORT.md": {
+    "status": "A",
+    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
+    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bb2e001a065c560b673b178d66c509b3d62041d0"
+    }
+  },
+  "katatank/trajectory_targets.py": {
+    "status": "A",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "edf811688a273a4d737f2e30470545969cfc0671"
+    }
+  },
+  "katatank/trajectory_aux_smoke.py": {
+    "status": "A",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8d3582353d60fa1d1f222bfa514490c66419c1f7"
+    }
+  },
+  "katatank/TRAJECTORY_AUX_PORT.md": {
+    "status": "A",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0de52ad4871f2019b20a18a8e7979fe2d6ffd6bd"
+    }
+  },
+  "katatank/pilot_smoke.py": {
+    "status": "A",
+    "reason": "Bounded local pilot launcher, explicit new-window resume and current fidelity blockers; original training algorithms unchanged",
+    "reference": "python/selfplay/synchronous_loop.sh; controller 0dbc204ce1ca0f5543d1938607794ff6a9f331d5",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0815dcad69e8449052ba6580b8a8cb4199f20bf7"
+    }
+  },
+  "katatank/optimistic_targets.py": {
+    "status": "A",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8a94d759fc9d58dee4c2c1277fafda682543470a"
+    }
+  },
+  "katatank/optimistic_smoke.py": {
+    "status": "A",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cc3ccff856055c734adb701e9d59317e22b0c142"
+    }
+  },
+  "katatank/OPTIMISTIC_PORT.md": {
+    "status": "A",
+    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
+    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "190bdcc4d9de6ee097d6cc4ab4e079653c7c0668"
+    }
+  },
+  "katatank/disk_window.py": {
+    "status": "A",
+    "reason": "Preserve simple mode and enable verified parallel shuffle in the disk store.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b4acfb68f8a917a6e1097d1ad13f80068900a64f"
+    }
+  },
+  "katatank/disk_smoke.py": {
+    "status": "A",
+    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
+    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b130c1d61f2175c881d993fede95c273b38bf889"
+    }
+  },
+  "katatank/DISK_WINDOW_PORT.md": {
+    "status": "A",
+    "reason": "Describe row-index payload, deterministic entropy, resource estimates and remaining queue gaps.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9211bc4c858bcaa789142da53fbac07eb69df8c9"
+    }
+  },
+  "katatank/feedback_smoke.py": {
+    "status": "A",
+    "reason": "Exercise original optimizer state continuation and paired rollback",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "94ec317bb7dea1442b69de156d335df0cff4d09b"
+    }
+  },
+  "katatank/shuffle_smoke.py": {
+    "status": "A",
+    "reason": "Freeze worker-count, waves, sampling, budget and labeled training regression.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "57e6e529eb396b1d8092206e2c2d369590ae6209"
+    }
+  },
+  "katatank/two_phase_shuffle.py": {
+    "status": "A",
+    "reason": "Execute original normal and wave shuffle dispatch over verified tank row references.",
+    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "379f72417a0a437e9037f5261a576807b3f9a14d"
+    }
+  }
+}
