@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
-    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
+    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "c6583630754447fabfabacd23da7ceaa6d571ca0"
+      "oid": "6e986801490f1816b2c035247e93329698c6dfcd"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
-    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
+    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "509286b2c2a95685c5f382141dbe630081d29d7a"
+      "oid": "8c3cf74ca47e5396cb4efe508da5c5a38a750730"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
-    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
+    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "a9edb9a6d08827926845b63acb7efe9eef50427f"
+      "oid": "12503a9e0f04a0c5f0e61464fc24bb774ce61376"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
-    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
+    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "affc11cb834a7feb789de40b863119fe4718be99"
+      "oid": "9b54e08c87275e9e503a8b62b87851c9e72fc9de"
     }
   },
   "katatank/puct_bridge.py": {
@@ -542,6 +542,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "ec2d439545a71b72a90c1f423c4dae2707097a48"
+    }
+  },
+  "katatank/SEARCH_PATH.md": {
+    "status": "A",
+    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
+    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2850c92262cc84f5c6afefa8672059611da76743"
+    }
+  },
+  "katatank/search_path.py": {
+    "status": "A",
+    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
+    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c07db38208bc07f350782871838ab1e55abe5672"
+    }
+  },
+  "katatank/test_search_path.py": {
+    "status": "A",
+    "reason": "Connect original compiled search components into bounded native recursive integration harness with explicit external joint actions and evaluation",
+    "reference": "search.cpp 1330–1409,1510–1607; searchexplorehelpers.cpp 550–646; controller 3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726; prior CI 51898989333",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ed2ab61ddbb31cc4d0380fccdf86a502187611d4"
     }
   }
 }

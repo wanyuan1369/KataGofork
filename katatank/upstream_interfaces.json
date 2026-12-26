@@ -8,7 +8,7 @@
     },
     "cpp/search/search.cpp": {
       "oid": "739bbe61fb2556fb71a5c77335f1c1cd664dc817",
-      "evidence": "Exact lines 1570–1607 compiled for graph edge catch-up; full recursion pending",
+      "evidence": "Exact 1570–1607 catch-up; original 1330–1409 and 1510–1565 anchor bounded game-specific recursive harness (not original full body)",
       "status": "unchanged; pending"
     },
     "cpp/search/searchpuct.cpp": {
@@ -38,7 +38,7 @@
     },
     "cpp/search/searchexplorehelpers.cpp": {
       "oid": "e650110f411ff325e064ab428953e32578e3f016",
-      "evidence": "Exact lines 9–80, 265–321 and 82–227 compiled: PUCT, FPU, existing/new child scores and root noise; full traversal pending",
+      "evidence": "Exact original PUCT/FPU/child scoring slices; 550–646 guides bounded harness enumeration; full original traversal pending",
       "status": "original unchanged"
     },
     "cpp/search/searchparams.h": {

@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "30d8aaf8808d9a1d94eb3b9d894c73f43f728c1a",
-  "controller_commit": "5b375aaed16ebd7b7552464bd6d59e8eef7b9e92",
+  "last_verified_port": "c9edd5ef89e06335103883bca11f2a4d2bb4449e",
+  "controller_commit": "3cc9a69b5ad2f432a688a2e5bda4b3d6f6fe9726",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,7 +17,7 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Original reweighting and aggregate passed CI 51898440171. Complete original recomputeNodeStats/updateStatsAfterPlayout bodies and uncertainty/cache/bias/cap tests added in isolated native ABI, pending CI. Real search recursion, live cache/bias lookup, NN and simultaneous action selection pending."
+      "blocker": "Complete original recompute/update passed CI 51898989333. Bounded executable recursive harness connects native state, graph, selection and backup, pending CI. Fixed-seat external joint candidates/evaluation only; live bias/cache/cap, original concurrent search and true simultaneous individual-action policy remain pending."
     },
     "nn_integration": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify original complete recompute body and concurrency tests, then connect real joint graph traversal and recursive backup to this interface. No full MCTS claim.",
+  "next": "Verify recursive path and transpositions; integrate real per-seat simultaneous policies and NN features, persistent native node state, original recursion and cache; no full MCTS claim.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -57,7 +57,7 @@
   "review": {
     "pr": 1,
     "base": "review-baseline",
-    "status": "PR #1 open; reviews still empty; owner must enable Copilot review.",
+    "status": "PR #1 open; reviews empty as of live check; owner must enable Copilot.",
     "no_merge": true
   }
 }
