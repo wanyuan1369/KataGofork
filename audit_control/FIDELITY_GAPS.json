@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "eafe1a7e6e3098f1136765208fd15025a67460ff",
+  "reviewed_candidate": "15aa0f7b22239a172b6c735d12210740169a0b67",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -144,5 +144,10 @@
     "q": "Actual Q training 34 rows, 102 visits, 24 optimized samples; 300 Q loss and 11100 gradient elements verified; 2/4/6 actual leaf labels and forged Q rejected; behavioral jobs passed, C/C++ CodeQL pending.",
     "run": 51915117755
   },
-  "proposed_checkpoint36": "Default neural encoding changed from privileged native state to documented public observation/configuration only, same tensor shapes; explicit neutral unknown features and feature-schema checkpoint/fingerprint binding. Real local referee JSON/hidden noninterference and independent geometry probes. Native rollouts still require private state; public belief/search reconstruction and official deployment unresolved. All release gaps open."
+  "proposed_checkpoint36": "Default neural encoding changed from privileged native state to documented public observation/configuration only, same tensor shapes; explicit neutral unknown features and feature-schema checkpoint/fingerprint binding. Real local referee JSON/hidden noninterference and independent geometry probes. Native rollouts still require private state; public belief/search reconstruction and official deployment unresolved. All release gaps open.",
+  "checkpoint36": {
+    "public": "96 public rows, 34656 geometry cells, hidden invariance, visible HP sensitivity, legacy checkpoint rejection; all behavior tests passed; C/C++ CodeQL pending.",
+    "run": 51916197807
+  },
+  "proposed_checkpoint37": "User requires all Go-specific code retained and explicitly disabled, not deleted. Full original path inventory from live official/fork/candidate, all original Metrics loss methods and objective terms enumerated from AST. Tank loss dispatch guards disabled/pending methods; original unadapted Go model/metrics callable with synthetic full loss backward. No completion credit for preserved/unclassified paths; all G01-G08 remain open."
 }

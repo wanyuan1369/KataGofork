@@ -54,13 +54,15 @@ jobs:
           git cat-file -e "$target^{commit}"
           git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
           script="$(mktemp)"
-          git cat-file blob d9ad2ac432d771b6cece582bf32b3bc7646c3b47 > "$script"
-          test "$(git hash-object "$script")" = "d9ad2ac432d771b6cece582bf32b3bc7646c3b47"
+          git cat-file blob 63a2a07fc96dbf621bc17454aa112d3ded0c7a0f > "$script"
+          test "$(git hash-object "$script")" = "63a2a07fc96dbf621bc17454aa112d3ded0c7a0f"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
           test "$(git hash-object "$mutation")" = "1358fb006973901205600fe6c8266321df427e82"
           python "$mutation" "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee mutation-audit.json
+          git cat-file blob 8bf3bf41426f78892beab909c33f3fb9024dcd34 > "$RUNNER_TEMP/function_inventory.py"
+          python "$RUNNER_TEMP/function_inventory.py" refs/remotes/official/master refs/remotes/pristine/master "$target" upstream-inventory.json | tee inventory-summary.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
@@ -68,6 +70,8 @@ jobs:
           path: |
             independent-audit.json
             mutation-audit.json
+            upstream-inventory.json
+            inventory-summary.json
 
   semantic-probes:
     if: github.event_name != 'push' || github.ref != 'refs/heads/audit-control'
@@ -86,7 +90,7 @@ jobs:
         run: |
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
-          git cat-file blob 9eee246d42f4894a7d79dbbe36662445ed8ce8b9 > fidelity-gaps.json
+          git cat-file blob f3204a4392068675d70a3129ec3158d18ffe485c > fidelity-gaps.json
       - name: Reproduce eight undetected counterexamples on checkpoint 20
         run: |
           set -euo pipefail
@@ -169,6 +173,7 @@ jobs:
           git cat-file blob 9a8a7af68815d287422859c75e417972944a6f9b > "$RUNNER_TEMP/gate_probes.py"
           git cat-file blob e216d1a1024b0969b0c00173e0c5fca37eb9690b > "$RUNNER_TEMP/q_probes.py"
           git cat-file blob bdeaaa70de59a63fd54f2f76648fd0c88b60a1bc > "$RUNNER_TEMP/public_probes.py"
+          git cat-file blob 73d0b618f8e082a1b575ef59f8097b0af4bdcb8d > "$RUNNER_TEMP/retained_loss_probes.py"
           target="$CANDIDATE"
           [[ "$target" =~ ^[0-9a-f]{40}$ ]]
           git cat-file -e "$target^{commit}"
@@ -187,6 +192,7 @@ jobs:
           python "$RUNNER_TEMP/gate_probes.py" | tee "$GITHUB_WORKSPACE/gate-probes.json"
           python "$RUNNER_TEMP/q_probes.py" | tee "$GITHUB_WORKSPACE/q-probes.json"
           python "$RUNNER_TEMP/public_probes.py" | tee "$GITHUB_WORKSPACE/public-probes.json"
+          python "$RUNNER_TEMP/retained_loss_probes.py" | tee "$GITHUB_WORKSPACE/retained-loss-probes.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
@@ -204,3 +210,4 @@ jobs:
             gate-probes.json
             q-probes.json
             public-probes.json
+            retained-loss-probes.json
