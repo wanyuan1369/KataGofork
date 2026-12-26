@@ -54,8 +54,8 @@ jobs:
           git cat-file -e "$target^{commit}"
           git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
           script="$(mktemp)"
-          git cat-file blob e0cdcd9da1a35509ac195c75322da16d3cbe9b82 > "$script"
-          test "$(git hash-object "$script")" = "e0cdcd9da1a35509ac195c75322da16d3cbe9b82"
+          git cat-file blob 87012174e0fbd3dd149401a10c294eca737fbb45 > "$script"
+          test "$(git hash-object "$script")" = "87012174e0fbd3dd149401a10c294eca737fbb45"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
@@ -86,7 +86,7 @@ jobs:
         run: |
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
-          git cat-file blob 11812aa49f0b6fdea1cfa95db5e8c5bea6a72fe9 > fidelity-gaps.json
+          git cat-file blob f626581cb11cb657d015aae067c392d69001cf3a > fidelity-gaps.json
       - name: Reproduce eight undetected counterexamples on checkpoint 20
         run: |
           set -euo pipefail
@@ -164,6 +164,7 @@ jobs:
           git cat-file blob 2e87e5dd36baf4381bdb44038b193d99d1111282 > "$RUNNER_TEMP/transformer_probes.py"
           git cat-file blob 43304700ed02d850e50ae5cfa0db489e66f42c34 > "$RUNNER_TEMP/v17_optimizer_probes.py"
           git cat-file blob c2846c40266de3043d016c33e1049db5adfe365d > "$RUNNER_TEMP/cache_probes.py"
+          git cat-file blob 8d9e51bbf87fa865169ab7e238513cee47e199cd > "$RUNNER_TEMP/wave_probes.py"
           target="$CANDIDATE"
           [[ "$target" =~ ^[0-9a-f]{40}$ ]]
           git cat-file -e "$target^{commit}"
@@ -177,6 +178,7 @@ jobs:
           python "$RUNNER_TEMP/transformer_probes.py" | tee "$GITHUB_WORKSPACE/transformer-probes.json"
           python "$RUNNER_TEMP/v17_optimizer_probes.py" | tee "$GITHUB_WORKSPACE/v17-optimizer-probes.json"
           python "$RUNNER_TEMP/cache_probes.py" | tee "$GITHUB_WORKSPACE/cache-probes.json"
+          python "$RUNNER_TEMP/wave_probes.py" | tee "$GITHUB_WORKSPACE/wave-probes.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
@@ -189,3 +191,4 @@ jobs:
             transformer-probes.json
             v17-optimizer-probes.json
             cache-probes.json
+            wave-probes.json

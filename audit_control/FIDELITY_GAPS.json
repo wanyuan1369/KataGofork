@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "ab6e70ae7d392567f075e96dd363989468a528bb",
+  "reviewed_candidate": "0fab390638ea476fefe5c6db6debe8c6fb85ab34",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -117,5 +117,10 @@
     "cache": "1000 LRU reference ops, forced collision rejected, real cross-search hits/misses 8/8",
     "audit": "Controller initially ran ahead of candidate and failed; rerun all three jobs passed. Candidate all behavioral jobs passed, C/C++ CodeQL pending at inspection."
   },
-  "proposed_checkpoint31": "Native persistent single-writer marginal backup retains atomic parent stats and dirty counter, shares original immutable distribution table. Independent prior-checkpoint differential. Controller push stages policy objects only, every candidate triggers full immutable SHA audit; manual dispatch requires candidate SHA. No complete concurrent search or release claim."
+  "proposed_checkpoint31": "Native persistent single-writer marginal backup retains atomic parent stats and dirty counter, shares original immutable distribution table. Independent prior-checkpoint differential. Controller push stages policy objects only, every candidate triggers full immutable SHA audit; manual dispatch requires candidate SHA. No complete concurrent search or release claim.",
+  "checkpoint31": {
+    "backup": "2/4/6 mode prior-checkpoint differential passed, 18 playouts each; 9+58+3 regular tests passed, neural and independent jobs passed",
+    "workflow": "controller staging success; exact candidate full audit passed; C/C++ CodeQL pending at inspection"
+  },
+  "proposed_checkpoint32": "Opt-in wave-parallel leaf evaluation with original virtual-loss scoring adapted to pending marginal action reservations; ordered single-writer publication and backup, real threaded overlap and abort probes. Not full asynchronous original SearchThread/graph catch-up or production trainer; sequential collection unchanged. All release gaps remain open."
 }
