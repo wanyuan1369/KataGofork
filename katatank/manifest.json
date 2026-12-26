@@ -156,12 +156,12 @@
   },
   "katatank/cpp_bridge.py": {
     "status": "A",
-    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
-    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "reason": "Fix detected bit-level physics divergence by sharing identical compiled referee",
+    "reference": "1_work.zip and CI run 51894110895",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "6b7975e92b7d4cb3c56f7a0615b731750e55a758"
+      "oid": "cf255e60764cdf7095d03911fd068219d1a1ba66"
     }
   },
   "katatank/test_cpp_bridge.py": {
@@ -202,6 +202,26 @@
       "mode": "100644",
       "type": "blob",
       "oid": "20b637ba888a57c7c05107fc4125e8befcfe94ff"
+    }
+  },
+  "katatank/bench_archive.py": {
+    "status": "A",
+    "reason": "Reproducible private archive benchmark and evidence ledger",
+    "reference": "1_work.zip and CI run 51894110895",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6deaa1f7418979ed6915517b8f50ce1bd99e3c12"
+    }
+  },
+  "katatank/BENCHMARK.md": {
+    "status": "A",
+    "reason": "Reproducible private archive benchmark and evidence ledger",
+    "reference": "1_work.zip and CI run 51894110895",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3c0734701a5ff8dcf5454cee64f0ee2fed386f96"
     }
   }
 }

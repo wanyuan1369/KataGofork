@@ -28,11 +28,13 @@ def build_bridge(directory):
     (directory/"referee_types.hpp").write_text(
         "#pragma once\nstruct TypeSpec { double moveSpeed,turnSpeed,bulletSpeed; int capacity,hp; };\n"
         "inline constexpr TypeSpec TYPE_SPECS[]={"+",".join(rows)+"};\n")
-    obj=directory/"referee.o"
-    subprocess.run(["gcc","-std=c11","-O3","-fPIC","-c",str(directory/"referee.c"),"-o",str(obj)],check=True)
+    # Link exactly the same loaded physics shared object as the Python adapter.
+    # Avoid independent compiler invocations / FP code-generation differences.
+    physics_library=Path(r._LIB._name).resolve()
+    if not physics_library.is_file():raise RuntimeError("vendor shared object unavailable")
     library=directory/"libkatatank_bridge.so"
     subprocess.run(["g++","-std=c++17","-O3","-shared","-fPIC","-I",str(directory),
-                    str(HERE/"cpp/tank_state.cpp"),str(obj),"-lm","-o",str(library)],check=True)
+                    str(HERE/"cpp/tank_state.cpp"),str(physics_library),"-lm","-o",str(library)],check=True)
     lib=ctypes.CDLL(str(library))
     lib.katatank_state_size.restype=ctypes.c_size_t
     lib.katatank_state_size.argtypes=[]
