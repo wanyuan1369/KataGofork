@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
-    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "c715eaa463109d79e2cbb89dfcb9767cad0d084b"
+      "oid": "044a10169dd72b9cee6a5e7f1000a5a2b4b75900"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
-    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "4f2bfd6c86d79433b5ec7d82caa48f4c5b470c2a"
+      "oid": "44be70f0973fdf8f5886af7c53f10372d949cd86"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
-    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b4c7198a29dfe438d02db3ad91eedd0b1b8522c6"
+      "oid": "549f9256a1df2f3391136ed745b8e052d51b3bf1"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
-    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b4837d167322f48c74916d23b052a3993354b6f5"
+      "oid": "4008dfb18a4a90e055c340d030b88fd1dd2b56f2"
     }
   },
   "katatank/puct_bridge.py": {
@@ -736,12 +736,12 @@
   },
   "katatank/trainer_step.py": {
     "status": "A",
-    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
-    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "4a2fbe1f09fdfd0e6a55e3e69cf88a28d93adbe2"
+      "oid": "3c0ef6d71fb462c2149b807fe04b0d1bc7648724"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -766,12 +766,12 @@
   },
   "katatank/checkpoint.py": {
     "status": "A",
-    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
-    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "8bb9515b4b12ae62200dc77dcdebec8c3d6a71be"
+      "oid": "3e1e467199cdf5aa4cd0f4d81cf8c665dc31ee5e"
     }
   },
   "katatank/checkpoint_smoke.py": {
@@ -826,12 +826,12 @@
   },
   "katatank/training_window.py": {
     "status": "A",
-    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
-    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "7a8708b52f6240e573e026420ac64eef37619782"
+      "oid": "163bea6fe7a93a1acf2359e1ce44864254648dc3"
     }
   },
   "katatank/window_smoke.py": {
@@ -966,12 +966,12 @@
   },
   "katatank/synchronous_training.py": {
     "status": "A",
-    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
-    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ed0a6198dc575482a892f2dce3886ccd8e73b4c7"
+      "oid": "9b85167e7b8ef48835972841a5bf6a0e4bf00f39"
     }
   },
   "katatank/cycle_smoke.py": {
@@ -1076,12 +1076,12 @@
   },
   "katatank/loss_policy.py": {
     "status": "A",
-    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
-    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "6cb1416ece7b6a4704dbe86e86e88b5aae2f0b01"
+      "oid": "bbd5ef0521dbd8faf66357becaa391960fb8b971"
     }
   },
   "katatank/loss_policy_smoke.py": {
@@ -1096,12 +1096,12 @@
   },
   "katatank/LOSS_PRESERVATION.md": {
     "status": "A",
-    "reason": "Connect original soft player policy and shortterm value error to real training with persisted opt-in profile and independent formula/gradient verification",
-    "reference": "metrics_pytorch.py 308–315,600–602,683–688,887–931; train.py L156; controller 6a8c43900f4fc902842193416af9512059059a5e",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "65615381fb3b111f7dc0c6cecb9bb58afb69318a"
+      "oid": "6df9c3bb5ed33864ba7fd6693fe1b8b0ca5e082d"
     }
   },
   "katatank/auxiliary_targets.py": {
@@ -1132,6 +1132,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "bb2e001a065c560b673b178d66c509b3d62041d0"
+    }
+  },
+  "katatank/trajectory_targets.py": {
+    "status": "A",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "edf811688a273a4d737f2e30470545969cfc0671"
+    }
+  },
+  "katatank/trajectory_aux_smoke.py": {
+    "status": "A",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8d3582353d60fa1d1f222bfa514490c66419c1f7"
+    }
+  },
+  "katatank/TRAJECTORY_AUX_PORT.md": {
+    "status": "A",
+    "reason": "Integrate original opponent, future position and variance time objectives using verified trajectory labels, explicit multiplayer adaptation and independent oracle",
+    "reference": "metrics_pytorch.py 83–88,180–194,298–304,604–607,689–694,887–931; trainingwrite.cpp 600–613,790–820; train.py 156,162; controller 48a388c8a81248ed0c14f4d5ee8a427e2bfde997",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0de52ad4871f2019b20a18a8e7979fe2d6ffd6bd"
     }
   }
 }

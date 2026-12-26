@@ -138,7 +138,7 @@
     },
     "python/katago/train/metrics_pytorch.py": {
       "oid": "ef32c0345743e222777e1765b1c73cc7418c5821",
-      "evidence": "Original cross_entropy and Metrics.loss_td_value_samplewise used; full training metrics/optimizer pending Original loss_qvalues_samplewise L90–118 winloss return directly used; score return intentionally not trained.",
+      "evidence": "Original cross_entropy and Metrics.loss_td_value_samplewise used; full training metrics/optimizer pending Original loss_qvalues_samplewise L90–118 winloss return directly used; score return intentionally not trained. Conditional opponent hard/soft, future position and variance-time losses reuse original methods, pending independent oracle.",
       "status": "original unchanged"
     },
     "python/katago/train/data_processing_pytorch.py": {
@@ -148,7 +148,7 @@
     },
     "cpp/dataio/trainingwrite.cpp": {
       "oid": "8a77a7efc101252bf66ae3f16a36f65fc0d71294",
-      "evidence": "Exact fillValueTDTargets lines 412–448 compiled; original three coefficients 578–580, fixed-seat game adapter and provisional area. Full writer pending. Original fillQValueTarget 386–411 inspected; float tank labels avoid original int16 stochastic rounding; no score Q labels.",
+      "evidence": "Exact fillValueTDTargets lines 412–448 compiled; original three coefficients 578–580, fixed-seat game adapter and provisional area. Full writer pending. Original fillQValueTarget 386–411 inspected; float tank labels avoid original int16 stochastic rounding; no score Q labels. Original variance-time weighted squared value changes and futurepos 8/32 horizon/end clamp adapted to verified tank trajectory, pending tests.",
       "status": "original unchanged"
     },
     "cpp/search/searchparams.cpp": {

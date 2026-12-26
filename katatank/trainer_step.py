@@ -31,7 +31,7 @@ def upstream_functions(env):
         raise RuntimeError("lookahead boundary")
     return compile(body,SOURCE+":1905","exec")
 
-def loss_parts(model,data,td,rows,*,auxiliary=False):
+def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False):
     import torch
     from katago.train.metrics_pytorch import Metrics
     source=(data["schema"],data["source"])
@@ -65,10 +65,13 @@ def loss_parts(model,data,td,rows,*,auxiliary=False):
         from katatank.auxiliary_targets import auxiliary_losses
         soft,error=auxiliary_losses(m,policy,l,visits,model.postprocess_output(raw)[0],t,w)
         parts+=(8.*soft,error) # original train.py default soft policy coefficient
+    if trajectory_auxiliary:
+        from katatank.trajectory_targets import trajectory_losses
+        parts+=trajectory_losses(m,model,raw,sp,i,p,data,rows,w)
     return parts
 
 class TrainerStep:
-    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False):
+    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False,trajectory_auxiliary=False):
         import torch
         verify()
         from katago.train import modelconfigs
@@ -81,6 +84,8 @@ class TrainerStep:
         if model.bin_input_shape!=[SPATIAL,POS_LEN,POS_LEN] or model.global_input_shape!=[GLOBAL] or model.policy_head.conv2p.out_channels!=model.policy_head.num_policy_outputs*ACTION_COUNT:
             raise ValueError("tank projection boundary required")
         if type(auxiliary)!=bool:raise ValueError("auxiliary profile must be boolean")
+        if type(trajectory_auxiliary)!=bool:raise ValueError("trajectory auxiliary profile must be boolean")
+        self.trajectory_auxiliary=trajectory_auxiliary
         self.auxiliary=auxiliary
         self.adaptive=v17
         self.model=model;self.batch_size=batch_size
@@ -124,7 +129,7 @@ class TrainerStep:
         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
         self.model.train();self.optimizer.zero_grad(set_to_none=True)
         self.env["update_and_return_lr_and_wd"]("never")
-        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary)
+        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary)
         if self.adaptive:
             from katago.train.metrics_pytorch import Metrics
             from katago.train.metrics_logging import accumulate_metrics

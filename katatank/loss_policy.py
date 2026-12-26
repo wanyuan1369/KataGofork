@@ -6,26 +6,26 @@ from katatank.nn_model import verify
 # Status is about the tank runtime, not existence of original Go code.
 METHODS={
     "loss_policy_player_samplewise":"active",
-    "loss_policy_opponent_samplewise":"pending",
+    "loss_policy_opponent_samplewise":"conditional_active",
     "loss_qvalues_samplewise":"partial_q_winloss",
     "loss_value_samplewise":"active",
     "loss_td_value_samplewise":"active",
     "loss_td_score_samplewise":"disabled_go",
     "loss_ownership_samplewise":"disabled_go",
     "loss_scoring_samplewise":"disabled_go",
-    "loss_futurepos_samplewise":"pending",
+    "loss_futurepos_samplewise":"conditional_active",
     "loss_seki_samplewise":"disabled_go",
     "loss_scoremean_samplewise":"disabled_go",
     "loss_scorebelief_cdf_samplewise":"disabled_go",
     "loss_scorebelief_pdf_samplewise":"disabled_go",
     "loss_scorestdev_samplewise":"disabled_go",
     "loss_lead_samplewise":"disabled_go",
-    "loss_variance_time_samplewise":"pending",
+    "loss_variance_time_samplewise":"conditional_active",
     "loss_shortterm_value_error_samplewise":"conditional_active",
     "loss_shortterm_score_error_samplewise":"disabled_go",
 }
-def tank_loss(metrics,name,*args,auxiliary=False,**kwargs):
-    if METHODS.get(name)!="active" and not (auxiliary is True and name=="loss_shortterm_value_error_samplewise"):raise ValueError("loss not enabled for tank: "+name)
+def tank_loss(metrics,name,*args,auxiliary=False,trajectory_auxiliary=False,**kwargs):
+    if METHODS.get(name)!="active" and not (auxiliary is True and name=="loss_shortterm_value_error_samplewise") and not (trajectory_auxiliary is True and name in ("loss_policy_opponent_samplewise","loss_futurepos_samplewise","loss_variance_time_samplewise")):raise ValueError("loss not enabled for tank: "+name)
     return getattr(metrics,name)(*args,**kwargs)
 
 def original_q_winloss(metrics,*args):
@@ -48,9 +48,9 @@ def original_go_reference(config_name="b2c16",pos_len=9):
 # separate objectives, so a method count alone cannot certify completeness.
 TERMS={
     "loss_policy_player":"active",
-    "loss_policy_opponent":"pending",
+    "loss_policy_opponent":"conditional_active",
     "loss_policy_player_soft":"conditional_active",
-    "loss_policy_opponent_soft":"pending",
+    "loss_policy_opponent_soft":"conditional_active",
     "loss_longoptimistic_policy":"pending",
     "loss_shortoptimistic_policy":"pending",
     "loss_value":"active",
@@ -60,14 +60,14 @@ TERMS={
     "loss_td_score":"disabled_go",
     "loss_ownership":"disabled_go",
     "loss_scoring":"disabled_go",
-    "loss_futurepos":"pending",
+    "loss_futurepos":"conditional_active",
     "loss_seki":"disabled_go",
     "loss_scoremean":"disabled_go",
     "loss_scorebelief_cdf":"disabled_go",
     "loss_scorebelief_pdf":"disabled_go",
     "loss_scorestdev":"disabled_go",
     "loss_lead":"disabled_go",
-    "loss_variance_time":"pending",
+    "loss_variance_time":"conditional_active",
     "loss_shortterm_value_error":"conditional_active",
     "loss_shortterm_score_error":"disabled_go",
     "loss_qvalues_winloss":"conditional_active",

@@ -72,8 +72,10 @@ class VerifiedWindow:
     Keep data per game and shuffle only row references, not padded fictitious
     Go labels. Exact rerun is deliberately costly, a research audit mode.
     """
-    def __init__(self,sources,td_dll,*,seed,min_rows=250000,max_rows=None,keep_rows=None,area=361,max_memory_bytes=512*1024*1024):
+    def __init__(self,sources,td_dll,*,seed,min_rows=250000,max_rows=None,keep_rows=None,area=361,max_memory_bytes=512*1024*1024,trajectory_auxiliary=False):
         if not sources or type(max_memory_bytes)!=int or max_memory_bytes<=0:raise ValueError("sources or memory budget")
+        if type(trajectory_auxiliary)!=bool:raise ValueError("trajectory profile")
+        self._trajectory=[] if trajectory_auxiliary else None
         self._games=[];self._td=[];identities=set();used_bytes=0
         for source in sources:
             data=verify_game(source)
@@ -82,6 +84,11 @@ class VerifiedWindow:
             identities.add(identity)
             td=targets(td_dll,data,area)
             used_bytes+=sum(v.nbytes for v in data.values() if isinstance(v,np.ndarray))+td.nbytes
+            if self._trajectory is not None:
+                from katatank.trajectory_targets import derive
+                labels=derive(data,source.initial)
+                used_bytes+=sum(v.nbytes for v in labels.values())
+                self._trajectory.append(labels)
             if used_bytes>max_memory_bytes:raise ValueError("bounded window memory limit")
             self._games.append(data);self._td.append(td)
         self.indices,self.desired,self.used=select_window([len(g["seat"]) for g in self._games],min_rows,max_rows)
@@ -102,6 +109,10 @@ class VerifiedWindow:
             data[k]=np.stack([self._games[i][k][row] for i,row in refs])
         data["row_terminal_points"]=np.array([self._games[i]["terminal_points"][self._games[i]["seat"][row]] for i,row in refs],np.float32)
         td=np.stack([self._td[i][row] for i,row in refs])
+        if getattr(trainer,"trajectory_auxiliary",False):
+            if self._trajectory is None:raise ValueError("trajectory labels require verified trajectory window")
+            for k in self._trajectory[0]:
+                data[k]=np.stack([self._trajectory[i][k][row] for i,row in refs])
         result=trainer.step(data,td,np.arange(n))
         self.cursor+=n
         return result

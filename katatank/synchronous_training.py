@@ -70,7 +70,7 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
             entries.append(dict(map_id=map_id,seed=game_seed,rows=len(data["seat"]),sha256=sha(path),mode=initial.n))
             sources.append(GameSource(path,initial.clone(),evaluator,factory))
         if not entries:raise ValueError("empty generation")
-        window=VerifiedWindow(sources,td,seed=seed+cycle,min_rows=min_rows,keep_rows=keep_rows,max_memory_bytes=max_memory_bytes)
+        window=VerifiedWindow(sources,td,seed=seed+cycle,min_rows=min_rows,keep_rows=keep_rows,max_memory_bytes=max_memory_bytes,trajectory_auxiliary=trainer.trajectory_auxiliary)
         # Original synchronous script caps training per cycle; retain whole
         # Lookahead cycles and no row repeats within this pass. No full
         # original train-bucket/epoch or disk shuffle claim.
@@ -86,7 +86,7 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
         if model_fingerprint(restored.model)!=after:raise RuntimeError("checkpoint identity")
         next_swa=restored.swa_model is not None and int(restored.swa_model.n_averaged)>0
         next_fp=model_fingerprint(restored.swa_model.module if next_swa else restored.model)
-        record=dict(cycle=cycle,source_commit=commit,official_defaults=defaults,model=config,auxiliary=trainer.auxiliary,producer_fingerprint=evaluator.fingerprint,
+        record=dict(cycle=cycle,source_commit=commit,official_defaults=defaults,model=config,auxiliary=trainer.auxiliary,trajectory_auxiliary=trainer.trajectory_auxiliary,producer_fingerprint=evaluator.fingerprint,
             producer_kind="swa" if use_swa else "raw",next_producer_fingerprint=next_fp,next_producer_kind="swa" if next_swa else "raw",
             raw_before=before,raw_after=after,new_games=entries,window_rows=window.used,trained_samples=last["samples"]-sample_before,
             cumulative_samples=last["samples"],checkpoint_sha256=sha(ckpt),swa_snapshots=int(restored.swa_model.n_averaged) if restored.swa_model is not None else 0,
@@ -102,13 +102,14 @@ def main():
     p.add_argument("--cycles",type=int,required=True);p.add_argument("--games-per-mode",type=int,required=True);p.add_argument("--playouts",type=int,required=True);p.add_argument("--depth",type=int,required=True)
     p.add_argument("--min-rows",type=int,required=True);p.add_argument("--max-samples",type=int,required=True);p.add_argument("--keep-rows",type=int,required=True)
     p.add_argument("--batch",type=int,default=128);p.add_argument("--swa-period",type=int,default=80000);p.add_argument("--seed",type=int,default=123)
+    p.add_argument("--trajectory-auxiliary",action="store_true",help="Enable opponent policy, future position and variance-time objectives")
     p.add_argument("--auxiliary",action="store_true",help="Enable original soft player policy and shortterm value error losses")
     p.add_argument("--device",choices=("cpu","cuda"),default="cpu");p.add_argument("--threads",type=int,default=2)
     a=p.parse_args()
     if not 1<=a.threads<=32 or not 1<=a.games_per_mode<=500:raise ValueError("thread/game budget")
     torch.manual_seed(a.seed);torch.set_num_threads(a.threads)
     if a.device=="cuda" and not torch.cuda.is_available():raise RuntimeError("CUDA explicitly requested but unavailable")
-    model=build_model(a.model).to(a.device);trainer=TrainerStep(model,a.batch,swa_period=a.swa_period,auxiliary=a.auxiliary)
+    model=build_model(a.model).to(a.device);trainer=TrainerStep(model,a.batch,swa_period=a.swa_period,auxiliary=a.auxiliary,trajectory_auxiliary=a.trajectory_auxiliary)
     def provider(cycle):
         for n in (2,4,6):
             for j in range(a.games_per_mode):
