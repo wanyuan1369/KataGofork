@@ -21,8 +21,8 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Event-triggered three-way CI",
-    "reference": "Pinned KataGo and saved PYTHON-ARENA.md"
+    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
   },
   "katatank/manifest.json": {
     "status": "A",
@@ -43,5 +43,30 @@
     "status": "A",
     "reason": "Independent documented tank environment and synthetic verification",
     "reference": "User-provided PYTHON-ARENA(1).md lines 15-149, 190-215"
+  },
+  "katatank/referee_build.py": {
+    "status": "A",
+    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
+  },
+  "katatank/native_arena.py": {
+    "status": "A",
+    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
+  },
+  "katatank/test_native_arena.py": {
+    "status": "A",
+    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
+  },
+  "katatank/REFEREE_SOURCE.md": {
+    "status": "A",
+    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
+  },
+  "katatank/vendor/referee-source.zip": {
+    "status": "A",
+    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+    "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
   }
 }
