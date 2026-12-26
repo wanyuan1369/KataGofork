@@ -21,12 +21,12 @@
   },
   "katatank/audit.py": {
     "status": "A",
-    "reason": "Require current official/fork equality and pin verified upstream dependency anchors",
-    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "reason": "Reject even same-tree commit drift and changes to original paths under optimized Python",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "a3882937af57d13ec18814491e7c1c9b2936282a"
+      "oid": "8762175df906cf6cb751df5ff25f08b1949196d4"
     }
   },
   "katatank/README.md": {
@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
-    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "reason": "Run frozen feedback regression and pinned external-to-candidate probes",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "c3a0c78820aa17604c5614cf97bc650ece72a5fb"
+      "oid": "ba4d1733bd6fa5965a844cc22507f3af4ce96d22"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
-    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "reason": "Pin Muon, schedule, grouped inference and gate references",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "9bf11d4c3e9bc5f6f48ee46ec71bd66f1f6fd86a"
+      "oid": "4759a151329556cec419a515d94c2742a62bd51f"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
-    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "reason": "Record checkpoint 42 evidence and open fidelity gaps",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "2914b7298f7835fcedf5d084cc27bc0d280cb3d0"
+      "oid": "3a6cad577b6b8b46e0ec57c1d0c181233c9aebc1"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
-    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "reason": "Track controller policy and shared ownership limitations",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "1e0fcbd6b9cfc1765a0b3bef9cb2ece575196abb"
+      "oid": "bcf8487963af2e6a14e2228f7baeff50a017eca6"
     }
   },
   "katatank/puct_bridge.py": {
@@ -656,12 +656,12 @@
   },
   "katatank/simultaneous_search.py": {
     "status": "A",
-    "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
-    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "reason": "Pack independent seat rows into network inference in request order",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "927d6cdc8ff39f5e513901710e5c21b7aff29f34"
+      "oid": "bb02601ca1767004872af392e606aaae7c504b2e"
     }
   },
   "katatank/test_simultaneous_search.py": {
@@ -726,22 +726,22 @@
   },
   "katatank/TRAINER_PORT.md": {
     "status": "A",
-    "reason": "Original optimizer branch and exact source functions, actual search data policy/value/TD steps, independent numerical oracle",
-    "reference": "train.py 706–859,1224–1332,1905–1918; trainloop_helpers.py 412–430; controller 103032e973bf371da6516a011c9b51679c593ade",
+    "reason": "Document optimizer and restore scope",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "5ba6d5f5b1eaa5336bb0c0736f24d1ed1cd2d13f"
+      "oid": "85b2dc06d838725e6d6eccdfc7b093fddc201a79"
     }
   },
   "katatank/trainer_step.py": {
     "status": "A",
-    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
-    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "reason": "Execute upstream single-device optimizer constructors and schedule refresh",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "8392180bae37366551dc1cbaf655c6bf185dc176"
+      "oid": "5b1de11af22e4bdac26bed2b2f43acc5a06df56a"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -766,12 +766,12 @@
   },
   "katatank/checkpoint.py": {
     "status": "A",
-    "reason": "Connect original optimistic W/L policy weighting to actual training with explicit persisted profile; retain Go score branches disabled and independent oracle",
-    "reference": "metrics_pytorch.py 643–656,695–776,906–911; controller e61f3d3e699bcecef2f62cba8799882eee3e1631",
+    "reason": "Verify optimizer layouts, slot integrity, steps and map provenance before restore",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "c0e2dad4e72314b49297ce312f2bdc6e5bdbcbc9"
+      "oid": "eaa5462d0e82fac18e0580c484a84a992aa49054"
     }
   },
   "katatank/checkpoint_smoke.py": {
@@ -936,12 +936,12 @@
   },
   "katatank/wave_search.py": {
     "status": "A",
-    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
-    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "reason": "Evaluate unique pending leaves as one ordered batch and bypass terminal nodes",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "1344e08167229a2e32812e9a41fc582ecd4fd5e5"
+      "oid": "edef1f0d762321305c4671fb14886df6a9013f79"
     }
   },
   "katatank/test_wave_search.py": {
@@ -966,12 +966,12 @@
   },
   "katatank/synchronous_training.py": {
     "status": "A",
-    "reason": "Repair optimistic constructor regression; disk-backed verified rows using original window/permutation with explicit budget and same-process trust boundary",
-    "reference": "python/shuffle.py 90–108,199–383,414–436,576–650; controller 936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "reason": "Expose optional optimizer, batched waves and paired continuation with rollback",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b6d9d62782b4a040933985dda268fa448ff34f05"
+      "oid": "d32463696b995a6601ee6fcfdc33e223d0339a46"
     }
   },
   "katatank/cycle_smoke.py": {
@@ -986,22 +986,22 @@
   },
   "katatank/SYNCHRONOUS_PORT.md": {
     "status": "A",
-    "reason": "Bounded local pilot launcher, explicit new-window resume and current fidelity blockers; original training algorithms unchanged",
-    "reference": "python/selfplay/synchronous_loop.sh; controller 0dbc204ce1ca0f5543d1938607794ff6a9f331d5",
+    "reason": "Document paired selection, continuity and validation split",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3cf4f65327baaf433de8b4623ce42672ec0000ad"
+      "oid": "1e1f6ac7934c911e04e2d68e1f24abb60dfe7d64"
     }
   },
   "katatank/gatekeeper.py": {
     "status": "A",
-    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
-    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+    "reason": "Check paired seat identities and native terminal replay before local continuation",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ff8b84cd93347f28afaafc32d47dbb90d8d6fcd0"
+      "oid": "ded3513c75ceecf84e796a82e3281af3c354c3ce"
     }
   },
   "katatank/gatekeeper_smoke.py": {
@@ -1232,6 +1232,16 @@
       "mode": "100644",
       "type": "blob",
       "oid": "9b3fc8ed8496f15aba8ae951b5e4adad93b66443"
+    }
+  },
+  "katatank/feedback_smoke.py": {
+    "status": "A",
+    "reason": "Exercise original optimizer state continuation and paired rollback",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "94ec317bb7dea1442b69de156d335df0cff4d09b"
     }
   }
 }

@@ -86,6 +86,11 @@ jobs:
       - name: Disk-backed verified rows and exact optimizer equivalence
         if: matrix.suite == 'pipeline'
         run: python -m katatank.disk_smoke
+      - name: AdamW and single-device Muon resume, batched leaves and paired feedback
+        if: matrix.suite == 'pipeline'
+        env:
+          KATAGO_MUON_BATCHED_NS: '0'
+        run: python -m katatank.feedback_smoke
       - name: Original V17 transformer tank feature and gradient checks
         if: matrix.suite == 'network'
         run: python -m katatank.transformer_smoke
@@ -193,6 +198,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@936d113a9a0ea311ec0cfa674184bab6dc2b611e
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@58f45e7a7c0b3724125897d660054f031fed9716
     permissions:
       contents: read

@@ -1,19 +1,19 @@
 """Tank checkpoint boundary using exact upstream save and model state loader.
-Only synchronized single-device fixup SGD/Lookahead is supported.
+Only synchronized single-device Lookahead boundaries are supported.
 Not compatible with original Go weights or arbitrary production trainers.
 """
 import ast
 from collections import defaultdict
-import logging,os,time,subprocess,textwrap
+import hashlib,json,logging,os,time,subprocess,textwrap
 from pathlib import Path
 import math
-from katatank.trainer_step import TrainerStep,ROOT,SOURCE,OID
+from katatank.trainer_step import TrainerStep,ROOT,SOURCE,OID,OPTIMIZERS
 from katatank.nn_model import build_model,verify,tank_model_config
 from katatank.nn_features import ACTION_COUNT,SPATIAL,GLOBAL,POS_LEN,FEATURE_SCHEMA
 from katatank.trajectory import model_fingerprint
 LOAD="python/katago/train/load_model.py"
 LOAD_OID="3c086efb77d63122d659cccfeee1331f4a45a03f"
-SCHEMA="katatank-checkpoint-v1"
+SCHEMA="katatank-checkpoint-v2"
 def check_sources():
     verify()
     for path,oid in ((SOURCE,OID),(LOAD,LOAD_OID)):
@@ -37,9 +37,57 @@ def require_sync(trainer):
     if trainer.env["lookahead_counter"]!=0 or any(not torch.equal(p,trainer.env["lookahead_cache"][p]) for p in trainer.model.parameters()):
         raise ValueError("checkpoint requires synchronized Lookahead boundary")
 
-def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
+def optimizer_digest(saved):
+    """Local corruption check over ordered parameter groups and lazy optimizer slots."""
     import torch
-    from katago.train import modelconfigs
+    h=hashlib.sha256(json.dumps(saved["param_groups"],sort_keys=True,allow_nan=False).encode())
+    for idx,slots in sorted(saved["state"].items()):
+        for key,x in sorted(slots.items()):
+            h.update(f"{idx}:{key}:".encode())
+            if isinstance(x,torch.Tensor):
+                a=x.detach().cpu().contiguous().numpy()
+                h.update(f"{a.shape}:{a.dtype}:".encode()+a.tobytes())
+            else:h.update(json.dumps(x,allow_nan=False).encode())
+    return h.hexdigest()
+
+def restore_optimizer(t,saved,steps):
+    """Validate *before* loading. Upstream Muon may silently drop mismatched state."""
+    import torch
+    groups=saved["param_groups"];slots=saved["state"]
+    layout=t.optimizer.state_dict()["param_groups"]
+    if len(groups)!=len(layout) or bool(steps)!=bool(slots):raise ValueError("missing or unexpected optimizer state")
+    known=set()
+    for g,base,active in zip(groups,layout,t.optimizer.param_groups):
+        if {k:v for k,v in g.items() if k not in ("lr","weight_decay")}!={k:v for k,v in base.items() if k not in ("lr","weight_decay")}:
+            raise ValueError("optimizer group mismatch")
+        if not math.isfinite(g["lr"]) or g["lr"]<=0 or not math.isfinite(g["weight_decay"]) or g["weight_decay"]<0:
+            raise ValueError("invalid optimizer schedule")
+        momentum=t.optimizer_name=="SGD" or (t.optimizer_name=="Muon" and g["use_muon"])
+        keys={"momentum_buffer"} if momentum else {"exp_avg","exp_avg_sq","step"}
+        for idx,p in zip(g["params"],active["params"]):
+            known.add(idx)
+            if idx not in slots:
+                if steps and t.optimizer_name=="Muon":raise ValueError("missing Muon state")
+                continue # SGD and AdamW skip parameters with no gradients.
+            st=slots[idx]
+            if set(st)!=keys:raise ValueError("optimizer slot mismatch")
+            for k in keys-{"step"}:
+                x=st[k]
+                if not isinstance(x,torch.Tensor) or x.shape!=p.shape or x.dtype!=p.dtype or not torch.isfinite(x).all():
+                    raise ValueError("invalid optimizer tensor")
+                if k=="exp_avg_sq" and (x<0).any():raise ValueError("negative second moment")
+            if not momentum:
+                count=st["step"]
+                if t.optimizer_name=="AdamW":
+                    if not isinstance(count,torch.Tensor) or count.ndim!=0:raise ValueError("invalid AdamW step")
+                    count=count.item()
+                elif type(count)!=int or count!=steps:raise ValueError("invalid auxiliary Adam step")
+                if not 1<=count<=steps or int(count)!=count:raise ValueError("optimizer step mismatch")
+    if not set(slots)<=known:raise ValueError("unknown optimizer parameter")
+    t.optimizer.load_state_dict(saved)
+    if len(t.optimizer.state)!=len(slots):raise ValueError("optimizer discarded state")
+
+def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
     from katago.train.metrics_pytorch import Metrics
     if trainer.model.config['version']!=15 and not allow_v17:raise ValueError('V17 checkpoint requires explicit experimental opt-in')
     require_sync(trainer)
@@ -47,20 +95,19 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
         raise ValueError("checkpoint config mismatch")
     path=Path(path).resolve()
     if not path.parent.is_dir():raise ValueError("checkpoint parent missing")
-    state=dict(trainer.state,optimizer_name="SGD",tank_schema=SCHEMA,tank_config_name=config_name,
+    state=dict(trainer.state,optimizer_name=trainer.optimizer_name,tank_schema=SCHEMA,tank_config_name=config_name,
+               tank_optimizer_digest=optimizer_digest(trainer.optimizer.state_dict()),
                tank_io=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT],tank_feature_schema=FEATURE_SCHEMA,tank_auxiliary=trainer.auxiliary,tank_trajectory_auxiliary=trainer.trajectory_auxiliary,tank_optimistic=trainer.optimistic,tank_batch_size=trainer.batch_size,
                tank_lr_scale=trainer.lr_scale,tank_source=OID,tank_model_fingerprint=model_fingerprint(trainer.model))
     if trainer.swa_model is not None:
         state.update(tank_swa_period=trainer.swa_period,tank_swa_fingerprint=model_fingerprint(trainer.swa_model))
     if state["global_step_samples"]%(6*trainer.batch_size):raise ValueError("sample count is not synchronized")
-    # Original trainer uses temporary file + atomic replace. Dedicated local
-    # tank path, no public export, no SWA. Metrics currently have no running
-    # auxiliary statistics (only a subset of original losses is connected).
+    # Original save uses a temporary file and atomic replace.
     save_function(trainer.model.config)(trainer.model,trainer.swa_model,trainer.optimizer,Metrics(1,trainer.model),
         trainer.running,state,{},path=str(path),skip_optimizer=False)
     return path
 
-def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*,allow_v17=False):
+def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*,allow_v17=False,expected_optimizer=None):
     import torch
     check_sources()
     from katago.train import load_model
@@ -69,8 +116,12 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     required={"model","optimizer","metrics","running_metrics","train_state","last_val_metrics","config"}
     if not isinstance(ck,dict) or set(ck) not in (required,required|{"swa_model"}):raise ValueError("unexpected checkpoint fields")
     s=ck["train_state"]
-    if s.get("tank_schema")!=SCHEMA or s.get("tank_source")!=OID or s.get("optimizer_name")!="SGD" or s.get("tank_io")!=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT] or s.get("tank_feature_schema")!=FEATURE_SCHEMA:
+    opt=s.get("optimizer_name")
+    legacy=s.get("tank_schema")=="katatank-checkpoint-v1" and opt=="SGD" and "tank_optimizer_digest" not in s
+    if not (legacy or s.get("tank_schema")==SCHEMA) or s.get("tank_source")!=OID or opt not in OPTIMIZERS or s.get("tank_io")!=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT] or s.get("tank_feature_schema")!=FEATURE_SCHEMA:
         raise ValueError("checkpoint schema/source/IO")
+    if expected_optimizer is not None and opt!=expected_optimizer:raise ValueError("requested optimizer mismatch")
+    if not legacy and optimizer_digest(ck["optimizer"])!=s.get("tank_optimizer_digest"):raise ValueError("optimizer fingerprint mismatch")
     name=s["tank_config_name"];batch=s["tank_batch_size"];lr=s["tank_lr_scale"];samples=s["global_step_samples"]
     if type(batch)!=int or batch<=0 or type(samples)!=int or samples<0 or samples%(6*batch) or not math.isfinite(lr) or lr<=0:
         raise ValueError("checkpoint schedule")
@@ -91,7 +142,7 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     if type(trajectory_auxiliary)!=bool:raise ValueError("invalid trajectory auxiliary profile")
     optimistic=s.get("tank_optimistic",False)
     if type(optimistic)!=bool or (optimistic and not auxiliary):raise ValueError("invalid optimistic profile")
-    t=TrainerStep(model,batch,lr,swa_period=period,auxiliary=auxiliary,trajectory_auxiliary=trajectory_auxiliary,optimistic=optimistic)
+    t=TrainerStep(model,batch,lr,swa_period=period,auxiliary=auxiliary,trajectory_auxiliary=trajectory_auxiliary,optimistic=optimistic,optimizer_name=opt)
     if t.adaptive:
         for k in ("modelnorm_normal_baseline","modelnorm_input_baseline"):
             if k not in s or not math.isfinite(s[k]) or s[k]<=0:raise ValueError("invalid adaptive norm baseline")
@@ -110,16 +161,14 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
         t.swa_model.load_state_dict(ck["swa_model"],strict=True)
         if int(t.swa_model.n_averaged)<0 or int(t.swa_model.n_averaged)>samples//batch or any(not torch.isfinite(v).all() for v in t.swa_model.state_dict().values()) or model_fingerprint(t.swa_model)!=s.get("tank_swa_fingerprint"):raise ValueError("invalid SWA state")
     elif "swa_sample_accum" in s or "tank_swa_fingerprint" in s:raise ValueError("unexpected SWA metadata")
-    groups=ck["optimizer"]["param_groups"]
-    if len(groups)!=len(t.optimizer.param_groups):raise ValueError("optimizer groups")
-    for a,b in zip(groups,t.optimizer.param_groups):
-        if a["group_name"]!=b["group_name"] or len(a["params"])!=len(b["params"]) or a["momentum"]!=.9:
-            raise ValueError("optimizer group mismatch")
-    t.optimizer.load_state_dict(ck["optimizer"])
-    for p,st in t.optimizer.state.items():
-        for k,v in st.items():
-            if k!="momentum_buffer" or v.shape!=p.shape or not torch.isfinite(v).all():
-                raise ValueError("invalid SGD momentum")
+    restore_optimizer(t,ck["optimizer"],samples//batch)
+    for key in ("tank_train_maps","tank_gate_maps"):
+        if key in s:
+            ids=s[key]
+            if type(ids)!=list or any(type(i)!=str or not i for i in ids) or ids!=sorted(set(ids)):
+                raise ValueError("invalid map history")
+            t.state[key]=ids
+    if s.get("tank_unknown_history") or (legacy and samples):t.state["tank_unknown_history"]=True
     t.state["global_step_samples"]=samples
     if not t.adaptive:t.running.update(ck["running_metrics"])
     require_sync(t)

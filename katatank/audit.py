@@ -20,9 +20,10 @@ def changes(a,b):
 
 def main():
     official, fork, port = sys.argv[1:4]
-    assert git("rev-parse", BASE+"^{tree}").decode().strip() == TREE
-    assert git("rev-parse", fork+"^{tree}").decode().strip() == TREE, "fork baseline drift"
-    assert git("merge-base", BASE,port).decode().strip() == BASE, "port ancestry changed"
+    if git("rev-parse", BASE+"^{tree}").decode().strip()!=TREE:
+        raise RuntimeError("baseline tree drift")
+    if git("merge-base", BASE,port).decode().strip()!=BASE:
+        raise RuntimeError("port ancestry changed")
     manifest=json.loads(git("show", port+":katatank/manifest.json"))
     expected={p:v["status"] for p,v in manifest.items()}
     delta=changes(BASE,port)
@@ -52,8 +53,11 @@ def main():
     official_fork_delta=changes(fork,official)
     upstream=changes(BASE,official)
     overlap=sorted(set(delta)&set(upstream))
-    report={"base":BASE,"official":git("rev-parse",official).decode().strip(),
-            "fork":git("rev-parse",fork).decode().strip(),
+    current=git("rev-parse",official).decode().strip()
+    mirror=git("rev-parse",fork).decode().strip()
+    report={"base":BASE,"official":current,"fork":mirror,
+            "baseline_drift":current!=BASE or mirror!=BASE,
+            "changed_originals":{p:s for p,s in delta.items() if s!="A"},
             "port":git("rev-parse",port).decode().strip(),
             "fingerprint_mismatches":fingerprints,"invalid_records":invalid_records,
             "official_fork_delta":official_fork_delta,"upstream_anchor_errors":anchor_errors,
@@ -61,5 +65,5 @@ def main():
             "unregistered":{p:s for p,s in delta.items() if expected.get(p)!=s},
             "missing":{p:s for p,s in expected.items() if delta.get(p)!=s}}
     print(json.dumps(report,indent=2,ensure_ascii=False))
-    return int(bool(report["unregistered"] or report["missing"] or overlap or fingerprints or invalid_records or official_fork_delta or anchor_errors))
+    return int(bool(report["baseline_drift"] or report["changed_originals"] or report["unregistered"] or report["missing"] or overlap or fingerprints or invalid_records or official_fork_delta or anchor_errors))
 if __name__=="__main__": sys.exit(main())

@@ -21,31 +21,42 @@ class NetworkEvaluator:
     def __init__(self,model):
         from katatank.trajectory import model_fingerprint
         self.model=model.eval();self.fingerprint=model_fingerprint(model)
+        self.max_batch_rows=0
     def verify(self):
         from katatank.trajectory import model_fingerprint
         if self.model.training or model_fingerprint(self.model)!=self.fingerprint:
             raise ValueError("model changed during search collection")
     def __call__(self,arena):
+        return self.evaluate_batch([arena])[0]
+    def evaluate_batch(self,arenas):
+        """Pack requests in arena/seat order. Only live seats receive a policy."""
         import torch
         from katatank.nn_model import forward
-        rows=[encode(arena,i) for i in range(arena.n)]
+        if not 1<=len(arenas)<=16:raise ValueError("invalid leaf batch")
+        rows=[encode(a,i) for a in arenas for i in range(a.n)]
         device=next(self.model.parameters()).device
-        sp,g,legal,cell,prep=[torch.from_numpy(v).to(device) for v in map(np.stack,zip(*rows))]
-        live=legal.any(1)
-        policy=np.zeros((arena.n,ACTION_COUNT),np.float64)
-        values=np.zeros((arena.n,3),np.float64)
+        arrays=list(map(np.stack,zip(*rows)))
+        live=arrays[2].any(1)
+        policy=np.zeros((len(rows),ACTION_COUNT),np.float64)
+        values=np.zeros((len(rows),3),np.float64)
         with torch.inference_mode():
             if live.any():
-                logits,v,_=forward(self.model,sp[live],g[live],legal[live],cell[live],prep[live])
-                policy[live.cpu().numpy()]=torch.softmax(logits[:,0],dim=1).cpu().numpy()
-                values[live.cpu().numpy()]=torch.softmax(v,dim=1).cpu().numpy()
+                batch=[torch.from_numpy(x[live]).to(device) for x in arrays]
+                logits,v,_=forward(self.model,*batch)
+                policy[live]=torch.softmax(logits[:,0],dim=1).cpu().numpy()
+                values[live]=torch.softmax(v,dim=1).cpu().numpy()
+                self.max_batch_rows=max(self.max_batch_rows,len(v))
             if (~live).any():
-                raw=self.model(sp[~live],g[~live])
-                values[(~live).cpu().numpy()]=torch.softmax(raw[0][1],dim=1).cpu().numpy()
+                raw=self.model(*(torch.from_numpy(x[~live]).to(device) for x in arrays[:2]))
+                values[~live]=torch.softmax(raw[0][1],dim=1).cpu().numpy()
         # Original noResult is not a multiplayer tie; use the same tentative
         # half-win mapping as terminal value smoke, and disable score utility.
         direct=[Direct(w+t*.5,l+t*.5,0,0,0,0,0,0) for w,l,t in values]
-        return direct,policy
+        result=[];start=0
+        for a in arenas:
+            result.append((direct[start:start+a.n],policy[start:start+a.n]))
+            start+=a.n
+        return result
 
 @dataclass
 class Node:

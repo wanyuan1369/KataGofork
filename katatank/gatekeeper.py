@@ -79,3 +79,28 @@ def evaluate_pairs(initials,candidate,baseline,make_search,*,playouts=150,thresh
             rows.append(dict(map_id=map_id,**row))
     result=gate_decision([r["points"] for r in rows],threshold)
     return dict(**result,original_defaults=defaults,results=rows,scope="LOCAL_2P_RESEARCH_ONLY",promotion="NOT_AUTHORIZED")
+
+def verify_pairs(report,initials,candidate,baseline,seed):
+    """Check the scheduled seats and replay the recorded actions before selection."""
+    rows=report["results"]
+    if not initials or len(rows)!=2*len(initials):raise ValueError("incomplete pairs")
+    for j,row in enumerate(rows):
+        map_id,initial=initials[j//2]
+        seat=j%2
+        if (row["map_id"],row["seat"],row["seed"],row["initial_hash"],row["candidate"],row["baseline"])!=(
+                map_id,seat,seed+j//2,digest(initial),candidate,baseline):
+            raise ValueError("gate provenance")
+        a=initial.clone()
+        for joint in row["joint_replay"]:
+            if a.terminal or len(joint)!=2:raise ValueError("invalid gate replay")
+            for i,k in enumerate(joint):
+                if type(k)!=int or not 0<=k<ACTION_COUNT or not encode(a,i)[2][k]:
+                    raise ValueError("illegal gate action")
+            a.advance([dict(ACTIONS[k]) for k in joint])
+        if not a.terminal or a.tick!=row["end_tick"] or digest(a)!=row["terminal_hash"] or a.scores()[0][seat]/100!=row["points"]:
+            raise ValueError("gate replay mismatch")
+    score=gate_decision([r["points"] for r in rows])
+    if any(report[k]!=v for k,v in score.items()):raise ValueError("gate score mismatch")
+    # Report KataGo's inclusive boundary separately. A tied challenger does
+    # not replace the incumbent in this local improvement experiment.
+    return score["accepted_by_score"] and score["candidate_points"]>score["baseline_points"]

@@ -4,6 +4,7 @@ Tree selection, publication and original persistent backup have one writer.
 Reservations are per-seat marginal arms, not original Go successor nodes.
 """
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 import numpy as np
 from katatank.simultaneous_search import SimultaneousSearch,NetworkEvaluator
 from katatank.nn_features import ACTIONS,ACTION_COUNT
@@ -17,9 +18,16 @@ class WaveSearch(SimultaneousSearch):
     per reserved playout. No speculative worker writes to graph or NodeStats.
     Existing sequential run() remains the default deterministic training path.
     """
-    def __init__(self,*args,**kw):
+    def __init__(self,*args,leaf_batch=1,**kw):
         super().__init__(*args,**kw)
+        if type(leaf_batch)!=int or not 1<=leaf_batch<=16:raise ValueError("leaf batch")
+        self.leaf_batch=leaf_batch
         self.inflight={};self.completed=0;self.unique_evaluations=0
+    def run(self,arena,playouts):
+        if self.leaf_batch==1:return super().run(arena,playouts)
+        if type(self.evaluator) is not NetworkEvaluator:
+            raise ValueError("batched inference requires the plain network evaluator")
+        return self.run_parallel(arena,playouts,self.leaf_batch,batched=True)
     def _reserve(self,remaining):
         node=self.root;path=[]
         while not node.arena.terminal and node.depth<self.depth:
@@ -32,13 +40,25 @@ class WaveSearch(SimultaneousSearch):
             if child is None:return path,None
             node=child
         return path,node
-    def _evaluate_pending(self,entry):
+    def _transition(self,entry):
         node,chosen=entry
         a=node.arena.clone()
         a.advance([dict(ACTIONS[k]) if k>=0 else {} for k in chosen])
         if a.tick<=node.arena.tick:raise RuntimeError("nonprogressing physics")
+        return a
+    def _evaluate_pending(self,entry):
+        a=self._transition(entry)
         evaluated=None if a.terminal else self.evaluator(a.clone())
         return a,evaluated
+    def _evaluate_wave(self,jobs):
+        # Only one writer. Preserve insertion order, skip terminals and
+        # scatter results back to the exact joint edge that requested them.
+        states={key:self._transition(entry) for key,entry in jobs.items()}
+        live=[k for k,a in states.items() if not a.terminal]
+        outputs=self.evaluator.evaluate_batch([states[k] for k in live]) if live else []
+        if len(outputs)!=len(live):raise RuntimeError("incomplete leaf batch")
+        by_key=dict(zip(live,outputs))
+        return {k:(a,by_key.get(k)) for k,a in states.items()}
     def _release(self,path):
         for node,chosen in path:
             reservations=self.inflight[id(node)]
@@ -46,16 +66,16 @@ class WaveSearch(SimultaneousSearch):
                 if k>=0:
                     if reservations[i,k]<=0:raise RuntimeError("virtual loss underflow")
                     reservations[i,k]-=1
-    def run_parallel(self,arena,playouts,workers):
+    def run_parallel(self,arena,playouts,workers,*,batched=False):
         if type(workers)!=int or not 1<=workers<=16:raise ValueError("worker budget")
         if workers==1:
-            result=self.run(arena,playouts);self.completed=playouts
+            result=super().run(arena,playouts);self.completed=playouts
             return result
         if self.root is not None or arena.terminal or type(playouts)!=int or not 1<=playouts<=10000:
             raise ValueError("single live root and positive playout budget")
         if isinstance(self.evaluator,NetworkEvaluator):self.evaluator.verify()
         self.root,_=self._init(arena,0)
-        with ThreadPoolExecutor(max_workers=workers) as pool:
+        with (nullcontext() if batched else ThreadPoolExecutor(max_workers=workers)) as pool:
             while self.completed<playouts:
                 wave=min(workers,playouts-self.completed);paths=[];jobs={}
                 try:
@@ -67,7 +87,7 @@ class WaveSearch(SimultaneousSearch):
                             jobs.setdefault((id(node),chosen),(node,chosen))
                     # No native node or graph writes from workers. Wait for all
                     # worker evaluations before publishing any in this wave.
-                    results=dict(zip(jobs,pool.map(self._evaluate_pending,jobs.values())))
+                    results=self._evaluate_wave(jobs) if batched else dict(zip(jobs,pool.map(self._evaluate_pending,jobs.values())))
                     self.unique_evaluations+=len(results)
                     for path,leaf in paths:
                         if leaf is None:

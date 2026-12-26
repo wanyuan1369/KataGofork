@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "c802b063bfe4ad2865ffd4422523de6a1ace9cf7",
-  "controller_commit": "936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+  "last_verified_port": "8b1195a7f5451b320c6cdfcbb161845321283bd6",
+  "controller_commit": "58f45e7a7c0b3724125897d660054f031fed9716",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -21,11 +21,11 @@
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "V15 and two V17 original architecture differential, optional Q and public observation encoding verified. Full GPU/backend, continuous actions and hidden state reconstruction pending."
+      "blocker": "V15 and two V17 architectures, optional Q and public input encoding exercised. Grouped inference under audit. No native backend parity, continuous-action or hidden-state reconstruction claim."
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 40 all jobs passed. Checkpoint 41 four training jobs failed NameError due omitted optimistic constructor parameter; no optimistic behavior verification. Checkpoint 42 repairs parameter and implements opt-in same-process disk verified row cache, original window/permutation, one exact search verification per game rather than historical rerun, memory-mapped batches and budget/sha checks. All 14 non-Go objective routes implemented, 2 pending behavior verification. Full upstream two-phase multi-process disk shuffle, cross-process cache recovery, full CUDA/archive throughput, Muon/AdamW, async search, multiplayer gate and export remain incomplete."
+      "blocker": "Checkpoint 42 passed 9 jobs with 2 conditional skips. All 14 non-Go terms have default or conditional routes. Single-device AdamW and Muon, v2 optimizer validation, fixed-wave batching and optional paired local continuation are under audit. Full disk shuffle, persistent restart, asynchronous training, multiplayer selection and production export remain incomplete."
     },
     "export": {
       "status": "pending",
@@ -33,7 +33,7 @@
     },
     "strength_benchmark": {
       "status": "pending",
-      "blocker": "No trained KataTank candidate; 29 fixed local opponents available including ArcZen2; 4484 maps; 5000-game goal not achieved"
+      "blocker": "Local experimental checkpoints exist. No verified strength improvement, public deployment or 5000-game evidence."
     }
   },
   "last_failure": {
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify checkpoint 41 regression fix and all-enabled objective training, disk row/optimizer equivalence and two generations; then actual full archive throughput and original optimizer/search integration. All G01-G08 open.",
+  "next": "Check controller and candidate Actions. Compare the upstream two-phase shuffle and graph lifecycle to the tank runtime. No strength trials until the port is ready.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -50,22 +50,27 @@
     "No automatic official arena submission"
   ],
   "latest_failure": {
-    "run": 51912464625,
-    "issue": "Independent cycle_probes.py line 52 KeyError momentum_buffer; some parameters not used by current loss",
-    "resolution": "Checkpoint 34 corrected independent resume oracle passed: 86 active momentum tensors, 12 inactive tensors, four corruptions rejected and SWA exact."
+    "run": 51921657094,
+    "issue": "Checkpoint 41 omitted optimistic constructor parameter, four training jobs failed.",
+    "resolution": "Checkpoint 42 run 51925460715 passed both CodeQL analyses and all executed behavioral jobs."
   },
   "review": {
     "pr": 1,
     "base": "review-baseline",
-    "status": "Issue #2 remains open for one read-only Agent audit. Requested Copilot review on PR #1 again; connector returned null reviewers. No Agent task launch action or confirmed report; Agent UI requires authenticated browser outside this connector.",
+    "status": "No confirmed Copilot report on issue 2 or PR 1. Same-owner controller and external static analysis alone cannot certify algorithm fidelity.",
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "936d113a9a0ea311ec0cfa674184bab6dc2b611e",
+    "controller": "58f45e7a7c0b3724125897d660054f031fed9716",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 40 fully passed, 41 four training failures due missing constructor argument; checkpoint 42 fixes and disk probes pending",
-    "codeql": "Checkpoint 41 both passed",
+    "semantic_probes": "Checkpoint 42 run 51925460715 passed the optimistic gradient and disk probes. Checkpoint 43 local CPU differential passed, cloud confirmation pending.",
+    "codeql": "Checkpoint 42 Python and C/C++ analysis completed. Findings still require review.",
     "actions": "Node24 pinned; every old test preserved"
+  },
+  "previous_failure": {
+    "run": 51912464625,
+    "issue": "Independent cycle_probes.py line 52 KeyError momentum_buffer; some parameters not used by current loss",
+    "resolution": "Checkpoint 34 corrected independent resume oracle passed: 86 active momentum tensors, 12 inactive tensors, four corruptions rejected and SWA exact."
   }
 }

@@ -1,6 +1,4 @@
-"""Bounded, single-device upstream SGD/Lookahead integration.
-Not the full train.py program: no shuffle, reload, SWA, Muon or gatekeeper.
-"""
+"""Bounded single-device steps using the upstream optimizers, Lookahead and SWA."""
 import ast
 import logging
 import math
@@ -14,6 +12,8 @@ SOURCE="python/train.py"
 OID="a425910d96c0c7f66940e212b7c976bb1babf7d3"
 HELPER="python/katago/train/trainloop_helpers.py"
 HELPER_OID="b19e74def8167f3ed1b4c8ff13564408db690420"
+OPTIMIZERS=("SGD","AdamW","Muon")
+MUON_OID="25527ec4e39369f0accaa6fadbbbb3cf8623ad84"
 def upstream_functions(env):
     for path,oid in ((SOURCE,OID),(HELPER,HELPER_OID),("python/katago/train/metrics_logging.py","d2f9d600f0916f9bcb684a3e85f2a25012f7d82f")):
         if subprocess.check_output(["git","-C",str(ROOT),"hash-object",str(ROOT/path)],text=True).strip()!=oid:
@@ -25,6 +25,25 @@ def upstream_functions(env):
         n=nodes[0]
         body=textwrap.dedent("".join(lines[n.lineno-1:n.end_lineno]))
         exec(compile(body,SOURCE+":"+str(n.lineno),"exec"),env)
+    if env["use_muon"]:
+        for path,oid in (("python/muon/muon.py",MUON_OID),("python/katago/train/perf_config.py","c65b2baddf320273270c068ba6e4f22c427d15b6")):
+            if subprocess.check_output(["git","-C",str(ROOT),"hash-object",str(ROOT/path)],text=True).strip()!=oid:
+                raise RuntimeError("upstream Muon source mismatch")
+        from muon.muon import SingleDeviceMuonWithAuxAdam
+        env.update(SingleDeviceMuonWithAuxAdam=SingleDeviceMuonWithAuxAdam,
+            use_normuon=False,use_aurora=False,aurora_pp_iterations=2,aurora_pp_beta=.5,
+            ns_steps=5,use_polar_express=False)
+    # Use the complete constructor branch. world_size=1 selects the official
+    # single-device class, including its parameter ordering and auxiliary Adam.
+    init=textwrap.dedent("".join(lines[959:968]))
+    if not init.startswith("if use_adamw:") or not init.rstrip().endswith("momentum=0.9)"):
+        raise RuntimeError("upstream optimizer boundary")
+    exec(compile(init,SOURCE+":960","exec"),env)
+    # Treat this bounded stream as a single epoch, including across resumes.
+    update=textwrap.dedent("".join(lines[1894:1898]))
+    if not update.startswith('if train_state["global_step_samples"]') or not update.rstrip().endswith('log_if="never")'):
+        raise RuntimeError("upstream schedule boundary")
+    env["schedule_update"]=compile(update,SOURCE+":1895","exec")
     # Exact lookahead block, using its own existing state variables.
     body=textwrap.dedent("".join(lines[1904:1918]))
     if not body.startswith("in_between_lookaheads = False") or not body.rstrip().endswith("in_between_lookaheads = True"):
@@ -75,15 +94,16 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     return parts
 
 class TrainerStep:
-    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False,trajectory_auxiliary=False,optimistic=False):
+    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False,trajectory_auxiliary=False,optimistic=False,optimizer_name="SGD"):
         import torch
         verify()
-        from katago.train import modelconfigs
         from katago.train.metrics_pytorch import Metrics
+        if optimizer_name not in OPTIMIZERS:raise ValueError("unsupported optimizer")
+        self.optimizer_name=optimizer_name
         v15=model.config["version"]==15 and model.get_norm_kind()=="fixup"
         v17=any(model.config==tank_model_config(name) for name in TRANSFORMER_CONFIGS+Q_CONFIGS)
         if not (v15 or v17) or batch_size<1 or not math.isfinite(lr_scale) or lr_scale<=0:
-            raise ValueError("only V15 fixup or explicit V17 fson SGD branches")
+            raise ValueError("only V15 fixup or explicit V17 fson branches")
         from katatank.nn_features import SPATIAL,GLOBAL,POS_LEN
         if model.bin_input_shape!=[SPATIAL,POS_LEN,POS_LEN] or model.global_input_shape!=[GLOBAL] or model.policy_head.conv2p.out_channels!=model.policy_head.num_policy_outputs*ACTION_COUNT:
             raise ValueError("tank projection boundary required")
@@ -102,16 +122,17 @@ class TrainerStep:
             self.state["modelnorm_input_baseline"]=norms["input"]
             if min(norms["normal"],norms["input"])<=0:raise ValueError("invalid initial model norms")
             self.running={"sums":defaultdict(float),"weights":defaultdict(float)}
-        self.env=dict(math=math,logging=logging,Dict=Dict,List=List,raw_model=model,train_state=self.state,running_metrics=self.running,
-            use_adamw=False,use_muon=False,world_size=1,batch_size=batch_size,input_wd_factor=1.,normal_wd_factor=1.,
+        self.env=dict(torch=torch,math=math,logging=logging,Dict=Dict,List=List,raw_model=model,train_state=self.state,running_metrics=self.running,
+            use_adamw=optimizer_name=="AdamW",use_muon=optimizer_name=="Muon",muon_adam_lr_factor=1.,
+            world_size=1,batch_size=batch_size,input_wd_factor=1.,normal_wd_factor=1.,
             normal_attn_wd_factor=1.,get_effective_lr_scale=lambda state:lr_scale,no_lr_warmup=False,
             noreg_lr_factor=1.,head_lr_factor=.5,lookahead_alpha=.5,lookahead_k=6,lookahead_counter=0)
         self.lookahead=upstream_functions(self.env)
-        groups=self.env["get_param_groups"](model,self.state,self.running)
+        self.optimizer=self.env["optimizer"]
+        groups=self.optimizer.param_groups
         flat=[id(p) for g in groups for p in g["params"]]
         if len(flat)!=len(set(flat)) or set(flat)!={id(p) for p in model.parameters()}:raise RuntimeError("invalid upstream parameter grouping")
-        self.optimizer=torch.optim.SGD(groups,lr=1.,momentum=.9)
-        self.env["optimizer"]=self.optimizer
+        self.env["update_and_return_lr_and_wd"]("never")
         self.env["lookahead_cache"]={p:p.detach().clone() for p in model.parameters()}
         self.lr_scale=lr_scale
         self.swa_model=None;self.swa_period=swa_period
@@ -134,7 +155,6 @@ class TrainerStep:
         from katago.train.trainloop_helpers import clip_gradients_and_record
         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
         self.model.train();self.optimizer.zero_grad(set_to_none=True)
-        self.env["update_and_return_lr_and_wd"]("never")
         parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary,optimistic=self.optimistic)
         if self.adaptive:
             from katago.train.metrics_pytorch import Metrics
@@ -144,7 +164,8 @@ class TrainerStep:
         if not torch.isfinite(loss):raise RuntimeError("nonfinite loss")
         loss.backward()
         if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in self.model.parameters()):raise RuntimeError("nonfinite gradient")
-        cap=2500.*math.sqrt(self.batch_size/256.)/math.sqrt(max(1e-7,self.lr_scale))
+        # train.py 1777-1803, default clip scale and supported norm kinds.
+        cap=(2500. if self.optimizer_name=="SGD" else 11000.)*math.sqrt(self.batch_size/256.)/math.sqrt(max(1e-7,self.lr_scale))
         metrics={}
         clip_gradients_and_record(self.model,cap,metrics,self.batch_size)
         self.optimizer.step()
@@ -154,6 +175,8 @@ class TrainerStep:
             # pre-update as in the original training metrics call. No epoch
             # logging/reset in this bounded research step.
             accumulate_metrics(self.running["sums"],self.running["weights"],norm_metrics,self.batch_size,decay=.995,new_weight=1.)
+        self.env["batch_count_this_epoch"]=self.state["global_step_samples"]//self.batch_size
+        exec(self.env["schedule_update"],self.env)
         exec(self.lookahead,self.env)
         if self.swa_model is not None:exec(self.swa_update,self.env)
         return {"loss_sum":float(loss.detach()),"samples":self.state["global_step_samples"],"lookahead_counter":self.env["lookahead_counter"]}

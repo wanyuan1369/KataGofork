@@ -7,10 +7,12 @@ from contextlib import contextmanager
 import numpy as np
 from katatank.nn_model import ROOT,build_model
 from katatank.trajectory import model_fingerprint,archive_arena
-from katatank.simultaneous_search import NetworkEvaluator,SimultaneousSearch,collect_search_game
+from katatank.simultaneous_search import NetworkEvaluator,collect_search_game
+from katatank.wave_search import WaveSearch
+from katatank.gatekeeper import evaluate_pairs,verify_pairs
 from katatank.search_data import save
 from katatank.training_window import GameSource,VerifiedWindow
-from katatank.trainer_step import TrainerStep
+from katatank.trainer_step import TrainerStep,OPTIMIZERS
 from katatank.checkpoint import save_checkpoint,load_checkpoint
 from katatank.td_targets import build_td
 from katatank.graph_bridge import build_graph,GraphTable
@@ -36,16 +38,26 @@ def upstream_defaults():
     return {k:int(re.search(r"^"+k+r"=(\d+)\b",src,re.M).group(1)) for k in names}
 def sha(path):
     with open(path,"rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
-def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,max_samples,keep_rows,seed=123,max_memory_bytes=512*1024*1024,progress=False,disk_window=False,max_disk_bytes=100*1024**3):
+def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,max_samples,keep_rows,seed=123,max_memory_bytes=512*1024*1024,progress=False,disk_window=False,max_disk_bytes=100*1024**3,leaf_batch=1,gate_maps=()):
     """provider(cycle) -> trusted (initial arena, map identifier, game seed).
     Local only; one pass through each selected row per cycle. Prior model
-    snapshots are retained to reverify previous data. No auto gate acceptance.
+    snapshots are retained to reverify previous data in memory mode.
+    Optional paired gates select a local continuation checkpoint only.
     """
     import torch
     defaults=upstream_defaults()
     if type(cycles)!=int or not 1<=cycles<=100 or type(playouts)!=int or not 1<=playouts<=10000 or type(depth)!=int or not 1<=depth<=32:raise ValueError("cycle/search limits")
     if type(seed)!=int or not 0<=seed<2**32-cycles or max_samples<6*trainer.batch_size:raise ValueError("seed or training budget")
     if trainer.env["lookahead_counter"]!=0:raise ValueError("start at synchronized boundary")
+    if type(leaf_batch)!=int or not 1<=leaf_batch<=min(16,playouts):raise ValueError("leaf batch budget")
+    gate_maps=tuple(gate_maps)
+    reserved={m for m,a in gate_maps}
+    if len(reserved)!=len(gate_maps) or any(a.n!=2 or a.terminal or a.tick!=0 for _,a in gate_maps):
+        raise ValueError("unique live paired 2P gate maps required")
+    trained=set(trainer.state.get("tank_train_maps",[]))
+    reserved.update(trainer.state.get("tank_gate_maps",[]))
+    if trained & reserved:raise ValueError("gate map previously trained")
+    if gate_maps and trainer.state.get("tank_unknown_history"):raise ValueError("unverified map history for gate")
     out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)
     d=out/"native";d.mkdir()
     g=build_graph(d);libs=(build_node_stats(d),build_puct(d),build_fpu(d),build_selection(d),build_recompute(d));td=build_td(d)
@@ -55,25 +67,36 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
         from katatank.disk_window import DiskStore
         store=DiskStore(out/"verified-rows",td,trajectory_auxiliary=trainer.trajectory_auxiliary,max_memory_bytes=max_memory_bytes,max_disk_bytes=max_disk_bytes)
     commit=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
+    dirty=bool(subprocess.check_output(["git","-C",str(ROOT),"status","--porcelain","--untracked-files=normal"]))
+    @contextmanager
+    def make_search(e):
+        with GraphTable(g) as table,WaveSearch(table,*libs,e,e.fingerprint.encode(),depth,leaf_batch=leaf_batch) as search:
+            yield search
     for cycle in range(cycles):
         started=time.monotonic()
         folder=out/f"cycle-{cycle:04d}";folder.mkdir()
         use_swa=trainer.swa_model is not None and int(trainer.swa_model.n_averaged)>0
         frozen=copy.deepcopy(trainer.swa_model.module if use_swa else trainer.model).eval()
         evaluator=NetworkEvaluator(frozen)
-        def factory(e=evaluator):
-            @contextmanager
-            def ctx():
-                with GraphTable(g) as table,SimultaneousSearch(table,*libs,e,e.fingerprint.encode(),depth) as search:yield search
-            return ctx()
+        def factory(e=evaluator):return make_search(e)
+        baseline=folder/"baseline.ckpt"
+        trainer.state["tank_gate_maps"]=sorted(reserved)
+        trainer.state["tank_train_maps"]=sorted(trained)
+        if gate_maps:save_checkpoint(trainer,baseline,config,allow_v17=True)
         entries=[]
         for idx,(initial,map_id,game_seed) in enumerate(provider(cycle)):
             if not isinstance(map_id,str) or not map_id or (map_id,game_seed,evaluator.fingerprint) in seen:raise ValueError("invalid or repeated game manifest")
+            if map_id in reserved or (gate_maps and initial.n!=2):raise ValueError("training and gate split or mode")
+            trained.add(map_id)
             seen.add((map_id,game_seed,evaluator.fingerprint))
             if progress:print(f"cycle={cycle} mode={initial.n} map={map_id} collecting",file=sys.stderr,flush=True)
+            start_game=time.monotonic()
             data=collect_search_game(initial,evaluator,factory,playouts,game_seed)
+            collect_seconds=time.monotonic()-start_game
             path=folder/f"game-{idx:06d}.npz";save(path,data,initial,evaluator.fingerprint)
-            entries.append(dict(map_id=map_id,seed=game_seed,rows=len(data["seat"]),sha256=sha(path),mode=initial.n))
+            entries.append(dict(map_id=map_id,seed=game_seed,rows=len(data["seat"]),sha256=sha(path),mode=initial.n,
+                end_tick=data["end_tick"],decisions=len(data["joint_replay"]),collect_seconds=collect_seconds,
+                playouts_per_second=playouts*len(data["joint_replay"])/collect_seconds))
             rows=len(data["seat"])
             del data
             source=GameSource(path,initial.clone(),evaluator,factory)
@@ -98,16 +121,41 @@ def run_cycles(trainer,config,output,provider,*,cycles,playouts,depth,min_rows,m
         after=model_fingerprint(trainer.model)
         if before==after:raise RuntimeError("no model update")
         ckpt=folder/"candidate.ckpt"
+        trainer.state["tank_train_maps"]=sorted(trained)
         save_checkpoint(trainer,ckpt,config,allow_v17=True)
-        restored=load_checkpoint(ckpt,device=str(next(trainer.model.parameters()).device),expected_config=config,expected_batch=trainer.batch_size,allow_v17=True)
+        device=str(next(trainer.model.parameters()).device)
+        def restore(path):
+            return load_checkpoint(path,device=device,expected_config=config,expected_batch=trainer.batch_size,
+                expected_optimizer=trainer.optimizer_name,allow_v17=True)
+        restored=restore(ckpt)
         if model_fingerprint(restored.model)!=after:raise RuntimeError("checkpoint identity")
         next_swa=restored.swa_model is not None and int(restored.swa_model.n_averaged)>0
         next_fp=model_fingerprint(restored.swa_model.module if next_swa else restored.model)
-        record=dict(cycle=cycle,source_commit=commit,official_defaults=defaults,model=config,auxiliary=trainer.auxiliary,trajectory_auxiliary=trainer.trajectory_auxiliary,optimistic=trainer.optimistic,producer_fingerprint=evaluator.fingerprint,
+        record=dict(cycle=cycle,source_commit=commit,source_dirty=dirty,official_defaults=defaults,model=config,auxiliary=trainer.auxiliary,trajectory_auxiliary=trainer.trajectory_auxiliary,optimistic=trainer.optimistic,producer_fingerprint=evaluator.fingerprint,
+            optimizer=trainer.optimizer_name,device=device,playouts=playouts,depth=depth,leaf_batch=leaf_batch,
+            max_live_batch_rows=evaluator.max_batch_rows,batch_size=trainer.batch_size,seed=seed+cycle,
             producer_kind="swa" if use_swa else "raw",next_producer_fingerprint=next_fp,next_producer_kind="swa" if next_swa else "raw",
             raw_before=before,raw_after=after,new_games=entries,window_rows=window.used,trained_samples=last["samples"]-sample_before,
             cumulative_samples=last["samples"],checkpoint_sha256=sha(ckpt),swa_snapshots=int(restored.swa_model.n_averaged) if restored.swa_model is not None else 0,
             elapsed_seconds=time.monotonic()-started,window_storage="disk" if store is not None else "memory",verified_disk_bytes=store.disk_bytes if store is not None else 0,status="RESEARCH_CANDIDATE_NOT_GATED")
+        selected=ckpt
+        if gate_maps:
+            challenger=NetworkEvaluator(restored.swa_model.module if next_swa else restored.model)
+            if progress:print(f"cycle={cycle} paired gate games={2*len(gate_maps)}",file=sys.stderr,flush=True)
+            gate=evaluate_pairs(gate_maps,challenger,evaluator,make_search,playouts=playouts,seed=seed)
+            better=verify_pairs(gate,gate_maps,next_fp,evaluator.fingerprint,seed)
+            if better and next_fp==evaluator.fingerprint:raise RuntimeError("identical producer scored differently")
+            gate_path=folder/"gate.json"
+            gate_path.write_text(json.dumps(gate,indent=2)+"\n")
+            record.update(status="LOCAL_GATE_CANDIDATE" if better else "LOCAL_GATE_BASELINE",
+                gate_sha256=sha(gate_path),gate_games=gate["games"],gate_candidate_points=gate["candidate_points"],
+                gate_baseline_points=gate["baseline_points"],gate_replay_verified=True,challenger_fingerprint=next_fp)
+            if not better:
+                selected=baseline;restored=restore(baseline)
+                record.update(next_producer_fingerprint=evaluator.fingerprint,next_producer_kind=record["producer_kind"])
+            record["elapsed_seconds"]=time.monotonic()-started
+            if progress:print(f"cycle={cycle} gate={gate['candidate_points']}/{gate['games']} selected={selected.name}",file=sys.stderr,flush=True)
+        record.update(selected_checkpoint=selected.name,selected_sha256=sha(selected),selected_samples=restored.state["global_step_samples"])
         tmp=folder/"report.json.tmp";tmp.write_text(json.dumps(record,indent=2)+"\n");tmp.replace(folder/"report.json")
         reports.append(record);trainer=restored
     return trainer,reports
@@ -128,9 +176,19 @@ def parser():
     p.add_argument("--disk-window",action="store_true",help="Verify each game once and retain row arrays on disk during this run")
     p.add_argument("--max-disk-gib",type=int,default=100,help="Verified row cache budget only")
     p.add_argument("--resume",help="Restore synchronized checkpoint into a NEW window/output directory")
+    p.add_argument("--optimizer",choices=OPTIMIZERS,help="Fresh run defaults to SGD. Resume inherits the saved optimizer.")
+    p.add_argument("--leaf-batch",type=int,default=1,help="Unique joint leaves per wave, 1 for serial traversal")
+    p.add_argument("--gate-maps",type=int,default=0,help="Reserved paired 2P maps per cycle, zero disables local selection")
+    p.add_argument("--gate-map-start",type=int,help="First validation index in the train partition, disjoint from self-play")
     return p
 
 def validate_launch(a):
+    if not 1<=a.leaf_batch<=min(16,a.playouts):raise ValueError("leaf batch budget")
+    if not 0<=a.gate_maps<=500 or bool(a.gate_maps)!=(a.gate_map_start is not None):raise ValueError("gate map range")
+    if a.gate_maps:
+        if a.modes!=[2] or a.gate_map_start<0:raise ValueError("2P gate only")
+        if max(a.map_start,a.gate_map_start)<min(a.map_start+a.cycles*a.games_per_mode,a.gate_map_start+a.gate_maps):
+            raise ValueError("gate and training maps overlap")
     if not 1<=a.threads<=32 or not 1<=a.games_per_mode<=500 or not 1<=a.cycles<=100:raise ValueError("thread/game/cycle budget")
     if len(set(a.modes))!=len(a.modes) or a.map_start<0 or not 64<=a.max_memory_mib<=65536:raise ValueError("mode/map/memory budget")
     if not 1<=a.max_disk_gib<=16384:raise ValueError("disk budget")
@@ -146,10 +204,10 @@ def main():
     torch.manual_seed(a.seed);torch.set_num_threads(a.threads)
     if a.device=="cuda" and not torch.cuda.is_available():raise RuntimeError("CUDA explicitly requested but unavailable")
     if a.resume:
-        trainer=load_checkpoint(a.resume,device=a.device,expected_config=a.model,expected_batch=a.batch,allow_v17=True)
+        trainer=load_checkpoint(a.resume,device=a.device,expected_config=a.model,expected_batch=a.batch,expected_optimizer=a.optimizer,allow_v17=True)
         if (trainer.auxiliary,trainer.trajectory_auxiliary,trainer.optimistic,trainer.swa_period)!=(a.auxiliary,a.trajectory_auxiliary,a.optimistic,a.swa_period):raise ValueError("resume profile mismatch")
     else:
-        model=build_model(a.model).to(a.device);trainer=TrainerStep(model,a.batch,swa_period=a.swa_period,auxiliary=a.auxiliary,trajectory_auxiliary=a.trajectory_auxiliary,optimistic=a.optimistic)
+        model=build_model(a.model).to(a.device);trainer=TrainerStep(model,a.batch,swa_period=a.swa_period,auxiliary=a.auxiliary,trajectory_auxiliary=a.trajectory_auxiliary,optimistic=a.optimistic,optimizer_name=a.optimizer or "SGD")
     print(json.dumps(dict(device=str(next(trainer.model.parameters()).device),cuda_available=torch.cuda.is_available(),modes=a.modes,map_start=a.map_start,restored_samples=trainer.state["global_step_samples"],data_memory_mib=a.max_memory_mib,window="new")),file=sys.stderr,flush=True)
     def provider(cycle):
         for n in a.modes:
@@ -157,6 +215,10 @@ def main():
                 idx=a.map_start+cycle*a.games_per_mode+j
                 arena,ident=archive_arena(a.archive,n,idx)
                 yield arena,ident,a.seed+idx*6+n
-    _,reports=run_cycles(trainer,a.model,a.out,provider,cycles=a.cycles,playouts=a.playouts,depth=a.depth,min_rows=a.min_rows,max_samples=a.max_samples,keep_rows=a.keep_rows,seed=a.seed,max_memory_bytes=a.max_memory_mib*1024*1024,progress=True,disk_window=a.disk_window,max_disk_bytes=a.max_disk_gib*1024**3)
+    gates=[]
+    for j in range(a.gate_maps):
+        arena,ident=archive_arena(a.archive,2,a.gate_map_start+j)
+        gates.append((ident,arena))
+    _,reports=run_cycles(trainer,a.model,a.out,provider,cycles=a.cycles,playouts=a.playouts,depth=a.depth,min_rows=a.min_rows,max_samples=a.max_samples,keep_rows=a.keep_rows,seed=a.seed,max_memory_bytes=a.max_memory_mib*1024*1024,progress=True,disk_window=a.disk_window,max_disk_bytes=a.max_disk_gib*1024**3,leaf_batch=a.leaf_batch,gate_maps=gates)
     print(json.dumps(reports,indent=2))
 if __name__=="__main__":main()
