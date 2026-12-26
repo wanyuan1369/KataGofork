@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "0fab390638ea476fefe5c6db6debe8c6fb85ab34",
+  "reviewed_candidate": "f254c46f8e82ce73b2c9d9a7277a25e44f29335b",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -122,5 +122,11 @@
     "backup": "2/4/6 mode prior-checkpoint differential passed, 18 playouts each; 9+58+3 regular tests passed, neural and independent jobs passed",
     "workflow": "controller staging success; exact candidate full audit passed; C/C++ CodeQL pending at inspection"
   },
-  "proposed_checkpoint32": "Opt-in wave-parallel leaf evaluation with original virtual-loss scoring adapted to pending marginal action reservations; ordered single-writer publication and backup, real threaded overlap and abort probes. Not full asynchronous original SearchThread/graph catch-up or production trainer; sequential collection unchanged. All release gaps remain open."
+  "proposed_checkpoint32": "Opt-in wave-parallel leaf evaluation with original virtual-loss scoring adapted to pending marginal action reservations; ordered single-writer publication and backup, real threaded overlap and abort probes. Not full asynchronous original SearchThread/graph catch-up or production trainer; sequential collection unchanged. All release gaps remain open.",
+  "checkpoint32": {
+    "parallel": "Actual two overlapping workers, aborted-wave cleanup, 2/4/6 real network waves (7 playouts each) repeat equal; regular 9+60+3, neural and independent jobs passed.",
+    "codeql": "Python passed, C/C++ pending at inspection",
+    "agent": "Issue #2 updated to checkpoint 32, no agent report or direct launch tool"
+  },
+  "proposed_checkpoint33": "Original workflow build/ONNX and synchronous loop source pins/defaults, exact original SWA update/EMA and explicit experimental V17 checkpoint restore; two successive research generations via real search, verified window, SGD, SWA, checkpoint/reload; independent resume/EMA/corruption probes. Not full production pipeline, disk shuffle, gating/export or strength verification. All gaps open."
 }
