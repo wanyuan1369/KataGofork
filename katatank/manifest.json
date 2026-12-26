@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
-    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "21db44f86f614d281167d6a55fe48ae90fa92a22"
+      "oid": "16b09140c0520cf0629c3df4255dcaaf50ab9950"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
-    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "27d7743cb2eab59ba6be07d395c4b13d2c3f8f4f"
+      "oid": "de7223cf4209861ea0bfa76065309ed52f90760b"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
-    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "360b86db935d27f322946cf31b6f07f186bfde4c"
+      "oid": "12a309a2874070a62b357ef996bc8a40a1c53293"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Fix last global score-parity boundary and reuse original NNCacheTable bounded LRU with native full key and real evaluator",
-    "reference": "model_pytorch.py ValueHead.forward; nneval.h 25–62, nneval.cpp 1589–1735; controller 8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "474846272d4670ddd6cc17b42804197b171710f2"
+      "oid": "fc7c20b6b85477b1f5faf1997dcd18382e3e77df"
     }
   },
   "katatank/puct_bridge.py": {
@@ -516,22 +516,22 @@
   },
   "katatank/cpp/recompute_bridge.cpp": {
     "status": "A",
-    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
-    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "6cbb4b4b2849706f6442690db36c19f158bb9a1d"
+      "oid": "f5448573e80cda1adc3f52605af4942870cbbc71"
     }
   },
   "katatank/recompute_bridge.py": {
     "status": "A",
-    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
-    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "fddadbbf6a4925f028ee98425ee726ece3e8ca6e"
+      "oid": "7a013224e9f9feb2459729e0d94eaaf8a3592b63"
     }
   },
   "katatank/test_recompute_bridge.py": {
@@ -656,12 +656,12 @@
   },
   "katatank/simultaneous_search.py": {
     "status": "A",
-    "reason": "Verify search visits against logged root joint trace, replay actual referee actions and feature/terminal data; independent tamper checks",
-    "reference": "original cpp/dataio/trainingwrite.cpp separate policy/value targets; tank-specific data adapter; controller 9f3c56edaaf0d272ed260f581fb565de75d7de52",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "eb020276f256e839d20cd2cb01f6eeceddd0730f"
+      "oid": "0c0dfd7ce020b482487d15968610be41861693f0"
     }
   },
   "katatank/test_simultaneous_search.py": {
@@ -912,6 +912,26 @@
       "mode": "100644",
       "type": "blob",
       "oid": "b896ff5e97c99c0f9791c7c0f5982999431ac454"
+    }
+  },
+  "katatank/test_persistent_marginal.py": {
+    "status": "A",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2de5452d31179491816fbe633bd8c898a9acd31b"
+    }
+  },
+  "katatank/PERSISTENT_BACKUP_PORT.md": {
+    "status": "A",
+    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
+    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b94cc70df0916e3588a021277e98fb51cacb7e30"
     }
   }
 }

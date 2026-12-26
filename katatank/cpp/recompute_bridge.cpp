@@ -78,15 +78,18 @@ struct Search {
  Player mirroringPla=C_EMPTY;
  const SearchNode* rootNode=nullptr;
  DistributionTable* valueWeightDistribution=nullptr;
+ bool ownsDistribution=true;
  static constexpr double VALUE_WEIGHT_DEGREES_OF_FREEDOM=3.0;
  Evaluator evaluator;
  Evaluator* nnEvaluator=&evaluator;
  Score score;
  Derivative derivative;
- Search(const Params& p,Score s,Derivative d):searchParams{p,false},evaluator{p.supportsShorttermError!=0},score(s),derivative(d) {
+ Search(const Params& p,Score s,Derivative d,DistributionTable* borrowed=nullptr):searchParams{p,false},evaluator{p.supportsShorttermError!=0},score(s),derivative(d) {
+  if(borrowed){valueWeightDistribution=borrowed;ownsDistribution=false;}else{
 #include "recompute_distribution.inc"
+  }
  }
- ~Search(){delete valueWeightDistribution;}
+ ~Search(){if(ownsDistribution)delete valueWeightDistribution;}
  int getPos(Loc p)const{return p;}
  int64_t getVisitCap(Player)const{return searchParams.visitCap;}
  double getPatternBonus(int,Player)const{return searchParams.patternBonus;}
@@ -140,5 +143,76 @@ extern "C" int kt_recompute(const KTRecompute::Params* p,const Child* children,i
   auto* snap=parent.visitCapSnapshot.load();out[13]=snap?snap->entries.size():0;
   for(int i=0;i<n;i++)caps[i]=snap?snap->getWeightFrac(i):0;
   return 0;
+ }catch(...){return -1;}
+}
+
+// Persistent single-writer marginal node. Original recompute and dirty-counter
+// implementation is unchanged; Go child identity is represented by a fixed
+// tank action slot. No concurrent child writes or graph catch-up claim.
+namespace {
+using namespace KTRecompute;
+double zeroScore(double,double){return 0.;}
+double zeroDerivative(double){return 0.;}
+DistributionTable* sharedDistribution(){
+ static Search holder(Params{},zeroScore,zeroDerivative);
+ return holder.valueWeightDistribution;
+}
+struct PersistentMarginal {
+ Search s;
+ SearchNode parent;
+ unique_ptr<SearchNode[]> nodes;
+ int n;
+ SearchThread thread;
+ PersistentMarginal(const Params& p,const Direct& d,const double* prior,int count)
+ :s(p,zeroScore,zeroDerivative,sharedDistribution()),nodes(make_unique<SearchNode[]>(count)),n(count),thread(count) {
+  parent.nextPla=p.white?P_WHITE:P_BLACK;
+  parent.children=make_unique<SearchChildPointer[]>(n);parent.count=n;
+  static_cast<Direct&>(parent.nn)=d;
+  if(p.isRoot)s.rootNode=&parent;
+  for(int i=0;i<n;i++){
+   parent.children[i].store(&nodes[i]);parent.children[i].setMoveLoc(i);parent.children[i].setEdgeVisits(0);
+   parent.nn.policy.push_back(static_cast<float>(prior[i]));
+  }
+  s.updateStatsAfterPlayout(parent,thread,p.isRoot!=0);
+ }
+ void output(double* out){
+  const NodeStats v(parent.stats);
+  out[0]=v.visits;out[1]=v.winLossValueAvg;out[2]=v.noResultValueAvg;out[3]=v.scoreMeanAvg;out[4]=v.scoreMeanSqAvg;
+  out[5]=v.leadAvg;out[6]=v.utilityAvg;out[7]=v.utilitySqAvg;out[8]=v.weightSum;out[9]=v.weightSqSum;
+  out[10]=parent.dirtyCounter.load();out[11]=parent.lastSubtreeValueBiasDeltaSum;out[12]=parent.lastSubtreeValueBiasWeight;
+  out[13]=0;
+ }
+ bool update(const Child* children){
+  int64_t delta=0;
+  for(int i=0;i<n;i++){
+   const auto& c=children[i];
+   if(c.edgeVisits<parent.children[i].getEdgeVisits()||c.visits!=c.edgeVisits)return false;
+   delta+=c.edgeVisits-parent.children[i].getEdgeVisits();
+  }
+  if(delta!=1)return false;
+  for(int i=0;i<n;i++){
+   const auto& c=children[i];auto& t=nodes[i].stats;
+   t.visits.store(c.visits);t.winLossValueAvg.store(c.winLossValueAvg);t.noResultValueAvg.store(c.noResultValueAvg);
+   t.scoreMeanAvg.store(c.scoreMeanAvg);t.scoreMeanSqAvg.store(c.scoreMeanSqAvg);t.leadAvg.store(c.leadAvg);
+   t.utilityAvg.store(c.utilityAvg);t.utilitySqAvg.store(c.utilitySqAvg);t.weightSum.store(c.weightSum);t.weightSqSum.store(c.weightSqSum);
+   parent.children[i].setEdgeVisits(c.edgeVisits);
+  }
+  s.updateStatsAfterPlayout(parent,thread,s.searchParams.isRoot!=0);
+  return true;
+ }
+};
+}
+extern "C" void* kt_marginal_create(const KTRecompute::Params* p,const KTRecompute::Direct* d,const double* priors,int n,double* out) noexcept {
+ try{
+  if(!p||!d||!priors||!out||n<1||n>362||p->visitCap||p->useEvalCache||p->enableBias||p->useGraphSearch||p->useUncertainty||p->subtreeValueBiasFactor)return nullptr;
+  auto ptr=make_unique<PersistentMarginal>(*p,*d,priors,n);ptr->output(out);return ptr.release();
+ }catch(...){return nullptr;}
+}
+extern "C" void kt_marginal_delete(void* p) noexcept {delete static_cast<PersistentMarginal*>(p);}
+extern "C" int kt_marginal_update(void* p,const Child* c,int n,double* out) noexcept {
+ try{
+  auto* ptr=static_cast<PersistentMarginal*>(p);
+  if(!ptr||!c||!out||n!=ptr->n||!ptr->update(c))return -1;
+  ptr->output(out);return 0;
  }catch(...){return -1;}
 }

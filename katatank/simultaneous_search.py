@@ -6,7 +6,7 @@ from dataclasses import dataclass,field
 import math
 import numpy as np
 from katatank import child_selection as sel,fpu_bridge as fpu
-from katatank.recompute_bridge import recompute,Child,Direct,Params
+from katatank.recompute_bridge import recompute,Child,Direct,Params,PersistentMarginal
 from katatank.node_stats_bridge import PlayerStats
 from katatank.nn_features import ACTIONS,ACTION_COUNT,encode
 from katatank.search_path import STAT_NAMES
@@ -56,6 +56,7 @@ class Node:
     initial:list
     stats:list
     arms:list
+    backups:dict=field(default_factory=dict)
     children:dict=field(default_factory=dict)
     visits:int=1
 
@@ -78,6 +79,7 @@ class SimultaneousSearch:
         self.cpuct=(1.,0.,500.)
     def close(self):
         for node in self.nodes.values():
+            for backup in node.backups.values():backup.close()
             for arms in node.arms:
                 for arm in arms.values():arm.close()
         self.nodes.clear()
@@ -154,12 +156,13 @@ class SimultaneousSearch:
             arms=node.arms[i]
             if k not in arms:arms[k]=PlayerStats(self.stats_dll,node.arena.n)
             arms[k].append(rows,1.)
-            cs=[]
+            cs={}
             for action,arm in sorted(arms.items()):
                 c=arm.snapshot(i,0);v=int(c["visits"])
-                cs.append(Child(v,v,*[c[f] for f in STAT_NAMES],node.priors[i,action]))
-            new,_=recompute(self.back,self._params(node.depth),cs,node.direct[i],None,zero,zero)
-            new["visits"]+=node.stats[i]["visits"];node.stats[i]=new
+                cs[action]=Child(v,v,*[c[f] for f in STAT_NAMES],node.priors[i,action])
+            if i not in node.backups:
+                node.backups[i]=PersistentMarginal(self.back,self._params(node.depth),node.direct[i],node.priors[i])
+            node.stats[i]=node.backups[i].update(cs)
         node.visits+=1
         return leaf
     def run(self,arena,playouts):

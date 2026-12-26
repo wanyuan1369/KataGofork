@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "833b1ffe864484f67ddd6f00b5902f4493bf79ac",
-  "controller_commit": "8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+  "last_verified_port": "ab6e70ae7d392567f075e96dd363989468a528bb",
+  "controller_commit": "adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,15 +17,15 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Checkpoint 30 original native NNCacheTable optional evaluator reuse added, pending tests. SearchNode persistence, original search evalcache/bias/cap and concurrent traversal remain absent; no complete MCTS claim."
+      "blocker": "Checkpoint 30 cache LRU and collision oracle, actual cross-search cache, transformer differential and V17 adaptive optimizer passed; C/C++ CodeQL pending when inspected. Checkpoint 31 persistent single-writer marginal native parent retains original atomic stats and dirtyCounter, real search integration pending differential tests. Full upstream SearchNode lifecycle, graph catch-up, concurrent tree traversal/virtual loss, live evalcache and bias/cap remain pending."
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "Checkpoint 29 both V17 actual tank gradient tests passed (867117 and 1444845 parameters); independent raw model parity failed 704/1684 score-belief elements. Checkpoint 30 reserves neutral last global feature, corrects synthetic parity mapping without changing tolerance, adds original native NNCacheTable and optional real cross-search cached evaluator. Tests pending. GPU fused kernels, Q/aux, continuous actions remain pending."
+      "blocker": "Checkpoint 30 both original V17 all-nine-output parity and 63/120 trunk gradient tensor comparisons passed, actual native tank tests and cached evaluator passed. Controlled projection mapping is not proof of tank feature sufficiency. GPU fused kernels, continuous actions and Q/aux targets pending."
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 29 actual V17 six-step partial SGD trained 12 samples, independent adaptive decay oracle not reached because transformer parity failed. Checkpoint 30 new feature size 143; older checkpoints/NPZ incompatible. V17 resume, full metrics/Q/aux/Muon/AdamW/SWA/continuous trainer remain pending."
+      "blocker": "Checkpoint 30 V17 adaptive decay independent 117 checks and real search training passed. V17 checkpoint restore, full metrics/Q/aux, full disk shuffle, continuous trainer, Muon/AdamW/SWA and gatekeeper pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify fixed all-output V17 parity and independent adaptive SGD; run native NN cache LRU/collision and real cross-search equivalence. Prioritize original persistent search nodes and concurrency next; G01-G08 open.",
+  "next": "Verify persistent backup against original fresh recompute and prior real search on all player modes; inspect candidate fixed-SHA full audit and controller staging. Then original concurrent search/virtual losses, continuous actions and full training. All G01-G08 remain open.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "8e3fb22297f02bf19eb8dc325e66405da9687a4c",
+    "controller": "adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 29 tank V17 and 12 samples SGD passed; independent score-belief parity failed. Corrected mapping and new cache tests pending",
-    "codeql": "Checkpoint 29 Python completed, C/C++ pending at inspection",
-    "actions": "Node24 official pinned SHAs"
+    "semantic_probes": "Checkpoint 30 all behavioral jobs passed; controller rerun 3/3 passed; new native persistent backup probes pending",
+    "codeql": "Checkpoint 30 Python passed; C/C++ pending at inspection",
+    "actions": "Node24 official pinned SHAs; staged controller syntax/object preflight distinct from full candidate audit, exact candidate SHA across all full jobs"
   }
 }

@@ -82,3 +82,42 @@ def recompute(dll,params,children,direct,cache,score,derivative,updates=1,thread
     rc=dll.kt_recompute(C.byref(params),arr,len(children),C.byref(direct),C.byref(cache) if cache is not None else None,cb,db,updates,threads,out,caps)
     if rc or errors or any(not math.isfinite(v) for v in out):raise RuntimeError("recompute failed: "+str(errors))
     return dict(zip(FIELDS,out)),tuple(caps)
+
+class PersistentMarginal:
+    """Own one native parent and fixed child slots throughout its lifetime.
+    Single writer, each update must add exactly one marginal edge visit.
+    Only the existing restricted tank win/loss recompute configuration.
+    """
+    def __init__(self,dll,params,direct,priors):
+        self.dll=dll;self.handle=None
+        self.priors=tuple(map(float,priors));self.n=len(self.priors)
+        if not 1<=self.n<=362 or any(not math.isfinite(v) or v<0 or v>1 for v in self.priors):raise ValueError("invalid priors")
+        if not math.isclose(sum(self.priors),1.,abs_tol=1e-6):raise ValueError("prior mass")
+        if any(not math.isfinite(getattr(params,k)) for k,_ in Params._fields_) or params.valueWeightExponent<0 or params.noisePruneUtilityScale<=0:raise ValueError("invalid parameters")
+        if any(not math.isfinite(getattr(direct,k)) for k,_ in Direct._fields_):raise ValueError("invalid direct")
+        D=C.c_double;P=C.c_void_p
+        dll.kt_marginal_create.argtypes=[C.POINTER(Params),C.POINTER(Direct),C.POINTER(D),C.c_int,C.POINTER(D)]
+        dll.kt_marginal_create.restype=P
+        dll.kt_marginal_delete.argtypes=[P];dll.kt_marginal_delete.restype=None
+        dll.kt_marginal_update.argtypes=[P,C.POINTER(Child),C.c_int,C.POINTER(D)];dll.kt_marginal_update.restype=C.c_int
+        out=(D*len(FIELDS))()
+        self.handle=dll.kt_marginal_create(C.byref(params),C.byref(direct),(D*self.n)(*self.priors),self.n,out)
+        if not self.handle:raise ValueError("unsupported persistent marginal parameters")
+        self.snapshot=dict(zip(FIELDS,out));self.counts=[0]*self.n
+    def close(self):
+        if self.handle:self.dll.kt_marginal_delete(self.handle);self.handle=None
+    def __enter__(self):return self
+    def __exit__(self,*args):self.close()
+    def update(self,children):
+        if not self.handle:raise ValueError("closed marginal node")
+        dense=(Child*self.n)()
+        for a,c in children.items():
+            if type(a)!=int or not 0<=a<self.n or not isinstance(c,Child):raise ValueError("invalid action slot")
+            if any(not math.isfinite(getattr(c,k)) for k,_ in Child._fields_) or c.visits!=c.edgeVisits or c.visits<=0 or min(c.weightSum,c.weightSqSum)<=0 or not self.priors[a]>0 or abs(c.policy-self.priors[a])>1e-7:raise ValueError("invalid child statistics")
+            dense[a]=c
+        counts=[c.edgeVisits for c in dense]
+        if any(a<b for a,b in zip(counts,self.counts)) or sum(counts)-sum(self.counts)!=1:raise ValueError("exactly one completed visit required")
+        out=(C.c_double*len(FIELDS))()
+        if self.dll.kt_marginal_update(self.handle,dense,self.n,out) or any(not math.isfinite(v) for v in out):raise RuntimeError("native marginal update failed")
+        self.counts=counts;self.snapshot=dict(zip(FIELDS,out))
+        return dict(self.snapshot)

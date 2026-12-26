@@ -120,6 +120,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@8e3fb22297f02bf19eb8dc325e66405da9687a4c
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@adbcf266f54d2df49ecb6ed3e75719fc52d2dca2
     permissions:
       contents: read

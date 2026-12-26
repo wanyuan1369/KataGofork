@@ -18,7 +18,7 @@
     },
     "cpp/search/searchupdatehelpers.cpp": {
       "oid": "b4bca95c20cf1930d7a3845715ce3896b8795645",
-      "evidence": "Exact 40–80 leaf block; complete 114–136,139–425,428–565 recompute/update/cache/uncertainty/reweighting bodies in isolated native ABI; live search wiring pending",
+      "evidence": "Exact 40–80 leaf block; complete 114–136,139–425,428–565 recompute/update/cache/uncertainty/reweighting bodies in isolated native ABI; live search wiring pending Persistent marginal native parent retains exact updateStatsAfterPlayout/recomputeNodeStats and atomic statistics across updates; fixed single-writer tank action slots, pending differential. Full graph/concurrency pending.",
       "status": "unchanged; multiplayer value semantics pending"
     },
     "cpp/neuralnet/nninputs.h": {
