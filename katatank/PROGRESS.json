@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "ab6e70ae7d392567f075e96dd363989468a528bb",
-  "controller_commit": "adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+  "last_verified_port": "0fab390638ea476fefe5c6db6debe8c6fb85ab34",
+  "controller_commit": "76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,7 +17,7 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Checkpoint 30 cache LRU and collision oracle, actual cross-search cache, transformer differential and V17 adaptive optimizer passed; C/C++ CodeQL pending when inspected. Checkpoint 31 persistent single-writer marginal native parent retains original atomic stats and dirtyCounter, real search integration pending differential tests. Full upstream SearchNode lifecycle, graph catch-up, concurrent tree traversal/virtual loss, live evalcache and bias/cap remain pending."
+      "blocker": "Checkpoint 31 persistent single-writer original atomic parent backup matched previous native search in 2/4/6 modes. Checkpoint 32 opt-in wave-parallel native transitions and read-only neural leaf evaluation, upstream virtual-loss child selection with per-seat marginal reservations, deterministic ordered publication/backup. Independent overlap, abort and real-network repeat probes pending. Original asynchronous playoutDescend, atomic child expansion, SearchThread lifecycle, graph catch-up, live search evalcache/bias/cap and production timing remain absent."
     },
     "nn_integration": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify persistent backup against original fresh recompute and prior real search on all player modes; inspect candidate fixed-SHA full audit and controller staging. Then original concurrent search/virtual losses, continuous actions and full training. All G01-G08 remain open.",
+  "next": "Verify actual worker overlap and all-player real network waves, including original sequential differential; then implement original graph/async lifecycle, continuous action semantics and production training. All G01-G08 open.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "controller": "76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 30 all behavioral jobs passed; controller rerun 3/3 passed; new native persistent backup probes pending",
-    "codeql": "Checkpoint 30 Python passed; C/C++ pending at inspection",
-    "actions": "Node24 official pinned SHAs; staged controller syntax/object preflight distinct from full candidate audit, exact candidate SHA across all full jobs"
+    "semantic_probes": "Checkpoint 31 real 2/4/6 search differential and 9+58+3 tests, neural and independent jobs passed. Wave parallel tests pending.",
+    "codeql": "Checkpoint 31 Python passed; C/C++ still in progress at inspection",
+    "actions": "Node24 official pinned SHAs; controller staging distinct from full candidate audit"
   }
 }

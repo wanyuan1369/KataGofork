@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
-    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
+    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "16b09140c0520cf0629c3df4255dcaaf50ab9950"
+      "oid": "b5dfdc217c6b53e6c9d8b29918886fde3f80f02b"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
-    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
+    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "de7223cf4209861ea0bfa76065309ed52f90760b"
+      "oid": "c268a7c50f8b9c83fb2bbdfbb7899ccb03dfaafc"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
-    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
+    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "12a309a2874070a62b357ef996bc8a40a1c53293"
+      "oid": "aa8fdfcc67fda1bb67c5fc9e58640b3af4f8859e"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
-    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
+    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "fc7c20b6b85477b1f5faf1997dcd18382e3e77df"
+      "oid": "89c7dbacffaf5835e95716b9f677c47f7f7eab43"
     }
   },
   "katatank/puct_bridge.py": {
@@ -656,12 +656,12 @@
   },
   "katatank/simultaneous_search.py": {
     "status": "A",
-    "reason": "Retain native marginal parent and original atomic backup state across real playouts; separate staged controller from full fixed-SHA candidate audit",
-    "reference": "searchupdatehelpers.cpp 139–425; search.cpp 133–139; controller adbcf266f54d2df49ecb6ed3e75719fc52d2dca2",
+    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
+    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "0c0dfd7ce020b482487d15968610be41861693f0"
+      "oid": "bacce4af498e6ab0efa88d98e44cd7f33dc2d4a5"
     }
   },
   "katatank/test_simultaneous_search.py": {
@@ -932,6 +932,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "b94cc70df0916e3588a021277e98fb51cacb7e30"
+    }
+  },
+  "katatank/wave_search.py": {
+    "status": "A",
+    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
+    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1344e08167229a2e32812e9a41fc582ecd4fd5e5"
+    }
+  },
+  "katatank/test_wave_search.py": {
+    "status": "A",
+    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
+    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0b1d727e7651c8eecced949bc6511d91f81cc6db"
+    }
+  },
+  "katatank/WAVE_SEARCH_PORT.md": {
+    "status": "A",
+    "reason": "Adapt original virtual-loss scoring to simultaneous marginal reservations and actual threaded leaf evaluations with deterministic ordered backup",
+    "reference": "searchexplorehelpers.cpp 113–153; search.cpp 1457–1565; controller 76a6951ee2d9fa9ccf16736d0bef2f928fae9304",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "202826aca14ce5f3024157fe349770423f5c0786"
     }
   }
 }

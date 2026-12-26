@@ -92,13 +92,13 @@ class SimultaneousSearch:
             white=1,isRoot=int(depth==0))
     def _key(self,arena,depth):
         return self.table.intern(arena,b"KataTank-marginal-v1\0"+len(self.context).to_bytes(4,"big")+self.context+depth.to_bytes(2,"big"))
-    def _init(self,arena,depth):
+    def _init(self,arena,depth,evaluation=None):
         ident=self._key(arena,depth)
         if ident in self.nodes:return self.nodes[ident],False
         if arena.terminal:
             direct=terminal_direct(arena);p=np.zeros((arena.n,ACTION_COUNT),np.float64)
         else:
-            direct,p=self.evaluator(arena.clone())
+            direct,p=self.evaluator(arena.clone()) if evaluation is None else evaluation
             p=np.asarray(p,dtype=np.float64).copy()
         if len(direct)!=arena.n or p.shape!=(arena.n,ACTION_COUNT) or not np.isfinite(p).all() or (p<0).any():raise ValueError("invalid evaluator")
         ds=[]
@@ -115,7 +115,7 @@ class SimultaneousSearch:
         node=Node(arena.clone(),depth,ds,p,initial,[dict(x) for x in initial],[{} for _ in ds])
         self.nodes[ident]=node
         return node,True
-    def _select(self,node,i,remaining):
+    def _select(self,node,i,remaining,reservations=None):
         arms=node.arms[i];s=node.stats[i];p=node.priors[i]
         snapshots={a:arm.snapshot(i,0) for a,arm in arms.items()}
         mass=sum(p[a] for a in arms)
@@ -127,7 +127,8 @@ class SimultaneousSearch:
             a=int(a)
             common=dict(scale=scale,totalWeight=total,fpu=fv,parentWeightPerVisit=wpv,maxChildWeight=maximum,upperBoundVisitsLeft=remaining,
                         policy=p[a],white=1,root=int(node.depth==0),countEdgeVisit=1,duringSearch=1)
-            x=sel.from_snapshot(snapshots[a],int(snapshots[a]["visits"]),existing=1,**common) if a in snapshots else sel.Input(existing=0,**common)
+            pending=0 if reservations is None else int(reservations[i,a])
+            x=sel.from_snapshot(snapshots[a],int(snapshots[a]["visits"]),existing=1,virtualLosses=pending,**common) if a in snapshots else sel.Input(existing=int(pending>0),virtualLosses=pending,**common)
             value=sel.evaluate(self.sel,self.sp,x)
             if value>best_score:best,best_score=a,value
         if best is None or best_score<=-1e40:raise RuntimeError("no selectable action")
@@ -148,6 +149,9 @@ class SimultaneousSearch:
             if a.tick<=node.arena.tick:raise RuntimeError("nonprogressing physics")
             child,new=self._init(a,node.depth+1);node.children[chosen]=child
             leaf=child.direct if new else self._descend(child,remaining)
+        self._backup(node,chosen,leaf)
+        return leaf
+    def _backup(self,node,chosen,leaf):
         # Marginal action statistics use actual sampled descendant evaluations,
         # not a fabricated distribution over unseen opponents' actions.
         rows=[(d.whiteWinProb-d.whiteLossProb,0,0,0,0,d.whiteWinProb-d.whiteLossProb) for d in leaf]
@@ -164,7 +168,6 @@ class SimultaneousSearch:
                 node.backups[i]=PersistentMarginal(self.back,self._params(node.depth),node.direct[i],node.priors[i])
             node.stats[i]=node.backups[i].update(cs)
         node.visits+=1
-        return leaf
     def run(self,arena,playouts):
         if self.root is not None or arena.terminal or not 1<=playouts<=10000:raise ValueError("single live root and positive playout budget")
         if isinstance(self.evaluator,NetworkEvaluator):self.evaluator.verify()

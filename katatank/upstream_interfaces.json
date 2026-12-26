@@ -8,7 +8,7 @@
     },
     "cpp/search/search.cpp": {
       "oid": "739bbe61fb2556fb71a5c77335f1c1cd664dc817",
-      "evidence": "Exact 1570–1607 catch-up; original 1330–1409 and 1510–1565 anchor bounded game-specific recursive harness (not original full body)",
+      "evidence": "Exact 1570–1607 catch-up; original 1330–1409 and 1510–1565 anchor bounded game-specific recursive harness (not original full body) Original virtualLosses acquire/release lifecycle inspected (1457–1565); wave scheduler adapts reservations to simultaneous marginal arms, not original asynchronous traversal or atomic child lifecycle.",
       "status": "unchanged; pending"
     },
     "cpp/search/searchpuct.cpp": {
@@ -38,7 +38,7 @@
     },
     "cpp/search/searchexplorehelpers.cpp": {
       "oid": "e650110f411ff325e064ab428953e32578e3f016",
-      "evidence": "Exact original PUCT/FPU/child scoring slices; 550–646 guides bounded harness enumeration; full original traversal pending",
+      "evidence": "Exact original PUCT/FPU/child scoring slices; 550–646 guides bounded harness enumeration; full original traversal pending Virtual-loss weight and utility calculation reused via original child scoring for pending marginal action reservations.",
       "status": "original unchanged"
     },
     "cpp/search/searchparams.h": {
