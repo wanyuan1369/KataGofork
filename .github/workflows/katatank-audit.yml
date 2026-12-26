@@ -52,8 +52,10 @@ jobs:
           python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
       - name: Original model tank feature and gradient checks
         run: python -m katatank.nn_smoke
+      - name: Native terminal trajectories and original value loss smoke
+        run: python -m katatank.trajectory_smoke
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@b9b84de0cf60343adfa5da828b17490cfd1adc3e
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@e825793dda92a292c5a13df0d9f201d1aececea6
     permissions:
       contents: read

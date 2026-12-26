@@ -33,7 +33,7 @@
     },
     "cpp/dataio/trainingwrite.h": {
       "oid": "7a250f4fe5ad4f966205cf3d827222e8f01fee92",
-      "evidence": "whiteScoreMean, BoardHistory, TrainingDataWriter",
+      "evidence": "Original PolicyTargetMove/ValueTargets separate policy visit and terminal value sources; distinct tank trajectory boundary",
       "status": "unchanged; target schema pending"
     },
     "cpp/search/searchexplorehelpers.cpp": {
@@ -138,12 +138,17 @@
     },
     "python/katago/train/metrics_pytorch.py": {
       "oid": "ef32c0345743e222777e1765b1c73cc7418c5821",
-      "evidence": "Original metrics preserved; tank targets not connected",
+      "evidence": "Original cross_entropy reused for terminal placement-derived value smoke; full original Metrics and optimizer pending",
       "status": "original unchanged"
     },
     "python/katago/train/data_processing_pytorch.py": {
       "oid": "d0f8dfe4c928a38514718b69da8087e1f778eaa3",
       "evidence": "Original data reader preserved; game-specific history and symmetry adaptation pending",
+      "status": "original unchanged"
+    },
+    "cpp/dataio/trainingwrite.cpp": {
+      "oid": "8a77a7efc101252bf66ae3f16a36f65fc0d71294",
+      "evidence": "Original fillPolicyTarget/fillValueTDTargets reviewed; tank collector distinct schema, actual MCTS visits and TD not yet implemented",
       "status": "original unchanged"
     }
   }

@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "eda00f76d65a8a3e752026f6ff4c629ff9d831b5",
-  "controller_commit": "b9b84de0cf60343adfa5da828b17490cfd1adc3e",
+  "last_verified_port": "c08286c4f01e9f2723df161458e76424d026e69b",
+  "controller_commit": "e825793dda92a292c5a13df0d9f201d1aececea6",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -21,11 +21,11 @@
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "Original Model with explicit tank-specific input/output projection adapter, experimental raster features and 37-action legal mask added; CPU forward/backward smoke pending. Original training targets, evaluator integration and final action/utility design remain pending."
+      "blocker": "Original model tank I/O, legal mask and gradients passed CI 51900258848. Search integration, continuous action semantics, production model/auxiliary targets pending."
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Original selfplay/shuffle/train/export/gatekeeper cycle not wired"
+      "blocker": "Native full-game trajectory collector and real terminal value-gradient smoke added, pending CI. Explicit network priors are not MCTS policy targets; full original trainer, shuffle/TD/aux targets, optimizer, checkpoint evaluation and export remain pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify neural smoke; define true per-seat self-play policy and value/auxiliary targets from actual game outcomes; connect evaluator to search and original training/export pipeline. No training completion claim.",
+  "next": "Verify real terminal trajectory collection, add simultaneous per-seat search visit generation with auditable opponent sampling, wire original training targets and optimization. No full training or strength claim.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -57,7 +57,7 @@
   "review": {
     "pr": 1,
     "base": "review-baseline",
-    "status": "PR #1 open; actual reviews list empty; owner must enable Copilot.",
+    "status": "PR #1 open; live reviews empty; owner must enable Copilot.",
     "no_merge": true
   }
 }
