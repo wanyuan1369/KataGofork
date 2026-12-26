@@ -54,8 +54,8 @@ jobs:
           git cat-file -e "$target^{commit}"
           git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
           script="$(mktemp)"
-          git cat-file blob 67df1180e28d45b9ad747e5154b8408a87b8bff1 > "$script"
-          test "$(git hash-object "$script")" = "67df1180e28d45b9ad747e5154b8408a87b8bff1"
+          git cat-file blob c9317eded8050cace144286119b3e75469b3417b > "$script"
+          test "$(git hash-object "$script")" = "c9317eded8050cace144286119b3e75469b3417b"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
@@ -90,7 +90,7 @@ jobs:
         run: |
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
-          git cat-file blob d15746f06c45cc1bc283a7a3ff25c9561406f185 > fidelity-gaps.json
+          git cat-file blob b585279cd4e5a3a713ec75532732ed21e4e15fcf > fidelity-gaps.json
       - name: Reproduce eight undetected counterexamples on checkpoint 20
         run: |
           set -euo pipefail

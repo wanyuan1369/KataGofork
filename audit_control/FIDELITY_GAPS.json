@@ -1,64 +1,64 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "03e10071195facc16d704db895e899d7c3bdebe8",
+  "reviewed_candidate": "c5931416fbfec15bbb61fdc18af908314c5d13ac",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
     [
       "G01",
-      "Search::playoutDescend and selectBestChildToDescend",
-      "cpp/search/search.cpp 1330-1565; cpp/search/searchexplorehelpers.cpp 550-646",
-      "katatank/search_path.py",
-      "Fixed-seat bounded harness takes joint candidate externally; original complete traversal and genuine simultaneous per-seat policy not connected."
+      "Original full asynchronous search",
+      "cpp/search/search.cpp 1330-1565; cpp/search/searchexplorehelpers.cpp",
+      "katatank/simultaneous_search.py; wave_search.py",
+      "OPEN: real simultaneous marginal search and deterministic wave evaluation verified; original asynchronous recursion, atomic expansion, full final selection and graph catch-up incomplete."
     ],
     [
       "G02",
-      "Persistent SearchNode, cache and subtree bias",
-      "cpp/search/searchupdatehelpers.cpp 167-386; cpp/search/evalcache.h; cpp/search/subtreevaluebiastable.h",
-      "katatank/recompute_bridge.py; katatank/search_path.py",
-      "Fresh fixture each recompute; path rejects live bias/cache/cap. Original concurrent tree state, lookup and eviction absent."
+      "Persistent tree, cache, bias",
+      "cpp/search/searchupdatehelpers.cpp; evalcache.h; subtreevaluebiastable.h",
+      "katatank/recompute_bridge.py; nn_cache.py",
+      "OPEN: retained native marginal parent/dirtyCounter and original NN cache verified; complete SearchNode graph lifecycle, live search evalcache, bias/cap, concurrency incomplete."
     ],
     [
       "G03",
-      "Neural evaluator and model architecture",
-      "python/katago/train/model_pytorch.py 3281 onward; cpp/neuralnet/nninputs.h",
-      "katatank/nn_model.py; katatank/nn_features.py",
-      "Only historical regular/regular-gpool v15 adapter tested, not current transformer models; no search evaluator integration; lossy 19x19 raster and provisional 37-action vocabulary."
+      "Network and public state/action interface",
+      "python/katago/train/model_pytorch.py; cpp/neuralnet/nninputs.h",
+      "katatank/nn_model.py; nn_features.py",
+      "OPEN: V15 and two V17 configurations, optional Q, public encoding verified; full GPU/backend parity, hidden-state search reconstruction and continuous action space incomplete."
     ],
     [
       "G04",
-      "Search policy and TD targets",
-      "cpp/dataio/trainingwrite.cpp fillPolicyTarget/fillValueTDTargets; cpp/program/play.h extractPolicyTarget",
-      "katatank/trajectory.py",
-      "Network prior not visits; no MCTS targets, TD, Q, optimistic policy or valid tank-specific auxiliary targets."
+      "Original training targets",
+      "cpp/dataio/trainingwrite.cpp; python/katago/train/metrics_pytorch.py",
+      "katatank/search_data.py; trajectory_targets.py; loss_policy.py",
+      "OPEN: 12/25 objectives connected/verified, including 7 conditional; 2 optimistic pending and 11 Go-specific retained disabled. No full original final policy selection, target-time calibration or strength proof."
     ],
     [
       "G05",
-      "Original training pipeline",
-      "python/train.py; python/shuffle.py; python/katago/train/metrics_pytorch.py",
-      "katatank/trajectory.py value_smoke_loss",
-      "Only one SGD smoke with original cross_entropy, not original loss/optimizer/shuffle/checkpoint/gatekeeper."
+      "Training production pipeline",
+      "python/train.py; python/shuffle.py; python/selfplay/synchronous_loop.sh",
+      "katatank/trainer_step.py; training_window.py; synchronous_training.py; checkpoint.py; gatekeeper.py",
+      "OPEN: original SGD/Lookahead/SWA, V17 restore, verified shuffle window, two research generations and 2P gate tested. Muon/AdamW, full disk window/async training, efficient replay ingestion, multi-player gate, full archive/CUDA throughput and interrupted run recovery pending."
     ],
     [
       "G06",
       "Official submission",
       "tank rule contract",
       "katatank/bench_archive.py",
-      "No single Python <=10MB candidate; no 100ms deployment timing or official server parity."
+      "OPEN: no public-only search state estimator or <=10MB single Python export, no 100ms decision proof or server parity."
     ],
     [
       "G07",
       "Strength",
-      "local 29-opponent roster including ArcZen2",
+      "local 29 opponents including ArcZen2",
       "katatank/bench_archive.py",
-      "No trained KataTank agent, no 5000-game evidence."
+      "OPEN: no trained strength candidate or full private archive benchmark and 5000-game evidence."
     ],
     [
       "G08",
       "Independent governance",
-      "GitHub PR #1 and branch protection",
+      "GitHub PR #1; Issue #2",
       "audit-control",
-      "Same owner; no confirmed Copilot review, branches unprotected. CodeQL is external static analyzer, not fidelity proof."
+      "OPEN: same owner, branch protection absent; CodeQL is static scanner, no confirmed Agent audit."
     ]
   ],
   "checkpoint21": {
@@ -159,5 +159,68 @@
     "run": 51918221699,
     "auxiliary": "300 independent rows and gradients, actual 24 then 48 samples restored, 3 invalid inputs rejected. All behavioral jobs passed, C/C++ pending."
   },
-  "proposed_checkpoint39": "Four opt-in original losses, with explicitly adapted same-tick live-rival distribution, signed 8/32 decision future occupancy and turn-weighted per-seat W/L variance. Labels from verified real game and terminal replay, full row alignment and checkpoint profile. Independent target/loss oracle and actual mixed-mode training pending. Two optimistic terms remain pending. All release gaps open."
+  "proposed_checkpoint39": "Four opt-in original losses, with explicitly adapted same-tick live-rival distribution, signed 8/32 decision future occupancy and turn-weighted per-seat W/L variance. Labels from verified real game and terminal replay, full row alignment and checkpoint profile. Independent target/loss oracle and actual mixed-mode training pending. Two optimistic terms remain pending. All release gaps open.",
+  "initial_gap_descriptions": [
+    [
+      "G01",
+      "Search::playoutDescend and selectBestChildToDescend",
+      "cpp/search/search.cpp 1330-1565; cpp/search/searchexplorehelpers.cpp 550-646",
+      "katatank/search_path.py",
+      "Fixed-seat bounded harness takes joint candidate externally; original complete traversal and genuine simultaneous per-seat policy not connected."
+    ],
+    [
+      "G02",
+      "Persistent SearchNode, cache and subtree bias",
+      "cpp/search/searchupdatehelpers.cpp 167-386; cpp/search/evalcache.h; cpp/search/subtreevaluebiastable.h",
+      "katatank/recompute_bridge.py; katatank/search_path.py",
+      "Fresh fixture each recompute; path rejects live bias/cache/cap. Original concurrent tree state, lookup and eviction absent."
+    ],
+    [
+      "G03",
+      "Neural evaluator and model architecture",
+      "python/katago/train/model_pytorch.py 3281 onward; cpp/neuralnet/nninputs.h",
+      "katatank/nn_model.py; katatank/nn_features.py",
+      "Only historical regular/regular-gpool v15 adapter tested, not current transformer models; no search evaluator integration; lossy 19x19 raster and provisional 37-action vocabulary."
+    ],
+    [
+      "G04",
+      "Search policy and TD targets",
+      "cpp/dataio/trainingwrite.cpp fillPolicyTarget/fillValueTDTargets; cpp/program/play.h extractPolicyTarget",
+      "katatank/trajectory.py",
+      "Network prior not visits; no MCTS targets, TD, Q, optimistic policy or valid tank-specific auxiliary targets."
+    ],
+    [
+      "G05",
+      "Original training pipeline",
+      "python/train.py; python/shuffle.py; python/katago/train/metrics_pytorch.py",
+      "katatank/trajectory.py value_smoke_loss",
+      "Only one SGD smoke with original cross_entropy, not original loss/optimizer/shuffle/checkpoint/gatekeeper."
+    ],
+    [
+      "G06",
+      "Official submission",
+      "tank rule contract",
+      "katatank/bench_archive.py",
+      "No single Python <=10MB candidate; no 100ms deployment timing or official server parity."
+    ],
+    [
+      "G07",
+      "Strength",
+      "local 29-opponent roster including ArcZen2",
+      "katatank/bench_archive.py",
+      "No trained KataTank agent, no 5000-game evidence."
+    ],
+    [
+      "G08",
+      "Independent governance",
+      "GitHub PR #1 and branch protection",
+      "audit-control",
+      "Same owner; no confirmed Copilot review, branches unprotected. CodeQL is external static analyzer, not fidelity proof."
+    ]
+  ],
+  "checkpoint39": {
+    "run": 51919301159,
+    "trajectory": "Actual 24 samples trained; independent 70/12/18 rows for 2/4/6, original losses and terminal replay matched; all completed behavioral jobs passed, C/C++ pending."
+  },
+  "proposed_checkpoint40": "Bounded pilot CLI supports 2P-only, map offset, data-array memory budget, progress and new-window checkpoint resume. CPU fixture verification pending. Full archive/CUDA throughput and strength remain unverified; old history preserved, no gap closed."
 }
