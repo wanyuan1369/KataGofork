@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "9e62e80c6c76bb11000a0cecccd991b9df9d5b93",
+  "reviewed_candidate": "5e96969f24a90ef5a109309ba62ce513a1076288",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -72,5 +72,10 @@
     "neural": "34 rows,136 actual root visits, replay and policy/value gradient smoke passed",
     "remaining": "all G01-G08 open"
   },
-  "proposed_checkpoint23": "Original TD mixture and original TD loss; per-seat terminal sequence, provisional area 361; no full trainer. Owned workflow dependencies pinned to official Node 24 action commits. Full release BLOCKED."
+  "proposed_checkpoint23": "Original TD mixture and original TD loss; per-seat terminal sequence, provisional area 361; no full trainer. Owned workflow dependencies pinned to official Node 24 action commits. Full release BLOCKED.",
+  "checkpoint23": {
+    "td": "900 independent cases; actual network TD gradient 34 rows; normal tests 57/57; C/C++ CodeQL pending at inspection",
+    "runtime": "Node24 fixed SHA completed jobs no deprecated warning"
+  },
+  "proposed_checkpoint24": "Original fixed version-15 fixup SGD parameter grouping/weight decay/warmup and Lookahead plus actual search/TD loss steps. Full trainer remains absent, optimizer alternatives and all release blockers remain open."
 }
