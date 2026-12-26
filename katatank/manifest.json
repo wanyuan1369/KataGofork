@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Correct missed training data integrity/provenance defects and independently reproduce counterexamples; add third-party static analysis",
-    "reference": "controller 408ed8d36065d12a6d2a9a4f52f1745d404a629a; checkpoint CI 51900701787; original trainingwrite.cpp and metrics_pytorch.py unchanged",
+    "reason": "Experimental game-facing separate-seat synchronous search, actual marginal visits and replay; independent fidelity probes and retained blockers",
+    "reference": "searchparams.cpp constructor; original FPU/PUCT/recompute/NodeStats; controller 25e4c375f6c4d7daabbfeed528db6b9e258dc303; prior CI 51902561699",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "fb7315e12df70f4d292cba7f6e333150448fa39b"
+      "oid": "37a2952bacf8c102a1f6dcdc8bda13127e027112"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Collect actual simultaneous native trajectories and terminal outcome evidence; original cross entropy value smoke only",
-    "reference": "trainingwrite.h/cpp; metrics_pytorch.py cross_entropy; controller e825793dda92a292c5a13df0d9f201d1aececea6; CI 51900258848",
+    "reason": "Experimental game-facing separate-seat synchronous search, actual marginal visits and replay; independent fidelity probes and retained blockers",
+    "reference": "searchparams.cpp constructor; original FPU/PUCT/recompute/NodeStats; controller 25e4c375f6c4d7daabbfeed528db6b9e258dc303; prior CI 51902561699",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "e52bd1503982d3a26633cdbb49e14bd97b996c10"
+      "oid": "4ecea65e7ef4bb91724ba7ab2b7bb5e8c6aa901d"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Correct missed training data integrity/provenance defects and independently reproduce counterexamples; add third-party static analysis",
-    "reference": "controller 408ed8d36065d12a6d2a9a4f52f1745d404a629a; checkpoint CI 51900701787; original trainingwrite.cpp and metrics_pytorch.py unchanged",
+    "reason": "Experimental game-facing separate-seat synchronous search, actual marginal visits and replay; independent fidelity probes and retained blockers",
+    "reference": "searchparams.cpp constructor; original FPU/PUCT/recompute/NodeStats; controller 25e4c375f6c4d7daabbfeed528db6b9e258dc303; prior CI 51902561699",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ce91718b1769c4354e1a4f41e66d7dd260e46f39"
+      "oid": "fdcbd2d1c8476fbe01ed2b7a1e8bbcc306888d0e"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Correct missed training data integrity/provenance defects and independently reproduce counterexamples; add third-party static analysis",
-    "reference": "controller 408ed8d36065d12a6d2a9a4f52f1745d404a629a; checkpoint CI 51900701787; original trainingwrite.cpp and metrics_pytorch.py unchanged",
+    "reason": "Experimental game-facing separate-seat synchronous search, actual marginal visits and replay; independent fidelity probes and retained blockers",
+    "reference": "searchparams.cpp constructor; original FPU/PUCT/recompute/NodeStats; controller 25e4c375f6c4d7daabbfeed528db6b9e258dc303; prior CI 51902561699",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "7b25b36c80df9b9a42143fd5b709bf36055fc518"
+      "oid": "8aee102c4295baa60a8d59fbf0d2a3fb340903a8"
     }
   },
   "katatank/puct_bridge.py": {
@@ -642,6 +642,46 @@
       "mode": "100644",
       "type": "blob",
       "oid": "dd4fa2a30073d5013ac927e52598883ec7ad96ee"
+    }
+  },
+  "katatank/SIMULTANEOUS_PORT.md": {
+    "status": "A",
+    "reason": "Experimental game-facing separate-seat synchronous search, actual marginal visits and replay; independent fidelity probes and retained blockers",
+    "reference": "searchparams.cpp constructor; original FPU/PUCT/recompute/NodeStats; controller 25e4c375f6c4d7daabbfeed528db6b9e258dc303; prior CI 51902561699",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7034329e0b120b7e42904bec836cf972b5622d1a"
+    }
+  },
+  "katatank/simultaneous_search.py": {
+    "status": "A",
+    "reason": "Experimental game-facing separate-seat synchronous search, actual marginal visits and replay; independent fidelity probes and retained blockers",
+    "reference": "searchparams.cpp constructor; original FPU/PUCT/recompute/NodeStats; controller 25e4c375f6c4d7daabbfeed528db6b9e258dc303; prior CI 51902561699",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1cdd95b5e79bf4fe3d8005b0a987cabf36e54d5f"
+    }
+  },
+  "katatank/test_simultaneous_search.py": {
+    "status": "A",
+    "reason": "Experimental game-facing separate-seat synchronous search, actual marginal visits and replay; independent fidelity probes and retained blockers",
+    "reference": "searchparams.cpp constructor; original FPU/PUCT/recompute/NodeStats; controller 25e4c375f6c4d7daabbfeed528db6b9e258dc303; prior CI 51902561699",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fe8237626a41342deea6152374e4ef43fc1a429e"
+    }
+  },
+  "katatank/simultaneous_nn_smoke.py": {
+    "status": "A",
+    "reason": "Experimental game-facing separate-seat synchronous search, actual marginal visits and replay; independent fidelity probes and retained blockers",
+    "reference": "searchparams.cpp constructor; original FPU/PUCT/recompute/NodeStats; controller 25e4c375f6c4d7daabbfeed528db6b9e258dc303; prior CI 51902561699",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e7b4bf8a59c8bffb21827a89f72a353415da0659"
     }
   }
 }

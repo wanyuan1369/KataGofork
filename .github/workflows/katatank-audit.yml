@@ -23,6 +23,8 @@ jobs:
           python katatank/audit.py refs/remotes/official/master refs/remotes/pristine/master HEAD | tee audit.json
       - name: Build supplied referee and run its original rule checks
         run: python -m katatank.referee_build
+      - name: Install numeric test dependency
+        run: python -m pip install numpy==2.2.6
       - name: Interface tests
         run: python -m unittest discover -s katatank -v
       - name: UndefinedBehaviorSanitizer for original graph table bridge
@@ -54,6 +56,8 @@ jobs:
         run: python -m katatank.nn_smoke
       - name: Native terminal trajectories and original value loss smoke
         run: python -m katatank.trajectory_smoke
+      - name: Real network search visits, replay and gradient smoke
+        run: python -m katatank.simultaneous_nn_smoke
 
   codeql:
     name: CodeQL (${{ matrix.language }})
@@ -84,6 +88,7 @@ jobs:
       - name: Compile and run native components for extraction
         if: matrix.language == 'c-cpp'
         run: |
+          python -m pip install numpy==2.2.6
           python -m katatank.referee_build
           python -m unittest discover -s katatank -v
       - uses: github/codeql-action/analyze@v4
@@ -97,6 +102,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@408ed8d36065d12a6d2a9a4f52f1745d404a629a
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@25e4c375f6c4d7daabbfeed528db6b9e258dc303
     permissions:
       contents: read

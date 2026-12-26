@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "25264b961b631bc3dc705f22563261742e3a4435",
-  "controller_commit": "408ed8d36065d12a6d2a9a4f52f1745d404a629a",
+  "last_verified_port": "a0a258a107b562df6cacb817fa605ff947822a16",
+  "controller_commit": "25e4c375f6c4d7daabbfeed528db6b9e258dc303",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,15 +17,15 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Bounded recursive native search path passed CI 51899728285. True simultaneous individual-action policy, full upstream recursion, persistent live cache/bias/cap and concurrent traversal pending."
+      "blocker": "Checkpoint 21 passed independent 8 before/after data probes, original tests and CodeQL. New game-specific simultaneous marginal action search uses original scoring/stats/recompute and real native joint transitions, pending independent tests. Full upstream playoutDescend, graph catch-up semantics, live cache/bias/cap and concurrent search remain pending."
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "Original model tank I/O, legal mask and gradients passed CI 51900258848. Search integration, continuous action semantics, production model/auxiliary targets pending."
+      "blocker": "Original historical model forward/backward passed; new actual network search evaluator and visit/gradient short-game smoke pending. Current transformer support, continuous action representation and auxiliary targets remain pending."
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 20 CI 51900701787 passed 73 checks and produced terminal data on synthetic 2/4/6 maps, but independent review found schema-only NPZ ingestion and stale model fingerprint. Fix and external adversarial probes pending CI. No MCTS visits, TD/aux, original optimization/shuffle/gatekeeper."
+      "blocker": "Provisional actual search visits and full joint replay collector added, with partial original cross_entropy policy/value smoke pending. Original full metrics, optimizer, TD/aux, shuffle/checkpoint/gatekeeper pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Resolve all release-blocking gaps in pinned controller ledger; verify independent before/after probes and CodeQL findings; then implement genuine per-seat simultaneous search with actual visit targets. Never infer completeness from green unit tests.",
+  "next": "Inspect independent per-seat search behavior and model-driven replay/gradient smoke, then address remaining G01-G08; preserve original training and model architecture. No release approval.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -57,14 +57,14 @@
   "review": {
     "pr": 1,
     "base": "review-baseline",
-    "status": "PR #1 open; no actual reviewer/review; all own branches unprotected. New external CodeQL scans pending. Independent controller is same-owner, not a third-party human review.",
+    "status": "PR #1 contains GitHub advanced-security bot CodeQL review only (5 inline quality comments at checkpoint inspection); no confirmed Copilot review. Code Tytor generic performance suggestion is not a full independent fidelity review.",
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "408ed8d36065d12a6d2a9a4f52f1745d404a629a",
+    "controller": "25e4c375f6c4d7daabbfeed528db6b9e258dc303",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "pending CI; eight before/after tests",
-    "codeql": "pending CI; static analysis only"
+    "semantic_probes": "checkpoint 21 passed 8/8; new simultaneous probes pending",
+    "codeql": "checkpoint 21 Python and C/C++ completed successfully, findings present; new scan pending"
   }
 }

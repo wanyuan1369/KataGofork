@@ -150,6 +150,11 @@
       "oid": "8a77a7efc101252bf66ae3f16a36f65fc0d71294",
       "evidence": "Original fillPolicyTarget/fillValueTDTargets reviewed; tank collector distinct schema, actual MCTS visits and TD not yet implemented",
       "status": "original unchanged"
+    },
+    "cpp/search/searchparams.cpp": {
+      "oid": "17075ef29510328e10bbc9381b2e763559c685ae",
+      "evidence": "Constructor defaults explicitly used for deterministic simultaneous marginal search; Go score utility disabled, no production tuning claim",
+      "status": "original unchanged"
     }
   }
 }
