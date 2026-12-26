@@ -18,7 +18,7 @@
     },
     "cpp/search/searchupdatehelpers.cpp": {
       "oid": "b4bca95c20cf1930d7a3845715ce3896b8795645",
-      "evidence": "Exact locked leaf update 40–80; child weighting and aggregation 217–249,251–274,327–345,428–565; full recompute pending",
+      "evidence": "Exact 40–80 leaf block; complete 114–136,139–425,428–565 recompute/update/cache/uncertainty/reweighting bodies in isolated native ABI; live search wiring pending",
       "status": "unchanged; multiplayer value semantics pending"
     },
     "cpp/neuralnet/nninputs.h": {
@@ -109,6 +109,21 @@
     "cpp/core/fancymath.cpp": {
       "oid": "4481ae4636bf4a191d748dc663041aca7bfd010c",
       "evidence": "Original beta/Student-t functions 11–116",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchhelpers.cpp": {
+      "oid": "45c467c60df3667795e88111a7c7c3a6e50c3d0c",
+      "evidence": "Original result utility 259–264; Go-dependent score hook external",
+      "status": "original unchanged"
+    },
+    "cpp/search/evalcache.h": {
+      "oid": "5b13115c9ae4265a16b4b2162e5836ebcdd701d2",
+      "evidence": "Cache entry interface, actual table lookup pending",
+      "status": "original unchanged"
+    },
+    "cpp/search/subtreevaluebiastable.h": {
+      "oid": "669897841277dbd733e653c228693da5f853115c",
+      "evidence": "Bias entry fields, actual table lookup pending",
       "status": "original unchanged"
     }
   }

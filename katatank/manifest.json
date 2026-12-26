@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
-    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
+    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
+    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "da4440d034121dc50160d26255060bfac039a87f"
+      "oid": "c6583630754447fabfabacd23da7ceaa6d571ca0"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
-    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
+    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
+    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "f06c42b0a30b7555182e4e4da2f928ea1b97d105"
+      "oid": "509286b2c2a95685c5f382141dbe630081d29d7a"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
-    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
+    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
+    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "a5a01b0f1e1267fd11a69bc14170a5b511a55d4e"
+      "oid": "a9edb9a6d08827926845b63acb7efe9eef50427f"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
-    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
+    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
+    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "a9264f30410ef3f8eb1586cdc68033aa614473a1"
+      "oid": "affc11cb834a7feb789de40b863119fe4718be99"
     }
   },
   "katatank/puct_bridge.py": {
@@ -502,6 +502,46 @@
       "mode": "100644",
       "type": "blob",
       "oid": "8e090865febdbd984a0eae0e14b7f56ea1989de1"
+    }
+  },
+  "katatank/RECOMPUTE_PORT.md": {
+    "status": "A",
+    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
+    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7e47000e7d619d7e59d1e5bb94d9f3b67e59464c"
+    }
+  },
+  "katatank/cpp/recompute_bridge.cpp": {
+    "status": "A",
+    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
+    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6cbb4b4b2849706f6442690db36c19f158bb9a1d"
+    }
+  },
+  "katatank/recompute_bridge.py": {
+    "status": "A",
+    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
+    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fddadbbf6a4925f028ee98425ee726ece3e8ca6e"
+    }
+  },
+  "katatank/test_recompute_bridge.py": {
+    "status": "A",
+    "reason": "Compile complete upstream recompute and concurrent update functions with explicit game-specific hooks and immutable tests",
+    "reference": "searchupdatehelpers.cpp 114–565; searchhelpers.cpp 259–264; controller 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92; prior CI 51898440171",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ec2d439545a71b72a90c1f423c4dae2707097a48"
     }
   }
 }

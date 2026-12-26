@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "a3eaf8090f88500fb0f5b0ca6467d23d5eb161d4",
-  "controller_commit": "29ec3cac426a501b8669f9c63ddcfd7e3af13de4",
+  "last_verified_port": "30d8aaf8808d9a1d94eb3b9d894c73f43f728c1a",
+  "controller_commit": "5b375aaed16ebd7b7552464bd6d59e8eef7b9e92",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,7 +17,7 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Original child scoring passed CI 51898031730. Child reweighting/noise pruning and aggregate moment component added, pending CI. Full recomputeNodeStats, cache/bias/visit cap, recursive search, NN and simultaneous action selection remain pending."
+      "blocker": "Original reweighting and aggregate passed CI 51898440171. Complete original recomputeNodeStats/updateStatsAfterPlayout bodies and uncertainty/cache/bias/cap tests added in isolated native ABI, pending CI. Real search recursion, live cache/bias lookup, NN and simultaneous action selection pending."
     },
     "nn_integration": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify exact original aggregate and reweighting, then connect original recomputeNodeStats dependencies and real recursive backup. No full MCTS claim.",
+  "next": "Verify original complete recompute body and concurrency tests, then connect real joint graph traversal and recursive backup to this interface. No full MCTS claim.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -57,7 +57,7 @@
   "review": {
     "pr": 1,
     "base": "review-baseline",
-    "status": "PR #1 open; no reviewer or review as of latest API check; owner must enable Copilot review.",
+    "status": "PR #1 open; reviews still empty; owner must enable Copilot review.",
     "no_merge": true
   }
 }

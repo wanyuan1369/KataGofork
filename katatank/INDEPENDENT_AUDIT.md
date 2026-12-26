@@ -1,5 +1,5 @@
 # Independent audit and continuity contract
-Controller: wanyuan1369/KataGofork audit-control, immutable commit 29ec3cac426a501b8669f9c63ddcfd7e3af13de4.
+Controller: wanyuan1369/KataGofork audit-control, immutable commit 5b375aaed16ebd7b7552464bd6d59e8eef7b9e92.
 Every port push/PR runs both existing audit/tests and a separately defined reusable verifier pinned to the controller commit. It retrieves live official master, pristine fork, and the exact candidate Git commit. It checks the complete Git object inventory, original source files, allowed scope, frozen test/referee objects, manifest and progress status. It does not import candidate audit.py or trust the candidate's self-reported file list. The controller also runs on its own branch push, comparing the live candidate.
 The current approved scope is stage 2 only: no original upstream files edited, no search/network/training/strength completion claims. New paths and edits to upstream require a deliberate independent controller update; do not alter the regression tests to pass.
 Progress.json is the durable handoff record. Read it and run preflight before future changes. The 29-opponent archive remains local; do not confuse opponent smoke results with KataTank strength.
@@ -18,3 +18,5 @@ Controller v6 permits only the joint transition and original edge catch-up bridg
 Controller v7 permits the exact original child scoring bridge and freezes its regression tests. Previous joint transitions and catch-up passed CI 51897620993. Go-only pass/anti-mirror and hint hooks are not used by the isolated bridge; full search still pending. PR #1 has no confirmed Copilot review.
 
 Controller v8 permits the exact original child reweighting and aggregate component and freezes its regression tests. Previous child scoring passed CI 51898031730. Direct NN utility and weights are inputs, not yet computed by a tank NN. No full backup or search claim. PR #1 has no confirmed Copilot review.
+
+Controller v9 allows the original complete node recomputation boundary and freezes its regression tests. Previous aggregate CI 51898440171 passed all checks (9 vendor, 45 port, 3 UBSan, 5 mutations). New recomputation tests pending. No confirmed Copilot review on PR #1.
