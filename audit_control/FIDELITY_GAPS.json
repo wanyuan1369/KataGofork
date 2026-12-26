@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "64797c705392c322b3d3e8ff04d5a3dfedd777d4",
+  "reviewed_candidate": "03e10071195facc16d704db895e899d7c3bdebe8",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -154,5 +154,10 @@
     "inventory": "1952 paths identical, 18 loss methods and 25 terms; all original Go losses finite backward; independent 15 inactive calls blocked and original projection rejected. All behavioral checks passed; C/C++ pending.",
     "run": 51917451562
   },
-  "proposed_checkpoint38": "Opt-in soft player policy and short-term value error using actual search visits and TD targets, exact original formulas/coefficients. Six pending loss terms remain, 11 Go-only disabled, all retained. Actual training/restore and independent 300-row gradient checks pending. No full release."
+  "proposed_checkpoint38": "Opt-in soft player policy and short-term value error using actual search visits and TD targets, exact original formulas/coefficients. Six pending loss terms remain, 11 Go-only disabled, all retained. Actual training/restore and independent 300-row gradient checks pending. No full release.",
+  "checkpoint38": {
+    "run": 51918221699,
+    "auxiliary": "300 independent rows and gradients, actual 24 then 48 samples restored, 3 invalid inputs rejected. All behavioral jobs passed, C/C++ pending."
+  },
+  "proposed_checkpoint39": "Four opt-in original losses, with explicitly adapted same-tick live-rival distribution, signed 8/32 decision future occupancy and turn-weighted per-seat W/L variance. Labels from verified real game and terminal replay, full row alignment and checkpoint profile. Independent target/loss oracle and actual mixed-mode training pending. Two optimistic terms remain pending. All release gaps open."
 }
