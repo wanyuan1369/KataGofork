@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "1e80a1ed301f3a3c25351a39deb6c8b49c724e27",
-  "controller_commit": "13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+  "last_verified_port": "833b1ffe864484f67ddd6f00b5902f4493bf79ac",
+  "controller_commit": "0bae8e2f8cce60cc35bb5f063f436d2357262297",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -21,11 +21,11 @@
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "Checkpoint 22 actual network search short game yielded 34 rows,136 visits and policy/value gradients. TD head real-search smoke added, pending. Transformer and continuous action representation pending."
+      "blocker": "Original V15 network search and TD/optimizer passed. Two exact upstream V17 fson-silu transformer configs now enabled with existing game-only projection adapter; independent original-model differential and actual native tank smoke pending. V17 full optimization, checkpoints, GPU kernels, Q/auxiliary targets and continuous action semantics pending."
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 26 independent 30 data tamper rejects and real data replay passed, standard tests passed, C/C++ CodeQL pending at inspection. Added exact upstream window/permutation functions, deterministic search rerun, bounded verified multi-game training entry; tests pending. Original full two-phase disk shuffle, continuous trainer, Q/aux/full metrics, Muon/AdamW/SWA/gatekeeper pending."
+      "blocker": "Checkpoint 27 actual verified multi-game shuffled training, 300 window and 300 permutation oracle checks, deterministic forged root rejection and aligned labels passed. Original full two-phase disk shuffle, continuous trainer, V17 optimization, full metrics/Q/aux, SWA and gatekeeper pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify actual multi-game optimization, independent window/shuffle oracle and search rerun rejection; prioritize production search and Transformer/model adaptation alongside original continuous training. All gaps remain open.",
+  "next": "Verify original V17 transformer differential and actual tank gradients; integrate original V17 optimizer path and full search/concurrent tree. All G01-G08 remain open.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "controller": "0bae8e2f8cce60cc35bb5f063f436d2357262297",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 26 30 independent tamper cases and real 34 rows/136 visits verified; new window and search rerun probes pending",
-    "codeql": "Checkpoint 26 Python complete; C/C++ pending",
+    "semantic_probes": "Checkpoint 27 600 independent window/permutation oracle cases passed; new transformer parity pending",
+    "codeql": "Checkpoint 27 Python completed; C/C++ pending at inspection",
     "actions": "Node24 official pinned SHAs"
   }
 }

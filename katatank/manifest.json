@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
-    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
+    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3c04ed1d604a68a1ddc5bd1e0c6036c37764a017"
+      "oid": "82cd7c55244b6a8cf0d8f00060101784f0c99a16"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
-    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
+    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b8259d6d0492ad63f7673233afd8234f6121bcf1"
+      "oid": "8639daeb65dc6335f06fcac652c3c76e1c929148"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
-    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
+    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "0dda091a4a8a67ee9c6668e96b1c5ea4be71f4f2"
+      "oid": "a88fc9db4dcd086e3fa46f16172f7fe7d7eb03b7"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Execute original window and joint shuffle functions, deterministic search re-verification and bounded multi-game training",
-    "reference": "python/shuffle.py 74–107,414–436,1060–1149; controller 13312d91f7144ee4b68091bb0eb81bf157d52ff8",
+    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
+    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "bbe98b02c0669317618284fb86f638a2ef05c1cb"
+      "oid": "8f56262da8bf7b090142b3c311917b47d1da0eb2"
     }
   },
   "katatank/puct_bridge.py": {
@@ -596,12 +596,12 @@
   },
   "katatank/nn_model.py": {
     "status": "A",
-    "reason": "Reuse original model architecture through explicit game-specific projections and test neural I/O with CPU gradients",
-    "reference": "model_pytorch.py Model/PolicyHead/ValueHead; modelconfigs.py b2c16; controller b9b84de0cf60343adfa5da828b17490cfd1adc3e; CI 51899728285",
+    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
+    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "6c05869b489d34a2a230899bde58090fb665726a"
+      "oid": "86dddc4f0474f974f8fcfd7b8fccf2aafa80e7eb"
     }
   },
   "katatank/nn_smoke.py": {
@@ -842,6 +842,26 @@
       "mode": "100644",
       "type": "blob",
       "oid": "21849186394b78dce85a14127965be4db3f8e495"
+    }
+  },
+  "katatank/TRANSFORMER_PORT.md": {
+    "status": "A",
+    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
+    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bcf5af34904fcdd4309971a4e3d16b907029220f"
+    }
+  },
+  "katatank/transformer_smoke.py": {
+    "status": "A",
+    "reason": "Enable original V17 transformer configurations and verify projection-only adaptation via independent original-model comparison",
+    "reference": "modelconfigs.py 1019–1042,1189–1211,1988–2004; model_pytorch.py 2022–2147,2180–2837; controller 0bae8e2f8cce60cc35bb5f063f436d2357262297",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c4e466dbb1b27a581dc2c5a0c45f4c91dd8d4c1e"
     }
   }
 }

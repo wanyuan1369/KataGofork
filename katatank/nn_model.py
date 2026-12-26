@@ -18,15 +18,18 @@ def verify():
             raise RuntimeError("upstream model source drift: "+path)
     sys.path.insert(0,str(ROOT/"python"))
 
+# Explicit upstream configurations, not a custom reduced transformer.
+TRANSFORMER_CONFIGS=("b7c96h3tfrs-fson-silu","b5c192h3nbttfrs-fson-silu")
+
 def build_model(config_name):
     verify()
     import torch
     from katago.train import modelconfigs,model_pytorch
     from katatank.nn_features import POS_LEN,SPATIAL,GLOBAL,ACTION_COUNT
     cfg=modelconfigs.get_config(config_name)
-    # Initial integration supports only the historical convnet branch.
-    # Do not silently modify other upstream architecture configurations.
-    if cfg["version"]!=15 or cfg.get("has_intermediate_head") or cfg.get("metadata_encoder") or any(b[1] not in ("regular","regulargpool") for b in cfg["block_kind"]):
+    conv=cfg["version"]==15 and all(b[1] in ("regular","regulargpool") for b in cfg["block_kind"])
+    transformer=cfg["version"]==17 and config_name in TRANSFORMER_CONFIGS
+    if not (conv or transformer) or cfg.get("has_intermediate_head") or cfg.get("metadata_encoder"):
         raise ValueError("unverified model configuration for this boundary")
     m=model_pytorch.Model(cfg,POS_LEN)
     orig=m.conv_spatial
