@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "8b1195a7f5451b320c6cdfcbb161845321283bd6",
+  "reviewed_candidate": "1bf1186cb65ee02d0a595dc5c84d0649877b50e3",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -37,7 +37,7 @@
       "Training production pipeline",
       "python/train.py; python/shuffle.py; python/selfplay/synchronous_loop.sh",
       "katatank/trainer_step.py; training_window.py; synchronous_training.py; checkpoint.py; gatekeeper.py",
-      "OPEN: SGD, Lookahead, SWA and verified same-process disk rows exercised. Single-device AdamW and Muon and paired local selection added for audit. Full shuffler, recovery, async training, multiplayer gate and sustained GPU throughput remain open."
+      "OPEN. Single-device AdamW, Muon, SGD, Lookahead, SWA, grouped leaves and paired continuation exercised. Original two-phase and wave dispatch under comparison. Full resume of in-flight queues, asynchronous training, multiplayer gate and sustained throughput remain open."
     ],
     [
       "G06",
@@ -237,5 +237,10 @@
     "run": 51925460715,
     "result": "9 successful jobs including both CodeQL languages. 2 conditional skips. Optimistic loss and gradient probes passed 300 rows. Disk probes checked 72 rows, 3 permutations and two budget failures."
   },
-  "proposed_checkpoint43": "Add single-device upstream optimizer constructors and update cadence, state-integrity checks, grouped leaf evaluation, local paired selection with terminal replay. A legacy empty optimizer was accepted before this checkpoint. Compare parameters and state against separate optimizers, raw model outputs, ten corruption cases, workflow skip and controller pin mutations. G01-G08 remain open. No third-party human or Copilot review claimed."
+  "proposed_checkpoint43": "Add single-device upstream optimizer constructors and update cadence, state-integrity checks, grouped leaf evaluation, local paired selection with terminal replay. A legacy empty optimizer was accepted before this checkpoint. Compare parameters and state against separate optimizers, raw model outputs, ten corruption cases, workflow skip and controller pin mutations. G01-G08 remain open. No third-party human or Copilot review claimed.",
+  "checkpoint43": {
+    "run": 51932222717,
+    "result": "9 succeeded, 2 conditional skips. 564 parameter steps per optimizer matched, ten corruptions and seven audit mutations detected. SARIF included 13 Python and 0 C++ findings in katatank. The uploaded gap ledger was stale despite successful checks."
+  },
+  "proposed_checkpoint44": "Original CLI dispatch on verified row IDs compared against serial reference NPZ I/O with metadata, Q and legacy padding. Track definitions per unchanged source file, flag parse warnings, run six original test files, check controller blob ownership, re-read remote heads at completion. Read-only observer treats missing checks as unverified. All release gaps remain open."
 }

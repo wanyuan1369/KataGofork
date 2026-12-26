@@ -29,6 +29,24 @@ jobs:
           for oid in $(grep -oE 'git cat-file blob [a-f0-9]{40}' .github/workflows/katatank-independent.yml | awk '{print $4}'); do
             test "$(git cat-file -t "$oid")" = blob
           done
+          python audit_control/test_live_watch.py
+          python - <<'PY'
+          import re,subprocess
+          from pathlib import Path
+          source=Path(".github/workflows/katatank-independent.yml").read_text()
+          names={"$script":"verify.py","$mutation":"mutation_test.py","fidelity-gaps.json":"FIDELITY_GAPS.json",
+                 "action-runtime-lock.json":"ACTION_RUNTIME_LOCK.json"}
+          found=set()
+          for oid,target in re.findall(r"git cat-file blob ([a-f0-9]{40}) > (.*)",source):
+              filename=target.strip('"').split("/")[-1]
+              name=names.get(filename,filename)
+              actual=subprocess.check_output(["git","rev-parse","HEAD:audit_control/"+name],text=True).strip()
+              if actual!=oid:raise SystemExit("stale controller input "+name)
+              found.add(name)
+          expected={p.name for p in Path("audit_control").glob("*_probes.py")}|set(names.values())|{"function_inventory.py"}
+          if expected!=found:raise SystemExit("unbound controller inputs "+str(expected^found))
+          print("Verified controller bindings",len(found))
+          PY
           echo 'Controller staging only; full candidate audit runs automatically on katatank push.'
 
   independent:
@@ -52,6 +70,15 @@ jobs:
           tar -xzf "$tmp/actionlint.tar.gz" -C "$tmp" actionlint
           git show refs/remotes/control/audit-control:.github/workflows/katatank-independent.yml > "$tmp/controller.yml"
           "$tmp/actionlint" -shellcheck= -pyflakes= .github/workflows/katatank-audit.yml "$tmp/controller.yml"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install checksum-pinned C++ syntax parser
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r /dev/stdin <<'WHEELS'
+          tree-sitter==0.25.2 --hash=sha256:b43a9e4c89d4d0839de27cd4d6902d33396de700e9ff4c5ab7631f277a85ead9
+          tree-sitter-cpp==0.23.4 --hash=sha256:773d2cafc08bbc0f998687fa33f42f378c1a371cdb582870c4d13abb06092706
+          WHEELS
       - name: Verify candidate with pinned controller object
         env:
           CANDIDATE: ${{ inputs.candidate_sha || github.sha }}
@@ -61,18 +88,23 @@ jobs:
           target="$CANDIDATE"
           [[ "$target" =~ ^[0-9a-f]{40}$ ]]
           git cat-file -e "$target^{commit}"
-          git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$BRANCH" == refs/pull/*/merge ]]; then
+            test "$target" = "$GITHUB_SHA"
+            test "$(git rev-parse "$target^1")" = "$(git rev-parse refs/remotes/pristine/katatank)"
+          else
+            git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
+          fi
           LIVE_CONTROL=$(git rev-parse refs/remotes/control/audit-control)
           export LIVE_CONTROL
           script="$(mktemp)"
-          git cat-file blob 1cc9614b49cb012c2f90334d79f6e7b8c3b8b365 > "$script"
-          test "$(git hash-object "$script")" = "1cc9614b49cb012c2f90334d79f6e7b8c3b8b365"
+          git cat-file blob 5f36d24d3d04197e6de9e1835aec6594cfc78d44 > "$script"
+          test "$(git hash-object "$script")" = "5f36d24d3d04197e6de9e1835aec6594cfc78d44"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 362545e4a4a00af0a774707c5e4bb943539e217f > "$mutation"
           test "$(git hash-object "$mutation")" = "362545e4a4a00af0a774707c5e4bb943539e217f"
           python "$mutation" "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee mutation-audit.json
-          git cat-file blob 24aad02aa55eaf3346e9c25ec4d21aa0dac91181 > "$RUNNER_TEMP/function_inventory.py"
+          git cat-file blob 7ae2a09c0fce864b4d52a83460cd5b9af7b97b9f > "$RUNNER_TEMP/function_inventory.py"
           python "$RUNNER_TEMP/function_inventory.py" refs/remotes/official/master refs/remotes/pristine/master "$target" upstream-inventory.json | tee inventory-summary.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
@@ -101,7 +133,7 @@ jobs:
         run: |
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
-          git cat-file blob 4ec755abbe40eda199d890fd7c16285d01a8eab3 > fidelity-gaps.json
+          git cat-file blob eb67fd544a017bb202da70153de423a8b871276e > fidelity-gaps.json
       - name: Reproduce eight undetected counterexamples on checkpoint 20
         run: |
           set -euo pipefail
@@ -117,7 +149,12 @@ jobs:
           target="$CANDIDATE"
           [[ "$target" =~ ^[0-9a-f]{40}$ ]]
           git cat-file -e "$target^{commit}"
-          git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$BRANCH" == refs/pull/*/merge ]]; then
+            test "$target" = "$GITHUB_SHA"
+            test "$(git rev-parse "$target^1")" = "$(git rev-parse refs/remotes/pristine/katatank)"
+          else
+            git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
+          fi
           git worktree add --detach "$RUNNER_TEMP/candidate" "$target"
           git cat-file blob f78ede587421e06693d8f3d72abd128dc6f42dc5 > "$RUNNER_TEMP/simultaneous_probes.py"
           git cat-file blob c1386fb99fa760eefd32666ca875e072e85f57e4 > "$RUNNER_TEMP/td_probes.py"
@@ -163,7 +200,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: |
-          python -m pip install numpy==2.2.6 packaging==25.0
+          python -m pip install numpy==2.2.6 packaging==25.0 pytest==8.4.2
           python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
       - name: Independent optimizer reference
         env:
@@ -189,13 +226,22 @@ jobs:
           git cat-file blob 5625a48fd89f7d62dc6028d9277de785b98d1c7a > "$RUNNER_TEMP/trajectory_aux_probes.py"
           git cat-file blob 2cda6302e01503ac509b820a92b2ef9b617cdd8a > "$RUNNER_TEMP/optimistic_probes.py"
           git cat-file blob ceb55a8491f4f51d550463bdcaa1125de656ef43 > "$RUNNER_TEMP/feedback_probes.py"
+          git cat-file blob 6b410f3bb3951548dafdaff835717d5f0229cd0b > "$RUNNER_TEMP/shuffle_probes.py"
           git cat-file blob d6cddd68cfc22a2a31e41d0f24a50f74bbef9b7f > "$RUNNER_TEMP/disk_probes.py"
           target="$CANDIDATE"
           [[ "$target" =~ ^[0-9a-f]{40}$ ]]
           git cat-file -e "$target^{commit}"
-          git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$BRANCH" == refs/pull/*/merge ]]; then
+            test "$target" = "$GITHUB_SHA"
+            test "$(git rev-parse "$target^1")" = "$(git rev-parse refs/remotes/pristine/katatank)"
+          else
+            git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
+          fi
           git worktree add --detach "$RUNNER_TEMP/optimizer-candidate" "$target"
           cd "$RUNNER_TEMP/optimizer-candidate"
+          git diff --exit-code 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb "$target" -- python
+          (cd python && env -u KATAGO_FUSED_SWIGLU_KERNEL KATAGO_MUON_BATCHED_NS=0 python -m pytest -p no:cacheprovider -q tests/test_{board_zobrist,startposrules,training_data_generator,perf_config,muon_state_loading,floored_weight_decay}.py) | tee "$GITHUB_WORKSPACE/retained-tests.txt"
+          python "$RUNNER_TEMP/shuffle_probes.py" | tee "$GITHUB_WORKSPACE/shuffle-probes.json"
           python "$RUNNER_TEMP/optimizer_probes.py" | tee "$GITHUB_WORKSPACE/optimizer-probes.json"
           python "$RUNNER_TEMP/checkpoint_probes.py" | tee "$GITHUB_WORKSPACE/checkpoint-probes.json"
           python "$RUNNER_TEMP/search_data_probes.py" | tee "$GITHUB_WORKSPACE/search-data-probes.json"
@@ -237,3 +283,5 @@ jobs:
             optimistic-probes.json
             disk-probes.json
             feedback-probes.json
+            retained-tests.txt
+            shuffle-probes.json
