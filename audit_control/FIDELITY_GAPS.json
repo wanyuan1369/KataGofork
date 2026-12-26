@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "25264b961b631bc3dc705f22563261742e3a4435",
+  "reviewed_candidate": "a0a258a107b562df6cacb817fa605ff947822a16",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -60,5 +60,11 @@
       "audit-control",
       "Same owner; no confirmed Copilot review, branches unprotected. CodeQL is external static analyzer, not fidelity proof."
     ]
-  ]
+  ],
+  "checkpoint21": {
+    "semantic_probes": "8/8 rejected after fix; 0/8 before",
+    "codeql": "Python and C/C++ completed, PR comments include variable-length tuple and unused imports; scan completion is not zero findings",
+    "review": "GitHub advanced security bot comments only; Code Tytor review of search_path.py returned one generic performance suggestion, no independent full fidelity review"
+  },
+  "proposed_checkpoint22": "Experimental decoupled per-seat search, actual marginal visit targets, original scoring/recompute components, short-game replay and gradient integration. G01-G07 remain BLOCKED pending full original search/training/continuous action/production model/deployment/strength evidence."
 }
