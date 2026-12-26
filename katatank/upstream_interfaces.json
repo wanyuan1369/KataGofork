@@ -38,7 +38,7 @@
     },
     "cpp/search/searchexplorehelpers.cpp": {
       "oid": "e650110f411ff325e064ab428953e32578e3f016",
-      "evidence": "Exact lines 8–80 compiled in isolated exploration bridge; remaining search pending",
+      "evidence": "Exact lines 9–80 compiled in isolated exploration bridge; remaining search pending",
       "status": "original unchanged"
     },
     "cpp/search/searchparams.h": {

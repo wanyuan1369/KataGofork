@@ -14,9 +14,9 @@ def build_puct(directory):
     oid=subprocess.check_output(["git","-C",str(ROOT),"hash-object",str(SOURCE)],text=True).strip()
     if oid!=SOURCE_OID:raise RuntimeError("upstream exploration source changed")
     # The exact source slice is compiled without modifying any function body.
-    # Original lines 8-80 include cpuct helpers and selection/inverse methods.
+    # Original lines 9-80 include cpuct helpers and selection/inverse methods.
     source=SOURCE.read_text().splitlines(keepends=True)
-    segment="".join(source[7:80])
+    segment="".join(source[8:80])
     if not segment.startswith("static double cpuctExploration(") or not segment.rstrip().endswith("}"):
         raise RuntimeError("upstream boundary mismatch")
     preamble=r'''

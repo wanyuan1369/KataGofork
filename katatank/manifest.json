@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
-    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
+    "reason": "Fix exact upstream extraction boundary without altering function body or frozen test",
+    "reference": "Official searchexplorehelpers.cpp lines 9–80; failed CI 51895396322",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "dbd4a935abf1a25e75694ad18267617cf7ad42c4"
+      "oid": "415263461f142bcc56884f86dd3f8d00b7c2e3d9"
     }
   },
   "katatank/preflight.sh": {
@@ -226,12 +226,12 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
-    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
+    "reason": "Fix exact upstream extraction boundary without altering function body or frozen test",
+    "reference": "Official searchexplorehelpers.cpp lines 9–80; failed CI 51895396322",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "fa59d1a17e8ae14e0489f1b9dbd68d4bb507eb24"
+      "oid": "8e603019c1e9eba26def575f1c0439dc762f1dce"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
@@ -246,12 +246,12 @@
   },
   "katatank/puct_bridge.py": {
     "status": "A",
-    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
-    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
+    "reason": "Fix exact upstream extraction boundary without altering function body or frozen test",
+    "reference": "Official searchexplorehelpers.cpp lines 9–80; failed CI 51895396322",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "51c1270c495730a4168926296c4102502401651b"
+      "oid": "3d0959a27c517ab42f6b37eaff14ef4822a25f9c"
     }
   },
   "katatank/test_puct_bridge.py": {
@@ -266,12 +266,12 @@
   },
   "katatank/PUCT_PORT.md": {
     "status": "A",
-    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
-    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
+    "reason": "Fix exact upstream extraction boundary without altering function body or frozen test",
+    "reference": "Official searchexplorehelpers.cpp lines 9–80; failed CI 51895396322",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b19024cffc23ef144c8bafdffcadcf72c32d6db0"
+      "oid": "0b5629c673f2c3bc719d9b3793de21be0af31bde"
     }
   }
 }

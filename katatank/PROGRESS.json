@@ -48,5 +48,10 @@
     "Report evidence and blockers on every commit",
     "No private opponent sources or credentials in public repo",
     "No automatic official arena submission"
-  ]
+  ],
+  "latest_failure": {
+    "run": 51895396322,
+    "issue": "PUCT source boundary included leading blank line; independent five mutation cases passed",
+    "resolution": "correct source slice to lines 9–80; unchanged test, pending CI"
+  }
 }
