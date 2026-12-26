@@ -35,6 +35,26 @@
       "oid": "7a250f4fe5ad4f966205cf3d827222e8f01fee92",
       "evidence": "whiteScoreMean, BoardHistory, TrainingDataWriter",
       "status": "unchanged; target schema pending"
+    },
+    "cpp/search/searchexplorehelpers.cpp": {
+      "oid": "e650110f411ff325e064ab428953e32578e3f016",
+      "evidence": "Exact lines 8–80 compiled in isolated exploration bridge; remaining search pending",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchparams.h": {
+      "oid": "c08b8a75c182ffa0b0f4daee2c95655b856ae7c4",
+      "evidence": "Original exploration parameters and game-specific dependencies",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchnode.h": {
+      "oid": "cedbae37d40246585a35a83a08fe47d6185fee25",
+      "evidence": "Atomic statistics and nextPla pending",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchnodetable.h": {
+      "oid": "8aa89aa296d732c75cb3a8d82b42469955249ab2",
+      "evidence": "Original graph hash table pending",
+      "status": "original unchanged"
     }
   }
 }

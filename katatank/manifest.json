@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Independent fixed controller and durable evidence-based handoff",
-    "reference": "audit-control c1690fd90e234239bcf4171c87df5835614e068d; CI 51894492685",
+    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
+    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "2b77651d8775136e896f779fbedf82ae9900ac42"
+      "oid": "e51ffac2d7b2f1e9a37056d3c4de83e570707ed3"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
-    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
+    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "36a2df77fbbf9c64dc3af7367a05aba9367fc0a0"
+      "oid": "dbd4a935abf1a25e75694ad18267617cf7ad42c4"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,52 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Independent fixed controller and durable evidence-based handoff",
-    "reference": "audit-control c1690fd90e234239bcf4171c87df5835614e068d; CI 51894492685",
+    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
+    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "d949b1f934da3d36803fb276111cb8d47a5ed361"
+      "oid": "fa59d1a17e8ae14e0489f1b9dbd68d4bb507eb24"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Independent fixed controller and durable evidence-based handoff",
-    "reference": "audit-control c1690fd90e234239bcf4171c87df5835614e068d; CI 51894492685",
+    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
+    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "c24fba34d30e25ecc17e157f5c9e588dc70b0514"
+      "oid": "38ad223c5a097996bdc99dc478b706462b65d60c"
+    }
+  },
+  "katatank/puct_bridge.py": {
+    "status": "A",
+    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
+    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "51c1270c495730a4168926296c4102502401651b"
+    }
+  },
+  "katatank/test_puct_bridge.py": {
+    "status": "A",
+    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
+    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "99511496a7ed710b74fcee3295ce4721d4db1e30"
+    }
+  },
+  "katatank/PUCT_PORT.md": {
+    "status": "A",
+    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
+    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b19024cffc23ef144c8bafdffcadcf72c32d6db0"
     }
   }
 }

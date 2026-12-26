@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "da27a4e19ec2e946e85691f19d8a6047dccafcef",
-  "controller_commit": "c1690fd90e234239bcf4171c87df5835614e068d",
+  "last_verified_port": "375679dfa3db6efc0ad6f979a669db38feb0fb94",
+  "controller_commit": "021e3d8c086968c4301242856fb5de03e2f63c81",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,7 +17,7 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "KataGo Go-specific state, alternating turns, multiplayer utility and joint actions; no substitute search algorithm"
+      "blocker": "Exact upstream exploration component added; tests pending. Full child selection, FPU, graph, multiplayer action search, node updates and NN remain pending."
     },
     "nn_integration": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Read exact KataGo search and node update source before making game-specific changes; independent controller scope approval required for new paths or upstream edits.",
+  "next": "Confirm independent negative audit and exact PUCT component tests; continue porting original child selection with explicit game semantics.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
