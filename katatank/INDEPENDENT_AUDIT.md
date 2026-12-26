@@ -1,5 +1,5 @@
 # Independent audit and continuity contract
-Controller: wanyuan1369/KataGofork audit-control, immutable commit ca0d1512f645774c32dc707234821ff518ff944d.
+Controller: wanyuan1369/KataGofork audit-control, immutable commit 2056fdb620e1e4eae461549624505927c1e7c2c4.
 Every port push/PR runs both existing audit/tests and a separately defined reusable verifier pinned to the controller commit. It retrieves live official master, pristine fork, and the exact candidate Git commit. It checks the complete Git object inventory, original source files, allowed scope, frozen test/referee objects, manifest and progress status. It does not import candidate audit.py or trust the candidate's self-reported file list. The controller also runs on its own branch push, comparing the live candidate.
 The current approved scope is stage 2 only: no original upstream files edited, no search/network/training/strength completion claims. New paths and edits to upstream require a deliberate independent controller update; do not alter the regression tests to pass.
 Progress.json is the durable handoff record. Read it and run preflight before future changes. The 29-opponent archive remains local; do not confuse opponent smoke results with KataTank strength.
@@ -10,3 +10,5 @@ Controller v2 additionally creates five synthetic bad commits locally and requir
 Controller v3 expands only the FPU component and agent instructions, freezing the new FPU test and instructions. Review-only PR #1 targets review-baseline, not master. A GitHub Copilot reviewer request was attempted, but the subsequent API read showed no requested reviewer or review. Do not mark Copilot active without actual review evidence. The repository instructions and owner review remain separate from executable checks.
 
 Controller v4 permits only the original statistics bridge scope and freezes its new regression test. Source slices are verified by exact Git blob and line boundaries; no original algorithm edits. PR #1 still has no confirmed Copilot review as of this checkpoint. Dedicated Copilot code-review API exists but is not exposed by the current connector. Independent automated review and owner branch protection remain necessary.
+
+Controller v5 permits the graph-table bridge and freezes its regression test. A separate UBSan diagnostic compiles the native graph bridge and original table/lock/SHA sources with undefined behavior instrumentation. This is a component-level runtime diagnostic, not whole-program safety proof. PR #1 still has no confirmed Copilot review.

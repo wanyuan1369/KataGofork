@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
-    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "303b4f4c0bb2fe8511e089913e067d2669d5a36d"
+      "oid": "2fec2f4f8f0a6ee4a953d7b4b8f4811e3b71fff2"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
-    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "657e4596890cc103aee5dd4e0a11628ed7ea0429"
+      "oid": "4fed2a1d42a8770edf18750cc008657324cbe4c1"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
-    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "16113bfa2cba02614f0f38a1aec4e001722a57a3"
+      "oid": "83d895754da1b71bca89ae2f994a289f3bce2d2a"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Compile original node stats and leaf update block; preserve independent review and checkpoint",
-    "reference": "cpp/search/searchnode.h 17–90; searchnode.cpp 8–60; searchupdatehelpers.cpp 40–80; controller ca0d1512f645774c32dc707234821ff518ff944d; prior CI 51896067300",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "e181d07d35821b1cb32a645d5691139921688085"
+      "oid": "de7661fda2d6f6d9c56ce21f0d429e591e7ff028"
     }
   },
   "katatank/puct_bridge.py": {
@@ -362,6 +362,46 @@
       "mode": "100644",
       "type": "blob",
       "oid": "a06cfcb9cf6be8242ce60539e932eedae511b84b"
+    }
+  },
+  "katatank/GRAPH_PORT.md": {
+    "status": "A",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5b9ffb6749bbb038f0da07113c8d64c489e4524f"
+    }
+  },
+  "katatank/cpp/graph_bridge.cpp": {
+    "status": "A",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7ea4ec9f6412c1be65f15368242cdd447e26ff6d"
+    }
+  },
+  "katatank/graph_bridge.py": {
+    "status": "A",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "50d09836e4002bcead35fe692e71c2104bd49ff8"
+    }
+  },
+  "katatank/test_graph_bridge.py": {
+    "status": "A",
+    "reason": "Reuse original graph table and locks; verify conservative tank key and concurrency; add UBSan",
+    "reference": "upstream SearchNodeTable, MutexPool and SHA2; search.cpp 946–1005; controller 2056fdb620e1e4eae461549624505927c1e7c2c4; prior CI 51896597491",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cb05524d642e01c30ecf29cefc58bfbdf640775f"
     }
   }
 }

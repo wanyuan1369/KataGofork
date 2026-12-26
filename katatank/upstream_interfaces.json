@@ -53,12 +53,42 @@
     },
     "cpp/search/searchnodetable.h": {
       "oid": "8aa89aa296d732c75cb3a8d82b42469955249ab2",
-      "evidence": "Original graph hash table pending",
+      "evidence": "Whole original header used by graph bridge",
       "status": "original unchanged"
     },
     "cpp/search/searchnode.cpp": {
       "oid": "d9a40ae7b8e84353fd8ede57685eeb3e34b97828",
       "evidence": "Exact lines 8–60 compiled: node statistics constructors and snapshots",
+      "status": "original unchanged"
+    },
+    "cpp/search/searchnodetable.cpp": {
+      "oid": "b3b06e300e3cf1b63ba1e4e33e02b2fbabcffc0d",
+      "evidence": "Whole original source compiled",
+      "status": "original unchanged"
+    },
+    "cpp/search/mutexpool.h": {
+      "oid": "454dd96b040ee085aca099fb686dd7986308a4f4",
+      "evidence": "Whole original header used",
+      "status": "original unchanged"
+    },
+    "cpp/search/mutexpool.cpp": {
+      "oid": "3bed32e553933256dd166a40dd8ef5e0b4329d4d",
+      "evidence": "Whole original source compiled",
+      "status": "original unchanged"
+    },
+    "cpp/core/hash.h": {
+      "oid": "bbfb8c0dd7149ad970603f090f2c54b40a0215cf",
+      "evidence": "Original Hash128 type",
+      "status": "original unchanged"
+    },
+    "cpp/core/sha2.h": {
+      "oid": "ae40447bfb3b70a5260cc0fe880e504d37f69be6",
+      "evidence": "Original SHA256 interface",
+      "status": "original unchanged"
+    },
+    "cpp/core/sha2.cpp": {
+      "oid": "38c8070f542fc272e40f6f73eb594bef8d399e4d",
+      "evidence": "Whole original source compiled",
       "status": "original unchanged"
     }
   }

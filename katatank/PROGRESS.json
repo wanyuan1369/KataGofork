@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "3feee445ac2b020fe0504991e721b8a0453e73c4",
-  "controller_commit": "ca0d1512f645774c32dc707234821ff518ff944d",
+  "last_verified_port": "8c34b21119d40c6fe587c3fd4e8b23ddbaf7f605",
+  "controller_commit": "2056fdb620e1e4eae461549624505927c1e7c2c4",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,7 +17,7 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Original exploration and FPU passed CI 51896067300; original NodeStats and locked precomputed leaf update component added, pending verification. Full child selection, graph traversal, recomputation, utility calculation, simultaneous actions and NN remain pending."
+      "blocker": "Original PUCT, FPU and weighted node stats passed CI 51896597491; full original node-table/MutexPool/SHA source and conservative tank state-key bridge added, pending CI. Full child traversal, simultaneous action semantics, graph catch-up/backup/eviction, utility and NN remain pending."
     },
     "nn_integration": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify original node stats regression and independent mutation checks; continue actual child traversal and update dependencies. No claim of full MCTS.",
+  "next": "Verify native graph table, concurrent reuse, state distinction and UBSan tests; then connect actual child selection, graph catch-up and backup to native state. No full MCTS claim.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -57,7 +57,7 @@
   "review": {
     "pr": 1,
     "base": "review-baseline",
-    "status": "PR #1 open; queried reviewer list and reviews again, both empty; dedicated Copilot API unavailable through connector.",
+    "status": "PR #1 open; no reviewer or review as of latest API check; owner must enable Copilot review.",
     "no_merge": true
   }
 }
