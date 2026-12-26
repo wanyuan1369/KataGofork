@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
   "last_verified_port": "a0a258a107b562df6cacb817fa605ff947822a16",
-  "controller_commit": "25e4c375f6c4d7daabbfeed528db6b9e258dc303",
+  "controller_commit": "5529467ec87b8c74b8ce2bba99e8e71b29d576c9",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,15 +17,15 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Checkpoint 21 passed independent 8 before/after data probes, original tests and CodeQL. New game-specific simultaneous marginal action search uses original scoring/stats/recompute and real native joint transitions, pending independent tests. Full upstream playoutDescend, graph catch-up semantics, live cache/bias/cap and concurrent search remain pending."
+      "blocker": "Checkpoint 22 independent per-seat native terminal replay and visit counts passed; full original playoutDescend, persistent graph/cache/bias/cap and concurrent traversal pending."
     },
     "nn_integration": {
       "status": "pending",
-      "blocker": "Original historical model forward/backward passed; new actual network search evaluator and visit/gradient short-game smoke pending. Current transformer support, continuous action representation and auxiliary targets remain pending."
+      "blocker": "Checkpoint 22 actual network search short game yielded 34 rows,136 visits and policy/value gradients. TD head real-search smoke added, pending. Transformer and continuous action representation pending."
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Provisional actual search visits and full joint replay collector added, with partial original cross_entropy policy/value smoke pending. Original full metrics, optimizer, TD/aux, shuffle/checkpoint/gatekeeper pending."
+      "blocker": "Original fillValueTDTargets and Metrics.loss_td_value_samplewise connected to real search value traces and final seat placement; pending independent oracle and neural smoke. Provisional effective area 361, not proven tank horizon. No original full metrics/optimizer/shuffle/checkpoint/gatekeeper."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Inspect independent per-seat search behavior and model-driven replay/gradient smoke, then address remaining G01-G08; preserve original training and model architecture. No release approval.",
+  "next": "Check pinned Node24 jobs, independent TD oracle and actual search TD gradients. Address G01-G08, especially original training loop and production model. No release approval.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -61,10 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "25e4c375f6c4d7daabbfeed528db6b9e258dc303",
+    "controller": "5529467ec87b8c74b8ce2bba99e8e71b29d576c9",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "checkpoint 21 passed 8/8; new simultaneous probes pending",
-    "codeql": "checkpoint 21 Python and C/C++ completed successfully, findings present; new scan pending"
+    "semantic_probes": "checkpoint 22 per-seat search and previous eight probes passed; TD oracle pending",
+    "codeql": "checkpoint 22 Python completed, C/C++ still running at checkpoint inspection; new pinned runtime scan pending",
+    "actions": "Node24 verified official action.yml; immutable commits pinned, runtime execution pending"
   }
 }

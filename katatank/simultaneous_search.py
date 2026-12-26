@@ -175,12 +175,14 @@ class SimultaneousSearch:
         if isinstance(self.evaluator,NetworkEvaluator):self.evaluator.verify()
         return counts
 
-def search_decision(arena,make_search,playouts,rng):
+def search_decision(arena,make_search,playouts,rng,root_values=None):
     """Sample actual marginal visit counts, not network priors.
     Return a joint action only for local self-play, not a competition agent.
     """
     with make_search() as search:
         visits=search.run(arena,playouts)
+        if root_values is not None:
+            root_values.append(np.array([[v['winLossValueAvg'],v['noResultValueAvg']] for v in search.root.stats],np.float64))
     chosen=np.full(arena.n,-1,np.int16);joint=[{} for _ in range(arena.n)]
     for i,v in enumerate(visits):
         if v.sum():
@@ -196,10 +198,10 @@ def collect_search_game(arena,evaluator,make_search,playouts,seed):
     import hashlib
     if arena.tick!=0 or arena.terminal:raise ValueError("initial live game required")
     evaluator.verify()
-    a=arena.clone();rng=np.random.default_rng(seed);records=[];replay=[]
+    a=arena.clone();rng=np.random.default_rng(seed);records=[];replay=[];root_values=[]
     while not a.terminal:
         rows={i:encode(a,i) for i in range(a.n) if a.match.S.tanks[i].alive}
-        joint,visits,chosen=search_decision(a,make_search,playouts,rng)
+        joint,visits,chosen=search_decision(a,make_search,playouts,rng,root_values)
         for i,row in rows.items():
             v=visits[i]
             if v.sum()!=playouts or (v[~row[2]]!=0).any() or v[chosen[i]]<=0:
@@ -214,7 +216,7 @@ def collect_search_game(arena,evaluator,make_search,playouts,seed):
     return dict(schema="katatank-search-visits-v1",source="simultaneous_marginal_search",model_fingerprint=evaluator.fingerprint,
         tick=np.array(tick,np.int32),seat=np.array(seat,np.int16),spatial=spatial,global_input=g,legal=legal,cell=cell,prep=prep,
         search_visits=np.stack(counts),chosen=np.array(chosen,np.int16),joint_replay=np.stack(replay),
-        terminal_points=np.array([points[i] for i in range(a.n)],np.float32),end_tick=a.tick,
+        terminal_points=np.array([points[i] for i in range(a.n)],np.float32),root_values=np.stack(root_values),end_tick=a.tick,
         terminal_state_sha256=hashlib.sha256(raw+bytes(changes)).hexdigest())
 
 def policy_value_smoke_loss(model,data):

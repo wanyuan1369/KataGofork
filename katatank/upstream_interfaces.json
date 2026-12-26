@@ -138,7 +138,7 @@
     },
     "python/katago/train/metrics_pytorch.py": {
       "oid": "ef32c0345743e222777e1765b1c73cc7418c5821",
-      "evidence": "Original cross_entropy reused for terminal placement-derived value smoke; full original Metrics and optimizer pending",
+      "evidence": "Original cross_entropy and Metrics.loss_td_value_samplewise used; full training metrics/optimizer pending",
       "status": "original unchanged"
     },
     "python/katago/train/data_processing_pytorch.py": {
@@ -148,7 +148,7 @@
     },
     "cpp/dataio/trainingwrite.cpp": {
       "oid": "8a77a7efc101252bf66ae3f16a36f65fc0d71294",
-      "evidence": "Original fillPolicyTarget/fillValueTDTargets reviewed; tank collector distinct schema, actual MCTS visits and TD not yet implemented",
+      "evidence": "Exact fillValueTDTargets lines 412–448 compiled; original three coefficients 578–580, fixed-seat game adapter and provisional area. Full writer pending.",
       "status": "original unchanged"
     },
     "cpp/search/searchparams.cpp": {
