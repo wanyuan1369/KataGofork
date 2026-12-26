@@ -54,8 +54,8 @@ jobs:
           git cat-file -e "$target^{commit}"
           git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
           script="$(mktemp)"
-          git cat-file blob 4ec353aba86da074ae3108f1b77a8a360035f053 > "$script"
-          test "$(git hash-object "$script")" = "4ec353aba86da074ae3108f1b77a8a360035f053"
+          git cat-file blob 809e493ff072c7d79f456b24a644177f121cb783 > "$script"
+          test "$(git hash-object "$script")" = "809e493ff072c7d79f456b24a644177f121cb783"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
@@ -90,7 +90,7 @@ jobs:
         run: |
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
-          git cat-file blob 5fabd8d440e2e8dff8b4f8d084105b36a768bc65 > fidelity-gaps.json
+          git cat-file blob 4ec755abbe40eda199d890fd7c16285d01a8eab3 > fidelity-gaps.json
       - name: Reproduce eight undetected counterexamples on checkpoint 20
         run: |
           set -euo pipefail
@@ -177,6 +177,7 @@ jobs:
           git cat-file blob 31f378dc5ebb17315fc5907f5effbbcaef7835ca > "$RUNNER_TEMP/auxiliary_probes.py"
           git cat-file blob 5625a48fd89f7d62dc6028d9277de785b98d1c7a > "$RUNNER_TEMP/trajectory_aux_probes.py"
           git cat-file blob 2cda6302e01503ac509b820a92b2ef9b617cdd8a > "$RUNNER_TEMP/optimistic_probes.py"
+          git cat-file blob d6cddd68cfc22a2a31e41d0f24a50f74bbef9b7f > "$RUNNER_TEMP/disk_probes.py"
           target="$CANDIDATE"
           [[ "$target" =~ ^[0-9a-f]{40}$ ]]
           git cat-file -e "$target^{commit}"
@@ -199,6 +200,7 @@ jobs:
           python "$RUNNER_TEMP/auxiliary_probes.py" | tee "$GITHUB_WORKSPACE/auxiliary-probes.json"
           python "$RUNNER_TEMP/trajectory_aux_probes.py" | tee "$GITHUB_WORKSPACE/trajectory-aux-probes.json"
           python "$RUNNER_TEMP/optimistic_probes.py" | tee "$GITHUB_WORKSPACE/optimistic-probes.json"
+          python "$RUNNER_TEMP/disk_probes.py" | tee "$GITHUB_WORKSPACE/disk-probes.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
@@ -220,3 +222,4 @@ jobs:
             auxiliary-probes.json
             trajectory-aux-probes.json
             optimistic-probes.json
+            disk-probes.json

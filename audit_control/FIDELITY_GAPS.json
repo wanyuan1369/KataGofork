@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "c802b063bfe4ad2865ffd4422523de6a1ace9cf7",
+  "reviewed_candidate": "ab4517856dacbf4b99f31b9ce2b9edc86bd3c8df",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -225,7 +225,12 @@
   "proposed_checkpoint40": "Bounded pilot CLI supports 2P-only, map offset, data-array memory budget, progress and new-window checkpoint resume. CPU fixture verification pending. Full archive/CUDA throughput and strength remain unverified; old history preserved, no gap closed.",
   "checkpoint40": {
     "run": 51921070070,
-    "pilot": "Pipeline passed actual new-window continuation to 24 samples, all three neural groups passed; remaining independent and C++ scan still running at initial inspection."
+    "result": "All jobs success, actual pilot/new-window resume to 24 samples."
   },
-  "proposed_checkpoint41": "Connect original win/loss branches of long and short optimistic policy, keep undefined Go score branches untouched but disabled in tank. Explicit --optimistic requires error-head auxiliary, persisted profile; independent 300-row gradient oracle and real all-enabled Q-model training pending. All 14 non-Go loss terms now have a tank route (two new conditional partial semantics), 11 Go-specific retained disabled. All release gaps remain open."
+  "proposed_checkpoint41": "Connect original win/loss branches of long and short optimistic policy, keep undefined Go score branches untouched but disabled in tank. Explicit --optimistic requires error-head auxiliary, persisted profile; independent 300-row gradient oracle and real all-enabled Q-model training pending. All 14 non-Go loss terms now have a tank route (two new conditional partial semantics), 11 Go-specific retained disabled. All release gaps remain open.",
+  "checkpoint41": {
+    "run": 51921657094,
+    "result": "FAILED four training-related jobs: TrainerStep constructor omitted optimistic parameter but referenced it, NameError. All source/inventory/semantic and both CodeQL jobs passed. No optimistic behavior certification."
+  },
+  "proposed_checkpoint42": "Fix missing constructor parameter without skipping tests; opt-in disk-backed verified window, original select and joint permutation, one verification per game per run, per-game NPY with SHA, same-process metadata only. Old models not retained by disk store. Exact independent row/permutation oracle and actual optimizer equivalence/two generations pending; not full upstream multiprocess shardify/merge or production restart. All G01-G08 open."
 }
