@@ -1,0 +1,3 @@
+# Upstream FPU component
+Official source cpp/search/searchexplorehelpers.cpp blob e650110f411ff325e064ab428953e32578e3f016 lines 265–321 is compiled unchanged. Only the component ABI and a precomputed NN utility input are supplied. Atomic read semantics, variance prior, parent weighting by visited policy, root/nonroot reductions and loss mixing retain original function bodies. No parameters tuned; numeric fixture settings are tests, not proposed training hyperparameters.
+The component is not wired to a complete search tree. The correct multiplayer utility, actual neural output calculation, shared node statistics, simultaneous actions, graph reuse and training remain pending. PUCT component and mutation checks passed CI 51895510130. FPU tests pending CI.

@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
-    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "e51ffac2d7b2f1e9a37056d3c4de83e570707ed3"
+      "oid": "eb237f9b1e34f69daa503397bd09da96c575a094"
     }
   },
   "katatank/manifest.json": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Fix exact upstream extraction boundary without altering function body or frozen test",
-    "reference": "Official searchexplorehelpers.cpp lines 9–80; failed CI 51895396322",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "8e603019c1e9eba26def575f1c0439dc762f1dce"
+      "oid": "fc17e0f95bc4398c81a8077591ebf4fabb90a988"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Port exact upstream exploration functions and enforce independent audit mutation checks; no upstream file changed",
-    "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "38ad223c5a097996bdc99dc478b706462b65d60c"
+      "oid": "b282e50ff96428c1ec5ec115ecea21639a2f928e"
     }
   },
   "katatank/puct_bridge.py": {
@@ -272,6 +272,56 @@
       "mode": "100644",
       "type": "blob",
       "oid": "0b5629c673f2c3bc719d9b3793de21be0af31bde"
+    }
+  },
+  ".github/copilot-instructions.md": {
+    "status": "A",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3cece8ef03ff066986060e4f91211519a7430cec"
+    }
+  },
+  "AGENTS.md": {
+    "status": "A",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bc12539a6daf09ccd02793200db63c1791337d7d"
+    }
+  },
+  "katatank/FPU_PORT.md": {
+    "status": "A",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1a2e9a275dbecd0a0022bee56b1c0db1878d59b0"
+    }
+  },
+  "katatank/fpu_bridge.py": {
+    "status": "A",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0c4a32ca4860eb35ae2ba006948c2261e8e70e5f"
+    }
+  },
+  "katatank/test_fpu_bridge.py": {
+    "status": "A",
+    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "38cafad432fdb82c462cbede89629e91da23a622"
     }
   }
 }

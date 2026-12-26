@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "375679dfa3db6efc0ad6f979a669db38feb0fb94",
-  "controller_commit": "021e3d8c086968c4301242856fb5de03e2f63c81",
+  "last_verified_port": "c004f70ea8a7b6e54f53141e017d729b79413d47",
+  "controller_commit": "7933f1ba6a2e554c183785f36a2ea4ce0c595542",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,7 +17,7 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Exact upstream exploration component added; tests pending. Full child selection, FPU, graph, multiplayer action search, node updates and NN remain pending."
+      "blocker": "Original exploration component passed CI 51895510130; isolated upstream FPU component added, verification pending. Full child selection, graph, multiplayer action search, node updates and NN remain pending."
     },
     "nn_integration": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Confirm independent negative audit and exact PUCT component tests; continue porting original child selection with explicit game semantics.",
+  "next": "Verify FPU component against original body and numeric tests; inspect review-only PR #1 and actual Copilot response; continue original child selection and node statistics. No claim of full MCTS.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -52,6 +52,12 @@
   "latest_failure": {
     "run": 51895396322,
     "issue": "PUCT source boundary included leading blank line; independent five mutation cases passed",
-    "resolution": "correct source slice to lines 9–80; unchanged test, pending CI"
+    "resolution": "Corrected exact extraction boundaries; PUCT tests and independent mutation checks passed in CI 51895510130."
+  },
+  "review": {
+    "pr": 1,
+    "base": "review-baseline",
+    "status": "open; no confirmed Copilot review",
+    "no_merge": true
   }
 }
