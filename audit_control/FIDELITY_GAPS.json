@@ -1,0 +1,64 @@
+{
+  "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
+  "reviewed_candidate": "25264b961b631bc3dc705f22563261742e3a4435",
+  "release_status": "BLOCKED",
+  "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
+  "gaps": [
+    [
+      "G01",
+      "Search::playoutDescend and selectBestChildToDescend",
+      "cpp/search/search.cpp 1330-1565; cpp/search/searchexplorehelpers.cpp 550-646",
+      "katatank/search_path.py",
+      "Fixed-seat bounded harness takes joint candidate externally; original complete traversal and genuine simultaneous per-seat policy not connected."
+    ],
+    [
+      "G02",
+      "Persistent SearchNode, cache and subtree bias",
+      "cpp/search/searchupdatehelpers.cpp 167-386; cpp/search/evalcache.h; cpp/search/subtreevaluebiastable.h",
+      "katatank/recompute_bridge.py; katatank/search_path.py",
+      "Fresh fixture each recompute; path rejects live bias/cache/cap. Original concurrent tree state, lookup and eviction absent."
+    ],
+    [
+      "G03",
+      "Neural evaluator and model architecture",
+      "python/katago/train/model_pytorch.py 3281 onward; cpp/neuralnet/nninputs.h",
+      "katatank/nn_model.py; katatank/nn_features.py",
+      "Only historical regular/regular-gpool v15 adapter tested, not current transformer models; no search evaluator integration; lossy 19x19 raster and provisional 37-action vocabulary."
+    ],
+    [
+      "G04",
+      "Search policy and TD targets",
+      "cpp/dataio/trainingwrite.cpp fillPolicyTarget/fillValueTDTargets; cpp/program/play.h extractPolicyTarget",
+      "katatank/trajectory.py",
+      "Network prior not visits; no MCTS targets, TD, Q, optimistic policy or valid tank-specific auxiliary targets."
+    ],
+    [
+      "G05",
+      "Original training pipeline",
+      "python/train.py; python/shuffle.py; python/katago/train/metrics_pytorch.py",
+      "katatank/trajectory.py value_smoke_loss",
+      "Only one SGD smoke with original cross_entropy, not original loss/optimizer/shuffle/checkpoint/gatekeeper."
+    ],
+    [
+      "G06",
+      "Official submission",
+      "tank rule contract",
+      "katatank/bench_archive.py",
+      "No single Python <=10MB candidate; no 100ms deployment timing or official server parity."
+    ],
+    [
+      "G07",
+      "Strength",
+      "local 29-opponent roster including ArcZen2",
+      "katatank/bench_archive.py",
+      "No trained KataTank agent, no 5000-game evidence."
+    ],
+    [
+      "G08",
+      "Independent governance",
+      "GitHub PR #1 and branch protection",
+      "audit-control",
+      "Same owner; no confirmed Copilot review, branches unprotected. CodeQL is external static analyzer, not fidelity proof."
+    ]
+  ]
+}

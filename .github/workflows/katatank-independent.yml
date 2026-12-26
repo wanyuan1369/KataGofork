@@ -27,8 +27,8 @@ jobs:
           target="$CANDIDATE"
           if [ "$BRANCH" = "refs/heads/audit-control" ]; then target=refs/remotes/pristine/katatank; fi
           script="$(mktemp)"
-          git cat-file blob ae91460930891e8c006c1d7342601f2e19215524 > "$script"
-          test "$(git hash-object "$script")" = "ae91460930891e8c006c1d7342601f2e19215524"
+          git cat-file blob 7670dfbbd6f42abb88fa887692158697cfaa0ac0 > "$script"
+          test "$(git hash-object "$script")" = "7670dfbbd6f42abb88fa887692158697cfaa0ac0"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
@@ -41,3 +41,45 @@ jobs:
           path: |
             independent-audit.json
             mutation-audit.json
+
+  semantic-probes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.2.6
+      - name: Obtain immutable independent probe and gap ledger
+        run: |
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
+          git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
+          git cat-file blob 9ecf81d9962208d0d1d6d5bc2424fa707b127eab > fidelity-gaps.json
+      - name: Reproduce eight undetected counterexamples on checkpoint 20
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/vulnerable" 25264b961b631bc3dc705f22563261742e3a4435
+          cd "$RUNNER_TEMP/vulnerable"
+          python "$RUNNER_TEMP/semantic_probes.py" vulnerable | tee "$GITHUB_WORKSPACE/before-probes.json"
+      - name: Require corrected candidate to reject all eight counterexamples
+        env:
+          BRANCH: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          target=HEAD
+          if [ "$BRANCH" = refs/heads/audit-control ]; then target=refs/remotes/pristine/katatank; fi
+          git worktree add --detach "$RUNNER_TEMP/candidate" "$target"
+          cd "$RUNNER_TEMP/candidate"
+          python "$RUNNER_TEMP/semantic_probes.py" fixed | tee "$GITHUB_WORKSPACE/after-probes.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semantic-probes-and-open-gaps
+          path: |
+            fidelity-gaps.json
+            before-probes.json
+            after-probes.json

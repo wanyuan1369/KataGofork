@@ -4,7 +4,7 @@ from pathlib import Path
 
 BASE="7c2d949c89872bcb040e8ee1189cd3193ee4a3bb"
 TREE="9c56d5aea46a5d1721f45141cec5fd6f3102033b"
-LAST_VERIFIED="c08286c4f01e9f2723df161458e76424d026e69b"
+LAST_VERIFIED="25264b961b631bc3dc705f22563261742e3a4435"
 ALLOWED=set([".github/workflows/katatank-audit.yml","katatank/BENCHMARK.md","katatank/ENVIRONMENT.md","katatank/README.md","katatank/REFEREE_SOURCE.md","katatank/STATE_BRIDGE.md","katatank/audit.py","katatank/bench_archive.py","katatank/contract.py","katatank/cpp/tank_state.cpp","katatank/cpp/tank_state.hpp","katatank/cpp_bridge.py","katatank/environment.py","katatank/manifest.json","katatank/native_arena.py","katatank/preflight.sh","katatank/referee_build.py","katatank/test_contract.py","katatank/test_cpp_bridge.py","katatank/test_environment.py","katatank/test_native_arena.py","katatank/upstream_interfaces.json","katatank/vendor/referee-source.zip","katatank/INDEPENDENT_AUDIT.md","katatank/PROGRESS.json"])
 ALLOWED.update(["katatank/puct_bridge.py","katatank/test_puct_bridge.py","katatank/PUCT_PORT.md"])
 ALLOWED.update(["AGENTS.md",".github/copilot-instructions.md","katatank/fpu_bridge.py","katatank/test_fpu_bridge.py","katatank/FPU_PORT.md"])
