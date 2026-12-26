@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "807f76319c2caf45ca5c5d40d77fa19f72bdb6b7",
+  "reviewed_candidate": "002733407ef8a2bc079c3b561e46a77df26b5fc5",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -83,5 +83,10 @@
     "codeql": "C/C++ scan pending at inspection",
     "agent": "Issue #2 created for one read-only research session; user starts from Agents UI, no actual Agent result yet"
   },
-  "proposed_checkpoint25": "Original checkpoint save and loader state restore at synchronized Lookahead boundaries; independent corruption and continuation tests. Does not close full training, data provenance, export or other gaps."
+  "proposed_checkpoint25": "Original checkpoint save and loader state restore at synchronized Lookahead boundaries; independent corruption and continuation tests. Does not close full training, data provenance, export or other gaps.",
+  "checkpoint25": {
+    "checkpoint": "independent 7 rejects, 6 resume steps; actual search continuation matches at 48 samples; regular audit and C/C++ CodeQL pending when inspected",
+    "agent": "Issue #2 open; authenticated connector rejected Agents page and official agent task GET endpoint. No launch or quota consumed."
+  },
+  "proposed_checkpoint26": "Root joint visit trace and replay-verified local search NPZ with same-evaluator check, independent tamper probes. Consistent fabricated logs/root values can pass; full deterministic search rerun, authenticated producer, original shuffle and enforced training ingestion remain unresolved."
 }

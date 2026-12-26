@@ -27,8 +27,8 @@ jobs:
           target="$CANDIDATE"
           if [ "$BRANCH" = "refs/heads/audit-control" ]; then target=refs/remotes/pristine/katatank; fi
           script="$(mktemp)"
-          git cat-file blob e3dc596f80e132023909b6ddffe33159bb37785c > "$script"
-          test "$(git hash-object "$script")" = "e3dc596f80e132023909b6ddffe33159bb37785c"
+          git cat-file blob 15d50f6f8d5102b892f4b409cea6bfd76775cdaf > "$script"
+          test "$(git hash-object "$script")" = "15d50f6f8d5102b892f4b409cea6bfd76775cdaf"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
           git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
@@ -58,7 +58,7 @@ jobs:
         run: |
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
-          git cat-file blob 3e5ab7986b7d044d356abcee7f66dd1f43699796 > fidelity-gaps.json
+          git cat-file blob e528f0fd0d72d481fb9ff2d383ec2ceed99091e0 > fidelity-gaps.json
       - name: Reproduce eight undetected counterexamples on checkpoint 20
         run: |
           set -euo pipefail
@@ -114,12 +114,14 @@ jobs:
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
           git cat-file blob 32aba473affa82d9808cad064eb72ee10e63b192 > "$RUNNER_TEMP/optimizer_probes.py"
           git cat-file blob 7de4e784c0beedc0b500d44446521a5365e3de3a > "$RUNNER_TEMP/checkpoint_probes.py"
+          git cat-file blob f22def534522cc8bda2978ddc2d65ed069db53a9 > "$RUNNER_TEMP/search_data_probes.py"
           target=HEAD
           if [ "$BRANCH" = refs/heads/audit-control ]; then target=refs/remotes/pristine/katatank; fi
           git worktree add --detach "$RUNNER_TEMP/optimizer-candidate" "$target"
           cd "$RUNNER_TEMP/optimizer-candidate"
           python "$RUNNER_TEMP/optimizer_probes.py" | tee "$GITHUB_WORKSPACE/optimizer-probes.json"
           python "$RUNNER_TEMP/checkpoint_probes.py" | tee "$GITHUB_WORKSPACE/checkpoint-probes.json"
+          python "$RUNNER_TEMP/search_data_probes.py" | tee "$GITHUB_WORKSPACE/search-data-probes.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
@@ -127,3 +129,4 @@ jobs:
           path: |
             optimizer-probes.json
             checkpoint-probes.json
+            search-data-probes.json
