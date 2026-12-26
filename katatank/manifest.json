@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Native C++ state bridge, exact upstream mapping or live preflight",
-    "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
+    "reason": "Independent fixed controller and durable evidence-based handoff",
+    "reference": "audit-control c1690fd90e234239bcf4171c87df5835614e068d; CI 51894492685",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "6739c1b55ef8996fd9821e87a727154087da1ef6"
+      "oid": "2b77651d8775136e896f779fbedf82ae9900ac42"
     }
   },
   "katatank/manifest.json": {
@@ -222,6 +222,26 @@
       "mode": "100644",
       "type": "blob",
       "oid": "3c0734701a5ff8dcf5454cee64f0ee2fed386f96"
+    }
+  },
+  "katatank/PROGRESS.json": {
+    "status": "A",
+    "reason": "Independent fixed controller and durable evidence-based handoff",
+    "reference": "audit-control c1690fd90e234239bcf4171c87df5835614e068d; CI 51894492685",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d949b1f934da3d36803fb276111cb8d47a5ed361"
+    }
+  },
+  "katatank/INDEPENDENT_AUDIT.md": {
+    "status": "A",
+    "reason": "Independent fixed controller and durable evidence-based handoff",
+    "reference": "audit-control c1690fd90e234239bcf4171c87df5835614e068d; CI 51894492685",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c24fba34d30e25ecc17e157f5c9e588dc70b0514"
     }
   }
 }

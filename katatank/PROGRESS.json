@@ -1,0 +1,52 @@
+{
+  "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
+  "last_verified_port": "da27a4e19ec2e946e85691f19d8a6047dccafcef",
+  "controller_commit": "c1690fd90e234239bcf4171c87df5835614e068d",
+  "stages": {
+    "official_source": {
+      "status": "passed",
+      "evidence": "official and pristine fork identical commit and tree; CI 51894492685"
+    },
+    "native_referee": {
+      "status": "passed",
+      "evidence": "CI 51894492685: 9 vendor tests; user-provided calibrated referee, not website equivalence"
+    },
+    "cpp_state_bridge": {
+      "status": "passed",
+      "evidence": "CI 51894492685: 24 port tests including byte-equal full idle and random games on synthetic maps; not upstream search integration"
+    },
+    "search_integration": {
+      "status": "pending",
+      "blocker": "KataGo Go-specific state, alternating turns, multiplayer utility and joint actions; no substitute search algorithm"
+    },
+    "nn_integration": {
+      "status": "pending",
+      "blocker": "Tank features and policy/value targets not connected"
+    },
+    "selfplay_training": {
+      "status": "pending",
+      "blocker": "Original selfplay/shuffle/train/export/gatekeeper cycle not wired"
+    },
+    "export": {
+      "status": "pending",
+      "blocker": "Single Python file <=10MB, CPU latency constraint untested"
+    },
+    "strength_benchmark": {
+      "status": "pending",
+      "blocker": "No trained KataTank candidate; 29 fixed local opponents available including ArcZen2; 4484 maps; 5000-game goal not achieved"
+    }
+  },
+  "last_failure": {
+    "run": 51894110895,
+    "issue": "C++ random state mismatch at tick 64",
+    "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
+  },
+  "next": "Read exact KataGo search and node update source before making game-specific changes; independent controller scope approval required for new paths or upstream edits.",
+  "constraints": [
+    "Keep original master byte-identical to upstream pinned commit",
+    "No simplification of KataGo algorithms",
+    "Report evidence and blockers on every commit",
+    "No private opponent sources or credentials in public repo",
+    "No automatic official arena submission"
+  ]
+}

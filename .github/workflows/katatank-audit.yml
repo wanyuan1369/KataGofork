@@ -30,3 +30,8 @@ jobs:
         with:
           name: three-way-audit
           path: audit.json
+
+  independent:
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@c1690fd90e234239bcf4171c87df5835614e068d
+    permissions:
+      contents: read
