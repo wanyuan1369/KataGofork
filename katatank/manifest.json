@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
-    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
+    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "c584792fdcda4651fb0aab866e826b36f26362a3"
+      "oid": "92416c4ce22c44b348472ba5e37a13a15e9fb966"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
-    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
+    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ef3f34a167da58686369397fa87481569cfc7d4a"
+      "oid": "8845d5dc2173dcaaa6f6c3b3d40fe2257f6b8f1b"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
-    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
+    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b23c47abd6c61464fecfc1a577044d93dd56db16"
+      "oid": "45af34ecf3b98306c204c3aa33f99a5678825142"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Reuse original SWA and V17 checkpoint state, integrate bounded synchronous training loop, parallel regression suites and official manual baseline build",
-    "reference": "python/train.py 939–941,1920–1926; python/selfplay/synchronous_loop.sh; .github/workflows/build.yml and onnx-backend.yml; controller f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
+    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "d8cd31b0b03db9ffd35f00ef172ccafc3f7b2e04"
+      "oid": "2a5d4306e366bffa4de28f3a4c0a400dc739746c"
     }
   },
   "katatank/puct_bridge.py": {
@@ -992,6 +992,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "ce3822bfead15ffc6c862925b105fb81e17a5752"
+    }
+  },
+  "katatank/gatekeeper.py": {
+    "status": "A",
+    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
+    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ff8b84cd93347f28afaafc32d47dbb90d8d6fcd0"
+    }
+  },
+  "katatank/gatekeeper_smoke.py": {
+    "status": "A",
+    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
+    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "54dadeba7c647bcd499a5d5ddf53fc7cb4248a5c"
+    }
+  },
+  "katatank/GATEKEEPER_PORT.md": {
+    "status": "A",
+    "reason": "Original paired gatekeeper score condition, native 2P candidate vs baseline model-specific search and independent resume oracle correction",
+    "reference": "cpp/command/gatekeeper.cpp 130–192,590; gatekeeper1.cfg; controller 06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "35ea1e3cfffe9762a4838810127cc9e046b6cd2b"
     }
   }
 }

@@ -220,6 +220,16 @@
       "oid": "3d2e9061136d0ec766cc4eb806f4b6c36d86cfef",
       "evidence": "Original SWA export and gatekeeper staging inspected; deployment pending",
       "status": "original unchanged"
+    },
+    "cpp/command/gatekeeper.cpp": {
+      "oid": "9b7ab4c38cb8708e4c85ded48c1f6f664c9fa743",
+      "evidence": "Original final candidate score inequality L590 and L130–192 tally; translated 2P paired tank gate, complete schedule, no original full queue/export claim",
+      "status": "original unchanged"
+    },
+    "cpp/configs/training/gatekeeper1.cfg": {
+      "oid": "03eb535eb7d66539b17c4235b17aa45d6700d645",
+      "evidence": "Original 200 games, 150 visits and one search thread pinned",
+      "status": "original unchanged"
     }
   }
 }

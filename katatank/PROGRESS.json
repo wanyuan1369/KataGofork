@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
   "last_verified_port": "f254c46f8e82ce73b2c9d9a7277a25e44f29335b",
-  "controller_commit": "f9384acd5410febdc4a7d222f44a271ce60b9056",
+  "controller_commit": "06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -25,7 +25,7 @@
     },
     "selfplay_training": {
       "status": "pending",
-      "blocker": "Checkpoint 33 exact original EMA/SWA init/update and explicit V17 checkpoint restore added. Bounded synchronous local cycle integrates actual search, deterministic data re-verification, original window shuffle, SGD/Lookahead, SWA, checkpoint/reload and next producer. Two-generation and independent resume/EMA tests pending. Full original disk shuffle, training bucket scheduling, metrics/Q/aux, Muon/AdamW, asynchronous training, gatekeeper and production export pending."
+      "blocker": "Checkpoint 33 actual two V17 research generations passed (24+24 samples), three neural suites and standard tests passed; independent restore oracle failed KeyError momentum_buffer on parameters with no initialized SGD state. Checkpoint 34 compares presence/keys/every buffer, records inactive parameters, no assumption that all heads trained. Original 2P gatekeeper score boundary and paired native model games added, pending tests. Full metrics/Q/aux, Muon/AdamW, disk shuffle, async pipeline, multiplayer gating and production export pending."
     },
     "export": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify V17 resume and two successive research generations, then prioritize original graph catch-up and public observation/action representation, full auxiliary targets and actual benchmark. All G01-G08 remain open.",
+  "next": "Verify corrected V17 resume and SWA oracle and actual paired 2P gate. Then original graph catch-up, public features and continuous action representation, missing auxiliary targets, complete gate/export and strength benchmark.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -50,9 +50,9 @@
     "No automatic official arena submission"
   ],
   "latest_failure": {
-    "run": 51895396322,
-    "issue": "PUCT source boundary included leading blank line; independent five mutation cases passed",
-    "resolution": "Corrected exact extraction boundaries; PUCT tests and independent mutation checks passed in CI 51895510130."
+    "run": 51912464625,
+    "issue": "Independent cycle_probes.py line 52 KeyError momentum_buffer; some parameters not used by current loss",
+    "resolution": "Checkpoint 34 oracle compares complete optimizer state presence and contents, requires active trunk/policy/value and explicitly enumerates inactive parameters; rerun pending."
   },
   "review": {
     "pr": 1,
@@ -61,11 +61,11 @@
     "no_merge": true
   },
   "fidelity_audit": {
-    "controller": "f9384acd5410febdc4a7d222f44a271ce60b9056",
+    "controller": "06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b",
     "ledger": "audit_control/FIDELITY_GAPS.json",
     "release": "BLOCKED",
-    "semantic_probes": "Checkpoint 32 independent actual worker overlap, abort cleanup and real 2/4/6 network waves passed. New V17 resume/SWA/loop probes pending.",
-    "codeql": "Checkpoint 32 Python passed, C/C++ pending at inspection",
-    "actions": "Official pinned Node24 actions; split all existing neural tests across 3 parallel groups; expensive original CMake build manually triggered, not claimed run"
+    "semantic_probes": "Checkpoint 33 independent restore failed KeyError; two real generations passed. Corrected full-state oracle and paired gate probes pending.",
+    "codeql": "Checkpoint 33 Python passed; C/C++ pending at inspection",
+    "actions": "Node24 pinned actions; three parallel neural suites completed; manual original CMake build not yet executed"
   }
 }

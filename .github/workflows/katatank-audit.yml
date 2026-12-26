@@ -96,6 +96,9 @@ jobs:
       - name: Two successive actual V17 selfplay training generations
         if: matrix.suite == 'pipeline'
         run: python -m katatank.cycle_smoke
+      - name: Original two-player gatekeeper score and actual paired tank games
+        if: matrix.suite == 'pipeline'
+        run: python -m katatank.gatekeeper_smoke
 
   # Match the upstream ONNX CI fast/slow separation: expensive complete
   # original Go build is manual, not a substitute for each tank regression.
@@ -166,6 +169,6 @@ jobs:
           path: codeql-results
 
   independent:
-    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@f9384acd5410febdc4a7d222f44a271ce60b9056
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@06a2cd876b73b4f23b59d0d36cf9b9b49686ae8b
     permissions:
       contents: read
