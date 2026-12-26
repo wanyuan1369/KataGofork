@@ -43,6 +43,15 @@ jobs:
         run: |
           git fetch --no-tags https://github.com/lightvector/KataGo.git +master:refs/remotes/official/master
           git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +master:refs/remotes/pristine/master +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
+      - name: Check both workflow definitions with checksum-pinned actionlint
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          curl -fsSL --retry 3 --max-time 90 https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$tmp/actionlint.tar.gz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $tmp/actionlint.tar.gz" | sha256sum -c -
+          tar -xzf "$tmp/actionlint.tar.gz" -C "$tmp" actionlint
+          git show refs/remotes/control/audit-control:.github/workflows/katatank-independent.yml > "$tmp/controller.yml"
+          "$tmp/actionlint" -shellcheck= -pyflakes= .github/workflows/katatank-audit.yml "$tmp/controller.yml"
       - name: Verify candidate with pinned controller object
         env:
           CANDIDATE: ${{ inputs.candidate_sha || github.sha }}
@@ -53,13 +62,15 @@ jobs:
           [[ "$target" =~ ^[0-9a-f]{40}$ ]]
           git cat-file -e "$target^{commit}"
           git merge-base --is-ancestor "$target" refs/remotes/pristine/katatank
+          LIVE_CONTROL=$(git rev-parse refs/remotes/control/audit-control)
+          export LIVE_CONTROL
           script="$(mktemp)"
-          git cat-file blob 809e493ff072c7d79f456b24a644177f121cb783 > "$script"
-          test "$(git hash-object "$script")" = "809e493ff072c7d79f456b24a644177f121cb783"
+          git cat-file blob 1cc9614b49cb012c2f90334d79f6e7b8c3b8b365 > "$script"
+          test "$(git hash-object "$script")" = "1cc9614b49cb012c2f90334d79f6e7b8c3b8b365"
           python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json
           mutation="$(mktemp)"
-          git cat-file blob 1358fb006973901205600fe6c8266321df427e82 > "$mutation"
-          test "$(git hash-object "$mutation")" = "1358fb006973901205600fe6c8266321df427e82"
+          git cat-file blob 362545e4a4a00af0a774707c5e4bb943539e217f > "$mutation"
+          test "$(git hash-object "$mutation")" = "362545e4a4a00af0a774707c5e4bb943539e217f"
           python "$mutation" "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee mutation-audit.json
           git cat-file blob 24aad02aa55eaf3346e9c25ec4d21aa0dac91181 > "$RUNNER_TEMP/function_inventory.py"
           python "$RUNNER_TEMP/function_inventory.py" refs/remotes/official/master refs/remotes/pristine/master "$target" upstream-inventory.json | tee inventory-summary.json
@@ -177,6 +188,7 @@ jobs:
           git cat-file blob 31f378dc5ebb17315fc5907f5effbbcaef7835ca > "$RUNNER_TEMP/auxiliary_probes.py"
           git cat-file blob 5625a48fd89f7d62dc6028d9277de785b98d1c7a > "$RUNNER_TEMP/trajectory_aux_probes.py"
           git cat-file blob 2cda6302e01503ac509b820a92b2ef9b617cdd8a > "$RUNNER_TEMP/optimistic_probes.py"
+          git cat-file blob ceb55a8491f4f51d550463bdcaa1125de656ef43 > "$RUNNER_TEMP/feedback_probes.py"
           git cat-file blob d6cddd68cfc22a2a31e41d0f24a50f74bbef9b7f > "$RUNNER_TEMP/disk_probes.py"
           target="$CANDIDATE"
           [[ "$target" =~ ^[0-9a-f]{40}$ ]]
@@ -200,6 +212,7 @@ jobs:
           python "$RUNNER_TEMP/auxiliary_probes.py" | tee "$GITHUB_WORKSPACE/auxiliary-probes.json"
           python "$RUNNER_TEMP/trajectory_aux_probes.py" | tee "$GITHUB_WORKSPACE/trajectory-aux-probes.json"
           python "$RUNNER_TEMP/optimistic_probes.py" | tee "$GITHUB_WORKSPACE/optimistic-probes.json"
+          KATAGO_MUON_BATCHED_NS=0 python "$RUNNER_TEMP/feedback_probes.py" | tee "$GITHUB_WORKSPACE/feedback-probes.json"
           python "$RUNNER_TEMP/disk_probes.py" | tee "$GITHUB_WORKSPACE/disk-probes.json"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
@@ -223,3 +236,4 @@ jobs:
             trajectory-aux-probes.json
             optimistic-probes.json
             disk-probes.json
+            feedback-probes.json

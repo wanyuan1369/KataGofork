@@ -1,6 +1,6 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "reviewed_candidate": "ab4517856dacbf4b99f31b9ce2b9edc86bd3c8df",
+  "reviewed_candidate": "8b1195a7f5451b320c6cdfcbb161845321283bd6",
   "release_status": "BLOCKED",
   "scope": "Independent-controller review of actual source at the checkpoint; human/AI-authored inventory, not automated proof. Update with concrete integration evidence, never simply because tests are green.",
   "gaps": [
@@ -30,14 +30,14 @@
       "Original training targets",
       "cpp/dataio/trainingwrite.cpp; python/katago/train/metrics_pytorch.py",
       "katatank/search_data.py; trajectory_targets.py; loss_policy.py",
-      "OPEN: 12/25 objectives connected/verified, including 7 conditional; 2 optimistic pending and 11 Go-specific retained disabled. No full original final policy selection, target-time calibration or strength proof."
+      "OPEN: checkpoint 42 has 5 default and 9 conditional terms under test. The other 11 Go terms are retained disabled. Original final policy selection, time calibration and game-specific equivalence unresolved."
     ],
     [
       "G05",
       "Training production pipeline",
       "python/train.py; python/shuffle.py; python/selfplay/synchronous_loop.sh",
       "katatank/trainer_step.py; training_window.py; synchronous_training.py; checkpoint.py; gatekeeper.py",
-      "OPEN: original SGD/Lookahead/SWA, V17 restore, verified shuffle window, two research generations and 2P gate tested. Muon/AdamW, full disk window/async training, efficient replay ingestion, multi-player gate, full archive/CUDA throughput and interrupted run recovery pending."
+      "OPEN: SGD, Lookahead, SWA and verified same-process disk rows exercised. Single-device AdamW and Muon and paired local selection added for audit. Full shuffler, recovery, async training, multiplayer gate and sustained GPU throughput remain open."
     ],
     [
       "G06",
@@ -232,5 +232,10 @@
     "run": 51921657094,
     "result": "FAILED four training-related jobs: TrainerStep constructor omitted optimistic parameter but referenced it, NameError. All source/inventory/semantic and both CodeQL jobs passed. No optimistic behavior certification."
   },
-  "proposed_checkpoint42": "Fix missing constructor parameter without skipping tests; opt-in disk-backed verified window, original select and joint permutation, one verification per game per run, per-game NPY with SHA, same-process metadata only. Old models not retained by disk store. Exact independent row/permutation oracle and actual optimizer equivalence/two generations pending; not full upstream multiprocess shardify/merge or production restart. All G01-G08 open."
+  "proposed_checkpoint42": "Fix missing constructor parameter without skipping tests; opt-in disk-backed verified window, original select and joint permutation, one verification per game per run, per-game NPY with SHA, same-process metadata only. Old models not retained by disk store. Exact independent row/permutation oracle and actual optimizer equivalence/two generations pending; not full upstream multiprocess shardify/merge or production restart. All G01-G08 open.",
+  "checkpoint42": {
+    "run": 51925460715,
+    "result": "9 successful jobs including both CodeQL languages. 2 conditional skips. Optimistic loss and gradient probes passed 300 rows. Disk probes checked 72 rows, 3 permutations and two budget failures."
+  },
+  "proposed_checkpoint43": "Add single-device upstream optimizer constructors and update cadence, state-integrity checks, grouped leaf evaluation, local paired selection with terminal replay. A legacy empty optimizer was accepted before this checkpoint. Compare parameters and state against separate optimizers, raw model outputs, ten corruption cases, workflow skip and controller pin mutations. G01-G08 remain open. No third-party human or Copilot review claimed."
 }

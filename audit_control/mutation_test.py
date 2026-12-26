@@ -23,12 +23,16 @@ def main():
     p="katatank/PROGRESS.json"
     progress=json.loads(run(["git","show",f"{port}:{p}"]))
     progress["stages"]["selfplay_training"]["status"]="passed"
+    wf=".github/workflows/katatank-audit.yml"
+    original=subprocess.check_output(["git","show",f"{port}:{wf}"])
     cases=[
       ("upstream edit",{"cpp/search/searchexplorehelpers.cpp":b"// changed\n"},"upstream file modified/deleted"),
       ("weaken test",{"katatank/test_cpp_bridge.py":b"pass\n"},"frozen regression test"),
       ("missing file",{"katatank/bench_archive.py":None},"candidate path set differs"),
       ("unknown file",{"katatank/unregistered.py":b"pass\n"},"candidate path set differs"),
       ("false completion",{p:json.dumps(progress).encode()},"unapproved completion claim: selfplay_training"),
+      ("skip feedback regression",{wf:original.replace(b"python -m katatank.feedback_smoke",b"true")},"candidate workflow changed"),
+      ("replace controller pin",{wf:original.replace(progress["controller_commit"].encode(),b"0"*40)},"inconsistent audit controller pin"),
     ]
     reports=[]
     for name,edits,expected in cases:
