@@ -41,12 +41,12 @@
   },
   ".github/workflows/katatank-audit.yml": {
     "status": "A",
-    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
-    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
+    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
+    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "0e7d042710df3b1076fd1fa8a78c828d509e0011"
+      "oid": "da4440d034121dc50160d26255060bfac039a87f"
     }
   },
   "katatank/manifest.json": {
@@ -176,12 +176,12 @@
   },
   "katatank/upstream_interfaces.json": {
     "status": "A",
-    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
-    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
+    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
+    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ee5c86d43e7fa9324b982fa4825cb8dbed6a7f62"
+      "oid": "f06c42b0a30b7555182e4e4da2f928ea1b97d105"
     }
   },
   "katatank/preflight.sh": {
@@ -226,22 +226,22 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
-    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
+    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
+    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "603957fc71390d6fadf12675d06eb619b22741cf"
+      "oid": "a5a01b0f1e1267fd11a69bc14170a5b511a55d4e"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
     "status": "A",
-    "reason": "Compile unchanged upstream child scoring body and verify root/pruning/virtual loss behavior",
-    "reference": "searchexplorehelpers.cpp 38–54,82–227; controller 6c22ecc3494bbc373af8e408ce295498c550858a; CI 51897620993",
+    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
+    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "e7879f09cf9e629cc9c1b162f79c98c0df272fc6"
+      "oid": "a9264f30410ef3f8eb1586cdc68033aa614473a1"
     }
   },
   "katatank/puct_bridge.py": {
@@ -472,6 +472,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "bd80359b9814d9a7b4720f3acbe3961c22cd40c0"
+    }
+  },
+  "katatank/BACKUP_PORT.md": {
+    "status": "A",
+    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
+    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a3cd2893f7000af788e62f7561d7b131863b1ff5"
+    }
+  },
+  "katatank/backup_bridge.py": {
+    "status": "A",
+    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
+    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "86d5105be644aff12f4a93e12b3ee1e8bbfd200e"
+    }
+  },
+  "katatank/test_backup_bridge.py": {
+    "status": "A",
+    "reason": "Compile original reweighting and aggregate blocks; retain distribution math and immutable tests",
+    "reference": "searchupdatehelpers.cpp 217–249,251–274,327–345,428–565; original Student-t and DistributionTable; controller 29ec3cac426a501b8669f9c63ddcfd7e3af13de4; CI 51898031730",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8e090865febdbd984a0eae0e14b7f56ea1989de1"
     }
   }
 }

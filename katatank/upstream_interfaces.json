@@ -18,7 +18,7 @@
     },
     "cpp/search/searchupdatehelpers.cpp": {
       "oid": "b4bca95c20cf1930d7a3845715ce3896b8795645",
-      "evidence": "Exact lines 40–80 compiled for locked leaf statistics; earlier utility/bias and full recomputation pending",
+      "evidence": "Exact locked leaf update 40–80; child weighting and aggregation 217–249,251–274,327–345,428–565; full recompute pending",
       "status": "unchanged; multiplayer value semantics pending"
     },
     "cpp/neuralnet/nninputs.h": {
@@ -89,6 +89,26 @@
     "cpp/core/sha2.cpp": {
       "oid": "38c8070f542fc272e40f6f73eb594bef8d399e4d",
       "evidence": "Whole original source compiled",
+      "status": "original unchanged"
+    },
+    "cpp/search/distributiontable.h": {
+      "oid": "4866f200e57889052ecec41cf4407be93cf4e538",
+      "evidence": "Original distribution interpolation header",
+      "status": "original unchanged"
+    },
+    "cpp/search/distributiontable.cpp": {
+      "oid": "81168464b296d4e117e9fc84d575d57cc311b80a",
+      "evidence": "Whole original distribution implementation",
+      "status": "original unchanged"
+    },
+    "cpp/core/fancymath.h": {
+      "oid": "5155450ac95f79198425ddd412e98c4f5d45157d",
+      "evidence": "Original Student-t declaration",
+      "status": "original unchanged"
+    },
+    "cpp/core/fancymath.cpp": {
+      "oid": "4481ae4636bf4a191d748dc663041aca7bfd010c",
+      "evidence": "Original beta/Student-t functions 11–116",
       "status": "original unchanged"
     }
   }

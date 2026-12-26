@@ -1,7 +1,7 @@
 {
   "baseline": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
-  "last_verified_port": "44683c8fc18412f0c6d5c05a9de9b72cb009f9bf",
-  "controller_commit": "6c22ecc3494bbc373af8e408ce295498c550858a",
+  "last_verified_port": "a3eaf8090f88500fb0f5b0ca6467d23d5eb161d4",
+  "controller_commit": "29ec3cac426a501b8669f9c63ddcfd7e3af13de4",
   "stages": {
     "official_source": {
       "status": "passed",
@@ -17,7 +17,7 @@
     },
     "search_integration": {
       "status": "pending",
-      "blocker": "Original joint transitions and catch-up passed CI 51897620993. Existing/new child scoring, virtual losses, root pruning and noise component added, pending CI. Full child enumeration, graph backup recomputation, concurrent search, neural evaluation and multiplayer policy semantics remain pending."
+      "blocker": "Original child scoring passed CI 51898031730. Child reweighting/noise pruning and aggregate moment component added, pending CI. Full recomputeNodeStats, cache/bias/visit cap, recursive search, NN and simultaneous action selection remain pending."
     },
     "nn_integration": {
       "status": "pending",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Verify exact child scoring and independent audit; then port recomputeNodeStats and child enumeration with explicit game interfaces. No full MCTS claim.",
+  "next": "Verify exact original aggregate and reweighting, then connect original recomputeNodeStats dependencies and real recursive backup. No full MCTS claim.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
