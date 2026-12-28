@@ -227,11 +227,11 @@
   "katatank/PROGRESS.json": {
     "status": "A",
     "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
-    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.; R64 inventory refresh of committed R63 object dc017ebf33b01a637bc8919fecc6604dd7988322",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "7cf4124a1321cfc0936a0bb95492a718401df3c9"
+      "oid": "dc017ebf33b01a637bc8919fecc6604dd7988322"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
@@ -587,11 +587,11 @@
   "katatank/nn_features.py": {
     "status": "A",
     "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
-    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73",
+    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73; R64 inventory refresh of committed R63 object 1fd8c2995f6d9d6cbf5dd5c389ad2e7063ca0d94",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ae7f0ecc40c449e9302fa721828fb2e719a7bd35"
+      "oid": "1fd8c2995f6d9d6cbf5dd5c389ad2e7063ca0d94"
     }
   },
   "katatank/nn_model.py": {
@@ -657,11 +657,11 @@
   "katatank/simultaneous_search.py": {
     "status": "A",
     "reason": "Pack independent seat rows into network inference in request order",
-    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716; R64 inventory refresh of committed R63 object 04a69f6cd1ee92e22c3b884bc26bcaebb218a45e",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "bb02601ca1767004872af392e606aaae7c504b2e"
+      "oid": "04a69f6cd1ee92e22c3b884bc26bcaebb218a45e"
     }
   },
   "katatank/test_simultaneous_search.py": {
@@ -697,11 +697,11 @@
   "katatank/td_targets.py": {
     "status": "A",
     "reason": "Original TD targets and loss with explicit fixed seat values; official verified Node24 workflow pins; retain independent blockers",
-    "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473",
+    "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473; R64 inventory refresh of committed R63 object 39d1cc7729baef9fec23bb616fbf5be5183b906c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "2721d30dadddaa6ee1de73e4ead750998eaae088"
+      "oid": "39d1cc7729baef9fec23bb616fbf5be5183b906c"
     }
   },
   "katatank/test_td_targets.py": {
@@ -737,11 +737,11 @@
   "katatank/trainer_step.py": {
     "status": "A",
     "reason": "Explicit separate 2P replayed opponent-trajectory reanalysis schema; original policy, value and TD loss remain unchanged.",
-    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.; R64 inventory refresh of committed R63 object 47b34b6d27289ba55c2fd2e99a532263287b8483",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "4b5c4f7dbf65775b0f1484e3f1816520422df8d5"
+      "oid": "47b34b6d27289ba55c2fd2e99a532263287b8483"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -797,11 +797,11 @@
   "katatank/search_data.py": {
     "status": "A",
     "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
-    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b; R64 inventory refresh of committed R63 object b041f76d4814d1e61589139fee1940708add0880",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "1b6ec59e6df118fd2b70e660c3d2a5dc74df4fcd"
+      "oid": "b041f76d4814d1e61589139fee1940708add0880"
     }
   },
   "katatank/search_data_smoke.py": {
@@ -1267,11 +1267,11 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "status": "A",
     "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
-    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.; R64 inventory refresh of committed R63 object 00d0ea2513c0742633befec9905375666ccff0c6; R64 compare executes both pinned and fresh live refs and records independent exits; both must pass.",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "5ef5963f482e7f94dd66e36f0fcb64ec3ab521da"
+      "oid": "c6d3b282716e3019f9840b239322d3a9198269d7"
     }
   },
   "katatank/DUEL_2P.md": {
@@ -1307,11 +1307,11 @@
   "katatank/duel_2p_pool.py": {
     "status": "A",
     "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
-    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.; R64 inventory refresh of committed R63 object a1d7b8942aaddc086b28a4407d5da36aa8883d3a",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ed0e004f9d6cbfb6ab009f88c94c8dd808cb460e"
+      "oid": "a1d7b8942aaddc086b28a4407d5da36aa8883d3a"
     }
   },
   "katatank/duel_2p_sparring.py": {
@@ -1387,11 +1387,11 @@
   "katatank/duel_curriculum.py": {
     "status": "A",
     "reason": "Strict public-only 2P self-fire action subset, offline event-verification or genuine terminal curriculum.",
-    "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.",
+    "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.; R64 inventory refresh of committed R63 object a972ec11c1f9f16ad56fee81f3bf00a315cc1de4",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ce19aff53ccf9483b7dbff794b1824b4b836d2bf"
+      "oid": "a972ec11c1f9f16ad56fee81f3bf00a315cc1de4"
     }
   },
   "katatank/duel_event_oracle.py": {
@@ -1427,11 +1427,11 @@
   "katatank/duel_safety_gate.py": {
     "status": "A",
     "reason": "Strict public-only 2P self-fire action subset, offline event-verification or genuine terminal curriculum.",
-    "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.",
+    "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.; R64 inventory refresh of committed R63 object 1db77edfb60bab509cba3ebaf52ddfd0ed52b466",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "a070370e679583c88af5ad1ebb80c8631d3f02e3"
+      "oid": "1db77edfb60bab509cba3ebaf52ddfd0ed52b466"
     }
   },
   "katatank/test_duel_fire_certificate.py": {
@@ -1457,21 +1457,21 @@
   "katatank/duel_cycle.py": {
     "status": "A",
     "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
-    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.; R64 inventory refresh of committed R63 object e49a93b2dc9c3f2cf7c3b6ed4a6f8ad3a0fd80c0",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "6b6ae0c1cf8d83654076883572656e162dc96a5a"
+      "oid": "e49a93b2dc9c3f2cf7c3b6ed4a6f8ad3a0fd80c0"
     }
   },
   "katatank/duel_feedback.py": {
     "status": "A",
     "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
-    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.; R64 inventory refresh of committed R63 object 2fc07daa7b8d74b26cc32895b2b373ea5400ef27",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "7be37439729e437596f679e9c55858005f303c57"
+      "oid": "2fc07daa7b8d74b26cc32895b2b373ea5400ef27"
     }
   },
   "katatank/duel_fire_funnel.py": {
@@ -1507,11 +1507,11 @@
   "katatank/duel_public_guide.py": {
     "status": "A",
     "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
-    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.; R64 inventory refresh of committed R63 object 6103d393aadc63d63001bcb58f2a06f164c09084",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "21ea091d866d04d3d144a646aa79381898c3697f"
+      "oid": "6103d393aadc63d63001bcb58f2a06f164c09084"
     }
   },
   "katatank/duel_round.py": {
@@ -1527,11 +1527,11 @@
   "katatank/duel_timing.py": {
     "status": "A",
     "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
-    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.; R64 inventory refresh of committed R63 object 6c2048faee7a255f28abd2791cea8806672b11fd",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "7f4742dd754c4161e76311a8a6055d7624b64d63"
+      "oid": "6c2048faee7a255f28abd2791cea8806672b11fd"
     }
   },
   "katatank/duel_timing_head.py": {
@@ -1547,11 +1547,11 @@
   "katatank/rounds/LATEST.json": {
     "status": "A",
     "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
-    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.; R64 inventory refresh of committed R63 object 58f642051e58204ef9e50744107574e0bb4dafae",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "4d0079c93fab95dfd3902069b39258239674f061"
+      "oid": "58f642051e58204ef9e50744107574e0bb4dafae"
     }
   },
   "katatank/rounds/R48.json": {
@@ -1567,11 +1567,11 @@
   "katatank/test_duel_feedback.py": {
     "status": "A",
     "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
-    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.; R64 inventory refresh of committed R63 object a3a8185816bb06fe5926534d91b359f7b7a2df09",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "5aba812fa871f9ec43aa5f339284c76e83f467ec"
+      "oid": "a3a8185816bb06fe5926534d91b359f7b7a2df09"
     }
   },
   "katatank/test_duel_flight_oracle.py": {
@@ -1597,11 +1597,1371 @@
   "katatank/test_duel_round.py": {
     "status": "A",
     "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
-    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.; R64 inventory refresh of committed R63 object ad962ba31458801ce34def41328dbf7d151fb36c",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "4aedfe797211ba70276d1102934dd70d8fdddf93"
+      "oid": "ad962ba31458801ce34def41328dbf7d151fb36c"
+    }
+  },
+  "katatank/2P_KATAGO_LINEAGE.zh.md": {
+    "status": "A",
+    "reason": "Review documentation: KataTank 2P：沿用 KataGo 的部分，与不能宣称复刻的部分; retain adaptation scope, known limitations and reproduction guidance.",
+    "reference": "R63 documentation object 29aefb39857c33727b4662203d936f9f14613443",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "29aefb39857c33727b4662203d936f9f14613443"
+    }
+  },
+  "katatank/BEHAVIOR_TEMPERATURE.md": {
+    "status": "A",
+    "reason": "Review documentation: Optional behavior-temperature layer; retain adaptation scope, known limitations and reproduction guidance.",
+    "reference": "R63 documentation object f8b43bc79adeda265f5c491a41468372cf8277f0",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f8b43bc79adeda265f5c491a41468372cf8277f0"
+    }
+  },
+  "katatank/DUEL_FEEDBACK_V2.md": {
+    "status": "A",
+    "reason": "Review documentation: 2P private feedback v2 (no release promotion); retain adaptation scope, known limitations and reproduction guidance.",
+    "reference": "R63 documentation object f706004279fc2d610d03330b780fc8f6f76c90a5",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f706004279fc2d610d03330b780fc8f6f76c90a5"
+    }
+  },
+  "katatank/DUEL_RUNTIME_FIDELITY.md": {
+    "status": "A",
+    "reason": "Review documentation: 2P 坦克：这一轮用到的 KataGo，和还没移植的部分; retain adaptation scope, known limitations and reproduction guidance.",
+    "reference": "R63 documentation object 9b6881f1ff3b5f12c24a1118ad604a5b3f50e17d",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9b6881f1ff3b5f12c24a1118ad604a5b3f50e17d"
+    }
+  },
+  "katatank/LCB_PORT.md": {
+    "status": "A",
+    "reason": "Review documentation: Restricted 2P play-selection LCB adapter (not integrated); retain adaptation scope, known limitations and reproduction guidance.",
+    "reference": "R63 documentation object 88bb9a8684becca22fb5bcf21f7173a3cb731a43",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "88bb9a8684becca22fb5bcf21f7173a3cb731a43"
+    }
+  },
+  "katatank/R63_ORIGINAL_POLICY.zh.md": {
+    "status": "A",
+    "reason": "Review documentation: R63：把根访问、监督标签和实际动作分开; retain adaptation scope, known limitations and reproduction guidance.",
+    "reference": "R63 documentation object bfa24fb498964aa024af4e476b016fdfbd27723a",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bfa24fb498964aa024af4e476b016fdfbd27723a"
+    }
+  },
+  "katatank/ROOT_COVERAGE_DIAGNOSTIC.md": {
+    "status": "A",
+    "reason": "Review documentation: Root exploration coefficient: opt-in distribution diagnosis, not training; retain adaptation scope, known limitations and reproduction guidance.",
+    "reference": "R63 documentation object d0270a9c2831158ab53dee8a14250b6f67150240",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d0270a9c2831158ab53dee8a14250b6f67150240"
+    }
+  },
+  "katatank/ROOT_PRIOR_PORT.md": {
+    "status": "A",
+    "reason": "Review documentation: Offline opt-in root policy temperature/Dirichlet bridge; retain adaptation scope, known limitations and reproduction guidance.",
+    "reference": "R63 documentation object 0f79c66f0409a451baf9ba2f049f162a87c59861",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0f79c66f0409a451baf9ba2f049f162a87c59861"
+    }
+  },
+  "katatank/behavior_temperature.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Opt-in action-sampling layer (not target production, not deployment). Input: externally prepared non-LCB behavior selection weights in action order, explicit current public legality, explicit temperature and known independent uniform variate. This module never updates raw visits, root Q, training policy targets or a real recorded behavior action.",
+    "reference": "R63 committed source 6c63e845df770c5c24711590dbc5f00f35b62946; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6c63e845df770c5c24711590dbc5f00f35b62946"
+    }
+  },
+  "katatank/behavior_temperature_fixture.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Read-only existing own training roots; no model, search or user games. Temperature samples are explicitly counterfactual, never rewrite tape actions.",
+    "reference": "R63 committed source 8e712514caa953527ac093c6cafd6d719d594c09; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8e712514caa953527ac093c6cafd6d719d594c09"
+    }
+  },
+  "katatank/behavior_temperature_oracle.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Compile exact pinned upstream scalar sampling function and RNG selection. Only replace random source with known uniform fixture. No KataGo search run.",
+    "reference": "R63 committed source b69e8b93852d1da012ed002890315389f039bfca; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b69e8b93852d1da012ed002890315389f039bfca"
+    }
+  },
+  "katatank/cpp/play_selection_lcb.cpp": {
+    "status": "A",
+    "reason": "Restricted game-independent scalar helper adapter extracted from original KataGo policy LCB; standalone bridge only, not an original-path edit.",
+    "reference": "Pinned KataGo cpp/search/searchresults.cpp; katatank/play_selection_lcb.py; cc78df0de2a0a1b0c62f996b4b4fc017e6b23cd9",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cc78df0de2a0a1b0c62f996b4b4fc017e6b23cd9"
+    }
+  },
+  "katatank/duel_backbone_study.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Finite 2P offline original-architecture training study, never a win guarantee. Compare identical full-terminal data/row schedule on two upstream KataGo models. No new online match or opponent actions are used as policy targets.",
+    "reference": "R63 committed source 8a35b83f13e833ffe95e32963bdc8b420e453c5c; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8a35b83f13e833ffe95e32963bdc8b420e453c5c"
+    }
+  },
+  "katatank/duel_cache_replay.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Performance-only exact-action regression on retained complete public decision tapes. Both arms receive the same observation from a native referee replay, with separate stateful Guides and shared immutable checkpoint. No opponent code is executed here, no action tape changed, and no inference of live opponent response. Time includes encode/model/Guide/action validation; excludes replay, comparisons, output I/O, compil",
+    "reference": "R63 committed source 625eca2ca2f2851b032cad8e8d76e156ba2152ce; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "625eca2ca2f2851b032cad8e8d76e156ba2152ce"
+    }
+  },
+  "katatank/duel_ci_snapshot.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Read-only GitHub / verified TLS, exact workflow+repo+branch+candidate SHA. No token, dispatch, admin, email or site action. Both pointers and the raw material used to derive the private gate are separately retained.",
+    "reference": "R63 committed source ab3f89c5ff1e08887275a830df2755c4c5f8bb44; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ab3f89c5ff1e08887275a830df2755c4c5f8bb44"
+    }
+  },
+  "katatank/duel_counterfire_continuation.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Read-only evidence-to-task adapter for a frozen offline game counterfactual. Does not execute or train a bot, classify unknowns as safe, or authorize actions. Never put these evaluation maps/observed opponent futures into training inputs.",
+    "reference": "R63 committed source a951f8a44485b9cd8fb1586417e7809ad95210ea; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a951f8a44485b9cd8fb1586417e7809ad95210ea"
+    }
+  },
+  "katatank/duel_course_review.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: A typed, repeatable post-run analyzer, not a code generator or release gate. Receives immutable receipts from local original-game practice ONLY. A future batch with the same schema can identify different blockers without code edits.",
+    "reference": "R63 committed source ec6e8190d06960b43b02cf2c837f980b2267ddfc; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ec6e8190d06960b43b02cf2c837f980b2267ddfc"
+    }
+  },
+  "katatank/duel_course_targets.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Inspect hashed NumPy-format targets using bounded stdlib decoding; no pickle. Checks that recorded per-player raw visits reconstruct from actual joint counts. This deliberately does NOT equate raw marginal counts and KataGo's Go-specific playSelectionValues target (which also applies retrospective selection).",
+    "reference": "R63 committed source c749bf5bbf01aa1c379e86f8a89247422b7677ae; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c749bf5bbf01aa1c379e86f8a89247422b7677ae"
+    }
+  },
+  "katatank/duel_decision_cache.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: One-decision memo for the unchanged public virtual-game certificates. No cache survives a decision scope. Values are fully evaluated on an exact primitive observation/configuration snapshot; a mutation, replacement input, or profile change permanently disables memoization for this scope. No native match state, process-global mutable cache, or authority to modify actions.",
+    "reference": "R63 committed source 8c73da1b41610196cac41c4017e93175744e47c9; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8c73da1b41610196cac41c4017e93175744e47c9"
+    }
+  },
+  "katatank/duel_development_roster.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Bind native-development scope to a previously reserved offline roster. No geometry/starting positions, seeds or blind maps are disclosed here. This is a developmental fixed corpus, not an official-site equivalence proof.",
+    "reference": "R63 committed source 8873acb2c321430213bb7c1f7cd2afc0c3b72d9b; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8873acb2c321430213bb7c1f7cd2afc0c3b72d9b"
+    }
+  },
+  "katatank/duel_dynamic_course.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Original isolated dynamic virtual-game course. Public two-decision movement lookahead, actual short certificate at each fire. Enemy is our independently scripted active rival; never learn enemy actions as labels. No development or old curriculum geometry reads. No network submission.",
+    "reference": "R63 committed source 816e9db4cd68c087487fbecd85020ed8ee9ce72c; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "816e9db4cd68c087487fbecd85020ed8ee9ce72c"
+    }
+  },
+  "katatank/duel_dynamic_eval.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Stage-specific holdout on two newly generated geometries, never training. Original own active rival, pure V2 current/PVT/sequence models or teacher reference. Native full terminal and independently instrumented events.",
+    "reference": "R63 committed source f13b40e7f6e9282e8c55b6ddafad73fdd26cae19; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f13b40e7f6e9282e8c55b6ddafad73fdd26cae19"
+    }
+  },
+  "katatank/duel_fire_mass_review.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Analyze measured legal-action group probabilities on a generated course. Only the exact existing model and actual traced windows may be summarized.",
+    "reference": "R63 committed source e7c58cafcd335118781cd51d4c9608e2eef2de34; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e7c58cafcd335118781cd51d4c9608e2eef2de34"
+    }
+  },
+  "katatank/duel_hybrid_binding.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Pure metadata for one frozen movement-only ablation. No model or game imports.",
+    "reference": "R63 committed source 1d832d018e72a5c997ac8c5430ba014abee46662; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1d832d018e72a5c997ac8c5430ba014abee46662"
+    }
+  },
+  "katatank/duel_hybrid_funnel.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Re-execute own frozen hybrid on legal observations, verify actual tape and native spawn. No opponent code is loaded. Private diagnostics never enter the actor. Not NN-only.",
+    "reference": "R63 committed source fd8efc8604162bc4ca06fbf183b9230d95f40971; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fd8efc8604162bc4ca06fbf183b9230d95f40971"
+    }
+  },
+  "katatank/duel_joint_support.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Offline compatibility test for two *specified* target marginals. Uses the standard augmenting-path transportation feasibility construction. Only needed if a caller claims both targets admit a joint on *observed* pairs; this module neither computes KataGo selection weights nor declares all separate-seat policy objectives invalid when no such representation exists.",
+    "reference": "R63 committed source f3e8c66759ae2e137ccd4fbf06f8b271b7de8bae; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f3e8c66759ae2e137ccd4fbf06f8b271b7de8bae"
+    }
+  },
+  "katatank/duel_learning_archive.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Offline derivative of exact original archived evidence, never plays opponent.",
+    "reference": "R63 committed source 4409250763b10cb5abd6c09667a3a76bd5b1ba20; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4409250763b10cb5abd6c09667a3a76bd5b1ba20"
+    }
+  },
+  "katatank/duel_learning_binding.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Pure metadata for the frozen root-versus-own augmentation transfer gate.",
+    "reference": "R63 committed source a307910323349beca66ee1e8c19a67fa32ff5e80; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a307910323349beca66ee1e8c19a67fa32ff5e80"
+    }
+  },
+  "katatank/duel_learning_funnel.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Offline reconstruction of exact fixed-scout, pure NN battle actions.",
+    "reference": "R63 committed source 3b1fd5ff0fd8737dc1dc386e57cfc7ac9f69fad4; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3b1fd5ff0fd8737dc1dc386e57cfc7ac9f69fad4"
+    }
+  },
+  "katatank/duel_learning_preflight.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Frozen own-data transfer preflight. No opponent execution or new training.",
+    "reference": "R63 committed source e2c43c63172d530235bbd30831d6a58210f83c93; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e2c43c63172d530235bbd30831d6a58210f83c93"
+    }
+  },
+  "katatank/duel_next_plan.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: One bounded continuation from a hash-bound receipt and local reviewed recipes. Never create code, submit to a site, guess an absent recipe or loop a failure.",
+    "reference": "R63 committed source 2f01c2f0050f1a73b90e68787f791c0426b161a2; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2f01c2f0050f1a73b90e68787f791c0426b161a2"
+    }
+  },
+  "katatank/duel_numpy_export_probe.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Restricted single-file export for one original V15 b2c16 primary policy head. The software result is a research/deployment capability, not a strong model. The original model is the oracle: the frozen exported program has no torch runtime and sees ONLY the original public observation, instant-contact profile.",
+    "reference": "R63 committed source 22e1e5d3f0a2d455129d00b1b3d411dfe3091c1f; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "22e1e5d3f0a2d455129d00b1b3d411dfe3091c1f"
+    }
+  },
+  "katatank/duel_numpy_export_verify.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Pure V15 standalone parity on pre-existing complete original game tapes. Does not call opponent, run new games, or represent an online resource test.",
+    "reference": "R63 committed source 8ff08f6dda3ad5f5058c85333c52431ed378f621; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8ff08f6dda3ad5f5058c85333c52431ed378f621"
+    }
+  },
+  "katatank/duel_numpy_subcell_cold.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Cold process cost of public standalone agent. One logical CPU, 512 MiB virtual address space. This does NOT create a 0.5 CPU quota/gVisor or infer server equivalence. Include JSON exchange time in measured local requests.",
+    "reference": "R63 committed source d9668173b309bbd61a72d114cfe8d2d11c96f5f2; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d9668173b309bbd61a72d114cfe8d2d11c96f5f2"
+    }
+  },
+  "katatank/duel_numpy_subcell_export.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Offline exporter for a deliberately narrower NO-RUNTIME-BUILD public profile. Not identical to the full-flight V3 teacher. Identical feature semantics, short certificate and owned-projectile lock; only the long certificate is removed.",
+    "reference": "R63 committed source 8b33c42524558b992594d2274c6490e67d3e8924; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8b33c42524558b992594d2274c6490e67d3e8924"
+    }
+  },
+  "katatank/duel_numpy_subcell_verify.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Evaluate V2 short-only Numpy research actor on complete archived legal games only. No opponent execution or new matches; changes/subset are counted, not hidden.",
+    "reference": "R63 committed source 9a9f3ca4051f19748230e6bb15d6137af2ddd807; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9a9f3ca4051f19748230e6bb15d6137af2ddd807"
+    }
+  },
+  "katatank/duel_performance_binding.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Pure provenance for the scoped public certificate-cache ablation.",
+    "reference": "R63 committed source 8525f3afc863cc3540387b5680dab9e297c3e464; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8525f3afc863cc3540387b5680dab9e297c3e464"
+    }
+  },
+  "katatank/duel_performance_verify.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Strict structural evidence gate for one paired cache-only recipe. Private historical and fresh tapes are linked to source, flags, actions and recorded timings. Hash linkage is not an independent physics or timing audit.",
+    "reference": "R63 committed source 96459252a52ef5bb1f1a56699f0888215aca6356; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "96459252a52ef5bb1f1a56699f0888215aca6356"
+    }
+  },
+  "katatank/duel_policy_admission.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: A historical 2P policy label is not legal just because its own old mask allowed it. Check declared profile AND regenerate current encodings at the exact source state. Reject rather than prune, renormalize or reinterpret old visit counts.",
+    "reference": "R63 committed source 7391035282cf0daf2f269a6f2d04975d0de9450d; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7391035282cf0daf2f269a6f2d04975d0de9450d"
+    }
+  },
+  "katatank/duel_policy_lcb_study.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: LCB off/on applied to the same completed wave2 root stats (one search). No policy/actor changed, no match strength claim.",
+    "reference": "R63 committed source a89a682767e1cf037b2efb93b7e183ca0c642d97; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a89a682767e1cf037b2efb93b7e183ca0c642d97"
+    }
+  },
+  "katatank/duel_policy_reanalysis.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Opt-in true full own-teacher off-policy reanalysis. No sampled action or RNG probability claimed; exact continuous teacher tape remains separate from MCTS.",
+    "reference": "R63 committed source 70ba843cfac0cff3653e39d4a323483a3866e25a; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "70ba843cfac0cff3653e39d4a323483a3866e25a"
+    }
+  },
+  "katatank/duel_policy_target_study.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Matched original-C roots: coefficient/cpuct factorial, raw vs processed targets. Training fixture shortened to 68 physical ticks, explicitly not a real game win.",
+    "reference": "R63 committed source 4f3a32c870daa059d45e05655497c0d252806547; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4f3a32c870daa059d45e05655497c0d252806547"
+    }
+  },
+  "katatank/duel_policy_warmstart.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Paired R64 continuation from one admitted own V2 model and optimizer. Only already verified full tape rows. No auxiliary target synthesis.",
+    "reference": "R63 committed source 3c5e1d55aa485cce08f3c46f771175faa769b829; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3c5e1d55aa485cce08f3c46f771175faa769b829"
+    }
+  },
+  "katatank/duel_portable_evidence.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Read-only local provenance audit for paired actual exported-file matches. The offline game audit replay is done by duel_single_live; a SHA or timing smoke is not an independent tournament result. No upload, simulator, or model import.",
+    "reference": "R63 committed source f540b50f4a51fad9d314ce258eed3a4d9d675e86; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f540b50f4a51fad9d314ce258eed3a4d9d675e86"
+    }
+  },
+  "katatank/duel_pressure_report.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Offline read-only game attribution. No policy consumes these values.",
+    "reference": "R63 committed source 641a2a0def63025587605a032e1d2594c86f9bad; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "641a2a0def63025587605a032e1d2594c86f9bad"
+    }
+  },
+  "katatank/duel_processed_review.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Evidence-only automatic continuation for the two-player off-policy dataset. Validates the applied transformation separately from raw joint edges and actual continuous behavior. Never runs commands from a manifest or awards a win.",
+    "reference": "R63 committed source 69ab2d827168d668ba9c3175b06764e885fbd0bb; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "69ab2d827168d668ba9c3175b06764e885fbd0bb"
+    }
+  },
+  "katatank/duel_projection_match_review.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Evidence-only original-game, two-learner projection comparison (stdlib). No simulation or opponent execution. Original referee safety outputs are bound but not independently re-executed here; no formal qualification.",
+    "reference": "R63 committed source b1f0e79c681650ff4b428314a77dc7d138b85bc1; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b1f0e79c681650ff4b428314a77dc7d138b85bc1"
+    }
+  },
+  "katatank/duel_r63_diagnose.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Exact first injury windows for valid registered matches, no imitation.",
+    "reference": "R63 committed source 8a54d3bd0954757789d6a97755b8773513b9dcdf; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8a54d3bd0954757789d6a97755b8773513b9dcdf"
+    }
+  },
+  "katatank/duel_r63_weight_pair.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Registered raw/processed state-dict comparison; exact same public actor.",
+    "reference": "R63 committed source cb365a2f0fb512c0015766b10fd520a58ebe498b; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cb365a2f0fb512c0015766b10fd520a58ebe498b"
+    }
+  },
+  "katatank/duel_research_observations.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Append-only non-promoting auxiliary evidence. Reviewers provide typed local manifests, not commands. The main accepted training queue remains authoritative. A new run of the same type can be ingested with no rewrite of planner code.",
+    "reference": "R63 committed source fe6040e95248c5581260d9b18178ac2160c0b078; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fe6040e95248c5581260d9b18178ac2160c0b078"
+    }
+  },
+  "katatank/duel_resume_evidence.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Verify public round-chain and active resume pointers; optionally verify private bytes. Does not infer skill from a hash, rerun matches, or edit old receipts.",
+    "reference": "R63 committed source 72d120c1b506509f7099b29507fdb086a1a43bab; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "72d120c1b506509f7099b29507fdb086a1a43bab"
+    }
+  },
+  "katatank/duel_root_coverage_study.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Same actual local game roots and frozen network, paired 8/32 raw search. Diagnostic counts only, no game actor, no training, no opponent code.",
+    "reference": "R63 committed source d6dfa143806fa27631bf2935539a4b0bdf631e5f; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d6dfa143806fa27631bf2935539a4b0bdf631e5f"
+    }
+  },
+  "katatank/duel_root_prior.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Opt-in offline 2P root-prior bridge. Original pinned C++ alpha shaping, temperature arithmetic, gamma draws and mixture. Never touch NN-output cache. Tensor masks are explicit because our illegal and legal-zero entries may both be 0. User-supplied own simulation seed only. No game strength claim.",
+    "reference": "R63 committed source 2b359d4a6c0567b623d26fc2a9ea3dbd747a0e35; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2b359d4a6c0567b623d26fc2a9ea3dbd747a0e35"
+    }
+  },
+  "katatank/duel_root_prior_audit.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Private existing actual generated course evidence, no new games or training.",
+    "reference": "R63 committed source c1e8afc8d3995b0ed85fa1172e61e83d5a57873a; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c1e8afc8d3995b0ed85fa1172e61e83d5a57873a"
+    }
+  },
+  "katatank/duel_subcell_features.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Experimental 2P projection: public relative pose and closest sprite slots. Preserves existing tensor dimensions and original network architecture; new semantic schema is explicitly incompatible with old checkpoint feature IDs. No hidden state. 12 nearest projectile tuples are a bounded summary, not an injective representation of arbitrary dense projectile fields.",
+    "reference": "R63 committed source 0ef074e4c339c46fc21a33f4844f4bf96d0a4286; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0ef074e4c339c46fc21a33f4844f4bf96d0a4286"
+    }
+  },
+  "katatank/duel_upstream_validation.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Read-only behavioral audit of two pinned KataGo data readers. CPU-only. Uses a manufactured Go-schema validation shard: this is a verification of upstream behavior, not a training example or a tank game. Nothing is synced.",
+    "reference": "R63 committed source 380874b660c835755e55772a13c3ca15df76fc45; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "380874b660c835755e55772a13c3ca15df76fc45"
+    }
+  },
+  "katatank/duel_window_continuation.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Turn audited retrospective diagnostics into a specific read-only next action. No classifier here can approve a model, remove a required issue or execute code.",
+    "reference": "R63 committed source 82449c34d13a0db213babee8f11ed44042bfe3b9; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "82449c34d13a0db213babee8f11ed44042bfe3b9"
+    }
+  },
+  "katatank/experiments/r52/MANIFEST.json": {
+    "status": "A",
+    "reason": "Archived experiment evidence index/documentation MANIFEST.json for r52; does not itself authorize promotion.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive 1480c46d2e77b1a68458dbe976fa8f364a089e7e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1480c46d2e77b1a68458dbe976fa8f364a089e7e"
+    }
+  },
+  "katatank/experiments/r52/README.md": {
+    "status": "A",
+    "reason": "Archived experiment evidence index/documentation README.md for r52; does not itself authorize promotion.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive 7f1c4c2cf83e97ea783fa3664823b680e101b6bd",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7f1c4c2cf83e97ea783fa3664823b680e101b6bd"
+    }
+  },
+  "katatank/experiments/r52/box-certificate.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch box-certificate from r52; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive 7a3b9c86e19b7ce247919ed239d9e3e8d38a2751",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7a3b9c86e19b7ce247919ed239d9e3e8d38a2751"
+    }
+  },
+  "katatank/experiments/r52/cross-certificate.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch cross-certificate from r52; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive ccbb46acab535111b5feedfad34d199962cefd8f",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ccbb46acab535111b5feedfad34d199962cefd8f"
+    }
+  },
+  "katatank/experiments/r52/event-window-trainer.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch event-window-trainer from r52; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive 737955c8a58c7326f6ad01465563a7b257506d7a",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "737955c8a58c7326f6ad01465563a7b257506d7a"
+    }
+  },
+  "katatank/experiments/r52/face-angle-ablation.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch face-angle-ablation from r52; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive 83d61753f57d60ee84e91564f6fbbe1d65fb291b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "83d61753f57d60ee84e91564f6fbbe1d65fb291b"
+    }
+  },
+  "katatank/experiments/r52/own-learning-head.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch own-learning-head from r52; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive cb0a201710afb8065b975cae6cef1eae1bf92b0a",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cb0a201710afb8065b975cae6cef1eae1bf92b0a"
+    }
+  },
+  "katatank/experiments/r52/reverse-certificate.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch reverse-certificate from r52; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive 10057bfcfb6f46e8f8765a7601b015de4214f053",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "10057bfcfb6f46e8f8765a7601b015de4214f053"
+    }
+  },
+  "katatank/experiments/r52/risk-gated-runner.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch risk-gated-runner from r52; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive 12d6588bc0581e609186aa1c554476224aa728b0",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "12d6588bc0581e609186aa1c554476224aa728b0"
+    }
+  },
+  "katatank/experiments/r52/simulation-motion.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch simulation-motion from r52; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive baa937d70f48654d68f19fa224daf64ac2634c34",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "baa937d70f48654d68f19fa224daf64ac2634c34"
+    }
+  },
+  "katatank/experiments/r52/threat-ranker.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch threat-ranker from r52; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive 98c1096e562395818dacef031057cdaa57e74636",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "98c1096e562395818dacef031057cdaa57e74636"
+    }
+  },
+  "katatank/experiments/r52/true-fire-label-study.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch true-fire-label-study from r52; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r52/MANIFEST.json; committed archive 544133a8521de87f301ddef7cf18fd2ec20e5dac",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "544133a8521de87f301ddef7cf18fd2ec20e5dac"
+    }
+  },
+  "katatank/experiments/r55/MANIFEST.json": {
+    "status": "A",
+    "reason": "Archived experiment evidence index/documentation MANIFEST.json for r55; does not itself authorize promotion.",
+    "reference": "katatank/experiments/r55/MANIFEST.json; committed archive dbd776c70b46d88eacbae52be2cb434234500811",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "dbd776c70b46d88eacbae52be2cb434234500811"
+    }
+  },
+  "katatank/experiments/r55/subcell-v2-game-study.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch subcell-v2-game-study from r55; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r55/MANIFEST.json; committed archive 3ca06312dab6bc6835079edfbafff885445de067",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3ca06312dab6bc6835079edfbafff885445de067"
+    }
+  },
+  "katatank/experiments/r55/window-search.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch window-search from r55; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r55/MANIFEST.json; committed archive bf08fb7bd86f230d3b897737026e19aed6ca1a07",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bf08fb7bd86f230d3b897737026e19aed6ca1a07"
+    }
+  },
+  "katatank/experiments/r56/MANIFEST.json": {
+    "status": "A",
+    "reason": "Archived experiment evidence index/documentation MANIFEST.json for r56; does not itself authorize promotion.",
+    "reference": "katatank/experiments/r56/MANIFEST.json; committed archive 5ad1a227209bf34630ee1e80fbc548f6a5ac1d4c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5ad1a227209bf34630ee1e80fbc548f6a5ac1d4c"
+    }
+  },
+  "katatank/experiments/r56/native-curriculum-bridge.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch native-curriculum-bridge from r56; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r56/MANIFEST.json; committed archive b0017788ce95cd91dc87ff60c68d2ccc35e8782c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b0017788ce95cd91dc87ff60c68d2ccc35e8782c"
+    }
+  },
+  "katatank/experiments/r57/MANIFEST.json": {
+    "status": "A",
+    "reason": "Archived experiment evidence index/documentation MANIFEST.json for r57; does not itself authorize promotion.",
+    "reference": "katatank/experiments/r57/MANIFEST.json; committed archive 1ffe81155cf84244ac0d1a437a6614a182664f8c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1ffe81155cf84244ac0d1a437a6614a182664f8c"
+    }
+  },
+  "katatank/experiments/r57/native-mixed-v2.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch native-mixed-v2 from r57; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r57/MANIFEST.json; committed archive e359e94a65c07cd9d107514e0074164106735655",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e359e94a65c07cd9d107514e0074164106735655"
+    }
+  },
+  "katatank/experiments/r57/native-same-chassis-control.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch native-same-chassis-control from r57; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r57/MANIFEST.json; committed archive a013d5a15a7dc1917a1299cafd63ab2a6ecddd40",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a013d5a15a7dc1917a1299cafd63ab2a6ecddd40"
+    }
+  },
+  "katatank/experiments/r57/own-approach-v2.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch own-approach-v2 from r57; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r57/MANIFEST.json; committed archive 14dd59bed443fb6d6e04a22e01c479528f5552c4",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "14dd59bed443fb6d6e04a22e01c479528f5552c4"
+    }
+  },
+  "katatank/experiments/r59/MANIFEST.json": {
+    "status": "A",
+    "reason": "Archived experiment evidence index/documentation MANIFEST.json for r59; does not itself authorize promotion.",
+    "reference": "katatank/experiments/r59/MANIFEST.json; committed archive 8ffe08cf3a92bf7ea42d4c3c9bccf9ce09afcf69",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8ffe08cf3a92bf7ea42d4c3c9bccf9ce09afcf69"
+    }
+  },
+  "katatank/experiments/r59/first-action-sweep.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch first-action-sweep from r59; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r59/MANIFEST.json; committed archive 2f53beed2463ef68379e7ec9961b5ec64c7e1602",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2f53beed2463ef68379e7ec9961b5ec64c7e1602"
+    }
+  },
+  "katatank/experiments/r59/first-window-verified-training.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch first-window-verified-training from r59; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r59/MANIFEST.json; committed archive 8661d7eba3e6d9f1324b3ed6b9e10e2a2955cd74",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8661d7eba3e6d9f1324b3ed6b9e10e2a2955cd74"
+    }
+  },
+  "katatank/experiments/r59/moving-relative-window.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch moving-relative-window from r59; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r59/MANIFEST.json; committed archive a423574290f0eac3e3e95cbf6d56ff3990b96c3c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a423574290f0eac3e3e95cbf6d56ff3990b96c3c"
+    }
+  },
+  "katatank/experiments/r60/MANIFEST.json": {
+    "status": "A",
+    "reason": "Archived experiment evidence index/documentation MANIFEST.json for r60; does not itself authorize promotion.",
+    "reference": "katatank/experiments/r60/MANIFEST.json; committed archive 5af136231763274bc5a9ed70bfcaa4aa999b037d",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5af136231763274bc5a9ed70bfcaa4aa999b037d"
+    }
+  },
+  "katatank/experiments/r60/cold-physics.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch cold-physics from r60; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r60/MANIFEST.json; committed archive 7f18855e66b6d983d2ea798b59fcafbd75de0771",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7f18855e66b6d983d2ea798b59fcafbd75de0771"
+    }
+  },
+  "katatank/experiments/r60/dynamic-curriculum.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch dynamic-curriculum from r60; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r60/MANIFEST.json; committed archive e74aa69599982953741739658f6ddfc82fb446af",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e74aa69599982953741739658f6ddfc82fb446af"
+    }
+  },
+  "katatank/experiments/r60/live-standalone.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch live-standalone from r60; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r60/MANIFEST.json; committed archive e1e9fc790741c2532690c4bbd41ee039deaedcd6",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e1e9fc790741c2532690c4bbd41ee039deaedcd6"
+    }
+  },
+  "katatank/experiments/r61/MANIFEST.json": {
+    "status": "A",
+    "reason": "Archived experiment evidence index/documentation MANIFEST.json for r61; does not itself authorize promotion.",
+    "reference": "katatank/experiments/r61/MANIFEST.json; committed archive d83400986b333216bb5bf147c7ec8695c7752fd6",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d83400986b333216bb5bf147c7ec8695c7752fd6"
+    }
+  },
+  "katatank/experiments/r61/active-own-two-step-course.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch active-own-two-step-course from r61; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r61/MANIFEST.json; committed archive f6d8d5f4cd504a2dbb4e9f1ea2205001027042b2",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f6d8d5f4cd504a2dbb4e9f1ea2205001027042b2"
+    }
+  },
+  "katatank/experiments/r61/fixed-future-diagnostic.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch fixed-future-diagnostic from r61; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r61/MANIFEST.json; committed archive cbbce1d1262367ed7948eccead35a62a65f68718",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cbbce1d1262367ed7948eccead35a62a65f68718"
+    }
+  },
+  "katatank/experiments/r61/public-only-four-profile-audit.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch public-only-four-profile-audit from r61; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r61/MANIFEST.json; committed archive f72bbcb7c1c0b8eea19d32d84f1c95ec3b72ca14",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f72bbcb7c1c0b8eea19d32d84f1c95ec3b72ca14"
+    }
+  },
+  "katatank/experiments/r62/MANIFEST.json": {
+    "status": "A",
+    "reason": "Archived experiment evidence index/documentation MANIFEST.json for r62; does not itself authorize promotion.",
+    "reference": "katatank/experiments/r62/MANIFEST.json; committed archive ccde6b6a2c108a84d1eb897f28f7ffcdee294fc1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ccde6b6a2c108a84d1eb897f28f7ffcdee294fc1"
+    }
+  },
+  "katatank/experiments/r62/corrected-original-course-training.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch corrected-original-course-training from r62; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r62/MANIFEST.json; committed archive 87382d274004aa6d8c2bb92e2c04056847fe20a7",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "87382d274004aa6d8c2bb92e2c04056847fe20a7"
+    }
+  },
+  "katatank/experiments/r62/course-and-fire-mass-audit.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch course-and-fire-mass-audit from r62; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r62/MANIFEST.json; committed archive b0de85d9d498ede10fb2007c2bd2771e987f7d04",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b0de85d9d498ede10fb2007c2bd2771e987f7d04"
+    }
+  },
+  "katatank/experiments/r62/original-root-coverage-diagnostic.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch original-root-coverage-diagnostic from r62; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r62/MANIFEST.json; committed archive b3950b3147c2d39ec0bed96b9759be7053f60085",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b3950b3147c2d39ec0bed96b9759be7053f60085"
+    }
+  },
+  "katatank/experiments/r63/MANIFEST.json": {
+    "status": "A",
+    "reason": "Archived experiment evidence index/documentation MANIFEST.json for r63; does not itself authorize promotion.",
+    "reference": "katatank/experiments/r63/MANIFEST.json; committed archive e545a303a987aaeccf7262193113a0f23df2acfe",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e545a303a987aaeccf7262193113a0f23df2acfe"
+    }
+  },
+  "katatank/experiments/r63/behavior-scalar.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch behavior-scalar from r63; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r63/MANIFEST.json; committed archive 9cacd7da9867137c768f7e891504a70c246b47ed",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9cacd7da9867137c768f7e891504a70c246b47ed"
+    }
+  },
+  "katatank/experiments/r63/ordinary-runner.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch ordinary-runner from r63; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r63/MANIFEST.json; committed archive 39cc4a71f0b72504e9a213bf03140991aa1940b4",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "39cc4a71f0b72504e9a213bf03140991aa1940b4"
+    }
+  },
+  "katatank/experiments/r63/post-training-lcb.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch post-training-lcb from r63; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r63/MANIFEST.json; committed archive 15f13a46a1b1a7632546f812de932816ff3c8bdf",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "15f13a46a1b1a7632546f812de932816ff3c8bdf"
+    }
+  },
+  "katatank/experiments/r63/root-prior.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch root-prior from r63; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r63/MANIFEST.json; committed archive 73c0e71fa05002e9d906798ac80d02007df86988",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "73c0e71fa05002e9d906798ac80d02007df86988"
+    }
+  },
+  "katatank/experiments/r63/training-and-reanalysis.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch training-and-reanalysis from r63; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r63/MANIFEST.json; committed archive a46228da3dc52ff4ac5e95329aa2446d77625ab1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a46228da3dc52ff4ac5e95329aa2446d77625ab1"
+    }
+  },
+  "katatank/experiments/r63/warmstart-course.patch": {
+    "status": "A",
+    "reason": "Archived experimental patch warmstart-course from r63; evidence/provenance only, not an automatically applied change.",
+    "reference": "katatank/experiments/r63/MANIFEST.json; committed archive d827ec5eee0f07d631f5f166aec7685688973013",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d827ec5eee0f07d631f5f166aec7685688973013"
+    }
+  },
+  "katatank/play_selection_lcb.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Restricted 2P scalar-utility adapter for upstream play-selection LCB. Extract the original helper and complete LCB-after-root-reduction branch from fixed checked KataGo files. No score/ownership/cosmetic pass bonus adaptation. The caller supplies already reduced weights and the pre-reduction non-LCB best-child weight; this module does not recompute either.",
+    "reference": "R63 committed source b17256b259ff6fb24b72121c0224f5140cbcaf3b; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b17256b259ff6fb24b72121c0224f5140cbcaf3b"
+    }
+  },
+  "katatank/policy_target_schema.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Opt-in independent seat policy-target projection, not a joint distribution. Original explore/inverse use compiled pinned KataGo functions. Python orchestration maps searchresults.cpp:82-195,299-327,432-442 and play.cpp:917-953. Only deterministic already sampled root edges, opt-in win/loss LCB; no noise/human/pass/Go.",
+    "reference": "R63 committed source 500cee7f82563021e7dd60859e00b804405f118e; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "500cee7f82563021e7dd60859e00b804405f118e"
+    }
+  },
+  "katatank/root_coverage_profile.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Explicit diagnostic-only upstream root-exploration config projection. Does NOT implement upstream retrospective playSelection target reduction.",
+    "reference": "R63 committed source e15385f46d0ddaaaf29f8e13dafbfbfa081cbb64; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e15385f46d0ddaaaf29f8e13dafbfbfa081cbb64"
+    }
+  },
+  "katatank/root_prior_search.py": {
+    "status": "A",
+    "reason": "Tank-specific adapter/research boundary: Explicit offline-only root hook; defaults in existing search stay untouched.",
+    "reference": "R63 committed source f26665cd1cf29f4ac7dd8fd3bda1521e94f79d72; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f26665cd1cf29f4ac7dd8fd3bda1521e94f79d72"
+    }
+  },
+  "katatank/rounds/R49.json": {
+    "status": "A",
+    "reason": "Immutable round ledger R49 for recorded work, unresolved tasks and limitations; not independent proof of success.",
+    "reference": "katatank/rounds/R49.json; ledger object 9789f2a2f41059c0b93da396728869937dc7b77d",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9789f2a2f41059c0b93da396728869937dc7b77d"
+    }
+  },
+  "katatank/rounds/R51.json": {
+    "status": "A",
+    "reason": "Immutable round ledger R51 for recorded work, unresolved tasks and limitations; not independent proof of success.",
+    "reference": "katatank/rounds/R51.json; ledger object e2ef091beb417d0755b4693a355ec45da4542fd8",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e2ef091beb417d0755b4693a355ec45da4542fd8"
+    }
+  },
+  "katatank/rounds/R53.json": {
+    "status": "A",
+    "reason": "Immutable round ledger R53 for recorded work, unresolved tasks and limitations; not independent proof of success.",
+    "reference": "katatank/rounds/R53.json; ledger object 13e5eefcb45f857554eebb76a9806cb9091a679e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "13e5eefcb45f857554eebb76a9806cb9091a679e"
+    }
+  },
+  "katatank/rounds/R55.json": {
+    "status": "A",
+    "reason": "Immutable round ledger R55 for recorded work, unresolved tasks and limitations; not independent proof of success.",
+    "reference": "katatank/rounds/R55.json; ledger object 4dc0f829d52c0ff6081fb23d2f6c02661df5c7b3",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4dc0f829d52c0ff6081fb23d2f6c02661df5c7b3"
+    }
+  },
+  "katatank/rounds/R56.json": {
+    "status": "A",
+    "reason": "Immutable round ledger R56 for recorded work, unresolved tasks and limitations; not independent proof of success.",
+    "reference": "katatank/rounds/R56.json; ledger object 7d616528ab66d21d6de55cf52783822130873d62",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7d616528ab66d21d6de55cf52783822130873d62"
+    }
+  },
+  "katatank/rounds/R57.json": {
+    "status": "A",
+    "reason": "Immutable round ledger R57 for recorded work, unresolved tasks and limitations; not independent proof of success.",
+    "reference": "katatank/rounds/R57.json; ledger object 769bca0bc342f76c059a2edf6e76637d481b6609",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "769bca0bc342f76c059a2edf6e76637d481b6609"
+    }
+  },
+  "katatank/rounds/R59.json": {
+    "status": "A",
+    "reason": "Immutable round ledger R59 for recorded work, unresolved tasks and limitations; not independent proof of success.",
+    "reference": "katatank/rounds/R59.json; ledger object 19d9aff1e7b93f02c7eee98a4871c7dd8e779c6b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "19d9aff1e7b93f02c7eee98a4871c7dd8e779c6b"
+    }
+  },
+  "katatank/rounds/R60.json": {
+    "status": "A",
+    "reason": "Immutable round ledger R60 for recorded work, unresolved tasks and limitations; not independent proof of success.",
+    "reference": "katatank/rounds/R60.json; ledger object 5c491dd1b10c0d8beef021024a06bfe0c5f34f9e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5c491dd1b10c0d8beef021024a06bfe0c5f34f9e"
+    }
+  },
+  "katatank/rounds/R61.json": {
+    "status": "A",
+    "reason": "Immutable round ledger R61 for recorded work, unresolved tasks and limitations; not independent proof of success.",
+    "reference": "katatank/rounds/R61.json; ledger object 2cde655d51602db4bcce43fb01f1a038f22f421c",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2cde655d51602db4bcce43fb01f1a038f22f421c"
+    }
+  },
+  "katatank/rounds/R62.json": {
+    "status": "A",
+    "reason": "Immutable round ledger R62 for recorded work, unresolved tasks and limitations; not independent proof of success.",
+    "reference": "katatank/rounds/R62.json; ledger object bd0d4acd7c9980bd6556a3d693ad4210f096e127",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bd0d4acd7c9980bd6556a3d693ad4210f096e127"
+    }
+  },
+  "katatank/rounds/R63.json": {
+    "status": "A",
+    "reason": "Immutable round ledger R63 for recorded work, unresolved tasks and limitations; not independent proof of success.",
+    "reference": "katatank/rounds/R63.json; ledger object c59cfd0662a34e928abaf6d17847bcf10d91effa",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c59cfd0662a34e928abaf6d17847bcf10d91effa"
+    }
+  },
+  "katatank/test_behavior_temperature.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_behavior_temperature; test cases Temperature. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.behavior_temperature, katatank.behavior_temperature_oracle; R63 committed source 207bfa8ce35d0517aae35e99ef5eb3435dc49be8",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "207bfa8ce35d0517aae35e99ef5eb3435dc49be8"
+    }
+  },
+  "katatank/test_duel_ci_snapshot.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_ci_snapshot; test cases Snapshot. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_ci_snapshot; R63 committed source 55bce8373c5e1b333309f7f655a0c61ab50da3a1",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "55bce8373c5e1b333309f7f655a0c61ab50da3a1"
+    }
+  },
+  "katatank/test_duel_counterfire_continuation.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_counterfire_continuation; test cases Conditional. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_counterfire_continuation; R63 committed source d964ccc62c34ccea494a794a2d54443563552ca6",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d964ccc62c34ccea494a794a2d54443563552ca6"
+    }
+  },
+  "katatank/test_duel_course_targets.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_course_targets; test cases RealVisits. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_course_targets; R63 committed source 0a965a20ec231a1d7e8240154cf66832f9ab1e40",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0a965a20ec231a1d7e8240154cf66832f9ab1e40"
+    }
+  },
+  "katatank/test_duel_decision_cache.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_decision_cache; test cases CacheTest. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_decision_cache; R63 committed source 233486384a7e399b7b6884ea6d70768b9ef75eb5",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "233486384a7e399b7b6884ea6d70768b9ef75eb5"
+    }
+  },
+  "katatank/test_duel_development_roster.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_development_roster; test cases RefuseCustomAsStandard. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_development_roster; R63 committed source c594f5e416fe81b5effa08e83b9f5d6aac0f347b",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c594f5e416fe81b5effa08e83b9f5d6aac0f347b"
+    }
+  },
+  "katatank/test_duel_joint_support.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_joint_support; test cases Joint. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_joint_support; R63 committed source 50e01db6424e608c2904b435b1f87cc821181492",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "50e01db6424e608c2904b435b1f87cc821181492"
+    }
+  },
+  "katatank/test_duel_learning_cycle.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_learning_cycle; test cases Learning. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_learning_binding, katatank.duel_learning_preflight, katatank.duel_feedback; R63 committed source 7c6d0afb54c9ff67fd4e11a1976185a1003f95ed",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7c6d0afb54c9ff67fd4e11a1976185a1003f95ed"
+    }
+  },
+  "katatank/test_duel_next_plan.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_next_plan; test cases NextPlan, WindowContinuation. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_next_plan, katatank.duel_feedback; R63 committed source cc291581c24e6301d2c044138481ae2137a0c907",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "cc291581c24e6301d2c044138481ae2137a0c907"
+    }
+  },
+  "katatank/test_duel_performance_cycle.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_performance_cycle; test cases PerformanceCycle. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_feedback, katatank.duel_cycle, katatank.duel_performance_binding, katatank.duel_performance_verify; R63 committed source 6505e36c703a35c813972785f895438938f0dbac",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6505e36c703a35c813972785f895438938f0dbac"
+    }
+  },
+  "katatank/test_duel_policy_admission.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_policy_admission; test cases PolicyScope. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_policy_admission; R63 committed source def801ac2e87f6653793444a21bf75fc35d250e5",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "def801ac2e87f6653793444a21bf75fc35d250e5"
+    }
+  },
+  "katatank/test_duel_portable_evidence.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_portable_evidence; test cases Portable. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_portable_evidence; R63 committed source c8ebec43c2d50195982feb1f30dc2f2743a71087",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c8ebec43c2d50195982feb1f30dc2f2743a71087"
+    }
+  },
+  "katatank/test_duel_processed_review.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_processed_review; test cases OriginalTarget. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_processed_review; R63 committed source 33bfa1d6e224bb65dbf09367685b8b8e367d2006",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "33bfa1d6e224bb65dbf09367685b8b8e367d2006"
+    }
+  },
+  "katatank/test_duel_projection_match_review.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_projection_match_review; test cases ProjectionReview. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_projection_match_review; R63 committed source 935d058fe53ce306c5266efe223162bc88c38033",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "935d058fe53ce306c5266efe223162bc88c38033"
+    }
+  },
+  "katatank/test_duel_research_observations.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_duel_research_observations; test cases Review. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_course_review, katatank.duel_research_observations; R63 committed source 554a0f7f306da558af43793c0ead086596d7f55d",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "554a0f7f306da558af43793c0ead086596d7f55d"
+    }
+  },
+  "katatank/test_play_selection_lcb.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_play_selection_lcb; test cases LCB. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank, katatank.node_stats_bridge; R63 committed source b470e1b06e97143b544b6b505032781c872cd80d",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b470e1b06e97143b544b6b505032781c872cd80d"
+    }
+  },
+  "katatank/test_policy_lcb_integration.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_policy_lcb_integration; test cases Target. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.policy_target_schema, katatank.puct_bridge, katatank.nn_model, katatank.simultaneous_search, katatank.search_data, katatank.graph_bridge, katatank.node_stats_bridge, katatank.fpu_bridge, katatank.child_selection, katatank.recompute_bridge, katatank.test_native_arena, katatank.td_targets, katatank.trainer_step; R63 committed source 573ddc958ce15e8c1369518f94037305b0d91e61",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "573ddc958ce15e8c1369518f94037305b0d91e61"
+    }
+  },
+  "katatank/test_policy_target_schema.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_policy_target_schema; test cases Target. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.policy_target_schema, katatank.puct_bridge, katatank.nn_model, katatank.simultaneous_search, katatank.search_data, katatank.graph_bridge, katatank.node_stats_bridge, katatank.fpu_bridge, katatank.child_selection, katatank.recompute_bridge, katatank.test_native_arena, katatank.td_targets, katatank.trainer_step; R63 committed source 39fb3d9d7e8e9103847f16b3a5382083e1dbdc0e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "39fb3d9d7e8e9103847f16b3a5382083e1dbdc0e"
+    }
+  },
+  "katatank/test_root_coverage_profile.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_root_coverage_profile; test cases RootCoverage. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.root_coverage_profile, katatank.child_selection, katatank.simultaneous_search; R63 committed source f14bb3631700e5be44d7890991febeff3361b22e",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f14bb3631700e5be44d7890991febeff3361b22e"
+    }
+  },
+  "katatank/test_root_prior_search.py": {
+    "status": "A",
+    "reason": "Regression/negative-control test module test_root_prior_search; test cases RootPriorTests. Inventory registration only, not a test verdict.",
+    "reference": "Added Tank adapter tests; katatank.duel_root_prior, katatank.root_prior_search; R63 committed source 5d8664a09a0c534cef460c4dd4e3b2e586eb557a",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5d8664a09a0c534cef460c4dd4e3b2e586eb557a"
     }
   }
 }

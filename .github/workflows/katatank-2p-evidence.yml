@@ -43,10 +43,25 @@ jobs:
           base=7c2d949c89872bcb040e8ee1189cd3193ee4a3bb
           # The candidate cannot rewrite this version of the comparator.
           git show c25a35f81f6c2991c5018f7f5f8e523bb6e50bda:katatank/audit.py > katatank/.locked-comparator.py
-          python katatank/.locked-comparator.py "$base" "$base" HEAD > pinned.json
-          git fetch --no-tags https://github.com/lightvector/KataGo.git +master:refs/remotes/official/master
-          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +master:refs/remotes/pristine/master
-          python katatank/.locked-comparator.py refs/remotes/official/master refs/remotes/pristine/master HEAD > live.json
+          pinned_status=0
+          python katatank/.locked-comparator.py "$base" "$base" HEAD > pinned.json || pinned_status=$?
+          official_fetch=0
+          fork_fetch=0
+          git fetch --no-tags https://github.com/lightvector/KataGo.git +master:refs/remotes/official/master || official_fetch=$?
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +master:refs/remotes/pristine/master || fork_fetch=$?
+          live_status=125
+          official=unverified
+          fork=unverified
+          if [ "$official_fetch" = 0 ]; then official=$(git rev-parse refs/remotes/official/master); fi
+          if [ "$fork_fetch" = 0 ]; then fork=$(git rev-parse refs/remotes/pristine/master); fi
+          if [ "$official_fetch" = 0 ] && [ "$fork_fetch" = 0 ]; then
+            live_status=0
+            python katatank/.locked-comparator.py "$official" "$fork" HEAD > live.json || live_status=$?
+          else
+            printf '{"error":"fresh live refs unavailable; comparison failed"}\n' > live.json
+          fi
+          printf '{"pinned_exit":%s,"live_exit":%s,"official_fetch_exit":%s,"fork_fetch_exit":%s,"official":"%s","fork":"%s"}\n' "$pinned_status" "$live_status" "$official_fetch" "$fork_fetch" "$official" "$fork" > comparison-status.json
+          test "$pinned_status" = 0 && test "$live_status" = 0 && test "$official_fetch" = 0 && test "$fork_fetch" = 0
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
@@ -54,6 +69,7 @@ jobs:
           path: |
             pinned.json
             live.json
+            comparison-status.json
           if-no-files-found: error
 
   separate-controller:
