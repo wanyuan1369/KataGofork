@@ -1,0 +1,107 @@
+"""Private, offline, 2P opponent pool. Never submit to an online arena.
+Inference consumes only the public seat observation; no hidden search state.
+Timing includes the isolated opponent's IPC. This is not gVisor/server parity.
+"""
+from __future__ import annotations
+import argparse,hashlib,json,os,select,signal,subprocess,time
+from pathlib import Path
+import numpy as np
+import torch
+from katatank.nn_features import ACTIONS,encode_public
+from katatank.trajectory import ModelPrior
+from katatank.checkpoint import load_checkpoint
+from katatank.duel_2p_train import load_maps,new_arena
+from katatank.baby7_worker import FILE_SHA,ELF_SHA
+from katatank.native_arena import action
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+class Baby:
+    def __init__(self,path):
+        if sha(path)!=FILE_SHA:raise ValueError('not the pinned opponent')
+        f=Path(__file__).with_name('baby7_worker.py').resolve()
+        cmd=['unshare','--user','--map-root-user','--net','bwrap','--unshare-pid','--unshare-ipc','--unshare-uts','--die-with-parent','--new-session','--clearenv']
+        for d in ('/usr','/lib','/lib64'):cmd+=['--ro-bind',d,d]
+        cmd+=['--proc','/proc','--dev','/dev','--tmpfs','/tmp','--ro-bind',str(Path(path).resolve()),'/opponent.py','--ro-bind',str(f),'/worker.py','--cap-drop','ALL','/usr/bin/prlimit','--as=536870912','--cpu=180','--nproc=24','--nofile=32','--fsize=2097152','--','/usr/bin/python3','-I','-B','/worker.py']
+        self.p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,start_new_session=True,bufsize=0,env={'PATH':'/usr/bin:/bin'})
+        try:
+            os.set_blocking(self.p.stdin.fileno(),False)
+            self.info=self.recv(20)
+            if self.info!=dict(file=FILE_SHA,library=ELF_SHA,native=True,clock=True,budget_ms=15.):raise RuntimeError('attestation')
+        except BaseException:self.close();raise
+    def recv(self,ttl):
+        until=time.monotonic()+ttl;b=b''
+        while len(b)<=4096:
+            if not select.select([self.p.stdout],[],[],max(0,until-time.monotonic()))[0]:raise TimeoutError('opponent IPC')
+            s=os.read(self.p.stdout.fileno(),4096)
+            if not s:raise RuntimeError('opponent exited, no fallback accepted')
+            b+=s
+            if b.endswith(b'\n'):return json.loads(b)
+        raise ValueError('invalid response')
+    def call(self,o,c):
+        # Buffered write must send the complete observation.
+        packet=(json.dumps([o,c],separators=(',',':'),allow_nan=False)+'\n').encode()
+        if len(packet)>1024*1024:raise ValueError('observation too large')
+        view=memoryview(packet);end=time.monotonic()+.5
+        while view:
+            if not select.select([],[self.p.stdin],[],max(0.,end-time.monotonic()))[1]:raise TimeoutError('opponent input')
+            try:n=os.write(self.p.stdin.fileno(),view)
+            except BlockingIOError:continue
+            if n<=0:raise RuntimeError('opponent input closed')
+            view=view[n:]
+        return self.recv(max(0.,end-time.monotonic()))
+    def close(self):
+        if self.p.poll() is None:
+            try:os.killpg(self.p.pid,signal.SIGKILL)
+            except ProcessLookupError:pass
+        self.p.wait(timeout=2)
+        self.p.stdin.close();self.p.stdout.close()
+def play(model,row,hero,path,seed,stochastic=False,collect=False):
+    a=new_arena(row);policy=ModelPrior(model);rng=np.random.default_rng(seed)
+    metrics={'outcome':'invalid','seat':hero,'peak_ms':[0.,0.],'calls':[0,0],'invalid':None,'tick':0}
+    path_rows=[];trace=hashlib.sha256()
+    try:b=Baby(path)
+    except (RuntimeError,ValueError,OSError,TimeoutError) as error:
+        metrics['invalid']={'seat':1-hero,'reason':'start:'+type(error).__name__,'tick':0};return metrics,[]
+    try:
+        metrics['opponent']=b.info
+        while not a.terminal:
+            moves=[None,None]
+            for seat in range(2):
+                o,c=a.observation(seat);t=time.perf_counter()
+                try:
+                    if seat==hero:
+                        state=encode_public(o,c);p=policy([state])[0]
+                        choice=int(rng.choice(len(p),p=p/p.sum())) if stochastic else int(np.argmax(p))
+                        moves[seat]=ACTIONS[choice]
+                    else:moves[seat]=b.call(o,c)
+                    action(moves[seat])
+                except Exception as e:
+                    metrics['invalid']={'seat':seat,'reason':type(e).__name__,'tick':a.tick};return metrics,[]
+                elapsed=(time.perf_counter()-t)*1000;metrics['peak_ms'][seat]=max(metrics['peak_ms'][seat],elapsed);metrics['calls'][seat]+=1
+                if elapsed>100:
+                    metrics['invalid']={'seat':seat,'reason':'deadline','ms':elapsed,'tick':a.tick};return metrics,[]
+            trace.update(json.dumps(moves,separators=(',',':'),sort_keys=True).encode()+b'\n')
+            if collect:path_rows.append([a.tick,moves])
+            a.advance(moves);metrics['tick']=a.tick
+        raw,changes=a.native_state_bytes();metrics['terminal_state_sha256']=hashlib.sha256(raw+bytes(changes)).hexdigest()
+        pts,rr=a.scores();v=pts[hero]
+        metrics.update(outcome='win' if v==100 else 'loss' if v==0 else 'draw',scores=[pts[i] for i in range(2)],trace_sha256=trace.hexdigest(),native_fallback_frames=0)
+        return metrics,path_rows
+    finally:b.close()
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ('maps','opponent','checkpoint','out'):p.add_argument('--'+k,required=True)
+    p.add_argument('--start',type=int,required=True);p.add_argument('--count',type=int,required=True)
+    p.add_argument('--threads',type=int,default=1)
+    args=p.parse_args()
+    if not 1<=args.threads<=8:raise ValueError("CPU budget")
+    torch.set_num_threads(args.threads)
+    t=load_checkpoint(args.checkpoint,allow_v17=True);model=t.model.eval();allrows=load_maps(args.maps)
+    selected=allrows[args.start:args.start+args.count];used=set(t.state.get('tank_train_maps',[]))|set(t.state.get('tank_opponent_train_maps',[]))
+    if args.start<0 or len(selected)!=args.count or args.count<1 or any(g in used for g,_ in selected):raise ValueError('evaluation map overlap or range')
+    with open(args.out,'x',buffering=1) as f:
+        for g,row in selected:
+            for seat in (0,1):
+                result,_=play(model,row,seat,args.opponent,0)
+                result.update(map_sha256=g,model_sha256=sha(args.checkpoint),seed=row['seed'])
+                print(json.dumps(result,allow_nan=False),file=f,flush=True)
+if __name__=='__main__':main()

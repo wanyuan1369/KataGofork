@@ -226,12 +226,12 @@
   },
   "katatank/PROGRESS.json": {
     "status": "A",
-    "reason": "Record checkpoint 43 cloud evidence and open gaps without advancing release.",
-    "reference": "python/shuffle.py blob 25c11680e0a61f47c3863e8ebf67464505d30cd1, python/selfplay/synchronous_loop.sh, controller v36, checkpoint 43 run 51932222717",
+    "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "76740789ef6fe8bf5fa3c9f1f2c1084ccfe4f143"
+      "oid": "f25b760d3f1db2e3f2b1ba34733b9eae10115e24"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
@@ -736,12 +736,12 @@
   },
   "katatank/trainer_step.py": {
     "status": "A",
-    "reason": "Execute upstream single-device optimizer constructors and schedule refresh",
-    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "reason": "Explicit separate 2P replayed opponent-trajectory reanalysis schema; original policy, value and TD loss remain unchanged.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "5b1de11af22e4bdac26bed2b2f43acc5a06df56a"
+      "oid": "9faf2cd88dd44fbf5c9959d0681a5da772cf18e1"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -766,12 +766,12 @@
   },
   "katatank/checkpoint.py": {
     "status": "A",
-    "reason": "Verify optimizer layouts, slot integrity, steps and map provenance before restore",
-    "reference": "python/train.py 960-968,1777-1803,1895-1926; python/muon/muon.py; cpp/neuralnet/nneval.cpp 865-1033; cpp/command/gatekeeper.cpp 590; controller 58f45e7a7c0b3724125897d660054f031fed9716",
+    "reason": "Preserve genuine opponent training geometry provenance across loading to prevent split leakage.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "eaa5462d0e82fac18e0580c484a84a992aa49054"
+      "oid": "3483248d3308ce7e806056e467c2aa341eb0a8ff"
     }
   },
   "katatank/checkpoint_smoke.py": {
@@ -1262,6 +1262,96 @@
       "mode": "100644",
       "type": "blob",
       "oid": "379f72417a0a437e9037f5261a576807b3f9a14d"
+    }
+  },
+  ".github/workflows/katatank-2p-evidence.yml": {
+    "status": "A",
+    "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "22ab9c89cb453a1f1463003d01880990ff6fc65f"
+    }
+  },
+  "katatank/DUEL_2P.md": {
+    "status": "A",
+    "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "212e307c465c976f264754cecd53cfb8d6d876db"
+    }
+  },
+  "katatank/baby7_worker.py": {
+    "status": "A",
+    "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "341c24d8e10a901a2a679c851e1cad89338ca420"
+    }
+  },
+  "katatank/duel_2p_diagnose.py": {
+    "status": "A",
+    "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "85460480e60563d0bde3fc586ee05105f30bc636"
+    }
+  },
+  "katatank/duel_2p_pool.py": {
+    "status": "A",
+    "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "01898751d8136b18d6e42e4b26a41d12e3d42711"
+    }
+  },
+  "katatank/duel_2p_sparring.py": {
+    "status": "A",
+    "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b63d1b37c58e432eda1867957e98020ea52e248e"
+    }
+  },
+  "katatank/duel_2p_train.py": {
+    "status": "A",
+    "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3375bbaa7f40b0702de3b6852f396e59c9569045"
+    }
+  },
+  "katatank/duel_ledger.py": {
+    "status": "A",
+    "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "03640170bddb22d31ada406e3599f5e4d97c1647"
+    }
+  },
+  "katatank/test_duel_ledger.py": {
+    "status": "A",
+    "reason": "Evidence-gated 2P private opponent research, operational checks or durable continuation. No change to original Go files.",
+    "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "66d305896904ce36d92f25928f4b4e8d436c68f7"
     }
   }
 }

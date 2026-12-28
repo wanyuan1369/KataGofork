@@ -162,7 +162,7 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
         if int(t.swa_model.n_averaged)<0 or int(t.swa_model.n_averaged)>samples//batch or any(not torch.isfinite(v).all() for v in t.swa_model.state_dict().values()) or model_fingerprint(t.swa_model)!=s.get("tank_swa_fingerprint"):raise ValueError("invalid SWA state")
     elif "swa_sample_accum" in s or "tank_swa_fingerprint" in s:raise ValueError("unexpected SWA metadata")
     restore_optimizer(t,ck["optimizer"],samples//batch)
-    for key in ("tank_train_maps","tank_gate_maps"):
+    for key in ("tank_train_maps","tank_gate_maps","tank_opponent_train_maps"):
         if key in s:
             ids=s[key]
             if type(ids)!=list or any(type(i)!=str or not i for i in ids) or ids!=sorted(set(ids)):

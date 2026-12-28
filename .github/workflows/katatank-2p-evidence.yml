@@ -1,0 +1,72 @@
+name: KataTank 2P evidence and live drift
+on:
+  push:
+    branches: [katatank, 'katatank-2p-*']
+  pull_request:
+    branches: [katatank]
+  workflow_dispatch:
+  # GitHub runs schedules ONLY from the default branch. Keep pristine master intact:
+  # a separate watcher must dispatch/check branches for 24/7 coverage.
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+jobs:
+  evidence-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {persist-credentials: false}
+      - name: Negative controls for invalid and overlap cases
+        run: python -m unittest -v katatank.test_duel_ledger
+      - name: Continuation and limitations must remain machine-readable
+        run: |
+          python - <<'PY'
+          import json
+          p=json.load(open('katatank/PROGRESS.json'))['duel_2p']
+          if p['release']!='BLOCKED' or not p['next'] or not p['evidence'] or not p['blockers']:raise SystemExit('missing human-reviewed scope or next tasks')
+          PY
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Pinned reproduction then live upstream / fork / candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=7c2d949c89872bcb040e8ee1189cd3193ee4a3bb
+          # The candidate cannot rewrite this version of the comparator.
+          git show c25a35f81f6c2991c5018f7f5f8e523bb6e50bda:katatank/audit.py > katatank/.locked-comparator.py
+          python katatank/.locked-comparator.py "$base" "$base" HEAD > pinned.json
+          git fetch --no-tags https://github.com/lightvector/KataGo.git +master:refs/remotes/official/master
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +master:refs/remotes/pristine/master
+          python katatank/.locked-comparator.py refs/remotes/official/master refs/remotes/pristine/master HEAD > live.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: two-player-diffs
+          path: |
+            pinned.json
+            live.json
+          if-no-files-found: error
+
+  separate-controller:
+    uses: wanyuan1369/KataGofork/.github/workflows/katatank-independent.yml@27fd3badfe90f3f8547c5b0dbf6e188c4461839b
+    permissions:
+      contents: read
+  required-verdict:
+    needs: [evidence-contract, compare, separate-controller]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Reject skipped, cancelled, failing or missing required jobs
+        env:
+          CONTRACT: ${{ needs.evidence-contract.result }}
+          DIFF: ${{ needs.compare.result }}
+          CONTROLLER: ${{ needs.separate-controller.result }}
+        run: |
+          test "$CONTRACT" = success && test "$DIFF" = success && test "$CONTROLLER" = success

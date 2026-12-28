@@ -4,8 +4,8 @@
   "controller_commit": "27fd3badfe90f3f8547c5b0dbf6e188c4461839b",
   "stages": {
     "official_source": {
-      "status": "passed",
-      "evidence": "official and pristine fork identical commit and tree; CI 51894492685"
+      "status": "review_required",
+      "evidence": "Current live upstream 74ba865fe380a9b5805749a2feae04c693c4bda5 is one commit ahead of locked fork 7c2d949. Changes validation randomness in python/train.py and python/katago/train/data_processing_pytorch.py. The historical green run predates this difference; do not reset either branch or silently repin."
     },
     "native_referee": {
       "status": "passed",
@@ -41,7 +41,7 @@
     "issue": "C++ random state mismatch at tick 64",
     "resolution": "Same compiled referee dynamic library; unchanged regression tests passed on 51894492685"
   },
-  "next": "Review the live read-only snapshot, current SHA, Actions, per-source inventory, and open gaps before editing. Prioritize search graph lifecycle and crash-safe queue recovery. Avoid strength trials and automatic promotion.",
+  "next": "Read duel_2p + the new evidence ZIP and the live remote CI statuses first. Carry pending tasks explicitly. No auto-release, master update or official submission.",
   "constraints": [
     "Keep original master byte-identical to upstream pinned commit",
     "No simplification of KataGo algorithms",
@@ -80,5 +80,107 @@
     "skipped": 2,
     "status": "success",
     "known_issue": "Earlier controller exported an outdated gap ledger. The new staging check binds every probe, inventory, verifier, runtime lock and ledger to its own tree."
+  },
+  "duel_2p": {
+    "release": "BLOCKED",
+    "source": "offline calibrated C referee on Linux x86_64 cloud CPU; no official game, no server timing equivalence; opponent is exact private attachment, not certified identical to website.",
+    "prior_port": "c25a35f81f6c2991c5018f7f5f8e523bb6e50bda",
+    "evidence": {
+      "official_c25_run": {
+        "id": 51935270567,
+        "successful_jobs": 10,
+        "skipped_jobs": 2,
+        "not_current_drift": true
+      },
+      "selfplay": {
+        "full_matches": 1,
+        "end_tick": 358,
+        "seat_rows": 180,
+        "consumed_rows": 144,
+        "steps": 18,
+        "checkpoint_sha256": "33ee10dfef87a6c6108c75ee3c8a96955843a30f18db13a0761cadd5ee6b0c99",
+        "facts_sha256": "af723ea2cd142c179f697ab34cd1ff86ff028397a7d748d19d3386189d2f1738"
+      },
+      "real_sparring": {
+        "unique_actual_games": 4,
+        "hero_rows": 751,
+        "minibatches": 90,
+        "consumed_rows": 720,
+        "base_sha256": "33ee10dfef87a6c6108c75ee3c8a96955843a30f18db13a0761cadd5ee6b0c99",
+        "checkpoint_sha256": "f32d762600d00d58f6d509c784b5dca465db958fa5cdac955b1d018e145c5040",
+        "both_heads_updated": true,
+        "report_sha256": "951dbe222c14cf0660fb965ab7a4738382b39c5f7cf786739bde69cf286ac7d1"
+      },
+      "paired_development": {
+        "experiment": "development_not_acceptance",
+        "baseline": {
+          "win": 0,
+          "draw": 0,
+          "loss": 4,
+          "invalid": 0
+        },
+        "candidate": {
+          "win": 0,
+          "draw": 0,
+          "loss": 4,
+          "invalid": 0
+        },
+        "paired_transitions": {
+          "loss->loss": 4
+        },
+        "decision": "not_promoted",
+        "next_action": "Diagnose terminal trajectories on training maps and improve the search budget/data coverage. Do not spend a 5000-match gate on a failing candidate.",
+        "base_sha256": "33ee10dfef87a6c6108c75ee3c8a96955843a30f18db13a0761cadd5ee6b0c99",
+        "candidate_sha256": "f32d762600d00d58f6d509c784b5dca465db958fa5cdac955b1d018e145c5040",
+        "baseline_log_sha256": "c8323ae1bf4decb7fe29ea4afcfb408c82dc78b23cd169fbc3cda8533551e76a",
+        "candidate_log_sha256": "e561d9d00cf8d8e1c5b1927aa713ecd48efc25f238eb1ba73911454e901fad68",
+        "training_report_sha256": "951dbe222c14cf0660fb965ab7a4738382b39c5f7cf786739bde69cf286ac7d1"
+      },
+      "training_trajectory_diagnostic": {
+        "report_sha256": "0a3bd80f9968937f0946dba0f32d56055ec11b28ad0d5f3a28fbead357ba024c",
+        "own_hp_decrease": 17,
+        "opponent_hp_decrease": 0,
+        "active_decisions": 691,
+        "fire_requested": 338,
+        "outside_at_decision_start": 0,
+        "stationary_under_half_unit": 268,
+        "causality": "Requests do not prove shots or hits. Position/HP are observations, not death attribution."
+      }
+    },
+    "blockers": [
+      "Website source and server timing not independently verified; no account used.",
+      "S1 failed all four development games. No promotion, no blind games, no 5000-game win claim.",
+      "Search uses referee internals OFFLINE only. The valid evaluated policy uses public observations only, not legal deployable search.",
+      "No single-file competition export or full upstream algorithm parity; partial port and bounded experiments.",
+      "Upstream SHA differs. Same-owner controller/static analysis is not third-party certification."
+    ],
+    "next": [
+      {
+        "id": "T45-1",
+        "state": "open",
+        "task": "Freeze all seed/geometry roles outside shared context. Reserve new independently supplied blind geometry; enforce train/test leak checks before/after restart."
+      },
+      {
+        "id": "T45-2",
+        "state": "in_experiment",
+        "task": "Because genuine sparring trajectories show no opponent HP decrease, compare higher-search-budget reanalysis of exactly the same four tapes with identical base weights and SGD budget. Check paired logs and persist actual outcome."
+      },
+      {
+        "id": "T45-3",
+        "state": "open",
+        "task": "Expand new training/development geometry, train mixed real-opponent and selfplay rounds; separate HP drops, emitted vs requested shots, curvature/aim and missing action coverage. No imitation of opponent."
+      },
+      {
+        "id": "T45-4",
+        "state": "open",
+        "task": "Audit changed upstream validation RNG and pin new baseline only after explicit review and tests. Preserve master unchanged."
+      },
+      {
+        "id": "T45-5",
+        "state": "open",
+        "task": "Only after development gate clears, freeze a public-only single-file export and independent blind maps with original opponent, validate timeout/memory/identity, before scaling acceptance."
+      }
+    ],
+    "failure_repaired": "First sparring save failed: tank_config_name is not retained in the trainer object. Fixed by reading the verified base checkpoint and preserving opponent map history in both player-specific and generic split fields. Reanalysed the four existing tapes rather than counting new matches."
   }
 }
