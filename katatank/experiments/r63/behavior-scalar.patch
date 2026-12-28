@@ -1,0 +1,480 @@
+diff --git a/katatank/BEHAVIOR_TEMPERATURE.md b/katatank/BEHAVIOR_TEMPERATURE.md
+new file mode 100644
+index 00000000..f8b43bc7
+--- /dev/null
++++ b/katatank/BEHAVIOR_TEMPERATURE.md
+@@ -0,0 +1,86 @@
++# Optional behavior-temperature layer
++
++This module is separate from training-policy postprocessing, search, and deployment.
++It is not automatically called by the existing port. All sample calls must provide
++temperature and only_below_prob explicitly. The caller may supply a known
++uniform variate u in [0,1). For a deterministic argmax no draw is consumed;
++for a stochastic distribution without u the function reports probabilities
++but no chosen action. No actual historical behavior action or RNG is inferred.
++
++## Original boundaries (pinned Git blobs)
++- cpp/search/searchresults.cpp: getChosenMoveLoc() obtains
++  getPlaySelectionValues(..., scaleMaxToAtLeast=0) and then chooses from those
++  relative values with chooseIndexWithTemperature(nonSearchRand, ...).
++- cpp/program/play.cpp: runBotWithLimits() disables LCB **for self-play
++  behavior** before runWholeSearchAndGetMove, restores original LCB setting
++  afterward; extractPolicyTarget() separately uses scaleMaxToAtLeast=10,
++  max cap and int16 rounding. The two vectors must not be substituted.
++  Score-center presearch and altered visit/noise settings can affect the tree.
++- cpp/search/searchhelpers.cpp: chooseIndexWithTemperature treats <=0
++  relative weights as zero mass. For temperature<=1e-4 with
++  onlyBelowProb>=1, first max in candidate order wins, and no RNG draw.
++  Otherwise normalized processed relative weights are obtained by the
++  original log-threshold transformation, not always a uniform power of
++  visits: probabilities below an onlyBelowProb threshold alone are damped;
++  at exact temperature zero and threshold<1, below-threshold mass vanishes
++  while above-threshold relative probabilities remain and are sampled.
++- cpp/core/rand.h: nextUInt(relProbs,n) multiplies a uniform nextDouble
++  value by the sum, scans by strict cumulative > d, and falls back to the
++  last positive entry for rare rounding at the upper edge. The oracle
++  replaces only the uniform source with fixture u, not KataGo's actual
++  combined RNG state or seed.
++- cpp/game/boardhistory.cpp: getCurrentTurnNumber() =
++  max(0,initialTurnNumber+moveHistory.size()); interpolateEarly uses
++  value+(earlyValue-value)*0.5^((turn/halflife)*19/sqrt(x_size*y_size)).
++  cpp/configs/training/selfplay1.cfg sets early=.75, late=.15, halflife=19.
++  cpp/program/setup.cpp defaults onlyBelowProb=1 when absent. Those units
++  are Go turns and board intersections. Tank decisions at 15 Hz, simultaneous
++  seats, arena dimensions, raster sizes and pregame frames have no proved
++  equivalent. go_temperature requires explicit time and board-area mapping,
++  has no Tank default, and is optional; the test uses only fixed values.
++- The same interpolateEarly also drives a **different root prior**
++  temperature (selfplay1.cfg early1.25, late1.1). The optional
++  root_prior_temperature implements only that positive-policy transform
++  (with float32 intermediates and explicit mask). It preserves negative
++  sentinels and legal zeros. It does not apply root Dirichlet, hint,
++  avoid-move rescale, pass suppression, human SL policy mixing, opening
++  randomized policy moves, or root symmetry differences. Selfplay1.cfg
++  enables root noise (concentration10.83, weight.25), but this helper does
++  not recreate it or any search tree.
++- getPlaySelectionValues() can resort to direct legal root prior when no
++  children and direct policy moves allowed, or use raw policy on its current
++  candidates when max selection weight<=1e-50. If that fails it returns false
++  (chosen loc null). prepare_legal_weights exposes only an explicit
++  legal-prior fallback over the supplied candidate mask. It never expands
++  candidates, guesses uniformly, relaxes a Tank certification mask, or
++  treats a tensor-zero prior as a disallowed action; the bool mask is
++  authoritative, and negative sentinel only provides an extra veto.
++  This is a stated strict adaptation, not an implementation of Go pass/hint
++  relaxation. It receives already prepared selection weights, does not
++  reproduce reduction, chosenMoveSubtract/Prune or LCB (other modules).
++
++## Integration boundary
++Use sample_behavior with explicit raw_action_sampling_counts=behavior_weights,
++legal_mask=legal, candidate_mask=existing_candidates,
++prior_with_negative_sentinels=known_prior, allow_legal_prior_fallback=False,
++temperature=explicit_T, only_below_prob=explicit_threshold,
++known_random_variate=explicit_uniform.
++
++The supplied behavior weights should represent LCB-disabled behavior
++selection in the original self-play setting, if the caller actually has
++such weights. If raw edge visits are supplied instead, the run is a
++temperature-only **ablation**, not equivalent to the full original
++getPlaySelectionValues path. The diagnostics preserve raw selection
++weights, separately prepared masses and normalized distribution, sampled
++candidate, actual recorded behavior action, target and Q. provenance_record
++must always receive the real recorded action independently, and may use
++counterfactual samples without modifying it. A historical search count
++alone cannot establish what action was sampled or which random draw.
++
++The scalar C++ oracle extracts pinned source blocks verbatim and adapts
++only the random uniform input. Tests cover threshold boundaries, zero and
++positive temperature, first ties, negative/zero weights, masked positives,
++legal-prior fallback, no-selectable-mass, raw-target/Q preservation, explicit
++Go schedule, distinct root prior, and over 10,000 native comparisons. The
++existing-root fixture reads a few original own training NPZs and tapes
++without running matches, search, learning, or altering any files.
+diff --git a/katatank/behavior_temperature.py b/katatank/behavior_temperature.py
+new file mode 100644
+index 00000000..6c63e845
+--- /dev/null
++++ b/katatank/behavior_temperature.py
+@@ -0,0 +1,187 @@
++"""Opt-in action-sampling layer (not target production, not deployment).
++
++Input: externally prepared non-LCB behavior selection weights in action
++order, explicit current public legality, explicit temperature and known
++independent uniform variate. This module never updates raw visits, root Q,
++training policy targets or a real recorded behavior action.
++"""
++from dataclasses import dataclass,asdict
++import math,struct
++from typing import Optional
++
++def _sum(xs):
++    s=0.
++    for x in xs:s+=x
++    return s
++
++def _finite(xs,name):
++    out=tuple(float(x) for x in xs)
++    if not out or any(not math.isfinite(x) for x in out):raise ValueError(name)
++    return out
++
++def _mask(values,name):
++    # Tensor masks may be bool or binary 0/1, not signed policy sentinels.
++    out=[]
++    for v in values:
++        if v not in (0,1):raise ValueError(name+' must be binary, not signed prior')
++        out.append(bool(v))
++    return tuple(out)
++
++def go_temperature(*,halflife,early,late,current_turn,board_x,board_y):
++    """Exact upstream *Go* schedule, with every mapping argument explicit.
++
++    Not a Tank clock mapping/default. In upstream current_turn is max(0,
++    initialTurnNumber+moveHistory.size()), area board.x_size*board.y_size.
++    """
++    if not all(math.isfinite(float(v)) for v in (halflife,early,late,current_turn,board_x,board_y)):
++        raise ValueError('finite explicit Go-style schedule')
++    if halflife<=0 or early<0 or late<0 or current_turn<0 or board_x<=0 or board_y<=0:
++        raise ValueError('explicit positive area/halflife and nonnegative turn/temp')
++    return late+(early-late)*math.pow(.5,(current_turn/halflife)*19./math.sqrt(board_x*board_y))
++
++@dataclass(frozen=True)
++class Prepared:
++    raw_action_sampling_counts:tuple
++    legal_mask:tuple
++    candidate_mask:tuple
++    prior_with_negative_sentinels:Optional[tuple]
++    weights:tuple
++    fallback:str
++    masked_positive_indices:tuple
++
++def prepare_legal_weights(raw_action_sampling_counts,legal_mask,*,candidate_mask=None,
++                          prior_with_negative_sentinels=None,
++                          allow_legal_prior_fallback=False):
++    """Mask an already-constructed behavior weight vector.
++
++    Never tries to implement getPlaySelectionValues weighting/reduction/LCB,
++    root/pass/human rules or introduce missing child candidates. If callers
++    mean raw visits rather than actual playSelectionValues, identify that
++    explicitly in provenance. In Go a policy prior <0 denotes illegal;
++    in Tank tensor=0 alone cannot establish legality, so explicit bool mask
++    is authoritative and any passed negative sentinel is an additional veto.
++    Suppressed/masked weights remain zero even at the fallback; no uniform
++    fallback or relaxation of the game safety mask.
++    """
++    raw=_finite(raw_action_sampling_counts,'raw weights')
++    legal=_mask(legal_mask,"legal mask")
++    candidates=tuple(True for _ in raw) if candidate_mask is None else _mask(candidate_mask,"candidate mask")
++    prior=None if prior_with_negative_sentinels is None else _finite(prior_with_negative_sentinels,'prior')
++    if len(legal)!=len(raw) or len(candidates)!=len(raw) or prior is not None and len(prior)!=len(raw):raise ValueError('action shape')
++    eligible=tuple(legal[i] and candidates[i] and (prior is None or prior[i]>=0) for i in range(len(raw)))
++    masked=tuple(i for i in range(len(raw)) if not eligible[i] and raw[i]>0)
++    weights=tuple(max(0.,raw[i]) if eligible[i] else 0. for i in range(len(raw)))
++    fallback='selection_weights'
++    # This threshold belongs to getPlaySelectionValues, not its temperature
++    # kernel. Here the fallback is opt-in, restricted to explicit candidates.
++    if max(weights)<=1e-50:
++        if allow_legal_prior_fallback and prior is not None:
++            weights=tuple(max(0.,prior[i]) if eligible[i] else 0. for i in range(len(raw)))
++            fallback='legal_prior_after_zero_weight'
++        if max(weights)<=1e-50:
++            weights=tuple(0. for _ in raw);fallback='no_selectable_weight'
++    return Prepared(raw,legal,candidates,prior,weights,fallback,masked)
++
++@dataclass(frozen=True)
++class Sample:
++    processed_relative_weights:tuple
++    normalized_probabilities:tuple
++    chosen_index:Optional[int]
++    deterministic_argmax:bool
++    rng_consumed:bool
++    known_random_variate:Optional[float]
++    temperature:float
++    only_below_prob:float
++
++def choose_temperature(relative_probs,*,temperature,only_below_prob,known_random_variate=None):
++    """Port of the scalar math in Search::chooseIndexWithTemperature.
++
++    Given valid positive weight mass, upstream chooses strictly first argmax
++    at <=1e-4 iff onlyBelowProb>=1, otherwise temperature-processes positive
++    weights and does Rand::nextUInt. Known u substitutes ONLY that uniform
++    variate, not original KataGo Rand state or game search seed.
++    Without u on the stochastic branch, returns distribution and no sample.
++    Zero/negative mass yields no action (upstream caller would return null).
++    """
++    raw=_finite(relative_probs,'relative weights');T=float(temperature);B=float(only_below_prob)
++    u=None if known_random_variate is None else float(known_random_variate)
++    if not math.isfinite(T) or T<0 or not math.isfinite(B) or not 0<=B<=1:raise ValueError('temperature/threshold')
++    if u is not None and (not math.isfinite(u) or not 0<=u<1):raise ValueError('uniform variate in [0,1)')
++    n=len(raw);mx=max(0.,max(raw));total=_sum(max(0.,v) for v in raw)
++    if not math.isfinite(total):raise ValueError('nonfinite positive mass')
++    if mx<=0 or total<=0:
++        return Sample((0.,)*n,(0.,)*n,None,False,False,u,T,B)
++    if T<=1.e-4 and B>=1.:
++        k=max(range(n),key=lambda i:raw[i])  # stable first tie
++        v=tuple(1. if i==k else 0. for i in range(n))
++        return Sample(v,v,k,True,False,u,T,B)
++    lm=math.log(mx);ls=math.log(total);lb=math.log(max(1.e-50,B))
++    threshold=min(0.,lb+ls-lm)
++    out=[]
++    for v in raw:
++        if v<=0:out.append(0.);continue
++        rel=math.log(v)-lm
++        if rel>=threshold:new=rel
++        elif T==0:new=-math.inf
++        else:new=(rel-threshold)/T+threshold
++        out.append(math.exp(new))
++    total=_sum(out)
++    if not math.isfinite(total) or total<=0:raise ValueError('no processed mass')
++    k=None
++    if u is not None:
++        d=u*total;cumulative=0.
++        # exact strict comparison and last positive fallback used upstream.
++        for i,v in enumerate(out):
++            cumulative+=v
++            if cumulative>d:k=i;break
++        if k is None:k=next(i for i in range(n-1,-1,-1) if out[i]>0)
++    return Sample(tuple(out),tuple(v/total for v in out),k,False,u is not None,u,T,B)
++
++def sample_behavior(raw_action_sampling_counts,legal_mask,*,temperature,only_below_prob,
++                    known_random_variate=None,candidate_mask=None,prior_with_negative_sentinels=None,
++                    allow_legal_prior_fallback=False):
++    p=prepare_legal_weights(raw_action_sampling_counts,legal_mask,candidate_mask=candidate_mask,
++        prior_with_negative_sentinels=prior_with_negative_sentinels,allow_legal_prior_fallback=allow_legal_prior_fallback)
++    return p,choose_temperature(p.weights,temperature=temperature,only_below_prob=only_below_prob,known_random_variate=known_random_variate)
++
++def root_prior_temperature(prior_with_negative_sentinels,legal_mask,*,temperature):
++    """Separate root-prior temperature transform; no Dirichlet noise.
++
++    Corresponds only to the positive-policy path inside maybeAddPolicyNoiseAndTemp.
++    Uses float32 intermediate/storage as upstream; preserves legal zero and
++    negative sentinels. Authoritative Tank mask imposes -1 sentinel on any
++    tensor-masked action; never changes search action temperature or labels.
++    No default even if a Go cfg sets rootPolicyTemperature and early value.
++    """
++    x=_finite(prior_with_negative_sentinels,'prior');legal=_mask(legal_mask,"legal mask")
++    T=float(temperature)
++    if len(x)!=len(legal) or not math.isfinite(T) or T<=0:raise ValueError('positive prior temperature and shape')
++    f32=lambda a:float(struct.unpack('f',struct.pack('f',a))[0])
++    v=[f32(q) if legal[i] or q<0 else -1. for i,q in enumerate(x)]
++    mx=max(v)
++    if mx<=0:return None
++    lm=math.log(mx);invT=1./T;total=0.
++    for i,q in enumerate(v):
++        if q>0:
++            v[i]=f32(math.exp((math.log(q)-lm)*invT));total+=v[i]
++    if total<=0:return None
++    return tuple(f32(q/total) if q>=0 else q for q in v)
++
++def provenance_record(*,prepared,sample,behavior_action,policy_target,root_q,
++                      sampling_weight_source,behavior_source):
++    """Recorded real behavior is supplied independently, never overwritten.
++
++    Sampling may be a counterfactual audit of historical visited rows. Policy
++    target and Q are separately copied, never normalized/temperature-adjusted.
++    Caller must not infer actual historical stochastic variate from this.
++    """
++    return dict(schema='katatank-behavior-temperature-audit-v1',
++                real_behavior_action=behavior_action,behavior_source=behavior_source,
++                sampling_weight_source=sampling_weight_source,
++                raw_action_sampling_counts=prepared.raw_action_sampling_counts,
++                legal_mask=prepared.legal_mask,candidate_mask=prepared.candidate_mask,
++                prior_with_negative_sentinels=prepared.prior_with_negative_sentinels,
++                masked_positive_indices=prepared.masked_positive_indices,
++                effective_sampling_weights=prepared.weights,fallback=prepared.fallback,
++                counterfactual_action_sample=asdict(sample),policy_target=tuple(policy_target),
++                root_q=tuple(root_q))
+diff --git a/katatank/behavior_temperature_fixture.py b/katatank/behavior_temperature_fixture.py
+new file mode 100644
+index 00000000..8e712514
+--- /dev/null
++++ b/katatank/behavior_temperature_fixture.py
+@@ -0,0 +1,55 @@
++"""Read-only existing own training roots; no model, search or user games.
++Temperature samples are explicitly counterfactual, never rewrite tape actions.
++"""
++import argparse,hashlib,json
++from pathlib import Path
++import numpy as np
++from katatank.behavior_temperature import sample_behavior,provenance_record,go_temperature
++from katatank.behavior_temperature_oracle import OIDS,checked
++from katatank.nn_features import action_id,ACTIONS
++def h(b):return hashlib.sha256(b).hexdigest()
++def objsha(a):
++    a=np.ascontiguousarray(a);return h(str(a.dtype).encode()+str(a.shape).encode()+a.tobytes())
++def main():
++ p=argparse.ArgumentParser();p.add_argument('--root',required=True);p.add_argument('--out',required=True);a=p.parse_args()
++ root=Path(a.root);out=Path(a.out);out.mkdir(exist_ok=False)
++ specs=[(0,0),(3,0),(5,1)];samples=[];fire=np.array([bool(x.get('fire')) for x in ACTIONS])
++ for i,seat in specs:
++    part=i%2;d=root/f'dynamic-fit-data-{part}';meta=json.loads((d/'report.json').read_bytes());f=next(q for q in meta['facts'] if q['index']==i and q['seat']==seat)
++    npz=d/f'{i}-{seat}.npz';raw=npz.read_bytes()
++    if h(raw)!=f['npz_sha']:raise ValueError('source shard hash')
++    teacher=root/f'dynamic-course-train-{part}';tape=teacher/f'{i}-{seat}.json';b=tape.read_bytes()
++    if h(b)!=f['source_sha']:raise ValueError('source tape hash')
++    original=dict(json.loads(b))
++    with np.load(npz,allow_pickle=False) as z:
++        counts=z['search_visits'];mask=z['legal'];q=z['root_q_wl'];ticks=z['tick'];prep=z['prep'];acts=z['own_actual_action'];joint_offsets=z['root_joint_offsets'];joint_counts=z['root_joint_counts'];joint_actions=z['root_joint_actions']
++        ids=[0,int(np.flatnonzero(~prep)[0])];fire_rows=np.flatnonzero((~prep)&mask[:,fire].any(1))
++        if len(fire_rows):ids.append(int(fire_rows[0]))
++        for k in sorted(set(ids)):
++            tick=int(ticks[k]);actual=action_id(original[tick][seat],tick<60)
++            if actual!=int(acts[k]):raise ValueError('actual tape action drift')
++            r=counts[k].copy();l=mask[k].copy();target=r.copy();rootq=q[k].copy()
++            prev=[objsha(x) for x in (r,l,target,rootq)]
++            lo,hi=int(joint_offsets[k]),int(joint_offsets[k+1]);rebuilt=np.zeros_like(r)
++            for pair,n in zip(joint_actions[lo:hi],joint_counts[lo:hi]):rebuilt[pair[seat]]+=n
++            if not np.array_equal(rebuilt,r) or np.any(r[~l]):raise ValueError('raw own marginals')
++            variants=[]
++            for T,B,u in ((0.,1.,.125),(.15,1.,.375),(.75,1.,.375),(1.,1.,.625),(.0,.1,.875)):
++                p1,s=sample_behavior(r,l,temperature=T,only_below_prob=B,known_random_variate=u,candidate_mask=l)
++                if any(p for p,legal in zip(s.normalized_probabilities,l) if not legal):raise ValueError('invalid sampling mass')
++                if s.chosen_index is not None and not l[s.chosen_index]:raise ValueError('invalid sample')
++                rec=provenance_record(prepared=p1,sample=s,behavior_action=actual,policy_target=target,root_q=rootq,
++                    sampling_weight_source='actual own raw marginal visits only; not reconstructed Go final LCB-disabled playSelectionValues',
++                    behavior_source='actual own teacher tape, not sampled by this offline module. No known historical uniform variate; each supplied u is a separate diagnostic fixture.')
++                # Convert scalar array elements from NumPy to JSON without
++                # changing raw values or interpretation.
++                rec['policy_target']=[int(v) for v in rec['policy_target']]
++                rec['root_q']=[float(v) for v in rec['root_q']]
++                variants.append(rec)
++            if [objsha(x) for x in (r,l,target,rootq)]!=prev:raise RuntimeError('mutable target/Q/mask')
++            samples.append(dict(index=i,seat=seat,tick=tick,source_shard_sha=h(raw),source_tape_sha=h(b),stored_behavior_action=actual,stored_action_vector=original[tick][seat],root_marginal_hash=prev[0],legality_hash=prev[1],policy_target_hash=prev[2],root_q_hash=prev[3],actual_raw_joint_visits=int(np.sum(joint_counts[lo:hi])),variants=variants))
++    if h(npz.read_bytes())!=h(raw) or h(tape.read_bytes())!=h(b):raise RuntimeError('input mutation')
++ for source in OIDS:checked(source)
++ report=dict(scope='existing own training roots only; no search, learning, opponent, map execution or target change',pinned_source_git_blob_oids=OIDS,original_selfplay1_cfg=dict(early=.75,late=.15,halflife_go_turns=19,temperature_only_below_prob_default=1.,root_prior_temperature_early=1.25,root_prior_temperature=1.1,root_noise_enabled=True,root_dirichlet_noise_total_concentration=10.83,root_dirichlet_noise_weight=.25,root_symmetries=4,chosen_move_subtract=0,chosen_move_prune=1),go_schedule_examples=[dict(turn=t,area='19x19',temp=go_temperature(halflife=19,early=.75,late=.15,current_turn=t,board_x=19,board_y=19)) for t in (0,19,38,76)],tank_mapping='none declared; all fixture temperatures supplied explicitly',selected_roots=samples)
++ (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(dict(roots=len(samples),temperatures_per_root=5,variants=len(samples)*5,changed_real_behavior=0,target_or_q_mutations=0)))
++if __name__=='__main__':main()
+diff --git a/katatank/behavior_temperature_oracle.py b/katatank/behavior_temperature_oracle.py
+new file mode 100644
+index 00000000..b69e8b93
+--- /dev/null
++++ b/katatank/behavior_temperature_oracle.py
+@@ -0,0 +1,47 @@
++"""Compile exact pinned upstream scalar sampling function and RNG selection.
++Only replace random source with known uniform fixture. No KataGo search run.
++"""
++import ctypes as C,hashlib,subprocess
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1]
++OIDS={'cpp/search/searchhelpers.cpp':'45c467c60df3667795e88111a7c7c3a6e50c3d0c','cpp/core/rand.h':'37c1e7ea6b975f2c7725b0b88287a7d37bcbc10e','cpp/search/searchresults.cpp':'645e4e32102078e41ebde6698de0f2b54110070f','cpp/configs/training/selfplay1.cfg':'100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb','cpp/game/boardhistory.cpp':'0eefe8a049c03ba7acdd2db476b5ec16f7335127','cpp/program/play.cpp':'0cf3f02e5c6cdfec4a1d42574006e51169e41010','cpp/program/setup.cpp':'c14c0c6ec14b0e36fc255cb2155248a41e43fbc2'}
++def checked(path):
++    b=(ROOT/path).read_bytes();oid=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
++    if oid!=OIDS[path]:raise ValueError('pinned original differs: '+path)
++    return b.decode()
++def build(out):
++    out=Path(out);out.mkdir(exist_ok=True)
++    sh=checked('cpp/search/searchhelpers.cpp')
++    body=sh[sh.index('uint32_t Search::chooseIndexWithTemperature('):sh.index('void Search::computeDirichletAlphaDistribution(')]
++    rr=checked('cpp/core/rand.h')
++    a=rr.index('inline uint32_t Rand::nextUInt(const double* relProbs, size_t n)')
++    randbody=rr[a:rr.index('inline double Rand::nextDouble()',a)]
++    # Real upstream selection and temperature blocks are copied verbatim.
++    # The Rand nextDouble(n) source uses explicit provided u rather than PCG/xor.
++    src=r'''
++#include <algorithm>
++#include <cassert>
++#include <cmath>
++#include <cstdint>
++#include <cstddef>
++#include <stdexcept>
++using namespace std;
++#define testAssert(x) do { if(!(x)) throw runtime_error(#x); } while(0)
++struct Board {static constexpr int MAX_ARR_SIZE=(19+1)*(19+2)+1;};
++struct Rand {
++ double u; int draws=0;
++ double nextDouble(double n){draws++;return u*n;}
++ uint32_t nextUInt(const double* relProbs,size_t n);
++};
++struct Search{
++ static uint32_t chooseIndexWithTemperature(Rand&,const double*,int,double,double,double*);
++};
++'''+randbody+body+r'''
++extern "C" int kt_behavior_temperature(const double *v,int n,double T,double B,double u,double *buf,int *draws) {
++ try {Rand r{u};uint32_t idx=Search::chooseIndexWithTemperature(r,v,n,T,B,buf);*draws=r.draws;return (int)idx;}catch(...){return -1;}
++}
++'''
++    p=out/'temperature_upstream.cpp';p.write_text(src)
++    so=out/'temperature_upstream.so';subprocess.run(['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC',str(p),'-o',str(so)],check=True)
++    lib=C.CDLL(str(so));lib.kt_behavior_temperature.argtypes=[C.POINTER(C.c_double),C.c_int,C.c_double,C.c_double,C.c_double,C.POINTER(C.c_double),C.POINTER(C.c_int)];lib.kt_behavior_temperature.restype=C.c_int
++    return lib
+diff --git a/katatank/test_behavior_temperature.py b/katatank/test_behavior_temperature.py
+new file mode 100644
+index 00000000..207bfa8c
+--- /dev/null
++++ b/katatank/test_behavior_temperature.py
+@@ -0,0 +1,75 @@
++import unittest,tempfile,ctypes as C,random,math,copy
++from katatank.behavior_temperature import choose_temperature,sample_behavior,go_temperature,prepare_legal_weights,root_prior_temperature,provenance_record
++from katatank.behavior_temperature_oracle import build
++class Temperature(unittest.TestCase):
++ def test_native_scalar_parity(self):
++    # Exact source blocks compiled; known variate replaces only Rand draw.
++    with tempfile.TemporaryDirectory() as tmp:
++      lib=build(tmp);rng=random.Random(671932)
++      vectors=[[-4,0,1,1,3,9],[0,1,1,0],[1e-300,1e-250,0,1e-302],[1,1,1,1],[100,2,7,-1,0],[2,0,0],[-1,4,4,0],[.0002,.001,1.9,3.1]]
++      for _ in range(150):
++        q=[rng.choice([-1.,0.,rng.random()*100]) for i in range(17)];q[0]=rng.random()+1e-8;vectors.append(q)
++      ncase=0
++      for v in vectors:
++        n=len(v);raw=(C.c_double*n)(*v)
++        for temp in (0.,1e-6,1e-4,.000101,.15,.75,1.,1.5,5.):
++         for below in (0.,.01,.2,1.):
++          for u in (0.,rng.random(),math.nextafter(1.,0.)):
++            out=(C.c_double*n)();draw=C.c_int(-1)
++            k=lib.kt_behavior_temperature(raw,n,temp,below,u,out,C.byref(draw))
++            py=choose_temperature(v,temperature=temp,only_below_prob=below,known_random_variate=u)
++            self.assertEqual(k,py.chosen_index,(v,temp,below,u))
++            self.assertEqual(draw.value,int(py.rng_consumed))
++            for a,b in zip(out,py.processed_relative_weights):self.assertTrue(math.isclose(a,b,rel_tol=1e-13,abs_tol=1e-14))
++            self.assertAlmostEqual(sum(py.normalized_probabilities),1.,places=13)
++            self.assertTrue(all(prob==0 for q,prob in zip(v,py.normalized_probabilities) if q<=0))
++            ncase+=1
++      self.assertGreater(ncase,10000)
++ def test_mask_and_explicit_prior_fallback(self):
++    raw=[9,7,0,-1,0];mask=[False,True,True,True,True];priors=[.4,-1,0,.2,.3]
++    p,s=sample_behavior(raw,mask,temperature=1.,only_below_prob=1.,known_random_variate=.375,prior_with_negative_sentinels=priors,allow_legal_prior_fallback=True)
++    self.assertEqual(p.masked_positive_indices,(0,1))
++    self.assertEqual(p.weights,(0.,0.,0.,.2,.3))
++    self.assertEqual(p.fallback,'legal_prior_after_zero_weight')
++    self.assertEqual(s.chosen_index,3)
++    self.assertEqual(s.normalized_probabilities[:3],(0.,0.,0.))
++    p,s=sample_behavior(raw,mask,temperature=1.,only_below_prob=1.,known_random_variate=.375,prior_with_negative_sentinels=priors)
++    self.assertEqual(p.fallback,'no_selectable_weight');self.assertIsNone(s.chosen_index)
++    p,s=sample_behavior([0]*3,[True]*3,temperature=1.,only_below_prob=1.,known_random_variate=.2,prior_with_negative_sentinels=[0,-1,0],allow_legal_prior_fallback=True)
++    self.assertIsNone(s.chosen_index);self.assertEqual(s.normalized_probabilities,(0.,0.,0.))
++    # A zero legal prior must not mask positive already-visited mass.
++    p,s=sample_behavior([2,0],[True,True],temperature=0.,only_below_prob=1.,prior_with_negative_sentinels=[0,1])
++    self.assertEqual(s.chosen_index,0)
++    p=prepare_legal_weights([0,0,0],[True,True,True],candidate_mask=[False,True,False],prior_with_negative_sentinels=[.5,.25,.25],allow_legal_prior_fallback=True)
++    self.assertEqual(p.weights,(0.,.25,0.))
++ def test_signed_sentinel_cannot_pose_as_mask(self):
++    with self.assertRaises(ValueError):prepare_legal_weights([9,3],[-1,0])
++    with self.assertRaises(ValueError):prepare_legal_weights([9,3],[True,True],candidate_mask=[-1,1])
++    with self.assertRaises(ValueError):root_prior_temperature([.4,.6],[-1,0],temperature=1.)
++ def test_temp_zero_threshold_and_tie(self):
++    z=choose_temperature([5,5,0],temperature=0,only_below_prob=1,known_random_variate=.99)
++    self.assertEqual(z.chosen_index,0);self.assertFalse(z.rng_consumed)
++    z=choose_temperature([8,2,0],temperature=0,only_below_prob=.1,known_random_variate=.95)
++    self.assertEqual(z.chosen_index,1);self.assertTrue(z.rng_consumed)
++    self.assertIsNone(choose_temperature([2,1],temperature=.75,only_below_prob=1).chosen_index)
++    with self.assertRaises(ValueError):choose_temperature([1,2],temperature=.75,only_below_prob=1,known_random_variate=1)
++ def test_go_schedule_explicit(self):
++    for t,exp in ((0,.75),(19,.45),(38,.3)):
++        self.assertAlmostEqual(go_temperature(halflife=19,early=.75,late=.15,current_turn=t,board_x=19,board_y=19),exp)
++    self.assertAlmostEqual(go_temperature(halflife=19,early=.75,late=.15,current_turn=9,board_x=9,board_y=9),.45)
++    with self.assertRaises(TypeError):go_temperature(halflife=19,early=.75,late=.15,current_turn=19)
++ def test_root_prior_temperature_distinct(self):
++    # Zero remains legal-zero; negative retains sentinel, masked tensor
++    # positive prior becomes negative rather than stealing probability mass.
++    q=root_prior_temperature([.8,.2,0,-2,.9],[True,True,True,False,False],temperature=.5)
++    self.assertAlmostEqual(q[0],16/17,places=6);self.assertAlmostEqual(q[1],1/17,places=6)
++    self.assertEqual(q[2:],(0.,-2.,-1.))
++    self.assertIsNone(root_prior_temperature([0,-1],[True,False],temperature=1.1))
++ def test_provenance_unchanged(self):
++    raw=[3,9,2,0];target=[8,2,4,0];q=[.25,-.5,.1,0];old=copy.deepcopy((raw,target,q));records=[]
++    for t in (0,.15,.75,1.):
++        p,s=sample_behavior(raw,[True,True,True,False],temperature=t,only_below_prob=1,known_random_variate=.2)
++        records.append(provenance_record(prepared=p,sample=s,behavior_action=2,policy_target=target,root_q=q,sampling_weight_source='fixture visits; not upstream final behavior weights',behavior_source='actual stored own action; historical RNG unknown'))
++    self.assertEqual((raw,target,q),old)
++    for r in records:self.assertEqual((r['real_behavior_action'],r['policy_target'],r['root_q']),(2,tuple(target),tuple(q)))
++if __name__=='__main__':unittest.main()

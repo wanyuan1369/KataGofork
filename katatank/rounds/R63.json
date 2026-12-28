@@ -1,0 +1,999 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R63",
+  "previous": {
+    "round": "R62",
+    "path": "katatank/rounds/R62.json",
+    "sha256": "4fb52621c3bf1724dc73480c0d314084320322343f5ae7004cd03cf89cd5ab80",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "SEQUENCE_TRANSFER",
+      "ELIGIBLE_POLICY_FIRE",
+      "MOTION_REGRESSION",
+      "PREPARATION_NOT_SUFFICIENT",
+      "LEARN_FIRE_MASS",
+      "JOINT_MOVEMENT_FIRE",
+      "ORIGINAL_POLICY_TARGET",
+      "NATIVE_WINS",
+      "INDEPENDENT"
+    ],
+    "private_verified_queue_seed": "S7Q4",
+    "private_queue_revision": 5,
+    "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "status": "Raw-joint targets and genuine original-backbone training verified, but no heldout transfer. Even summed fire probability <0.205 in all 46 measured legal windows; four strong original-method distinctions remain, including postprocessed targets. Two nonpromoting auxiliary receipts in addition to unchanged training-queue revision 5."
+  },
+  "release": "BLOCKED",
+  "scope": "Local, two-player original-C offline only; not a website win, not a full upstream training-stack reproduction. Includes supplemental warmstart diagnostic, not a successful new official queue revision.",
+  "fidelity_note": "katatank/R63_ORIGINAL_POLICY.zh.md",
+  "evidence_sha256": {
+    "r63-threeway-live.json": "b8507d6ec41301fbbdc2d90d12557d1e72029d5de1bb2fada1e11637d5619c34",
+    "github-r62-final.json": "e7123aea62e45045115a942057caf582f70a9147fc45ac614225f945ec17f6f3",
+    "r63-complete-tests.log": "211f6e1638874debb4bb9be6655f9d0514cf316e729aff6fd8946e1956132768",
+    "r63-integrated-root-prior-tests.log": "c8fbfad8038aa1b1642463a07b98eef40a7e00590fb2ca79d73a7db0335c545e",
+    "r63-projection-observer-tests.log": "52260764c28efebadf709c383aeb3922bccd87e5a8ef970ad33483228b82b359",
+    "r63-final-next.json": "c0b888f64f894ac60f80edf0a9e06d91f697c36cc853a306f0c2cee86bf91487",
+    "r63-observations.json": "c21dce07c588e06f2dab98451222f1acb356f5c9054ed2a28ab7b77c26f8ec6b",
+    "research-observations/index.json": "d13d2f5842a7b11f773db7f3ef2ab7923b23406081098ef580e3fa949b96f1c8",
+    "S7Q4/next.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "round-queue/receipt-S7Q4.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "policy-target-audit.json": "b26096c519b40dbd342f7e5e9dcf82fe47e927a2e10a24087ba13d782f0a19be",
+    "policy-target-tests.log": "cf3007854736de30c1471df424e270455ee2a13140b8d5ea4c08a0be90c4e100",
+    "policy-lcb-integration-tests.log": "75c9fb08912cccc257e03a0bd0dc2dff3f80f337adf9bb561942232293f5dbb4",
+    "policy-reanalysis.log": "84e8457587053713827c2e57e091a978b678d19d6d4673158968259c46369ff3",
+    "policy-reanalysis-r2.log": "cde67f7dbcba0e3454ad4b670d223384c23ce05c519b2e372263cdfb3329b349",
+    "policy-target-actual/roots.jsonl": "80ee451d3ddd4a23f967ead7f2a87cf485b7f5222edbdf25b261f02d59e4226c",
+    "policy-target-actual/report.json": "3adaf316a10abad9bd7366414c6488794e52ed6144751943bbef943d74dda0e4",
+    "policy-target-actual/truncated-train.npz": "10b8558f0e74283c63020d4895ad5b6a9b58e41ba7fe5917c3c3608645870863",
+    "policy-lcb-actual/roots.json": "b9bc7e037ccc2c8fec80f9b7d956206308598743a75c51e8148f4a5cbc293646",
+    "policy-lcb-actual/plan.json": "4bf135a5435ad848e156d804f13b6fe98a0d0ef88712b152df5203a30d45a267",
+    "policy-lcb-actual/report.json": "488990fb95f83b3c01ce9be2d07ec7ecc6838a9a68be3aed9383b814df285486",
+    "behavior-temperature-tests-r3.log": "ab36970b61a2b91bf77d2f99f83cfa724cefa9db4ed8a7630027106150721189",
+    "behavior-temperature-existing-fixture-r3/report.json": "b929a09bf5a1831e01252041723bcf151416d3cdc28ad81cdd6d2ffcde039331",
+    "root-prior-audit/report.json": "5ff2d027a78dd40b964d5dff24e3303d28038e73c8a202b0efe6803c9832addf",
+    "root-prior-audit/recorded-roots.jsonl": "be09db2f639c20cfc35c5856376c1f036b8f388857696693aba1d4008a045f61",
+    "root-prior-audit.log": "1808a3855d2ca8aeb7d08377cafc5cc9de3d1ec3bde2628c75a2d031b3a2885b",
+    "r63-paired.log": "391849c8aac323e814b8ffdd0986e12169e55f1baa4066fc0fe299993b98d30f",
+    "r63-paired-exact/EXCLUDED.json": "2793d59b1e3faec881156782f290aff15588cb327df946174fc6f48a2de107c1",
+    "r63-paired-exact/raw.jsonl": "94ebf47719e683f79009818e944b79c282ba4659c85f5518f1215f6323c34cec",
+    "r63-paired-subcell/summary.json": "baed1c0f32b4bc2d04ec7a2bf44a38185076cf2a35b53801556da430ab073ece",
+    "r64-warmstart-receipt.json": "a273029d67e605a2444116f6607916bba4a660495cc3f9b999eed0c07496a143",
+    "own-course-review-1.json": "1a790692150e0aec6dc82947277a40e19268df7ced17ce2e2ff3d725f317ff65",
+    "research-observations/receipt-OwnDynamicSequence1.json": "3090b6adf4b929a695baf6dbf6d3fca27b9d2f70766614564c6cd4ec7443d6b1",
+    "own-mass-review-1.json": "4bb2ab44ee5d4f214118727a877f4b026f87d070383c68f55fe16643fa3a2d56",
+    "research-observations/receipt-OwnDynamicFireMass1.json": "9ed46a42c8655a43b46af2457a90d5ae3689499f626f20e70f84a97bb4439e0b",
+    "own-processed-review-1.json": "98a0d5bd64e546e361bb66462e55bde3fefe6c95a8f39127e73e1d1906115e75",
+    "research-observations/receipt-OriginalPolicyTargets1.json": "9cb36e9452386f0444c24f65ff64036857e16592b3a5359019d5b48e6650e93b",
+    "policy-reanalysis-actual-r2/report.json": "698a7de01f8d0b03718b5c0a91d21162e35193786f97f778844f56bcdcc27e56",
+    "policy-reanalysis-actual-r2/plan.json": "47d55dee54210957bf7e27c800a0b51afad1bf50b7fc36f748c60617e2ecc8d7",
+    "policy-reanalysis-actual-r2/raw-weights.pt": "8282fc340f22c99e5498331a3afeea96b688b772695878efbc7768254da780a1",
+    "policy-reanalysis-actual-r2/processed-weights.pt": "771de230bbef8cad08395eaddeebabec48b451ef03cdca0142e2c90b64bf1fd8",
+    "policy-reanalysis-actual-r2/0-0-0.npz": "ef2a21f35044fae96f225690c3e02beaa40102282f3dcfa3d51c8c7f73db07ed",
+    "dynamic-window-all-train/0-0-0-lookahead.json": "30ffe25f5ab46a1625fcdad296f6ad5fa74a427b567518eb7e71c141b7e40a5e",
+    "policy-reanalysis-actual-r2/1-0-0.npz": "6c48deab7638f13d1a1c4884d5fd99cefced994442c646497f396aa40be93cff",
+    "dynamic-window-all-train/1-0-0-lookahead.json": "11a0a970f9562aec5d7799758c11eee9d577d850a01afc181c8853ba2b658740",
+    "r63-projection-match-observation.json": "d6d31ce39db07e915fb3b69cc30e18df738fabbd08563b4511267f9cbba1b8f0",
+    "research-observations/receipt-r63-projection-native-v2.json": "656da321b6e04817bc755e490df6d58797b49c162986296ed694a021167792b2",
+    "r63-paired-subcell/registration.json": "782ec49623461b41e63526ef5c9cb1d5d23e6242cf1a91e821d548ae27c4681d",
+    "private-fixtures/extra-dev-maps.json": "707c71e590fac502dae5d45837f9b615f90d01c82f5fe36eb3101cf6b481e1dd",
+    "r63-paired-subcell/first-damage.json": "58bcacd5f0d4ecbaf7471d16ef9bcaab2a53a7781ffea1a0528329ec93499a43",
+    "r63-paired-subcell/raw.jsonl": "d8195afc3103fc701d1e42bfa3f020e8c8878da363506cf5fc68ab8e1b998435",
+    "r63-paired-subcell/raw-safety.json": "1fc34355254231def4a6ae5b8d6e5c1c976e1e506e2b6492f9c4e57fc8c50e53",
+    "r63-paired-subcell/raw.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "b46bf3da7fa5e864ca9019973a34527dde63ce1383d0f087903536ec1890d7cf",
+    "r63-paired-subcell/raw.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "33bbde6753c7bb836779fc425bb01a51ae6da417e5d69ec8907f44920ba1708f",
+    "r63-paired-subcell/raw.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-0.json": "4de977cec7857a60ef3b12a6998a12770089f0c58054f785a80de8830d3ec6e6",
+    "r63-paired-subcell/raw.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "9ce2841b2e9a4e7d228abb401d4d369f95a0cb6ac4f205850588b114778f87b2",
+    "r63-paired-subcell/raw.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "c95146642f8a9cbdc94adc47a0ca6e9700bf80568725d06aecb0108f61f3335c",
+    "r63-paired-subcell/raw.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "61e2cc503a32daa3f2f6de8be1a702aafd50675e02c6cc72b7096fb23cc4a763",
+    "r63-paired-subcell/raw.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "a7fc9c163bcc7f693dc24ce4684a948f2bc5199a98407364901da9926ea09343",
+    "r63-paired-subcell/raw.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "15646af343385c6aef2ff0bbfdb1c3d4492d21cd88a3f791ba5105a102c429dc",
+    "r63-paired-subcell/raw.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "e378746b084454680faec5ece1c37ccb16551ef0bc85ea1f1d2bd4ef6e936c8e",
+    "r63-paired-subcell/raw.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "ca4e48632a9b03a2bb5fa39cbb55e7f4e7630e252686692bca46a0bf7aac5571",
+    "r63-paired-subcell/raw.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "caaa224cdd14cae7d18967c2098737868e72484dd6c98b099ebbd997dcd6a504",
+    "r63-paired-subcell/raw.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "a5486c6db283e705917bc51b8f0e59dcab65b2968129a5f2a7b04d120cbfd5ae",
+    "r63-paired-subcell/raw.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "3ceddae06f856f451e924dfaf4d36c7b4da35d4d1606cc4c7235f2149bb2d917",
+    "r63-paired-subcell/raw.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "db7b5a55897e0658f24beba4fa48bc784deafc803ace692af053d26ac90f4712",
+    "r63-paired-subcell/raw.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "73ebfd1201fd1626f55ec67b6bb005060077e03127df099daef6a2d35fc51ec5",
+    "r63-paired-subcell/raw.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "001269ef873d291640f8e93e705340002aaf0d82befb3d8c22cc707ea0cb9047",
+    "r63-paired-subcell/processed.jsonl": "cd7b1fffee0b9a7639739941e14f5773bd26807a5744f4ea3fd76468c9d1a3c8",
+    "r63-paired-subcell/processed-safety.json": "374dcfe80928f10411c29ca7ac9306d4989522d12592221543642579edf6a579",
+    "r63-paired-subcell/processed.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "8be5ac73ee6dddfda64d0f0958d89753189739f91996b8b9b59d5ee37b367f30",
+    "r63-paired-subcell/processed.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "33bbde6753c7bb836779fc425bb01a51ae6da417e5d69ec8907f44920ba1708f",
+    "r63-paired-subcell/processed.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-0.json": "ef9652c6ea6812b17e5ba45aa057c93df235c473ea400e976e5f98d5bfacd49c",
+    "r63-paired-subcell/processed.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "06a33f92d665fb415087de60590f05d1079d8f088c5a2fd2b2fdff7e091c2f8d",
+    "r63-paired-subcell/processed.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "984865eda9a95d2871b26ef37647061341d3693abe4a9fc547093806bb1864f3",
+    "r63-paired-subcell/processed.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "014bf8477d1df78253bca8f98c23dfb38f601a47320fbc1613dd84ef6c21c2a9",
+    "r63-paired-subcell/processed.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "e81a9b5ff7835d40ddbd380accbaae15cf37174a03e1d9a86ce84820453e89eb",
+    "r63-paired-subcell/processed.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "dfd5d1a7b279bf57e6e510e18d661cb6e20fb518c51c98195b23493e6909c4c5",
+    "r63-paired-subcell/processed.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "23385ac4b697d512be474176a2c51a4031316bc5dde40223b4a1843726fbf5f0",
+    "r63-paired-subcell/processed.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "ca4e48632a9b03a2bb5fa39cbb55e7f4e7630e252686692bca46a0bf7aac5571",
+    "r63-paired-subcell/processed.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "b350ed7490725be1e194b2582cf16a01337f695fc6f41468e22a895d2b70238e",
+    "r63-paired-subcell/processed.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "a5486c6db283e705917bc51b8f0e59dcab65b2968129a5f2a7b04d120cbfd5ae",
+    "r63-paired-subcell/processed.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "3ceddae06f856f451e924dfaf4d36c7b4da35d4d1606cc4c7235f2149bb2d917",
+    "r63-paired-subcell/processed.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "e32a54aeb6a915f12d74576a4a353d828d37faa6ce77ceaaae3e02a7844f8ec7",
+    "r63-paired-subcell/processed.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "69019c6091318d89ccbc4aaec53868febbcd085e4ab8d229b10909163b039d77",
+    "r63-paired-subcell/processed.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "001269ef873d291640f8e93e705340002aaf0d82befb3d8c22cc707ea0cb9047",
+    "r64-warmstart-actual/before.json": "01ff76cd4cd48f4dea8f14eeb7cb9623bfa252b0179b8b63120ecc47fc3769b8",
+    "r64-warmstart-actual/holdout-partial.json": "79d755ee70f32118c0ea3a7ad8a46e615fa36ec33b7bbbd41b744ffa3aff7f40",
+    "r64-warmstart-actual/holdout-prereg.json": "b4ade44653f09e8ebd5799a160839e5eda63e7d6faa815ad969a4b7a2d5685bf",
+    "r64-warmstart-actual/holdout-report.json": "70ee838759cada8d513930a087d1ed4ff06955fa5b78665b7bbe870fc36e5d97",
+    "r64-warmstart-actual/preregister.json": "9d4aaec674a2bded17be8a06b8aaa2bdef7f5b8c0a786049f168213600909b6d",
+    "r64-warmstart-actual/processed-6-0.json": "6e0d9e4071ac6b85a571161c4eb07332dec091e0ca34f4b943c652531777c2ea",
+    "r64-warmstart-actual/processed-6-1.json": "96f79588197f39ffbe34a505b6bce301e68a428e54391104f1e118d62856f80f",
+    "r64-warmstart-actual/processed-7-0.json": "04fffbb6354744d1d513d4ffda3d94bf31de398017d4d2d757c17b4bac93b876",
+    "r64-warmstart-actual/processed-7-1.json": "61191f1147b14347cee0c072a0929b45431dc91e9bbf32ea073c12be9e6d0e9d",
+    "r64-warmstart-actual/processed-fresh-prior-probe.json": "e2252f1fd560ca33da11d9f1447e3c0f2eaf9d65b803f4d9c494e667d692a5ee",
+    "r64-warmstart-actual/processed-probe.json": "2fe2aaba9e5de208db4c4b1b2e2e57bd35191241999b4541f673a39dc52e585b",
+    "r64-warmstart-actual/processed.ckpt": "e755d8c246f69c98d2edd40dcbfb17df761b23d2df4d7bad794d3c3af1264d98",
+    "r64-warmstart-actual/raw-6-0.json": "6e0d9e4071ac6b85a571161c4eb07332dec091e0ca34f4b943c652531777c2ea",
+    "r64-warmstart-actual/raw-6-1.json": "96f79588197f39ffbe34a505b6bce301e68a428e54391104f1e118d62856f80f",
+    "r64-warmstart-actual/raw-7-0.json": "04fffbb6354744d1d513d4ffda3d94bf31de398017d4d2d757c17b4bac93b876",
+    "r64-warmstart-actual/raw-7-1.json": "61191f1147b14347cee0c072a0929b45431dc91e9bbf32ea073c12be9e6d0e9d",
+    "r64-warmstart-actual/raw-fresh-prior-probe.json": "6b1dab138fd66a9eb59dce9caeaf21d143a06c6a1a398ca5acc3f313a8cac4ed",
+    "r64-warmstart-actual/raw-probe.json": "f1f6a587f93266415785e56dbcf370f5d465e2819fa741c179a457d8b98152b0",
+    "r64-warmstart-actual/raw.ckpt": "04a6e679c029e902b0cac0655c921374e88c9f9d1636996e7b431d6cacc541fb",
+    "r64-warmstart-actual/report.json": "148c17f3deb62cf71b509f55972082fca58e6b86c06b0904d5c6e0ac8f18ba82"
+  },
+  "sources": [
+    {
+      "path": "katatank/experiments/r63/training-and-reanalysis.patch",
+      "base": "d62958885ddf69f8ef701408e100e615b5f4b1ae",
+      "end": "bd542ac9899bb5e46b0253d671be8b96e9b89fac",
+      "tree": "5a370af901c3e22456d26b30c44c08d9bd3d293e",
+      "patch_sha256": "7278535fa6c04c2573a9359f52f599df52cebe0d8d80654eac15ac7a4fe696e4"
+    },
+    {
+      "path": "katatank/experiments/r63/post-training-lcb.patch",
+      "base": "bd542ac9899bb5e46b0253d671be8b96e9b89fac",
+      "end": "773590748edea25a5ffac5cec3a2072c9b090389",
+      "tree": "c41f08311f820e8d75aee548b121ef46667d7843",
+      "patch_sha256": "ae54bc8b547e2485af7f1e1e5781363fb682e316cc5b2e2d8ab427e37b020a27"
+    },
+    {
+      "path": "katatank/experiments/r63/behavior-scalar.patch",
+      "base": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+      "end": "5407da03560155b49f64201194a18b07996bf9cd",
+      "tree": "0296618c9e9e9c14be521a5460dcb67a6743a127",
+      "patch_sha256": "30e961f243cf9ca340f253932d05ea86e7d217bad0884de5c16424e15d3d4eb2"
+    },
+    {
+      "path": "katatank/experiments/r63/root-prior.patch",
+      "base": "d62958885ddf69f8ef701408e100e615b5f4b1ae",
+      "end": "d6a97d23221816c2aa5a2b14338ae52b46d3b56b",
+      "tree": "3ba3acec87279fd0a291899cf397e4a5860ddc00",
+      "patch_sha256": "c12cf52168e843709be153ae97fc0fce4e9e1071054ec9bc5c4ed9b12e622cdd"
+    },
+    {
+      "path": "katatank/experiments/r63/ordinary-runner.patch",
+      "base": "bd542ac9899bb5e46b0253d671be8b96e9b89fac",
+      "end": "56f2037cb42a22b49c54ac49b6874da6db005d86",
+      "tree": "c637fc12d30ab6fd048b012e9ef5ad50c34f7f80",
+      "patch_sha256": "4da98f9f1634a4142e383ce8c97f2fe984c0511f29a8f694b108c6fd1a9107c2"
+    },
+    {
+      "path": "katatank/experiments/r63/warmstart-course.patch",
+      "base": "bd542ac9899bb5e46b0253d671be8b96e9b89fac",
+      "end": "506ecb281c8594431b95a856105ae2f9d328d905",
+      "tree": "44d8f9b5237004d47ec661f8e48650f5583df1ed",
+      "patch_sha256": "7f54d7d1581a0d14651c7a810efc9562c7aa4fffd84c84afdf7b1ffb6a3426a0"
+    }
+  ],
+  "actual_previous_ci": {
+    "schema": "katatank-github-ci-v1",
+    "run": 52251408059,
+    "commit": "71bf463b474af022102b8582c75cbc71fd0c90d9",
+    "tree": "6c6592aa250629b3fa8838ad9c17224134ced967",
+    "html_url": "https://github.com/wanyuan1369/KataGofork/actions/runs/52251408059",
+    "actor": "wanyuan1369",
+    "conclusion": "failure",
+    "enclosing_status": "completed",
+    "executed_jobs": 6,
+    "reported_jobs": 7,
+    "jobs": {
+      "compare": "failure",
+      "evidence-contract": "success",
+      "separate-controller/independent": "failure",
+      "separate-controller/optimizer-probes": "failure",
+      "separate-controller/semantic-probes": "failure",
+      "separate-controller/controller-staging": "skipped",
+      "required-verdict": "failure"
+    },
+    "steps": {
+      "compare": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Pinned reproduction then live upstream / fork / candidate",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "evidence-contract": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Negative controls for invalid and overlap cases",
+          "conclusion": "success"
+        },
+        {
+          "name": "Continuation and limitations must remain machine-readable",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "separate-controller/independent": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch independent sources",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check both workflow definitions with checksum-pinned actionlint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install checksum-pinned C++ syntax parser",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify candidate with pinned controller object",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "separate-controller/optimizer-probes": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install numpy==2.2.6 packaging==25.0 pytest==8.4.2",
+          "conclusion": "success"
+        },
+        {
+          "name": "Independent optimizer reference",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "separate-controller/semantic-probes": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install numpy==2.2.6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Obtain immutable independent probe and gap ledger",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reproduce eight undetected counterexamples on checkpoint 20",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require corrected candidate to reject all eight counterexamples",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "separate-controller/controller-staging": [],
+      "required-verdict": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reject skipped, cancelled, failing or missing required jobs",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "live_three_way_pass": false,
+    "independent_semantics_executed": false,
+    "external_organizational_attestation": false,
+    "controller_staging": {
+      "valid": true,
+      "run": 51934882000,
+      "job": 160572084587,
+      "commit": "27fd3badfe90f3f8547c5b0dbf6e188c4461839b",
+      "scope": "controller-staging-only",
+      "html_url": "https://github.com/wanyuan1369/KataGofork/actions/runs/51934882000/job/160572084587",
+      "step": "Validate staged controller objects (not candidate approval)"
+    },
+    "checked_utc": "2026-12-28T07:59:09.199975+00:00",
+    "payload_sha256": {
+      "run": "97689021f56c154160e20075955b38c4499fe7ce2811e0ef30c598bf9e650fe4",
+      "jobs": "2dcaf356fe96106d517a2432052797112627cacba8b2f64e7379dcfb83978710",
+      "commit": "06da5e0ce18c721707808b7af31e0ac147bbc2289dfabe4d8cc7a87d6e8e2bbe"
+    }
+  },
+  "live_sources": {
+    "checked_utc": "2026-12-28T08:00:26.409602+00:00",
+    "refs": {
+      "official": {
+        "refs/heads/master": "74ba865fe380a9b5805749a2feae04c693c4bda5"
+      },
+      "fork": {
+        "refs/heads/katatank": "c25a35f81f6c2991c5018f7f5f8e523bb6e50bda",
+        "refs/heads/katatank-2p-baby7-20261228": "71bf463b474af022102b8582c75cbc71fd0c90d9",
+        "refs/heads/master": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb"
+      }
+    },
+    "ids_order": [
+      "official/master",
+      "fork/master",
+      "dedicated/previous-candidate"
+    ],
+    "original_files": {
+      "cpp/search/searchresults.cpp": [
+        "645e4e32102078e41ebde6698de0f2b54110070f",
+        "645e4e32102078e41ebde6698de0f2b54110070f",
+        "645e4e32102078e41ebde6698de0f2b54110070f"
+      ],
+      "cpp/search/searchhelpers.cpp": [
+        "45c467c60df3667795e88111a7c7c3a6e50c3d0c",
+        "45c467c60df3667795e88111a7c7c3a6e50c3d0c",
+        "45c467c60df3667795e88111a7c7c3a6e50c3d0c"
+      ],
+      "cpp/search/searchnode.h": [
+        "cedbae37d40246585a35a83a08fe47d6185fee25",
+        "cedbae37d40246585a35a83a08fe47d6185fee25",
+        "cedbae37d40246585a35a83a08fe47d6185fee25"
+      ],
+      "cpp/search/searchexplorehelpers.cpp": [
+        "e650110f411ff325e064ab428953e32578e3f016",
+        "e650110f411ff325e064ab428953e32578e3f016",
+        "e650110f411ff325e064ab428953e32578e3f016"
+      ],
+      "cpp/program/play.cpp": [
+        "0cf3f02e5c6cdfec4a1d42574006e51169e41010",
+        "0cf3f02e5c6cdfec4a1d42574006e51169e41010",
+        "0cf3f02e5c6cdfec4a1d42574006e51169e41010"
+      ],
+      "cpp/configs/training/selfplay1.cfg": [
+        "100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb",
+        "100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb",
+        "100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb"
+      ],
+      "python/katago/train/metrics_pytorch.py": [
+        "ef32c0345743e222777e1765b1c73cc7418c5821",
+        "ef32c0345743e222777e1765b1c73cc7418c5821",
+        "ef32c0345743e222777e1765b1c73cc7418c5821"
+      ],
+      "python/train.py": [
+        "673bc76f8f975cb27e4dae215dbaa2cb2d0e815f",
+        "a425910d96c0c7f66940e212b7c976bb1babf7d3",
+        "a425910d96c0c7f66940e212b7c976bb1babf7d3"
+      ],
+      "python/katago/train/data_processing_pytorch.py": [
+        "02e61dcb017b7464300e3193bcfe8d44aef37ea3",
+        "d0f8dfe4c928a38514718b69da8087e1f778eaa3",
+        "d0f8dfe4c928a38514718b69da8087e1f778eaa3"
+      ]
+    },
+    "official_vs_pristine": [
+      "M\tpython/katago/train/data_processing_pytorch.py",
+      "M\tpython/train.py"
+    ],
+    "handling": "Never merge pristine master automatically. Unchanged sources pinned for original numeric controls; training and validation sampling still drift."
+  },
+  "controlled_roots": {
+    "raw_reconstructed": 128,
+    "hero_processed_distribution_changed": 38,
+    "actual_new_games": 0
+  },
+  "full_offpolicy_training": {
+    "courses": 2,
+    "full_teacher_roots": 61,
+    "both_seat_rows": 122,
+    "changed_rows": 51,
+    "actual_updates_each": 12,
+    "consumed_each": 96,
+    "weights_sha256": {
+      "raw": "8282fc340f22c99e5498331a3afeea96b688b772695878efbc7768254da780a1",
+      "processed": "771de230bbef8cad08395eaddeebabec48b451ef03cdca0142e2c90b64bf1fd8"
+    },
+    "raw_or_processed_native_wins": null
+  },
+  "conditional_original_components": {
+    "lcb": {
+      "real_roots": 4,
+      "seat_rows": 8,
+      "changed": 7,
+      "same_short_fixture_behavior": true,
+      "used_in_122_row_checkpoint": false
+    },
+    "behavior": {
+      "scalar_checks": 17064,
+      "roots": 9,
+      "counterfactual_samples": 45,
+      "used_as_stored_behavior": false
+    },
+    "root_prior": {
+      "recorded_roots": 16,
+      "recorded_calls": [
+        16,
+        16
+      ],
+      "actual_search_controls": 6,
+      "original_source_verified": true,
+      "used_in_122_row_checkpoint": false
+    }
+  },
+  "ordinary": {
+    "paired_valid": 10,
+    "arms": {
+      "raw": {
+        "safety": {
+          "source_eval_sha256": "d8195afc3103fc701d1e42bfa3f020e8c8878da363506cf5fc68ab8e1b998435",
+          "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+          "safety_gate": "sample_pass",
+          "games": 16,
+          "valid": 16,
+          "WDL": {
+            "loss": 16
+          },
+          "own_shots": 0,
+          "self_hits": 0,
+          "hits_on_opponent": 0,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 3
+        },
+        "first_damage": {
+          "valid": 16,
+          "own_damage": 0,
+          "enemy_damage": 48,
+          "self_damage": 0,
+          "first_enemy": 16,
+          "any_enemy_damage": 16
+        },
+        "visible_hostile_projectile_in_first_damage_window": 14,
+        "storm_damage": 0,
+        "invalid": []
+      },
+      "processed": {
+        "safety": {
+          "source_eval_sha256": "cd7b1fffee0b9a7639739941e14f5773bd26807a5744f4ea3fd76468c9d1a3c8",
+          "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+          "safety_gate": "failed",
+          "games": 16,
+          "valid": 10,
+          "WDL": {
+            "loss": 10
+          },
+          "own_shots": 0,
+          "self_hits": 0,
+          "hits_on_opponent": 0,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 2
+        },
+        "first_damage": {
+          "valid": 10,
+          "own_damage": 0,
+          "enemy_damage": 30,
+          "self_damage": 0,
+          "first_enemy": 10,
+          "any_enemy_damage": 10
+        },
+        "visible_hostile_projectile_in_first_damage_window": 9,
+        "storm_damage": 0,
+        "invalid": [
+          {
+            "map": "7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b",
+            "hero_seat": 1,
+            "invalid": {
+              "seat": 1,
+              "reason": "deadline",
+              "ms": 103.50835700046446,
+              "tick": 136
+            },
+            "peak_ms": [
+              11.709049000273808,
+              103.50835700046446
+            ],
+            "partial_tape_sha": "dfd5d1a7b279bf57e6e510e18d661cb6e20fb518c51c98195b23493e6909c4c5"
+          },
+          {
+            "map": "3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee",
+            "hero_seat": 1,
+            "invalid": {
+              "seat": 1,
+              "reason": "deadline",
+              "ms": 129.94811899989145,
+              "tick": 676
+            },
+            "peak_ms": [
+              8.12808800037601,
+              129.94811899989145
+            ],
+            "partial_tape_sha": "8be5ac73ee6dddfda64d0f0958d89753189739f91996b8b9b59d5ee37b367f30"
+          },
+          {
+            "map": "bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a",
+            "hero_seat": 0,
+            "invalid": {
+              "seat": 1,
+              "reason": "deadline",
+              "ms": 206.28045600096812,
+              "tick": 424
+            },
+            "peak_ms": [
+              46.63763899952755,
+              206.28045600096812
+            ],
+            "partial_tape_sha": "e81a9b5ff7835d40ddbd380accbaae15cf37174a03e1d9a86ce84820453e89eb"
+          },
+          {
+            "map": "bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a",
+            "hero_seat": 1,
+            "invalid": {
+              "seat": 1,
+              "reason": "deadline",
+              "ms": 177.19741400105704,
+              "tick": 452
+            },
+            "peak_ms": [
+              8.520118999513215,
+              177.19741400105704
+            ],
+            "partial_tape_sha": "69019c6091318d89ccbc4aaec53868febbcd085e4ab8d229b10909163b039d77"
+          },
+          {
+            "map": "46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198",
+            "hero_seat": 0,
+            "invalid": {
+              "seat": 0,
+              "reason": "deadline",
+              "ms": 120.71613099942624,
+              "tick": 448
+            },
+            "peak_ms": [
+              120.71613099942624,
+              14.274578001277405
+            ],
+            "partial_tape_sha": "014bf8477d1df78253bca8f98c23dfb38f601a47320fbc1613dd84ef6c21c2a9"
+          },
+          {
+            "map": "46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198",
+            "hero_seat": 1,
+            "invalid": {
+              "seat": 1,
+              "reason": "deadline",
+              "ms": 233.45312499986903,
+              "tick": 392
+            },
+            "peak_ms": [
+              11.314560999380774,
+              233.45312499986903
+            ],
+            "partial_tape_sha": "23385ac4b697d512be474176a2c51a4031316bc5dde40223b4a1843726fbf5f0"
+          }
+        ]
+      }
+    },
+    "wrong_feature_rows_excluded": 7,
+    "promote": false,
+    "typed_facts": {
+      "arms": {
+        "raw": {
+          "outcomes": {
+            "loss": 16
+          },
+          "valid": 16,
+          "totals": {
+            "requests": 0,
+            "emitted": 0,
+            "hits": 0,
+            "self_hits": 0,
+            "fatal": 0,
+            "windows": 3,
+            "enemy_damage": 48,
+            "first_enemy": 16,
+            "any_enemy": 16
+          },
+          "invalid": [],
+          "partial_requests": 0,
+          "max_valid_step_ms": 97.481348000656
+        },
+        "processed": {
+          "outcomes": {
+            "loss": 10,
+            "invalid": 6
+          },
+          "valid": 10,
+          "totals": {
+            "requests": 0,
+            "emitted": 0,
+            "hits": 0,
+            "self_hits": 0,
+            "fatal": 0,
+            "windows": 2,
+            "enemy_damage": 30,
+            "first_enemy": 10,
+            "any_enemy": 10
+          },
+          "invalid": [
+            {
+              "map": "7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b",
+              "seat": 1,
+              "tick": 136,
+              "peak_ms": [
+                11.709049000273808,
+                103.50835700046446
+              ],
+              "reason": {
+                "seat": 1,
+                "reason": "deadline",
+                "ms": 103.50835700046446,
+                "tick": 136
+              },
+              "deadline_side": "own",
+              "partial_requests": 0
+            },
+            {
+              "map": "3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee",
+              "seat": 1,
+              "tick": 676,
+              "peak_ms": [
+                8.12808800037601,
+                129.94811899989145
+              ],
+              "reason": {
+                "seat": 1,
+                "reason": "deadline",
+                "ms": 129.94811899989145,
+                "tick": 676
+              },
+              "deadline_side": "own",
+              "partial_requests": 0
+            },
+            {
+              "map": "bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a",
+              "seat": 0,
+              "tick": 424,
+              "peak_ms": [
+                46.63763899952755,
+                206.28045600096812
+              ],
+              "reason": {
+                "seat": 1,
+                "reason": "deadline",
+                "ms": 206.28045600096812,
+                "tick": 424
+              },
+              "deadline_side": "opponent",
+              "partial_requests": 0
+            },
+            {
+              "map": "bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a",
+              "seat": 1,
+              "tick": 452,
+              "peak_ms": [
+                8.520118999513215,
+                177.19741400105704
+              ],
+              "reason": {
+                "seat": 1,
+                "reason": "deadline",
+                "ms": 177.19741400105704,
+                "tick": 452
+              },
+              "deadline_side": "own",
+              "partial_requests": 0
+            },
+            {
+              "map": "46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198",
+              "seat": 0,
+              "tick": 448,
+              "peak_ms": [
+                120.71613099942624,
+                14.274578001277405
+              ],
+              "reason": {
+                "seat": 0,
+                "reason": "deadline",
+                "ms": 120.71613099942624,
+                "tick": 448
+              },
+              "deadline_side": "own",
+              "partial_requests": 0
+            },
+            {
+              "map": "46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198",
+              "seat": 1,
+              "tick": 392,
+              "peak_ms": [
+                11.314560999380774,
+                233.45312499986903
+              ],
+              "reason": {
+                "seat": 1,
+                "reason": "deadline",
+                "ms": 233.45312499986903,
+                "tick": 392
+              },
+              "deadline_side": "own",
+              "partial_requests": 0
+            }
+          ],
+          "partial_requests": 0,
+          "max_valid_step_ms": 93.77169300023525
+        }
+      },
+      "strict_paired_keys": 10,
+      "strict_paired_WDL": {
+        "raw": {
+          "loss": 10
+        },
+        "processed": {
+          "loss": 10
+        }
+      },
+      "excluded_wrong_profile": 7,
+      "new_games": 32,
+      "formal_qualification": false,
+      "first_injury_source_sha256": "58bcacd5f0d4ecbaf7471d16ef9bcaab2a53a7781ffea1a0528329ec93499a43"
+    }
+  },
+  "supplemental_continuation": {
+    "steps_each": 12,
+    "sampled_rows_each": 96,
+    "actual_full_warmstart_optimizer_and_swa": true,
+    "models_content_changed": 35,
+    "paired_holdout": [
+      {
+        "index": 6,
+        "seat": 0,
+        "tape_identical": true,
+        "terminal_identical": true
+      },
+      {
+        "index": 6,
+        "seat": 1,
+        "tape_identical": true,
+        "terminal_identical": true
+      },
+      {
+        "index": 7,
+        "seat": 0,
+        "tape_identical": true,
+        "terminal_identical": true
+      },
+      {
+        "index": 7,
+        "seat": 1,
+        "tape_identical": true,
+        "terminal_identical": true
+      }
+    ],
+    "heldout": {
+      "raw": {
+        "wdl": {
+          "win": 0,
+          "draw": 0,
+          "loss": 4
+        },
+        "legal_windows": 2,
+        "shot_count": 0,
+        "hits": 0,
+        "selfhits": 0
+      },
+      "processed": {
+        "wdl": {
+          "win": 0,
+          "draw": 0,
+          "loss": 4
+        },
+        "legal_windows": 2,
+        "shot_count": 0,
+        "hits": 0,
+        "selfhits": 0
+      }
+    },
+    "verdict": "Do not promote either. Real continuation retains more selection of certified local fire windows than historical fresh-reset run, but both continue with lower aggregate fire mass than base; no holdout game win or shot, identical paired tapes if all four hashes equal. Historical fresh comparison has different initial weights/optimizer/warmup, not causal ablation.",
+    "receipt": "r64-warmstart-receipt.json",
+    "not_baby": true
+  },
+  "private_queue": {
+    "main_round": "S7Q4",
+    "revision": 5,
+    "old_receipt": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "side_observations": 4,
+    "auto_rechecks_evidence": true,
+    "auto_deploy": false
+  },
+  "next": [
+    {
+      "status": "open",
+      "id": "SEQUENCE_TRANSFER",
+      "diagnosis": "The teacher can obtain second hits; network imitation did not match autonomous heldout outcomes.",
+      "acceptance": "Require multiple independent generated maps and both seats with multiple distinct owned game hits on complete, valid pure-network games; teacher logits or its victories cannot count."
+    },
+    {
+      "status": "open",
+      "id": "ELIGIBLE_POLICY_FIRE",
+      "diagnosis": "PVT creates eligible actions but never requests them.",
+      "acceptance": "Compare fire mass on actual allowed action sets, with dynamic positive and wait controls. Preserve policy outside certified states. Require actual emissions and opponent damage; attempts alone do not count."
+    },
+    {
+      "status": "open",
+      "id": "MOTION_REGRESSION",
+      "diagnosis": "The sequence-trained network created fewer legal opportunities than its matched PVT control.",
+      "acceptance": "Keep the matched baseline. Check movement-only behavior in states that have no certified firing action before increasing imitation weight."
+    },
+    {
+      "status": "open",
+      "id": "PREPARATION_NOT_SUFFICIENT",
+      "diagnosis": "Changing only the initial chassis increased opportunities but did not produce a hit.",
+      "acceptance": "Separate actual autonomous chassis decisions, movement and conditional firing. Do not count forced-choice games as autonomous wins."
+    },
+    {
+      "status": "open",
+      "id": "LEARN_FIRE_MASS",
+      "diagnosis": "Even summed over legal fire actions the frozen policy assigns less than half its mass to that group on all measured windows.",
+      "acceptance": "Use genuine new training maps to learn a calibrated conditional firing preference; grouped argmax alone cannot repair these measurements."
+    },
+    {
+      "status": "open",
+      "id": "JOINT_MOVEMENT_FIRE",
+      "diagnosis": "Flipping just the fire bit would yield an uncertified action in every measured opportunity.",
+      "acceptance": "Train or compare entire allowed movement/turn/fire actions, and preserve the old baseline actions on no-window states. Do not weaken the public certificate."
+    },
+    {
+      "status": "open",
+      "id": "MATCHED_PROJECTION_EVAL",
+      "diagnosis": "The stored policy target and independent raw target generated different learners; training is not a match.",
+      "acceptance": "Compare both unchanged models in the same complete, registered ordinary native matches; preserve invalids, traces, and no-fallback enforcement. No promotion based on offline loss."
+    },
+    {
+      "status": "open",
+      "id": "ACTIVE_ORIGINAL_METHOD",
+      "diagnosis": "Off-policy processed no-LCB profile is proven in this dataset. Raw visits/behavior still differ by design from original Go.",
+      "acceptance": "Isolate each optional root prior/LCB/behavior choice, quantify both-seat results, and retain the unsupported Go-specific features, auxiliaries, and original distributed training as explicit gaps."
+    },
+    {
+      "status": "open",
+      "id": "NATIVE_WINS",
+      "diagnosis": "Ordinary registered genuine 2P remains winless.",
+      "acceptance": "Keep both seats, native clock, no fallback, no self-damage and real deadlines. Test behavioral progress before unsealing anything."
+    },
+    {
+      "status": "open",
+      "id": "PERFORMANCE",
+      "diagnosis": "Registered processed/raw invalids remain separate from WDL; timing failures include actor seat.",
+      "acceptance": "Diagnose own vs opponent timing by exact original invalid prefix; reruns cannot replace original failure."
+    },
+    {
+      "status": "open",
+      "id": "NN_ONLY_FIRE",
+      "diagnosis": "Neither autonomous learner requested fire despite observed certified windows.",
+      "acceptance": "Train legal conditional requests and seek real emitted shots and enemy hits under unchanged safety and deadline gates."
+    },
+    {
+      "status": "open",
+      "id": "FIRST_DAMAGE",
+      "diagnosis": "First enemy injury precedes own hits in independently replayed valid games.",
+      "acceptance": "Use actual first-injury windows for public motion evaluation, never hidden referee fields at inference."
+    },
+    {
+      "status": "open",
+      "id": "WARMSTART_TRANSFER",
+      "diagnosis": "True continuation produced distinct weights but identical heldout action sequences and no emission.",
+      "acceptance": "Use independent practices that create pre-first-hit public opportunity without narrowing to selected terminal hits. Keep starting weights/context and in-distribution/off-distribution controls separated."
+    },
+    {
+      "status": "open",
+      "id": "UPSTREAM_CI",
+      "diagnosis": "Original 2-file validation drift, separate controller still disallows this branch; earlier candidate Actions not an independent pass.",
+      "acceptance": "Require trusted independent authority to audit the exact candidate and upstream drift; leave fork master unchanged."
+    }
+  ]
+}

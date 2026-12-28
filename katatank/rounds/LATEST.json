@@ -1,7 +1,7 @@
 {
-  "round": "R62",
-  "path": "katatank/rounds/R62.json",
-  "sha256": "4fb52621c3bf1724dc73480c0d314084320322343f5ae7004cd03cf89cd5ab80",
+  "round": "R63",
+  "path": "katatank/rounds/R63.json",
+  "sha256": "71bc0895409453530f4c203503ca402c001aed9b02726b150368de455cb5c4bb",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -10,12 +10,17 @@
     "PREPARATION_NOT_SUFFICIENT",
     "LEARN_FIRE_MASS",
     "JOINT_MOVEMENT_FIRE",
-    "ORIGINAL_POLICY_TARGET",
+    "MATCHED_PROJECTION_EVAL",
+    "ACTIVE_ORIGINAL_METHOD",
     "NATIVE_WINS",
-    "INDEPENDENT"
+    "PERFORMANCE",
+    "NN_ONLY_FIRE",
+    "FIRST_DAMAGE",
+    "WARMSTART_TRANSFER",
+    "UPSTREAM_CI"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "Raw-joint targets and genuine original-backbone training verified, but no heldout transfer. Even summed fire probability <0.205 in all 46 measured legal windows; four strong original-method distinctions remain, including postprocessed targets. Two nonpromoting auxiliary receipts in addition to unchanged training-queue revision 5."
+  "status": "Original-style processed training policy targets verified separately from visits, Q, and actual behavior. Raw 0/16 wins, processed 0/10 valid wins + 6 invalid on ordinary 2P, no shots fired. Full prior V2 warmstart also failed matched generated holdout; no promotion."
 }

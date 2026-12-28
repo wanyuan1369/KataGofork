@@ -14,6 +14,11 @@ def digest(arena):
     raw,changes=arena.native_state_bytes()
     return hashlib.sha256(raw+bytes(changes)).hexdigest()
 def validate(data,initial,expected_fingerprint):
+    from katatank.policy_target_schema import SCHEMA as V2,extra_fields,raw_view,validate_targets
+    if data.get("schema")==V2:
+        if set(data)!=SCALARS|ARRAYS|extra_fields(data["target_profile"]):raise ValueError("v2 archive fields")
+        validate(raw_view(data),initial,expected_fingerprint)
+        return validate_targets(data)
     if set(data)!=SCALARS|ARRAYS or data["schema"]!=SCHEMA or data["source"]!="simultaneous_marginal_search":
         raise ValueError("search data schema")
     fp=data["model_fingerprint"]
@@ -97,11 +102,15 @@ def save(path,data,initial,expected_fingerprint):
         os.unlink(tmp)
 def read(path,initial,expected_fingerprint):
     with np.load(path,allow_pickle=False) as z:
-        if set(z.files)!=SCALARS|ARRAYS or len(z.files)!=len(SCALARS|ARRAYS):raise ValueError("archive fields")
+        from katatank.policy_target_schema import SCHEMA as V2,extra_fields
+        schema=z["schema"].item()
+        extra=extra_fields(z["target_profile"].item()) if schema==V2 else set()
+        scalars=SCALARS|({"target_profile","target_cpuct","target_coverage_profile"} if extra else set())
+        if set(z.files)!=SCALARS|ARRAYS|extra or len(z.files)!=len(SCALARS|ARRAYS|extra):raise ValueError("archive fields")
         d={}
         for k in z.files:
             v=z[k]
-            if k in SCALARS:
+            if k in scalars:
                 if v.shape!=():raise ValueError("non-scalar metadata")
                 d[k]=v.item()
             else:d[k]=v

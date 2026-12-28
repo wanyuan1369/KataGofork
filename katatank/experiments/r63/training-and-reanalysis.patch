@@ -1,0 +1,760 @@
+diff --git a/katatank/ROOT_COVERAGE_DIAGNOSTIC.md b/katatank/ROOT_COVERAGE_DIAGNOSTIC.md
+new file mode 100644
+index 00000000..d0270a9c
+--- /dev/null
++++ b/katatank/ROOT_COVERAGE_DIAGNOSTIC.md
+@@ -0,0 +1,60 @@
++# Root exploration coefficient: opt-in distribution diagnosis, not training
++
++Audited upstream 74ba865fe380a9b5805749a2feae04c693c4bda5, pristine fork
++7c2d949c89872bcb040e8ee1189cd3193ee4a3bb and candidate base
++d62958885ddf69f8ef701408e100e615b5f4b1ae have these identical original blobs:
++
++| Path | Blob |
++|---|---|
++| cpp/search/searchexplorehelpers.cpp | e650110f411ff325e064ab428953e32578e3f016 |
++| cpp/search/searchresults.cpp | 645e4e32102078e41ebde6698de0f2b54110070f |
++| cpp/search/searchparams.cpp | 17075ef29510328e10bbc9381b2e763559c685ae |
++| cpp/configs/training/selfplay1.cfg | 100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb |
++| cpp/program/play.cpp | 0cf3f02e5c6cdfec4a1d42574006e51169e41010 |
++
++The default constructor coefficient is zero; selfplay1.cfg:148 explicitly sets
++two. Only that coefficient is projected in this diagnostic. No claim that
++all other training config, root noise, symmetry, final selection, or search
++parallelism are the original Go engine. The Python ctypes Params is
++numVirtualLossesPerThread, winLossUtilityFactor, staticScoreUtilityFactor,
++dynamicScoreUtilityFactor, futileVisitsThreshold,
++rootDesiredPerChildVisitsCoeff,wideRootNoise; index five (zero-based) is
++assigned by name after validating the exact config blob.
++
++SimultaneousSearch._select calls the original compiled
++getExploreSelectionValueOfChild bridge; root existing child weight below
++the threshold sqrt(policy * totalChildWeight * coefficient) returns 1e20
++during search. Original new child scoring does not contain this coverage
++rule. Original weighting and virtual losses are retained through the bridge.
++WaveSearch uses inherited constructor and _select, both through sequential
++leaf_batch=1 and through _reserve with actual marginal virtual reservations
++for leaf_batch>1. No alternate batched setting overrides this field.
++
++## Why these measured visits may not be fed to training
++
++Official Play::extractPolicyTarget (play.cpp:917) calls
++getPlaySelectionValues for the node, using scaling to at least 10, and
++converts rounded values to int16. This is NOT raw visit counts.
++searchresults.cpp first computes edge-associated child weights, chooses
++the non-LCB best child, computes retrospective desired weights for other
++root children using getReducedPlaySelectionWeight, then applies LCB when
++configured, subtract/prune and scaling. The reduction invokes original
++selection-value inverse with a single child utility and actual associated
++edge and child statistics (searchexplorehelpers.cpp:229).
++
++This port aggregates seat/action marginals across many opposing joint
++actions, rather than a Go child with a unique successor. Independent marginal
++weight reduction can break the joint-count provenance: measured support
++only (A,X)=5 and (B,Y)=5 cannot have independently reduced marginals
++seat0 [5,1], seat1 [1,5], even though totals agree. The current search_data
++and training pipeline demand raw joint/marginal equality. No exact adapted
++retrospective simultaneous target, joint support weighting, or LCB is
++claimed. Therefore the experimental profile is deliberately rejected by
++search_decision before training tape creation, even though direct
++diagnostic .run() can measure genuine visits. Do not reinterpret forced
++selection event counts as policy-supervision labels.
++
++A future port must specify a consistent target over joint support or an
++explicitly adapted opponent-conditioned marginal target, and prove the
++new target pipeline separately from raw count reproduction. No official
++Go source changed.
+diff --git a/katatank/duel_policy_reanalysis.py b/katatank/duel_policy_reanalysis.py
+new file mode 100644
+index 00000000..70ba843c
+--- /dev/null
++++ b/katatank/duel_policy_reanalysis.py
+@@ -0,0 +1,101 @@
++"""Opt-in true full own-teacher off-policy reanalysis. No sampled action or RNG
++probability claimed; exact continuous teacher tape remains separate from MCTS.
++"""
++import argparse,json,tempfile
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_root_coverage_study import *
++from katatank.policy_target_schema import *
++from katatank.nn_model import build_model
++from katatank.nn_features import encode,ACTION_COUNT
++from katatank.td_targets import build_td,targets
++from katatank.trainer_step import TrainerStep
++from katatank.trajectory import model_fingerprint
++def verify_archive(data,initial):
++    validate_targets(data)
++    assert data["schema"]==OFF_POLICY_SCHEMA and data["source"]==OFF_SOURCE
++    a=initial.clone();assert native_sha(a)==data["initial_state_sha256"]
++    tape=data["behavior_tape_json"];assert sha(tape.encode())==data["behavior_sha256"]
++    active=[];row=0
++    for k,(tick,acts) in enumerate(json.loads(tape)):
++        assert tick==a.tick and not a.terminal
++        live=np.array([bool(x.alive) for x in a.match.S.tanks[:a.n]]);active.append(live)
++        got=np.zeros((a.n,ACTION_COUNT),np.int32)
++        lo,hi=data["root_joint_offsets"][k:k+2]
++        joint=data["root_joint_actions"][lo:hi];counts=data["root_joint_counts"][lo:hi]
++        assert counts.sum()==data["playouts"] and (counts>0).all() and len(set(map(tuple,joint.tolist())))==len(joint)
++        for pair,c in zip(joint,counts):
++            for i,p in enumerate(pair):
++                if live[i]:
++                    assert 0<=p<ACTION_COUNT and encode(a,i)[2][p]
++                    got[i,p]+=c
++                else:assert p==-1
++        for i in np.flatnonzero(live):
++            assert data["tick"][row]==a.tick and data["seat"][row]==i and np.array_equal(got[i],data["search_visits"][row])
++            for name,val in zip(("spatial","global_input","legal","cell","prep"),encode(a,i)):
++                assert np.array_equal(val,data[name][row])
++            row+=1
++        a.advance(acts)
++    assert np.array_equal(active,data["behavior_active"]) and row==len(data["seat"]) and a.terminal and a.tick==data["end_tick"] and native_sha(a)==data["terminal_state_sha256"]
++    pts,_=a.scores();assert np.array_equal([pts[i] for i in range(a.n)],data["terminal_points"])
++    assert np.isfinite(data["search_q_wl"]).all() and np.all(np.abs(data["search_q_wl"])<=1) and np.all(data["search_q_wl"][data["search_visits"]==0]==0)
++    return data
++def collect(e,graph,libs,a,tape):
++    ar=a.clone();rows=[];joint=[];jc=[];offset=[0];values=[];active=[]
++    for tick,acts in json.loads(tape):
++        assert tick==ar.tick and not ar.terminal
++        live=np.array([bool(x.alive) for x in ar.match.S.tanks[:ar.n]])
++        active.append(live)
++        with GraphTable(graph) as table,SimultaneousSearch(table,*libs,e,e.fingerprint.encode(),2,root_coverage_profile=EXPERIMENT,policy_target_profile=PROFILE,cpuct_exploration=1.1) as sr:
++            v=sr.run(ar,8);tar=snapshot(sr,v)
++            for pair,c in sorted(sr.root_joint_visits.items()):joint.append(pair);jc.append(c)
++            offset.append(len(joint));values.append([[x['winLossValueAvg'],x['noResultValueAvg']] for x in sr.root.stats])
++            for i in np.flatnonzero(live):
++                q=np.zeros(ACTION_COUNT,np.float32)
++                for k,arm in sr.root.arms[i].items():q[k]=arm.snapshot(i,0)['winLossValueAvg']
++                d=dict(tick=tick,seat=i,search_visits=v[i],search_q_wl=q)
++                d.update(zip(("spatial","global_input","legal","cell","prep"),encode(ar,i)))
++                d.update((k,x[i]) for k,x in tar.items());rows.append(d)
++        ar.advance(acts)
++    assert ar.terminal
++    pts,_=ar.scores()
++    data={k:np.stack([r[k] for r in rows]) for k in rows[0]}
++    data.update(schema=OFF_POLICY_SCHEMA,source=OFF_SOURCE,target_profile=PROFILE,target_cpuct=1.1,target_coverage_profile=EXPERIMENT,model_fingerprint=e.fingerprint,playouts=8,initial_state_sha256=native_sha(a),end_tick=ar.tick,terminal_state_sha256=native_sha(ar),behavior_tape_json=tape,behavior_sha256=sha(tape.encode()),behavior_active=np.asarray(active),root_joint_actions=np.asarray(joint,np.int16),root_joint_counts=np.asarray(jc,np.int32),root_joint_offsets=np.asarray(offset,np.int64),root_values=np.asarray(values,np.float64),terminal_points=np.asarray([pts[i] for i in range(ar.n)],np.float32))
++    return verify_archive(data,a)
++def main(a):
++    maps=load_maps(a.maps);root,cs=source_courses(a.courses);out=Path(a.out);out.mkdir(exist_ok=False);torch.set_num_threads(1)
++    e=NetworkEvaluator(load_checkpoint(a.checkpoint).model.eval())
++    fs=[f for f in cs if f['index'] in (0,1) and int(f['name'].split('-')[1])==0];assert len(fs)==2
++    plan=dict(source=identity(),course_sha=sha((root/'report.json').read_bytes()),maps_sha=sha(Path(a.maps).read_bytes()),model_sha=sha(Path(a.checkpoint).read_bytes()),courses=[dict(name=f['name'],map=f['map'],tape_sha=f['arms']['lookahead']['tape_sha'],terminal_sha=f['arms']['lookahead']['terminal_sha']) for f in fs],scope='two earlier train-course maps, full original-C teacher tape; both seats reanalysis, no heldout or wins claimed')
++    (out/'plan.json').write_text(json.dumps(plan,indent=2))
++    with tempfile.TemporaryDirectory() as tmp:
++        d=Path(tmp);graph=build_graph(d);libs=(build_node_stats(d),build_puct(d),build_fpu(d),build_selection(d),build_recompute(d));tdlib=build_td(d)
++        records=[];chunks=[];tds=[]
++        for f in fs:
++            geo,r=maps[f['index']];assert geo==f['map'];ar=NativeArena(r['map'],f['spawns'],['scout','heavy'],seed=f['seed'])
++            tape=(root/f"{f['name']}-lookahead.json").read_text();fact=f['arms']['lookahead']
++            assert sha(tape.encode())==fact['tape_sha']
++            data=collect(e,graph,libs,ar,tape);assert data["terminal_state_sha256"]==fact["terminal_sha"]
++            p=out/(f["name"]+'.npz');np.savez_compressed(p,**data)
++            with np.load(p,allow_pickle=False) as z:
++                data={k:(z[k].item() if z[k].shape==() else z[k]) for k in z.files}
++            verify_archive(data,ar);td=targets(tdlib,data,361);chunks.append(data);tds.append(td)
++            m=len(data["seat"]);v=data["search_visits"];changed=np.flatnonzero(np.any(np.abs(data["target_normalized"]-v/v.sum(1,keepdims=True))>1e-9,axis=1))
++            records.append(dict(course=f['name'],rows=m,decision_count=len(data['behavior_active']),terminal_tick=data['end_tick'],maxTick=int(ar.match.S.maxTick),terminal_points=data['terminal_points'].tolist(),changed_rows=len(changed),npz_sha=sha(p.read_bytes())))
++        # Same fresh initial weights, deterministic fixed cycle over two complete datasets.
++        runs={}
++        for mode in ('raw','processed'):
++            torch.manual_seed(617);model=build_model('b2c16');trainer=TrainerStep(model,8);before=model_fingerprint(model);logs=[]
++            for step in range(12):
++                i=step%2;data=chunks[i];rows=(np.arange(8)+8*(step//2))%len(data['seat']);td=tds[i]
++                dd={**data,'schema':OFF_RAW_SCHEMA} if mode=='raw' else data
++                metrics=trainer.step(dd,td,rows);grads=sum(float(p.grad.detach().square().sum()) for p in model.parameters() if p.grad is not None)**.5
++                logs.append(dict(course=records[i]['course'],rows=rows.tolist(),metrics=metrics,gradient_l2=grads))
++            p=out/(mode+'-weights.pt');torch.save(model.state_dict(),p)
++            runs[mode]=dict(initial_model=before,final_model=model_fingerprint(model),weight_sha=sha(p.read_bytes()),steps=logs)
++        report=dict(plan=plan,records=records,runs=runs,scope='full teacher reanalysis: actual terminal outcome from teacher, not policy from studied search; no strength test, no fabricated action/RNG')
++        (out/'report.json').write_text(json.dumps(report,indent=2));print(records,flush=True)
++if __name__=='__main__':
++    p=argparse.ArgumentParser()
++    for k in ('maps','courses','checkpoint','out'):p.add_argument('--'+k,required=True)
++    main(p.parse_args())
+diff --git a/katatank/duel_policy_target_study.py b/katatank/duel_policy_target_study.py
+new file mode 100644
+index 00000000..4f3a32c8
+--- /dev/null
++++ b/katatank/duel_policy_target_study.py
+@@ -0,0 +1,63 @@
++"""Matched original-C roots: coefficient/cpuct factorial, raw vs processed targets.
++Training fixture shortened to 68 physical ticks, explicitly not a real game win.
++"""
++import argparse,json,tempfile,hashlib
++from pathlib import Path
++from contextlib import contextmanager
++import numpy as np,torch
++from katatank.duel_root_coverage_study import *
++from katatank.policy_target_schema import PROFILE,snapshot,raw_view
++from katatank.simultaneous_search import collect_search_game
++from katatank.search_data import save,read
++from katatank.td_targets import build_td,targets
++from katatank.trainer_step import TrainerStep,loss_parts
++from katatank.nn_model import build_model
++from katatank.trajectory import model_fingerprint
++
++def main(a):
++    maps=load_maps(a.maps);root,cs=source_courses(a.courses);reg=json.load(open(a.registration));source=identity()
++    if reg['feature_schema']!=FEATURE_SCHEMA or reg['model_sha']!=sha(Path(a.checkpoint).read_bytes()) or reg['map_file_sha']!=sha(Path(a.maps).read_bytes()) or reg['course_report_sha']!=sha((root/'report.json').read_bytes()):raise ValueError('prereg artefact mismatch')
++    out=Path(a.out);out.mkdir(exist_ok=False);torch.set_num_threads(1)
++    e=NetworkEvaluator(load_checkpoint(a.checkpoint).model.eval())
++    # bounded fixed factorial chosen before data; two budgets, one path.
++    plan=dict(source=source,old_manifest_sha=sha(Path(a.registration).read_bytes()),entries=reg['entries'],coverage=[BASELINE,EXPERIMENT],cpuct=[1.,1.1],budgets=[8,32],depth=2,path='sequential',target_profile=PROFILE,scope='earlier four training geometries, no competition or heldout; historical cross-study geometry reuse as root-coverage map scope')
++    (out/'plan.json').write_text(json.dumps(plan,indent=2))
++    with tempfile.TemporaryDirectory() as tmp:
++        d=Path(tmp);graph=build_graph(d);libs=(build_node_stats(d),build_puct(d),build_fpu(d),build_selection(d),build_recompute(d))
++        with (out/'roots.jsonl').open('x',buffering=1) as fp:
++            for f in cs:
++                es=[z for z in reg['entries'] if z['course']==f['name']];states=replay(maps,root,f,ticks={z['tick'] for z in es})
++                for z in es:
++                    ar=states[z['tick']];legal=np.asarray(z['legal'],dtype=bool)
++                    if native_sha(ar)!=z['native_state_sha'] or feature_hash(ar)!=z['public_features_sha']:raise ValueError('actual root mismatch')
++                    for budget in plan['budgets']:
++                        for cov in plan['coverage']:
++                            for cpuct in plan['cpuct']:
++                                with GraphTable(graph) as table,SimultaneousSearch(table,*libs,e,e.fingerprint.encode(),2,root_coverage_profile=cov,policy_target_profile=PROFILE,cpuct_exploration=cpuct) as sr:
++                                    v=sr.run(ar,budget);j=sorted(sr.root_joint_visits.items());tar=snapshot(sr,v)
++                                    raw=np.zeros_like(v)
++                                    for pair,c in j:
++                                        for seat,k in enumerate(pair):raw[seat,k]+=c
++                                    if not np.array_equal(raw,v) or np.any(v[~legal]) or native_sha(ar)!=z['native_state_sha']:raise ValueError('root accounting')
++                                    fp.write(json.dumps(dict(root=z,budget=budget,coverage=cov,cpuct=cpuct,raw=v.tolist(),joint=[[list(p),c] for p,c in j],target={k:x.tolist() for k,x in tar.items()}),separators=(',',':'))+'\n')
++        # Real original-C complete truncated exercise on already train map 0, same own source-course spawns.
++        f=cs[0];ar=NativeArena(maps[f['index']][1]['map'],f['spawns'],['scout','heavy'],seed=f['seed']);ar.match.S.maxTick=84
++        @contextmanager
++        def make():
++            with GraphTable(graph) as table,SimultaneousSearch(table,*libs,e,e.fingerprint.encode(),2,root_coverage_profile=EXPERIMENT,policy_target_profile=PROFILE,cpuct_exploration=1.1) as sr:yield sr
++        data=collect_search_game(ar,e,make,8,17,processed_targets=True);p=out/'truncated-train.npz'
++        save(p,data,ar,e.fingerprint);data=read(p,ar,e.fingerprint);td=targets(build_td(d),data,361)
++        rows=np.arange(8);changed=np.flatnonzero(np.any(np.abs(data['target_normalized']-data['search_visits']/data['search_visits'].sum(1,keepdims=True))>1e-9,axis=1))
++        if len(changed):rows=np.resize(changed,8)
++        runs={}
++        for name,dd in [('raw',raw_view(data)),('processed',data)]:
++            torch.manual_seed(718);model=build_model('b2c16');trainer=TrainerStep(model,8);before=model_fingerprint(model)
++            losses=[]
++            for _ in range(4):losses.append(trainer.step(dd,td,rows))
++            runs[name]=dict(before=before,after=model_fingerprint(model),losses=losses)
++        result=dict(source=source,raw_rows=len(data['seat']),changed_rows=len(changed),training_rows=rows.tolist(),actual_end_tick=data['end_tick'],terminal_points=data['terminal_points'].tolist(),scope='truncated fixture only, actual raw RNG sampling retained, not a win or strength test',runs=runs,npz_sha=sha(p.read_bytes()),roots_sha=sha((out/'roots.jsonl').read_bytes()))
++        (out/'report.json').write_text(json.dumps(result,indent=2));print(result,flush=True)
++if __name__=='__main__':
++    p=argparse.ArgumentParser()
++    for k in ('maps','courses','checkpoint','registration','out'):p.add_argument('--'+k,required=True)
++    main(p.parse_args())
+diff --git a/katatank/duel_root_coverage_study.py b/katatank/duel_root_coverage_study.py
+new file mode 100644
+index 00000000..d6dfa143
+--- /dev/null
++++ b/katatank/duel_root_coverage_study.py
+@@ -0,0 +1,93 @@
++"""Same actual local game roots and frozen network, paired 8/32 raw search.
++Diagnostic counts only, no game actor, no training, no opponent code.
++"""
++import argparse,collections,hashlib,json,math,tempfile
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_2p_train import load_maps
++from katatank.native_arena import NativeArena
++from katatank.duel_provenance import identity
++from katatank.nn_features import encode_public,ACTIONS,FEATURE_SCHEMA
++from katatank.checkpoint import load_checkpoint
++from katatank.simultaneous_search import SimultaneousSearch,NetworkEvaluator
++from katatank.synchronous_training import GraphTable,build_graph,build_node_stats,build_puct,build_fpu,build_selection,build_recompute
++from katatank.wave_search import WaveSearch
++from katatank.root_coverage_profile import BASELINE,EXPERIMENT
++FIRE=np.array([bool(a.get('fire')) for a in ACTIONS])
++def sha(b):return hashlib.sha256(b).hexdigest()
++def native_sha(ar):
++    b,c=ar.native_state_bytes();return sha(b+bytes(c))
++def feature_hash(ar):
++    out=b''
++    for i in range(ar.n):
++        enc=encode_public(*ar.observation(i))
++        for x in enc:out+=np.asarray(x).tobytes()
++    return sha(out)
++def source_courses(path):
++    root=Path(path);j=json.loads((root/'report.json').read_bytes())
++    selected=[x for x in j['facts'] if x['index']<4 and int(x['name'].split('-')[1]) in (0,4)]
++    if len(selected)!=8:raise ValueError('fixed map/bucket manifest mismatch')
++    return root,selected
++def replay(maps,root,f,choose=None,ticks=None):
++    i=f['index'];geo,r=maps[i]
++    if i>=4 or geo!=f['map']:raise ValueError('source split')
++    ar=NativeArena(r['map'],f['spawns'],['scout','heavy'],seed=f['seed']);p=root/f"{f['name']}-lookahead.json";raw=p.read_bytes();ref=f['arms']['lookahead']
++    if sha(raw)!=ref['tape_sha'] or ref['first_request'] is None:raise ValueError('source tape')
++    found={}
++    for tick,acts in json.loads(raw):
++        if tick!=ar.tick:raise ValueError('tick')
++        if choose and 60<=tick<=ref['first_request']:
++            legal=encode_public(*ar.observation(0))[2];tag='legal_fire_window' if legal[FIRE].any() else 'no_fire_window'
++            if tag not in found:found[tag]=(tick,ar.clone())
++        elif ticks is not None and tick in ticks:found[tick]=ar.clone()
++        ar.advance(acts)
++    if not ar.terminal or native_sha(ar)!=ref['terminal_sha']:raise ValueError('actual full tape terminal mismatch')
++    return found
++def prereg(a):
++    maps=load_maps(a.maps);root,cs=source_courses(a.courses);entries=[];missing=[]
++    for f in cs:
++        found=replay(maps,root,f,choose=True)
++        for tag in ('legal_fire_window','no_fire_window'):
++            if tag not in found:missing.append(dict(course=f['name'],stratum=tag));continue
++            tick,ar=found[tag]
++            legal=[encode_public(*ar.observation(i))[2].astype(int).tolist() for i in range(2)]
++            entries.append(dict(course=f['name'],map=f['map'],index=f['index'],tick=tick,stratum=tag,native_state_sha=native_sha(ar),public_features_sha=feature_hash(ar),legal=legal,first_request=f['arms']['lookahead']['first_request'],tape_sha=f['arms']['lookahead']['tape_sha']))
++    doc=dict(source=identity(),feature_schema=FEATURE_SCHEMA,model_sha=sha(Path(a.checkpoint).read_bytes()),map_file_sha=sha(Path(a.maps).read_bytes()),course_report_sha=sha((root/'report.json').read_bytes()),selection='training indices0..3 only, buckets0 and4 independently chosen before results; earliest battle root in each observed legal/no-fire class at or before first own request; missing retained',paths=['sequential','wave2'],budgets=[8,32],profiles=[BASELINE,EXPERIMENT],search_depth_decisions=2,entries=entries,missing=missing,scope='actual raw search distribution, not training policy targets or competition outcomes')
++    with open(a.out,'x') as p:json.dump(doc,p,indent=2)
++    print(len(entries),missing,flush=True)
++def stats(counts,legal):
++    v=counts[counts>0];p=v/counts.sum()
++    return dict(legal_actions=int(legal.sum()),legal_fire_actions=int(legal[FIRE].sum()),unique_visited=int(len(v)),non_single=bool(len(v)>1),entropy_bits=float(-np.sum(p*np.log2(p))),fire_visits=int(counts[FIRE].sum()),any_fire_visit=bool(counts[FIRE].sum()),total=int(counts.sum()))
++def run(a):
++    maps=load_maps(a.maps);root,cs=source_courses(a.courses);reg=json.load(open(a.registration));source=identity()
++    if reg['source']!=source or reg['feature_schema']!=FEATURE_SCHEMA or reg['model_sha']!=sha(Path(a.checkpoint).read_bytes()) or reg['map_file_sha']!=sha(Path(a.maps).read_bytes()) or reg['course_report_sha']!=sha((root/'report.json').read_bytes()):raise ValueError('prereg/source mismatch')
++    torch.set_num_threads(1);e=NetworkEvaluator(load_checkpoint(a.checkpoint).model.eval());out=Path(a.out);out.mkdir(exist_ok=False)
++    with tempfile.TemporaryDirectory() as tmp:
++        d=Path(tmp);graph=build_graph(d);libs=(build_node_stats(d),build_puct(d),build_fpu(d),build_selection(d),build_recompute(d))
++        with (out/'roots.jsonl').open('x',buffering=1) as fp:
++            for f in cs:
++                es=[z for z in reg['entries'] if z['course']==f['name']];states=replay(maps,root,f,ticks={z['tick'] for z in es})
++                for z in es:
++                    ar=states[z['tick']];legal=np.asarray(z['legal'],dtype=bool)
++                    if native_sha(ar)!=z['native_state_sha'] or feature_hash(ar)!=z['public_features_sha']:raise ValueError('actual root mismatch')
++                    for budget in reg['budgets']:
++                        for prof in reg['profiles']:
++                            with GraphTable(graph) as table:
++                                args=(table,*libs,e,e.fingerprint.encode(),reg['search_depth_decisions'])
++                                obj=SimultaneousSearch(*args,root_coverage_profile=prof) if a.path=='sequential' else WaveSearch(*args,leaf_batch=2,root_coverage_profile=prof)
++                                with obj as search:
++                                    v=search.run(ar,budget);joint=sorted(search.root_joint_visits.items());prior=search.root.priors.copy();forced=search.root_forced_events.copy()
++                            rebuild=np.zeros_like(v)
++                            for pair,n in joint:
++                                for i,k in enumerate(pair):rebuild[i,k]+=n
++                            if not np.array_equal(v,rebuild) or np.any(v<0) or np.any(v[~legal]) or any(v.sum(1)!=budget) or sum(n for _,n in joint)!=budget:raise ValueError('marginal/joint accounting')
++                            if native_sha(ar)!=z['native_state_sha']:raise ValueError('mutated root')
++                            rec=dict(root=z,path=a.path,budget=budget,profile=prof,actual_raw_diagnostic_counts=v.tolist(),joint=[[list(map(int,pair)),int(n)] for pair,n in joint],network_prior=prior.tolist(),forced_events=forced,stats=[stats(v[i],legal[i]) for i in range(2)])
++                            fp.write(json.dumps(rec,separators=(',',':'))+'\n')
++    (out/'report.json').write_text(json.dumps(dict(source=source,model_fingerprint=e.fingerprint,prereg_sha=sha(Path(a.registration).read_bytes()),rows_sha=sha((out/'roots.jsonl').read_bytes()),scope='diagnostic-only, no training targets',path=a.path),indent=2))
++if __name__=='__main__':
++ p=argparse.ArgumentParser();p.add_argument('--mode',choices=('preregister','run'),required=True)
++ for k in ('maps','courses','checkpoint','out'):p.add_argument('--'+k,required=True)
++ p.add_argument('--path',choices=('sequential','wave2'));p.add_argument('--registration');a=p.parse_args()
++ if a.mode=='preregister':prereg(a)
++ else:run(a)
+diff --git a/katatank/policy_target_schema.py b/katatank/policy_target_schema.py
+new file mode 100644
+index 00000000..e3f1cf7d
+--- /dev/null
++++ b/katatank/policy_target_schema.py
+@@ -0,0 +1,91 @@
++"""Opt-in independent seat policy-target projection, not a joint distribution.
++Original explore/inverse use compiled pinned KataGo functions. Python orchestration
++maps searchresults.cpp:82-195,299-327,432-442 and play.cpp:917-953.
++Only deterministic, already sampled root edges, no LCB/noise/human/pass/Go.
++"""
++import math,subprocess
++from functools import lru_cache
++from pathlib import Path
++import numpy as np
++SCHEMA="katatank-search-policy-target-v2"
++RAW_SCHEMA="katatank-search-visits-v1"
++OFF_POLICY_SCHEMA="katatank-reanalysis-policy-target-v2"
++OFF_RAW_SCHEMA="katatank-reanalysis-raw-v1"
++OFF_SOURCE="own_teacher_native_reanalysis"
++PROFILE="independent-seat-no-lcb-v1"
++EXTRA={"target_profile","target_cpuct","target_coverage_profile","target_weights","target_utilities","target_priors","target_scales","target_int16","target_normalized"}
++ROOT=Path(__file__).resolve().parents[1]
++@lru_cache(None)
++def verify_source():
++    for path,oid in (
++        ("cpp/search/searchresults.cpp","645e4e32102078e41ebde6698de0f2b54110070f"),
++        ("cpp/program/play.cpp","0cf3f02e5c6cdfec4a1d42574006e51169e41010"),
++        ("cpp/search/searchexplorehelpers.cpp","e650110f411ff325e064ab428953e32578e3f016"),
++        ("cpp/configs/training/selfplay1.cfg","100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb")):
++        got=subprocess.check_output(["git","-C",str(ROOT),"hash-object",str(ROOT/path)],text=True).strip()
++        if got!=oid:raise RuntimeError("policy source drift "+path)
++def policy_target(visits,weights,prior,utility,legal,scale,*,is_root=True,lcb=False,noise=False,go=False,subtract=0.,prune=1.,dll=None):
++    """Scale and quantize exactly the bounded no-LCB subset.
++    Each arm's backed weight is supplied, not an invented joint successor.
++    Unsupported options throw; an all-zero/illegal root cannot enter learner.
++    """
++    verify_source()
++    if lcb or noise or go:raise ValueError("unsupported target configuration")
++    if type(is_root)!=bool or not np.isfinite([scale,subtract,prune]).all() or min(scale,subtract,prune)<0:raise ValueError("target configuration")
++    v,w,p,u,legal=map(np.asarray,(visits,weights,prior,utility,legal))
++    if not (v.ndim==1 and v.shape==w.shape==p.shape==u.shape==legal.shape) or v.dtype.kind!='i' or legal.dtype!=np.bool_ or not np.isfinite([v,w,p,u]).all() or min(v.min(),w.min(),p.min())<0 or np.any(np.abs(u)>1+1e-6) or np.any(v[~legal]) or np.any(w[~legal]) or np.any(p[~legal]) or np.any(w[v==0]) or np.any(u[v==0]) or not np.isclose(p.sum(),1,rtol=0,atol=1e-6) or not np.any(v>0):raise ValueError("target stats")
++    idx=np.flatnonzero(v>0)
++    if np.any(w[idx]<=0) or np.any(p[idx]<=0):raise ValueError("zero weight/prior visited")
++    best=idx[np.argmax(w[idx]*np.maximum(0,v[idx]-1)/np.maximum(1,v[idx])+2*p[idx])]
++    out=w.astype(np.float64).copy()
++    if is_root:
++        # Actual training uses compiled original helpers, source-pinned.
++        # This independent equation is also used for archive validation.
++        score=scale*p[best]/(1+w[best])+u[best] if dll is None else dll.kt_select(scale,p[best],w[best],u[best],1)
++        for i in idx:
++            if i==best:continue
++            gap=score-u[i]
++            inv=(1e100 if gap<=0 else max(0.,scale*p[i]/gap-1)) if dll is None else dll.kt_inverse(score,scale,p[i],u[i],1)
++            out[i]=math.ceil(min(w[i],inv))
++    maximum=out.max()
++    if not 1e-50<maximum<1e40:raise ValueError("unsupported empty/overflow target")
++    sub=min(subtract,maximum/64);cut=min(prune,maximum/64)
++    out=np.where(out<cut,0,np.maximum(0,out-sub))
++    maximum=out.max()
++    if maximum<=0:raise ValueError("empty after prune")
++    if maximum<10:out*=10/maximum
++    if out.max()>30000:out*=30000/out.max()
++    q=np.floor(out+.5).astype(np.int16) # C++ round, nonnegative
++    if not q.any() or np.any(q[~legal]) or np.any(q[v==0]):raise ValueError("quantization support")
++    return q,q.astype(np.float64)/q.sum()
++def snapshot(search,visits):
++    """Snapshot actual completed arms, deterministic original FPU scaling."""
++    from katatank import fpu_bridge as fpu
++    from katatank.nn_features import encode
++    n=search.root;w=np.zeros_like(visits,dtype=np.float64);u=w.copy();scale=np.zeros(len(visits));q=np.zeros_like(visits,dtype=np.int16);norm=w.copy()
++    for i,arms in enumerate(n.arms):
++        if not arms:continue
++        s=n.stats[i]
++        # Current marginal arm edge visits equal its own child visits by construction.
++        for a,arm in arms.items():
++            snap=arm.snapshot(i,0)
++            if snap['visits']!=visits[i,a]:raise RuntimeError("arm visit mismatch")
++            w[i,a]=snap['weightSum'];u[i,a]=snap['utilityAvg']
++        _,_,_,stdev=fpu.evaluate(search.fpu,search.fp,int(s['visits']),s['weightSum'],s['utilityAvg'],s['utilitySqAvg'],n.initial[i]['utilityAvg'],1,True,1.)
++        scale[i]=search.puct.kt_scale(w[i].sum(),stdev,*search.cpuct)
++        q[i],norm[i]=policy_target(visits[i],w[i],n.priors[i],u[i],encode(n.arena,i)[2],scale[i],dll=search.puct)
++    return dict(target_weights=w,target_utilities=u,target_priors=n.priors.copy(),target_scales=scale,target_int16=q,target_normalized=norm)
++def raw_view(data):
++    if data["schema"]!=SCHEMA:raise ValueError("target schema")
++    return {**{k:v for k,v in data.items() if k not in EXTRA},"schema":RAW_SCHEMA}
++def validate_targets(data):
++    if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA) or data["target_profile"]!=PROFILE or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
++    v=data["search_visits"];n=len(v)
++    for name in ("target_weights","target_utilities","target_priors","target_normalized","target_int16"):
++        x=data[name]
++        if x.shape!=v.shape or not np.isfinite(x).all() or x.dtype!=(np.int16 if name=="target_int16" else np.float64):raise ValueError("target field "+name)
++    if data["target_scales"].shape!=(n,) or data["target_scales"].dtype!=np.float64:raise ValueError("scale")
++    for i in range(n):
++        q,p=policy_target(v[i],data["target_weights"][i],data["target_priors"][i],data["target_utilities"][i],data["legal"][i],data["target_scales"][i])
++        if not np.array_equal(q,data["target_int16"][i]) or not np.array_equal(p,data["target_normalized"][i]):raise ValueError("target recomputation mismatch")
++    return data
+diff --git a/katatank/root_coverage_profile.py b/katatank/root_coverage_profile.py
+new file mode 100644
+index 00000000..e15385f4
+--- /dev/null
++++ b/katatank/root_coverage_profile.py
+@@ -0,0 +1,21 @@
++"""Explicit diagnostic-only upstream root-exploration config projection.
++Does NOT implement upstream retrospective playSelection target reduction.
++"""
++import re,subprocess
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1]
++CFG='cpp/configs/training/selfplay1.cfg'
++CFG_OID='100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb'
++BASELINE='baseline'
++EXPERIMENT='upstream-selfplay1-coverage-diagnostic'
++def coefficient(profile):
++    if profile==BASELINE:return 0.
++    if profile!=EXPERIMENT:raise ValueError('unknown root coverage profile')
++    p=ROOT/CFG
++    oid=subprocess.check_output(['git','-C',str(ROOT),'hash-object',str(p)],text=True).strip()
++    if oid!=CFG_OID:raise RuntimeError('upstream selfplay config drift')
++    fs=re.findall(r'^rootDesiredPerChildVisitsCoeff\s*=\s*([^#\r\n]+)',p.read_text(),re.M)
++    if len(fs)!=1 or float(fs[0])!=2.:raise ValueError('unexpected exact root coverage coefficient')
++    return float(fs[0])
++def require_training_baseline(profile):
++    if profile!=BASELINE:raise ValueError('diagnostic root coverage lacks simultaneous target pruning; raw diagnostic visits are not training targets')
+diff --git a/katatank/search_data.py b/katatank/search_data.py
+index 1b6ec59e..ee82b0e0 100644
+--- a/katatank/search_data.py
++++ b/katatank/search_data.py
+@@ -14,6 +14,11 @@ def digest(arena):
+     raw,changes=arena.native_state_bytes()
+     return hashlib.sha256(raw+bytes(changes)).hexdigest()
+ def validate(data,initial,expected_fingerprint):
++    from katatank.policy_target_schema import SCHEMA as V2,EXTRA,raw_view,validate_targets
++    if data.get("schema")==V2:
++        if set(data)!=SCALARS|ARRAYS|EXTRA:raise ValueError("v2 archive fields")
++        validate(raw_view(data),initial,expected_fingerprint)
++        return validate_targets(data)
+     if set(data)!=SCALARS|ARRAYS or data["schema"]!=SCHEMA or data["source"]!="simultaneous_marginal_search":
+         raise ValueError("search data schema")
+     fp=data["model_fingerprint"]
+@@ -97,11 +102,15 @@ def save(path,data,initial,expected_fingerprint):
+         os.unlink(tmp)
+ def read(path,initial,expected_fingerprint):
+     with np.load(path,allow_pickle=False) as z:
+-        if set(z.files)!=SCALARS|ARRAYS or len(z.files)!=len(SCALARS|ARRAYS):raise ValueError("archive fields")
++        from katatank.policy_target_schema import SCHEMA as V2,EXTRA
++        schema=z["schema"].item()
++        extra=EXTRA if schema==V2 else set()
++        scalars=SCALARS|({"target_profile","target_cpuct","target_coverage_profile"} if extra else set())
++        if set(z.files)!=SCALARS|ARRAYS|extra or len(z.files)!=len(SCALARS|ARRAYS|extra):raise ValueError("archive fields")
+         d={}
+         for k in z.files:
+             v=z[k]
+-            if k in SCALARS:
++            if k in scalars:
+                 if v.shape!=():raise ValueError("non-scalar metadata")
+                 d[k]=v.item()
+             else:d[k]=v
+diff --git a/katatank/simultaneous_search.py b/katatank/simultaneous_search.py
+index bb02601c..4912d200 100644
+--- a/katatank/simultaneous_search.py
++++ b/katatank/simultaneous_search.py
+@@ -79,15 +79,25 @@ class SimultaneousSearch:
+     No live graph catch-up for marginal arms, persistent cache/bias,
+     final action temperature, uncertainty, or concurrent traversal.
+     """
+-    def __init__(self,table,stats_dll,puct_dll,fpu_dll,selection_dll,recompute_dll,evaluator,context,depth):
++    def __init__(self,table,stats_dll,puct_dll,fpu_dll,selection_dll,recompute_dll,evaluator,context,depth,*,root_coverage_profile="baseline",policy_target_profile=None,cpuct_exploration=1.):
+         if not isinstance(context,bytes) or not context or not 1<=depth<=32:raise ValueError("context/depth")
+         self.table=table;self.stats_dll=stats_dll;self.puct=puct_dll;self.fpu=fpu_dll;self.sel=selection_dll;self.back=recompute_dll
+         self.evaluator=evaluator;self.context=context;self.depth=depth;self.nodes={};self.root=None;self.root_joint_visits={}
+         # Explicit deterministic upstream constructor defaults (searchparams.cpp).
+         # Score utility disabled because Go score is not the tank objective.
+         self.fp=fpu.Params(.25,1,0,1,0,.2,.2,0,0,1,0,0,0)
++        from katatank.root_coverage_profile import coefficient,BASELINE
++        self.root_coverage_profile=root_coverage_profile
+         self.sp=sel.Params(3,1,0,0,0,0,0)
+-        self.cpuct=(1.,0.,500.)
++        self.sp.rootDesiredPerChildVisitsCoeff=coefficient(root_coverage_profile)
++        self.root_forced_events=[]
++        if root_coverage_profile!=BASELINE:
++            self.context=self.context+b"\0root-coverage:"+root_coverage_profile.encode("ascii")
++        from katatank.policy_target_schema import PROFILE
++        if policy_target_profile not in (None,PROFILE) or cpuct_exploration not in (1.,1.1) or (cpuct_exploration!=1. and policy_target_profile is None):raise ValueError("unsupported target profile")
++        self.policy_target_profile=policy_target_profile
++        self.cpuct=(cpuct_exploration,0.,500.)
++        if policy_target_profile is not None:self.context+=b"\0policy-target:"+policy_target_profile.encode()+str(cpuct_exploration).encode()
+     def close(self):
+         for node in self.nodes.values():
+             for backup in node.backups.values():backup.close()
+@@ -143,6 +153,8 @@ class SimultaneousSearch:
+             value=sel.evaluate(self.sel,self.sp,x)
+             if value>best_score:best,best_score=a,value
+         if best is None or best_score<=-1e40:raise RuntimeError("no selectable action")
++        if self.root_coverage_profile!="baseline" and node.depth==0 and best_score==1e20:
++            self.root_forced_events.append(dict(seat=i,action=best,existing_published=best in snapshots,pending=0 if reservations is None else int(reservations[i,best]),remaining=int(remaining),score=best_score))
+         return best
+     def _descend(self,node,remaining):
+         if node.arena.terminal or node.depth>=self.depth:
+@@ -192,14 +204,27 @@ class SimultaneousSearch:
+         if isinstance(self.evaluator,NetworkEvaluator):self.evaluator.verify()
+         return counts
+ 
+-def search_decision(arena,make_search,playouts,rng,root_values=None,root_trace=None,expected_evaluator=None,root_q=None):
++def search_decision(arena,make_search,playouts,rng,root_values=None,root_trace=None,expected_evaluator=None,root_q=None,target_trace=None,target_config=None):
+     """Sample actual marginal visit counts, not network priors.
+     Return a joint action only for local self-play, not a competition agent.
+     """
+     with make_search() as search:
++        from katatank.root_coverage_profile import require_training_baseline
++        if target_trace is None:
++            require_training_baseline(getattr(search,"root_coverage_profile","baseline"))
++            if getattr(search,"policy_target_profile",None) is not None:raise ValueError("explicit v2 collector required")
++        else:
++            from katatank.policy_target_schema import PROFILE
++            if search.policy_target_profile!=PROFILE:raise ValueError("policy target profile required")
++            config=(search.policy_target_profile,search.cpuct[0],search.root_coverage_profile)
++            if target_config and target_config[0]!=config:raise ValueError("mixed search profile")
++            if not target_config:target_config.append(config)
+         if expected_evaluator is not None and search.evaluator is not expected_evaluator:
+             raise ValueError('search evaluator does not match collection model')
+         visits=search.run(arena,playouts)
++        if target_trace is not None:
++            from katatank.policy_target_schema import snapshot
++            target_trace.append(snapshot(search,visits))
+         if root_q is not None:
+             q=np.zeros((arena.n,ACTION_COUNT),np.float32)
+             for i,arms in enumerate(search.root.arms):
+@@ -219,7 +244,7 @@ def search_decision(arena,make_search,playouts,rng,root_values=None,root_trace=N
+             joint[i]=dict(ACTIONS[chosen[i]])
+     return joint,visits,chosen
+ 
+-def collect_search_game(arena,evaluator,make_search,playouts,seed):
++def collect_search_game(arena,evaluator,make_search,playouts,seed,*,processed_targets=False):
+     """Small local research collector, distinct from network-prior NPZ schema.
+     Retains complete joint action replay and actual marginal search targets.
+     No production batching, shuffling, checkpoint management or full loss.
+@@ -228,12 +253,12 @@ def collect_search_game(arena,evaluator,make_search,playouts,seed):
+     if arena.tick!=0 or arena.terminal:raise ValueError("initial live game required")
+     evaluator.verify()
+     if type(seed)!=int or not 0<=seed<2**63 or not 1<=playouts<=10000:raise ValueError('seed or budget')
+-    a=arena.clone();rng=np.random.default_rng(seed);records=[];replay=[];root_values=[];root_trace=[];root_q=[]
++    a=arena.clone();rng=np.random.default_rng(seed);records=[];replay=[];root_values=[];root_trace=[];root_q=[];target_trace=[] if processed_targets else None;target_config=[]
+     initial_raw,initial_changes=a.native_state_bytes()
+     initial_hash=hashlib.sha256(initial_raw+bytes(initial_changes)).hexdigest()
+     while not a.terminal:
+         rows={i:encode(a,i) for i in range(a.n) if a.match.S.tanks[i].alive}
+-        joint,visits,chosen=search_decision(a,make_search,playouts,rng,root_values,root_trace,evaluator,root_q)
++        joint,visits,chosen=search_decision(a,make_search,playouts,rng,root_values,root_trace,evaluator,root_q,target_trace,target_config)
+         for i,row in rows.items():
+             v=visits[i]
+             if v.sum()!=playouts or (v[~row[2]]!=0).any() or v[chosen[i]]<=0:
+@@ -247,13 +272,19 @@ def collect_search_game(arena,evaluator,make_search,playouts,seed):
+     raw,changes=a.native_state_bytes()
+     offsets=np.array([0]+list(np.cumsum([len(t) for t in root_trace])),np.int64)
+     flattened=[item for t in root_trace for item in t]
+-    return dict(seed=seed,playouts=playouts,initial_state_sha256=initial_hash,root_joint_offsets=offsets,
++    data=dict(seed=seed,playouts=playouts,initial_state_sha256=initial_hash,root_joint_offsets=offsets,
+         root_joint_actions=np.array([x[0] for x in flattened],np.int16),root_joint_counts=np.array([x[1] for x in flattened],np.int32),
+         schema="katatank-search-visits-v1",source="simultaneous_marginal_search",model_fingerprint=evaluator.fingerprint,
+         tick=np.array(tick,np.int32),seat=np.array(seat,np.int16),spatial=spatial,global_input=g,legal=legal,cell=cell,prep=prep,
+         search_visits=np.stack(counts),search_q_wl=np.stack(q),chosen=np.array(chosen,np.int16),joint_replay=np.stack(replay),
+         terminal_points=np.array([points[i] for i in range(a.n)],np.float32),root_values=np.stack(root_values),end_tick=a.tick,
+         terminal_state_sha256=hashlib.sha256(raw+bytes(changes)).hexdigest())
++    if processed_targets:
++        from katatank.policy_target_schema import SCHEMA
++        data.update(schema=SCHEMA,target_profile=target_config[0][0],target_cpuct=target_config[0][1],target_coverage_profile=target_config[0][2])
++        for k in target_trace[0]:
++            data[k]=np.stack([target_trace[int(t)//4][k][i] for t,i in zip(tick,seat)])
++    return data
+ 
+ def policy_value_smoke_loss(model,data):
+     """Original cross_entropy, with real visit targets and actual terminal placement.
+diff --git a/katatank/td_targets.py b/katatank/td_targets.py
+index 2721d30d..39d1cc77 100644
+--- a/katatank/td_targets.py
++++ b/katatank/td_targets.py
+@@ -58,10 +58,12 @@ def mixture(dll,values,index,factor):
+     return np.array(out[:3],np.float32)
+ 
+ def targets(dll,data,area):
+-    if data["schema"]!="katatank-search-visits-v1" or data["source"]!="simultaneous_marginal_search":raise ValueError("search provenance")
++    from katatank.policy_target_schema import OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE
++    off=(data["schema"],data["source"]) in ((OFF_POLICY_SCHEMA,OFF_SOURCE),(OFF_RAW_SCHEMA,OFF_SOURCE))
++    if not off and (data["schema"] not in ("katatank-search-visits-v1","katatank-search-policy-target-v2") or data["source"]!="simultaneous_marginal_search"):raise ValueError("search provenance")
+     values=np.asarray(data["root_values"],np.float64)
+     points=np.asarray(data["terminal_points"],np.float64)/100
+-    seat=np.asarray(data["seat"]);tick=np.asarray(data["tick"]);joint=np.asarray(data["joint_replay"])
++    seat=np.asarray(data["seat"]);tick=np.asarray(data["tick"]);joint=np.where(data["behavior_active"],0,-1) if off else np.asarray(data["joint_replay"]) # internal row-availability only, not action indices for off-policy
+     n=len(points);m=len(seat);steps=len(joint)
+     if n not in (2,4,6) or values.shape!=(steps,n,2) or joint.shape!=(steps,n) or not steps or not m or tick.shape!=(m,) or seat.dtype.kind not in "iu" or tick.dtype.kind not in "iu" or joint.dtype.kind not in "iu":
+         raise ValueError("trajectory shape")
+diff --git a/katatank/test_policy_target_schema.py b/katatank/test_policy_target_schema.py
+new file mode 100644
+index 00000000..39fb3d9d
+--- /dev/null
++++ b/katatank/test_policy_target_schema.py
+@@ -0,0 +1,58 @@
++import tempfile,unittest
++from pathlib import Path
++from contextlib import contextmanager
++import numpy as np,torch
++from katatank.policy_target_schema import *
++from katatank.puct_bridge import build_puct
++from katatank.nn_model import build_model,forward
++from katatank.simultaneous_search import NetworkEvaluator,SimultaneousSearch,collect_search_game
++from katatank.search_data import save,read
++from katatank.graph_bridge import build_graph,GraphTable
++from katatank.node_stats_bridge import build_node_stats
++from katatank.fpu_bridge import build_fpu
++from katatank.child_selection import build_selection
++from katatank.recompute_bridge import build_recompute
++from katatank.test_native_arena import fixture
++from katatank.td_targets import build_td,targets
++from katatank.trainer_step import TrainerStep,loss_parts
++class Target(unittest.TestCase):
++    def test_original_fixture(self):
++        v=np.array([100,20]);p=np.array([.6,.4]);u=np.array([.5,-.3]);l=np.array([1,1],bool)
++        with tempfile.TemporaryDirectory() as d:
++            dll=build_puct(d)
++            q,z=policy_target(v,v,p,u,l,12,dll=dll)
++            np.testing.assert_array_equal(q,[100,5]);np.testing.assert_allclose(z,[100/105,5/105])
++            np.testing.assert_array_equal(policy_target(v,v,p,u,l,12,is_root=False)[0],[100,20])
++            np.testing.assert_array_equal(policy_target(v[::-1],v[::-1],p[::-1],u[::-1],l,12)[0],[5,100])
++            for kw in (dict(lcb=True),dict(noise=True),dict(go=True)):
++                with self.assertRaises(ValueError):policy_target(v,v,p,u,l,12,**kw)
++            with self.assertRaises(ValueError):policy_target(v,v,p,u,np.array([1,0],bool),12)
++            for weights,expected in (([1,1],[10,10]),([60000,20000],[30000,10000])):
++                vv=np.array(weights);np.testing.assert_array_equal(policy_target(vv,vv,p,u,l,12,is_root=False,prune=0)[0],expected)
++    def test_replay_learner(self):
++        torch.set_num_threads(1);torch.manual_seed(314)
++        e=NetworkEvaluator(build_model("b2c16"))
++        with tempfile.TemporaryDirectory() as d:
++            graph=build_graph(d);libs=(build_node_stats(d),build_puct(d),build_fpu(d),build_selection(d),build_recompute(d))
++            @contextmanager
++            def search():
++                with GraphTable(graph) as t,SimultaneousSearch(t,*libs,e,e.fingerprint.encode(),2,policy_target_profile=PROFILE,cpuct_exploration=1.1) as s:yield s
++            a=fixture(2);a.match.S.maxTick=68
++            data=collect_search_game(a,e,search,8,8,processed_targets=True)
++            path=Path(d)/"v2.npz";save(path,data,a,e.fingerprint);got=read(path,a,e.fingerprint)
++            for k,v in data.items():np.testing.assert_array_equal(v,got[k])
++            for key in ("target_int16","target_normalized","root_joint_counts","search_visits","chosen"):
++                bad={**data,key:data[key].copy()};bad[key].flat[0]+=1
++                with self.assertRaises(ValueError):save(Path(d)/"bad.npz",bad,a,e.fingerprint)
++            model=build_model("b2c16");trainer=TrainerStep(model,8);td=targets(build_td(d),got,361);rows=np.arange(8)
++            # Actual learner receives independently reconstructed processed policy.
++            pred=loss_parts(model,got,td,rows)
++            sp,g,l,i,p=[torch.from_numpy(got[k][rows]) for k in ("spatial","global_input","legal","cell","prep")]
++            logits=forward(model,sp,g,l,i,p)[0][:,0].masked_fill(~l,-5000.)
++            expected=-(logits.log_softmax(1)*torch.from_numpy(got["target_normalized"][rows]).float()).sum()
++            self.assertAlmostEqual(float(pred[0]),float(expected),places=4)
++            with self.assertRaises(ValueError):loss_parts(model,got,td,rows,auxiliary=True)
++            before=next(model.parameters()).detach().clone();metric=trainer.step(got,td,rows)
++            self.assertFalse(torch.equal(before,next(model.parameters())))
++            print("REAL_REPLAY_AND_LEARNER",len(got["seat"]),int(np.any(got["target_normalized"]!=got["search_visits"]/got["search_visits"].sum(1,keepdims=True),axis=1).sum()),metric,flush=True)
++if __name__=="__main__":unittest.main(verbosity=2)
+diff --git a/katatank/test_root_coverage_profile.py b/katatank/test_root_coverage_profile.py
+new file mode 100644
+index 00000000..f14bb363
+--- /dev/null
++++ b/katatank/test_root_coverage_profile.py
+@@ -0,0 +1,30 @@
++"""Original bridge controls plus fail-closed incompatible-label boundary."""
++import tempfile,unittest
++import numpy as np
++from katatank.root_coverage_profile import BASELINE,EXPERIMENT,coefficient
++from katatank.child_selection import Params,Input,build_selection,evaluate
++from katatank.simultaneous_search import search_decision
++class RootCoverage(unittest.TestCase):
++    def test_exact_config_and_bridge_controls(self):
++        self.assertEqual(coefficient(BASELINE),0.0);self.assertEqual(coefficient(EXPERIMENT),2.0)
++        with self.assertRaises(ValueError):coefficient('guessed')
++        with tempfile.TemporaryDirectory() as tmp:
++            dll=build_selection(tmp);p=Params(3,1,0,0,0,coefficient(EXPERIMENT),0);zero=Params(3,1,0,0,0,0,0)
++            kw=dict(visits=1,edgeVisits=1,weight=1,policy=.25,totalWeight=16,utility=0,scale=1,fpu=0,parentWeightPerVisit=1,maxChildWeight=8,white=1,root=1,countEdgeVisit=1,duringSearch=1,existing=1)
++            self.assertEqual(evaluate(dll,p,Input(**kw)),1e20)
++            self.assertLess(evaluate(dll,zero,Input(**kw)),1e20)
++            for key in ('root','duringSearch','countEdgeVisit','existing'):
++                self.assertLess(evaluate(dll,p,Input(**dict(kw,**{key:0}))),1e20,key)
++            self.assertLess(evaluate(dll,p,Input(**dict(kw,weight=4))),1e20)
++    def test_diagnostic_search_cannot_enter_collection(self):
++        class Dummy:
++            root_coverage_profile=EXPERIMENT
++            def __enter__(self):return self
++            def __exit__(self,*args):return None
++            def run(self,*args):raise AssertionError('training must refuse before run')
++        with self.assertRaisesRegex(ValueError,'not training targets'):
++            search_decision(None,lambda:Dummy(),8,np.random.default_rng(1))
++    def test_independent_pruning_does_not_preserve_joint_support(self):
++        roots={(0,0):5,(1,1):5};want_seat0=[5,1];want_seat1=[1,5]
++        self.assertEqual(sum(want_seat0),sum(want_seat1))
++        self.assertFalse(any([a,b]==want_seat0 and [a,b]==want_seat1 for a in range(roots[0,0]+1) for b in range(roots[1,1]+1)))
+diff --git a/katatank/trainer_step.py b/katatank/trainer_step.py
+index 4b5c4f7d..47b34b6d 100644
+--- a/katatank/trainer_step.py
++++ b/katatank/trainer_step.py
+@@ -54,7 +54,12 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
+     import torch
+     from katago.train.metrics_pytorch import Metrics
+     source=(data["schema"],data["source"])
+-    if source not in (("katatank-search-visits-v1","simultaneous_marginal_search"),("katatank-shuffled-rows-v1","verified_search_window"),("katatank-sparring-reanalysis-v1","replayed_native_opponent_hero_search"),("katatank-curriculum-v1","verified_mixed_reanalysis")):
++    from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,validate_targets
++    processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE))
++    if processed:
++        validate_targets(data)
++        if auxiliary or trajectory_auxiliary or optimistic:raise ValueError("v2 auxiliary/optimistic targets not yet adapted")
++    if not processed and source not in ((OFF_RAW_SCHEMA,OFF_SOURCE),("katatank-search-visits-v1","simultaneous_marginal_search"),("katatank-shuffled-rows-v1","verified_search_window"),("katatank-sparring-reanalysis-v1","replayed_native_opponent_hero_search"),("katatank-curriculum-v1","verified_mixed_reanalysis")):
+         raise ValueError("search data required")
+     device=next(model.parameters()).device
+     sp,g,l,i,p=[torch.from_numpy(data[k][rows]).to(device) for k in ("spatial","global_input","legal","cell","prep")]
+@@ -62,6 +67,8 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
+     if (visits<0).any() or (visits[~l]!=0).any() or (visits.sum(1)<=0).any():raise ValueError("invalid visits")
+     policy,value,raw=forward(model,sp,g,l,i,p)
+     target=visits.float()/visits.sum(1,keepdim=True)
++    if processed:
++        target=torch.from_numpy(data["target_normalized"][rows]).to(device=device,dtype=target.dtype)
+     points=data["row_terminal_points"][rows] if source[0] in ("katatank-shuffled-rows-v1","katatank-sparring-reanalysis-v1","katatank-curriculum-v1") else data["terminal_points"][data["seat"][rows]]
+     pts=torch.from_numpy(points/100).to(device)
+     v=torch.stack((pts,1-pts,torch.zeros_like(pts)),1)

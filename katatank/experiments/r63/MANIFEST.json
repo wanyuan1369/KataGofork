@@ -1,0 +1,44 @@
+[
+  {
+    "path": "katatank/experiments/r63/training-and-reanalysis.patch",
+    "base": "d62958885ddf69f8ef701408e100e615b5f4b1ae",
+    "end": "bd542ac9899bb5e46b0253d671be8b96e9b89fac",
+    "tree": "5a370af901c3e22456d26b30c44c08d9bd3d293e",
+    "patch_sha256": "7278535fa6c04c2573a9359f52f599df52cebe0d8d80654eac15ac7a4fe696e4"
+  },
+  {
+    "path": "katatank/experiments/r63/post-training-lcb.patch",
+    "base": "bd542ac9899bb5e46b0253d671be8b96e9b89fac",
+    "end": "773590748edea25a5ffac5cec3a2072c9b090389",
+    "tree": "c41f08311f820e8d75aee548b121ef46667d7843",
+    "patch_sha256": "ae54bc8b547e2485af7f1e1e5781363fb682e316cc5b2e2d8ab427e37b020a27"
+  },
+  {
+    "path": "katatank/experiments/r63/behavior-scalar.patch",
+    "base": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "end": "5407da03560155b49f64201194a18b07996bf9cd",
+    "tree": "0296618c9e9e9c14be521a5460dcb67a6743a127",
+    "patch_sha256": "30e961f243cf9ca340f253932d05ea86e7d217bad0884de5c16424e15d3d4eb2"
+  },
+  {
+    "path": "katatank/experiments/r63/root-prior.patch",
+    "base": "d62958885ddf69f8ef701408e100e615b5f4b1ae",
+    "end": "d6a97d23221816c2aa5a2b14338ae52b46d3b56b",
+    "tree": "3ba3acec87279fd0a291899cf397e4a5860ddc00",
+    "patch_sha256": "c12cf52168e843709be153ae97fc0fce4e9e1071054ec9bc5c4ed9b12e622cdd"
+  },
+  {
+    "path": "katatank/experiments/r63/ordinary-runner.patch",
+    "base": "bd542ac9899bb5e46b0253d671be8b96e9b89fac",
+    "end": "56f2037cb42a22b49c54ac49b6874da6db005d86",
+    "tree": "c637fc12d30ab6fd048b012e9ef5ad50c34f7f80",
+    "patch_sha256": "4da98f9f1634a4142e383ce8c97f2fe984c0511f29a8f694b108c6fd1a9107c2"
+  },
+  {
+    "path": "katatank/experiments/r63/warmstart-course.patch",
+    "base": "bd542ac9899bb5e46b0253d671be8b96e9b89fac",
+    "end": "506ecb281c8594431b95a856105ae2f9d328d905",
+    "tree": "44d8f9b5237004d47ec661f8e48650f5583df1ed",
+    "patch_sha256": "7f54d7d1581a0d14651c7a810efc9562c7aa4fffd84c84afdf7b1ffb6a3426a0"
+  }
+]

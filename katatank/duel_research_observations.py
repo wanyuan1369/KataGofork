@@ -6,8 +6,10 @@ import argparse,fcntl,hashlib,json,os,re,tempfile
 from pathlib import Path
 from katatank.duel_course_review import derive as six_arm_review,need,H,inside
 from katatank.duel_fire_mass_review import run as mass_review
+from katatank.duel_projection_match_review import run as match_review,SCHEMA as MATCH
+from katatank.duel_processed_review import run as processed_review,SCHEMA as PROCESSED
 def derive(root,manifest,parent):
- schema=json.loads(Path(manifest).read_bytes()).get("schema");handlers={"katatank-own-course-six-arm-review-v1":six_arm_review,"katatank-own-course-fire-mass-v1":mass_review}
+ schema=json.loads(Path(manifest).read_bytes()).get("schema");handlers={MATCH:match_review,PROCESSED:processed_review,"katatank-own-course-six-arm-review-v1":six_arm_review,"katatank-own-course-fire-mass-v1":mass_review}
  if schema not in handlers:raise ValueError("unreviewed observation schema")
  return handlers[schema](root,manifest,parent)
 def canonical(z):return (json.dumps(z,sort_keys=True,separators=(',',':'),ensure_ascii=False)+'\n').encode()

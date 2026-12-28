@@ -79,15 +79,25 @@ class SimultaneousSearch:
     No live graph catch-up for marginal arms, persistent cache/bias,
     final action temperature, uncertainty, or concurrent traversal.
     """
-    def __init__(self,table,stats_dll,puct_dll,fpu_dll,selection_dll,recompute_dll,evaluator,context,depth):
+    def __init__(self,table,stats_dll,puct_dll,fpu_dll,selection_dll,recompute_dll,evaluator,context,depth,*,root_coverage_profile="baseline",policy_target_profile=None,cpuct_exploration=1.):
         if not isinstance(context,bytes) or not context or not 1<=depth<=32:raise ValueError("context/depth")
         self.table=table;self.stats_dll=stats_dll;self.puct=puct_dll;self.fpu=fpu_dll;self.sel=selection_dll;self.back=recompute_dll
         self.evaluator=evaluator;self.context=context;self.depth=depth;self.nodes={};self.root=None;self.root_joint_visits={}
         # Explicit deterministic upstream constructor defaults (searchparams.cpp).
         # Score utility disabled because Go score is not the tank objective.
         self.fp=fpu.Params(.25,1,0,1,0,.2,.2,0,0,1,0,0,0)
+        from katatank.root_coverage_profile import coefficient,BASELINE
+        self.root_coverage_profile=root_coverage_profile
         self.sp=sel.Params(3,1,0,0,0,0,0)
-        self.cpuct=(1.,0.,500.)
+        self.sp.rootDesiredPerChildVisitsCoeff=coefficient(root_coverage_profile)
+        self.root_forced_events=[]
+        if root_coverage_profile!=BASELINE:
+            self.context=self.context+b"\0root-coverage:"+root_coverage_profile.encode("ascii")
+        from katatank.policy_target_schema import PROFILE,LCB_PROFILE
+        if policy_target_profile not in (None,PROFILE,LCB_PROFILE) or cpuct_exploration not in (1.,1.1) or (cpuct_exploration!=1. and policy_target_profile is None):raise ValueError("unsupported target profile")
+        self.policy_target_profile=policy_target_profile
+        self.cpuct=(cpuct_exploration,0.,500.)
+        if policy_target_profile is not None:self.context+=b"\0policy-target:"+policy_target_profile.encode()+str(cpuct_exploration).encode()
     def close(self):
         for node in self.nodes.values():
             for backup in node.backups.values():backup.close()
@@ -143,6 +153,8 @@ class SimultaneousSearch:
             value=sel.evaluate(self.sel,self.sp,x)
             if value>best_score:best,best_score=a,value
         if best is None or best_score<=-1e40:raise RuntimeError("no selectable action")
+        if self.root_coverage_profile!="baseline" and node.depth==0 and best_score==1e20:
+            self.root_forced_events.append(dict(seat=i,action=best,existing_published=best in snapshots,pending=0 if reservations is None else int(reservations[i,best]),remaining=int(remaining),score=best_score))
         return best
     def _descend(self,node,remaining):
         if node.arena.terminal or node.depth>=self.depth:
@@ -192,14 +204,27 @@ class SimultaneousSearch:
         if isinstance(self.evaluator,NetworkEvaluator):self.evaluator.verify()
         return counts
 
-def search_decision(arena,make_search,playouts,rng,root_values=None,root_trace=None,expected_evaluator=None,root_q=None):
+def search_decision(arena,make_search,playouts,rng,root_values=None,root_trace=None,expected_evaluator=None,root_q=None,target_trace=None,target_config=None):
     """Sample actual marginal visit counts, not network priors.
     Return a joint action only for local self-play, not a competition agent.
     """
     with make_search() as search:
+        from katatank.root_coverage_profile import require_training_baseline
+        if target_trace is None:
+            require_training_baseline(getattr(search,"root_coverage_profile","baseline"))
+            if getattr(search,"policy_target_profile",None) is not None:raise ValueError("explicit v2 collector required")
+        else:
+            from katatank.policy_target_schema import PROFILE,LCB_PROFILE
+            if search.policy_target_profile not in (PROFILE,LCB_PROFILE):raise ValueError("policy target profile required")
+            config=(search.policy_target_profile,search.cpuct[0],search.root_coverage_profile)
+            if target_config and target_config[0]!=config:raise ValueError("mixed search profile")
+            if not target_config:target_config.append(config)
         if expected_evaluator is not None and search.evaluator is not expected_evaluator:
             raise ValueError('search evaluator does not match collection model')
         visits=search.run(arena,playouts)
+        if target_trace is not None:
+            from katatank.policy_target_schema import snapshot
+            target_trace.append(snapshot(search,visits))
         if root_q is not None:
             q=np.zeros((arena.n,ACTION_COUNT),np.float32)
             for i,arms in enumerate(search.root.arms):
@@ -219,7 +244,7 @@ def search_decision(arena,make_search,playouts,rng,root_values=None,root_trace=N
             joint[i]=dict(ACTIONS[chosen[i]])
     return joint,visits,chosen
 
-def collect_search_game(arena,evaluator,make_search,playouts,seed):
+def collect_search_game(arena,evaluator,make_search,playouts,seed,*,processed_targets=False):
     """Small local research collector, distinct from network-prior NPZ schema.
     Retains complete joint action replay and actual marginal search targets.
     No production batching, shuffling, checkpoint management or full loss.
@@ -228,12 +253,12 @@ def collect_search_game(arena,evaluator,make_search,playouts,seed):
     if arena.tick!=0 or arena.terminal:raise ValueError("initial live game required")
     evaluator.verify()
     if type(seed)!=int or not 0<=seed<2**63 or not 1<=playouts<=10000:raise ValueError('seed or budget')
-    a=arena.clone();rng=np.random.default_rng(seed);records=[];replay=[];root_values=[];root_trace=[];root_q=[]
+    a=arena.clone();rng=np.random.default_rng(seed);records=[];replay=[];root_values=[];root_trace=[];root_q=[];target_trace=[] if processed_targets else None;target_config=[]
     initial_raw,initial_changes=a.native_state_bytes()
     initial_hash=hashlib.sha256(initial_raw+bytes(initial_changes)).hexdigest()
     while not a.terminal:
         rows={i:encode(a,i) for i in range(a.n) if a.match.S.tanks[i].alive}
-        joint,visits,chosen=search_decision(a,make_search,playouts,rng,root_values,root_trace,evaluator,root_q)
+        joint,visits,chosen=search_decision(a,make_search,playouts,rng,root_values,root_trace,evaluator,root_q,target_trace,target_config)
         for i,row in rows.items():
             v=visits[i]
             if v.sum()!=playouts or (v[~row[2]]!=0).any() or v[chosen[i]]<=0:
@@ -247,13 +272,19 @@ def collect_search_game(arena,evaluator,make_search,playouts,seed):
     raw,changes=a.native_state_bytes()
     offsets=np.array([0]+list(np.cumsum([len(t) for t in root_trace])),np.int64)
     flattened=[item for t in root_trace for item in t]
-    return dict(seed=seed,playouts=playouts,initial_state_sha256=initial_hash,root_joint_offsets=offsets,
+    data=dict(seed=seed,playouts=playouts,initial_state_sha256=initial_hash,root_joint_offsets=offsets,
         root_joint_actions=np.array([x[0] for x in flattened],np.int16),root_joint_counts=np.array([x[1] for x in flattened],np.int32),
         schema="katatank-search-visits-v1",source="simultaneous_marginal_search",model_fingerprint=evaluator.fingerprint,
         tick=np.array(tick,np.int32),seat=np.array(seat,np.int16),spatial=spatial,global_input=g,legal=legal,cell=cell,prep=prep,
         search_visits=np.stack(counts),search_q_wl=np.stack(q),chosen=np.array(chosen,np.int16),joint_replay=np.stack(replay),
         terminal_points=np.array([points[i] for i in range(a.n)],np.float32),root_values=np.stack(root_values),end_tick=a.tick,
         terminal_state_sha256=hashlib.sha256(raw+bytes(changes)).hexdigest())
+    if processed_targets:
+        from katatank.policy_target_schema import SCHEMA
+        data.update(schema=SCHEMA,target_profile=target_config[0][0],target_cpuct=target_config[0][1],target_coverage_profile=target_config[0][2])
+        for k in target_trace[0]:
+            data[k]=np.stack([target_trace[int(t)//4][k][i] for t,i in zip(tick,seat)])
+    return data
 
 def policy_value_smoke_loss(model,data):
     """Original cross_entropy, with real visit targets and actual terminal placement.

@@ -8,7 +8,7 @@ def ck(x,msg):
  if not x:raise ValueError(msg)
 def arr(z,name,kind):
  i=z.getinfo(name+'.npy');ck(i.file_size<64<<20,'array too large');b=z.read(i);ck(b[:8]==b'\x93NUMPY\x01\x00','unexpected npy header')
- n=struct.unpack('<H',b[8:10])[0];ck(n<=2048,'header excessive');d=ast.literal_eval(b[10:10+n].decode('ascii'));shape=d['shape'];size=math.prod(shape);fmt={'<i4':'i','<i2':'h','<i8':'q','|b1':'?','<f4':'f'}[kind]
+ n=struct.unpack('<H',b[8:10])[0];ck(n<=2048,'header excessive');d=ast.literal_eval(b[10:10+n].decode('ascii'));shape=d['shape'];size=math.prod(shape);fmt={'<i4':'i','<i2':'h','<i8':'q','|b1':'?','<f4':'f','<f8':'d'}[kind]
  ck(d['descr']==kind and d['fortran_order'] is False and all(type(v) is int and v>=0 for v in shape) and len(b)-10-n==size*struct.calcsize('<'+fmt),'unsupported array dtype/shape')
  return shape,[v[0] for v in struct.iter_unpack('<'+fmt,b[10+n:])]
 def check(p,seat,score,rows,visits,prefix_rows):

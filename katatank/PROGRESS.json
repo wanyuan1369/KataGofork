@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R62.json",
+      "immutable_round": "katatank/rounds/R63.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -464,9 +464,9 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "Raw-joint targets and genuine original-backbone training verified, but no heldout transfer. Even summed fire probability <0.205 in all 46 measured legal windows; four strong original-method distinctions remain, including postprocessed targets. Two nonpromoting auxiliary receipts in addition to unchanged training-queue revision 5.",
+    "round_end": "Original-style processed training policy targets verified separately from visits, Q, and actual behavior. Raw 0/16 wins, processed 0/10 valid wins + 6 invalid on ordinary 2P, no shots fired. Full prior V2 warmstart also failed matched generated holdout; no promotion.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R62.json",
+    "latest_evidence_ledger": "katatank/rounds/R63.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,12 +578,14 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R62.json",
-      "body": "real V15/B2C16, two genuine training arms",
-      "new_games_vs_Baby": 0,
-      "ordinary_qualification": "not met",
-      "published_deployable": "R60 conservative research policy remains unchanged",
-      "side_observations": 2
+      "ledger": "katatank/rounds/R63.json",
+      "tested_native_starts": 32,
+      "qualified": 0,
+      "release": "BLOCKED",
+      "current_projected_training": "12 updates each from fresh init, 2 independent full own teacher courses; warm continuation separately",
+      "side_receipts": 4,
+      "wrong_schema_excluded": 7,
+      "original_default_policy_unchanged": true
     },
     "current_actionable_tasks": [
       {
@@ -624,21 +626,51 @@
       },
       {
         "status": "open",
-        "id": "ORIGINAL_POLICY_TARGET",
-        "diagnosis": "Real original Go selfplay extracts processed play-selection weights, not the raw edge visits currently fed into the Tank actor.",
-        "acceptance": "Add a separate original-style int16 policy target, preserving raw marginal/joint actions, true behavior tape, separate sampling provenance and Q weights; verify when two requested seat marginals admit a joint on observed support. Show original numeric controls and actual learner input. Do not train from the coverage-only diagnostic."
+        "id": "MATCHED_PROJECTION_EVAL",
+        "diagnosis": "The stored policy target and independent raw target generated different learners; training is not a match.",
+        "acceptance": "Compare both unchanged models in the same complete, registered ordinary native matches; preserve invalids, traces, and no-fallback enforcement. No promotion based on offline loss."
+      },
+      {
+        "status": "open",
+        "id": "ACTIVE_ORIGINAL_METHOD",
+        "diagnosis": "Off-policy processed no-LCB profile is proven in this dataset. Raw visits/behavior still differ by design from original Go.",
+        "acceptance": "Isolate each optional root prior/LCB/behavior choice, quantify both-seat results, and retain the unsupported Go-specific features, auxiliaries, and original distributed training as explicit gaps."
       },
       {
         "status": "open",
         "id": "NATIVE_WINS",
-        "diagnosis": "No new Baby games in this round and no evidence of standard wins.",
-        "acceptance": "Frozen original starts and multiple maps/seats must beat an unmodified opponent before blind games or deployment claims."
+        "diagnosis": "Ordinary registered genuine 2P remains winless.",
+        "acceptance": "Keep both seats, native clock, no fallback, no self-damage and real deadlines. Test behavioral progress before unsealing anything."
       },
       {
         "status": "open",
-        "id": "INDEPENDENT",
-        "diagnosis": "R61 real Actions still red; candidate test success does not validate independent authority.",
-        "acceptance": "Do not alter pristine master or discharge independent controller failures locally."
+        "id": "PERFORMANCE",
+        "diagnosis": "Registered processed/raw invalids remain separate from WDL; timing failures include actor seat.",
+        "acceptance": "Diagnose own vs opponent timing by exact original invalid prefix; reruns cannot replace original failure."
+      },
+      {
+        "status": "open",
+        "id": "NN_ONLY_FIRE",
+        "diagnosis": "Neither autonomous learner requested fire despite observed certified windows.",
+        "acceptance": "Train legal conditional requests and seek real emitted shots and enemy hits under unchanged safety and deadline gates."
+      },
+      {
+        "status": "open",
+        "id": "FIRST_DAMAGE",
+        "diagnosis": "First enemy injury precedes own hits in independently replayed valid games.",
+        "acceptance": "Use actual first-injury windows for public motion evaluation, never hidden referee fields at inference."
+      },
+      {
+        "status": "open",
+        "id": "WARMSTART_TRANSFER",
+        "diagnosis": "True continuation produced distinct weights but identical heldout action sequences and no emission.",
+        "acceptance": "Use independent practices that create pre-first-hit public opportunity without narrowing to selected terminal hits. Keep starting weights/context and in-distribution/off-distribution controls separated."
+      },
+      {
+        "status": "open",
+        "id": "UPSTREAM_CI",
+        "diagnosis": "Original 2-file validation drift, separate controller still disallows this branch; earlier candidate Actions not an independent pass.",
+        "acceptance": "Require trusted independent authority to audit the exact candidate and upstream drift; leave fork master unchanged."
       }
     ]
   }

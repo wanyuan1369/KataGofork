@@ -1,0 +1,400 @@
+diff --git a/katatank/ROOT_PRIOR_PORT.md b/katatank/ROOT_PRIOR_PORT.md
+new file mode 100644
+index 00000000..0f79c66f
+--- /dev/null
++++ b/katatank/ROOT_PRIOR_PORT.md
+@@ -0,0 +1,26 @@
++# Offline opt-in root policy temperature/Dirichlet bridge
++The original helper blob is pinned in duel_root_prior.py. The compiled excerpt
++uses original KataGo computeDirichletAlphaDistribution, addDirichletNoise,
++root temperature arithmetic and Rand. The game action mask comes from
++the existing public encoder, not probability positivity. No Go board-time
++half-life interpolation, hint locations or avoidMove rescaling are imported.
++Temperature is explicit and the owner of each experiment chooses two distinct
++uint64 seeds; these streams are not the main game's joint action RNG.
++
++Use RootPriorSimultaneousSearch or RootPriorWaveSearch with a caller-owned
++RootPriorContext. Existing default classes are not changed. Root policy is
++copied only when depth=0 creates a new node; existing roots and child policies
++retain the evaluator's copies. Raw normalized float64, original arithmetic
++float32 input, post-temperature, alpha fraction, final applied policy, mask,
++temperature/noise configuration, seed, noise-call ordinal and bridge binary hash
++are recorded. Recreate the two streams at the same seeds and process rows in
++root-call order to replay. An aborted context must be discarded. Persist this
++trace externally in collection/evidence; existing NPZ collectors are unchanged.
++No score utility, forced-playout or play-selection postprocessing is altered.
++A temperature of 1 without noise is an exact identity on the current float64
++search prior. Do not treat results as full KataGo configuration or strength.
++
++Tests: python -m unittest -v katatank.test_root_prior_search
++Private root diagnostic: KATATANK_FEATURE_PROFILE=subcell-v2
++KATATANK_FIRE_PROFILE=locked-flight-2p-v3 KATATANK_REQUIRE_CLEAN=1
++python -m katatank.duel_root_prior_audit --workspace PRIVATE_ROOT --out NEW_DIR
+diff --git a/katatank/duel_root_prior.py b/katatank/duel_root_prior.py
+new file mode 100644
+index 00000000..2b359d4a
+--- /dev/null
++++ b/katatank/duel_root_prior.py
+@@ -0,0 +1,78 @@
++"""Opt-in offline 2P root-prior bridge. Original pinned C++ alpha shaping,
++temperature arithmetic, gamma draws and mixture. Never touch NN-output cache.
++Tensor masks are explicit because our illegal and legal-zero entries may both
++be 0. User-supplied own simulation seed only. No game strength claim.
++"""
++import ctypes as C,hashlib,math,subprocess,tempfile
++from pathlib import Path
++BASE=Path(__file__).resolve().parents[1]
++OID='45c467c60df3667795e88111a7c7c3a6e50c3d0c'
++F=C.POINTER(C.c_float);B=C.POINTER(C.c_ubyte);D=C.POINTER(C.c_double)
++def blob(x):return hashlib.sha1(b'blob '+str(len(x)).encode()+b'\0'+x).hexdigest()
++def compile_at(out,root=BASE):
++ root=Path(root);out=Path(out);sp=root/'cpp/search/searchhelpers.cpp';raw=sp.read_bytes()
++ if blob(raw)!=OID:raise ValueError('original root helper source changed; review before using')
++ t=raw.decode();ab=t.index('void Search::computeDirichletAlphaDistribution');ae=t.index('std::shared_ptr<NNOutput>* Search::maybeAddPolicyNoiseAndTemp',ab)
++ tb=t.index('    double maxValue = 0.0;',ae);te=t.index('\n  }\n\n  if(searchParams.rootNoiseEnabled)',tb)
++ # Use the exact functions and the exact numeric root-temperature loop.
++ # Interpolation in a Go board is deliberately NOT mapped to tank time.
++ src="""#include "core/rand.h"
++#include "core/global.h"
++#include <algorithm>
++#include <cmath>
++#include <stdexcept>
++using std::log;using std::exp;
++#undef testAssert
++#define testAssert(x) do {if(!(x)) throw std::runtime_error("assert");}while(0)
++struct SearchParams{double rootDirichletNoiseTotalConcentration,rootDirichletNoiseWeight;};
++namespace NNPos {constexpr int MAX_NN_POLICY_SIZE=37;}
++struct Search{static void computeDirichletAlphaDistribution(int,const float*,double*);static void addDirichletNoise(const SearchParams&,Rand&,int,float*);};
++"""+t[ab:ae]+"""
++static void applyTemp(int policySize,float* noisedPolicyProbs,double rootPolicyTemperature){
++"""+t[tb:te]+"""
++}
++extern "C" __attribute__((visibility("default"))) void* kt_root_create(uint64_t seed){try{return new Rand(seed);}catch(...){return nullptr;}}
++extern "C" __attribute__((visibility("default"))) void kt_root_destroy(void* p){delete static_cast<Rand*>(p);}
++extern "C" __attribute__((visibility("default"))) int kt_root(void* ctx,int n,const float* raw,const unsigned char* legal,int root,double temp,int noise,double concentration,double mix,float* tinted,double* alpha,float* out){
++ try {
++  if(!ctx || n<=0 || n>37 || !std::isfinite(temp) || temp<=0 || !std::isfinite(concentration) || !(concentration>0) || !std::isfinite(mix) || !(mix>=0 && mix<=1)) return 1;
++  double sum=0;int count=0;
++  for(int i=0;i<n;i++){if(legal[i]>1 || !std::isfinite(raw[i]) || raw[i]<0 || (!legal[i] && raw[i]!=0))return 2;
++    tinted[i]=legal[i]?raw[i]:-1.0f; alpha[i]=0;sum+=raw[i];count+=legal[i];}
++  if(!count||std::abs(sum-1.0)>2e-6) return 3;
++  if(root && temp!=1.0)applyTemp(n,tinted,temp);
++  for(int i=0;i<n;i++)out[i]=tinted[i];
++  if(root && noise){
++   Search::computeDirichletAlphaDistribution(n,tinted,alpha); Search::addDirichletNoise(SearchParams{concentration,mix},*static_cast<Rand*>(ctx),n,out);
++  }
++  for(int i=0;i<n;i++) {if(!legal[i]){out[i]=tinted[i]=0;alpha[i]=0;}
++   if(!std::isfinite(out[i]) || !std::isfinite(tinted[i]) || !std::isfinite(alpha[i])) return 5; }
++  return 0;
++ } catch(...) {return 4;}
++}
++"""
++ out.mkdir(parents=True,exist_ok=True);cpp=out/'bridge.cpp';cpp.write_text(src);target=out/'root-prior.so'
++ inputs=[root/'cpp/core'/name for name in ('rand.cpp','rand_helpers.cpp','global.cpp','hash.cpp','sha2.cpp','md5.cpp','timer.cpp','datetime.cpp')]
++ subprocess.run(['g++','-std=c++17','-O2','-fPIC','-fvisibility=hidden','-ffunction-sections','-fdata-sections','-shared','-Wl,--gc-sections','-Wl,-z,defs','-I',str(root/'cpp'),str(cpp),*map(str,inputs),'-o',str(target)],check=True)
++ return target
++class Stream:
++ def __init__(self,library,seed):
++  if type(seed) is not int or not 0<=seed<2**64:raise ValueError('explicit own uint64 experiment seed required')
++  self.d=C.CDLL(str(Path(library).resolve()));self.d.kt_root_create.argtypes=[C.c_uint64];self.d.kt_root_create.restype=C.c_void_p
++  self.d.kt_root_destroy.argtypes=[C.c_void_p];self.d.kt_root.argtypes=[C.c_void_p,C.c_int,F,B,C.c_int,C.c_double,C.c_int,C.c_double,C.c_double,F,D,F];self.d.kt_root.restype=C.c_int
++  self.ptr=self.d.kt_root_create(seed);self.seed=seed;self.calls=0;self.noise_calls=0
++  if not self.ptr:raise RuntimeError('create')
++ def close(self):
++  if self.ptr:self.d.kt_root_destroy(self.ptr);self.ptr=None
++ def apply(self,prior,legal,*,is_root,temp,noise,concentration=10.83,mix=.25):
++  # For a noised root, keep this returned view in the root node only; call once
++  # at actual root creation. A fresh call intentionally advances the stream.
++  if type(is_root) is not bool or type(noise) is not bool or not all(math.isfinite(x) for x in (temp,concentration,mix)) or temp<=0 or concentration<=0 or not 0<=mix<=1:raise ValueError("invalid parameters")
++  n=len(prior)
++  if not self.ptr or n!=len(legal) or not 1<=n<=37 or any(x not in (0,1,False,True) for x in legal):raise ValueError('invalid input')
++  f=C.c_float*n;rr=f(*prior);l=(C.c_ubyte*n)(*legal);t=f();a=(C.c_double*n)();o=f()
++  if self.d.kt_root(self.ptr,n,rr,l,bool(is_root),float(temp),bool(noise),float(concentration),float(mix),t,a,o):raise ValueError('invalid input or original bridge error')
++  idx=self.calls;self.calls+=1
++  draw=self.noise_calls if is_root and noise else None
++  self.noise_calls+=int(draw is not None)
++  return dict(raw=list(rr),post_temperature=list(t),alpha_fraction=list(a),root_policy=list(o),legal=list(map(bool,legal)),is_root=bool(is_root),temperature=float(temp),noise=bool(noise),concentration=float(concentration),mix=float(mix),seed=self.seed,call=idx,noise_call=draw,source_blob=OID)
+diff --git a/katatank/duel_root_prior_audit.py b/katatank/duel_root_prior_audit.py
+new file mode 100644
+index 00000000..c1e8afc8
+--- /dev/null
++++ b/katatank/duel_root_prior_audit.py
+@@ -0,0 +1,111 @@
++"""Private existing actual generated course evidence, no new games or training."""
++import argparse,hashlib,json
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_root_prior import compile_at,Stream
++from katatank.root_prior_search import RootPriorConfig,RootPriorContext,RootPriorSimultaneousSearch,RootPriorWaveSearch
++from katatank.test_root_prior_search import scalar_alpha
++from katatank.duel_2p_train import load_maps
++from katatank.native_arena import NativeArena
++from katatank.duel_provenance import identity
++from katatank.nn_features import encode
++from katatank.checkpoint import load_checkpoint
++from katatank.simultaneous_search import SimultaneousSearch,NetworkEvaluator
++from katatank.synchronous_training import GraphTable,build_graph,build_node_stats,build_puct,build_fpu,build_selection,build_recompute
++from katatank.wave_search import WaveSearch
++
++def sha(b):return hashlib.sha256(b).hexdigest()
++def file_sha(p):return sha(p.read_bytes())
++def native_sha(a):
++    b,c=a.native_state_bytes();return sha(b+bytes(c))
++def features_sha(a):return sha(b''.join(np.asarray(x).tobytes() for i in range(a.n) for x in encode(a,i)))
++def main(w,out):
++    priorfile=w/'root-coverage-sequential/roots.jsonl'
++    reg=json.loads((w/'root-coverage-preregister.json').read_bytes());raw=json.loads((w/'root-coverage-sequential/report.json').read_bytes())
++    assert file_sha(priorfile)==raw['rows_sha'] and file_sha(w/'root-coverage-preregister.json')==raw['prereg_sha']
++    selected=[r for l in priorfile.read_text().splitlines() if (r:=json.loads(l))['profile']=='baseline' and r['budget']==8]
++    assert [r['root'] for r in selected]==reg['entries'] and len(selected)==16
++    out.mkdir(exist_ok=False);build=out/'build';lib=compile_at(build)
++    cfg=RootPriorConfig(1.25,True)
++    seeds=(10732,83721)
++    streams=[Stream(lib,s) for s in seeds];duplicate=[Stream(lib,s) for s in seeds]
++    rows=[]
++    try:
++        for row in selected:
++            mask=np.array(row['root']['legal'],bool);net=np.array(row['network_prior'])
++            records=[]
++            for seat in range(2):
++                a,b=[st[seat].apply(net[seat],mask[seat],is_root=True,temp=cfg.temperature,noise=cfg.noise,concentration=cfg.concentration,mix=cfg.mix) for st in (streams,duplicate)]
++                assert a==b and not np.array(a['root_policy'])[~mask[seat]].any()
++                np.testing.assert_allclose(a['alpha_fraction'],scalar_alpha(a['post_temperature'],mask[seat]),rtol=1e-12,atol=1e-15)
++                assert abs(sum(a['root_policy'])-1)<2e-6
++                records.append(a)
++            rows.append(dict(root=row['root'],seats=records))
++        calls=[s.noise_calls for s in streams]
++    finally:
++        for s in streams+duplicate:s.close()
++    (out/'recorded-roots.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
++    # Exactly one existing first selected root; replay its entire source tape.
++    r=selected[0];z=r['root'];mp=w/'private-fixtures/used-maps.json';cp=w/'dynamic-window-all-train/report.json';ckpt=w/'dynamic-latency-trained-own-plus-latency/candidate.ckpt'
++    assert file_sha(mp)==reg['map_file_sha'] and file_sha(cp)==reg['course_report_sha'] and file_sha(ckpt)==reg['model_sha']
++    geo,rr=load_maps(mp)[z['index']];f=next(f for f in json.loads(cp.read_bytes())['facts'] if f['name']==z['course'])
++    assert geo==z['map']==f['map']
++    a=NativeArena(rr['map'],f['spawns'],['scout','heavy'],seed=f['seed'])
++    tape=cp.parent/(f['name']+'-lookahead.json');assert file_sha(tape)==z['tape_sha']
++    root=None
++    for tick,acts in json.loads(tape.read_bytes()):
++        assert tick==a.tick
++        if tick==z['tick']:root=a.clone()
++        a.advance(acts)
++    assert a.terminal and native_sha(a)==f['arms']['lookahead']['terminal_sha']
++    assert root is not None and native_sha(root)==z['native_state_sha'] and features_sha(root)==z['public_features_sha']
++    torch.set_num_threads(1);e=NetworkEvaluator(load_checkpoint(ckpt).model.eval())
++    assert e.fingerprint==raw['model_fingerprint']
++    graph=build_graph(build);libs=(build_node_stats(build),build_puct(build),build_fpu(build),build_selection(build),build_recompute(build))
++    searches=[]
++    # Original network batch method returns independent arrays; record references,
++    # their copies and per-state fingerprint. Check they are never mutated.
++    old=e.evaluate_batch;seen=[]
++    def tracked(arenas):
++        ret=old(arenas)
++        seen.extend((native_sha(a),p,p.copy()) for a,(_,p) in zip(arenas,ret))
++        return ret
++    e.evaluate_batch=tracked
++    for name,plain,hook,kw in [('sequential',SimultaneousSearch,RootPriorSimultaneousSearch,{}),('wave2',WaveSearch,RootPriorWaveSearch,dict(leaf_batch=2))]:
++        for label in ('baseline','identity','noise'):
++            seen.clear()
++            with GraphTable(graph) as table,RootPriorContext(lib,seeds,cfg if label=='noise' else RootPriorConfig(1.,False)) as ctx:
++                s=plain(table,*libs,e,e.fingerprint.encode(),2,**kw) if label=='baseline' else hook(table,*libs,e,e.fingerprint.encode(),2,root_prior=ctx,**kw)
++                with s:
++                    counts=s.run(root,16);trace=getattr(s,'root_prior_trace',None)
++                    child_count=0;child_depths=[]
++                    for node in s.nodes.values():
++                        if node.depth==0:continue
++                        child_count+=1;child_depths.append(node.depth)
++                        if node.arena.terminal:continue
++                        entries=[p for h,p,_ in seen if h==native_sha(node.arena)]
++                        assert entries
++                        expect=entries[0].copy()
++                        for i in range(len(expect)):
++                            if expect[i].sum():expect[i]/=expect[i].sum()
++                        np.testing.assert_array_equal(expect,node.priors)
++                    assert all(np.array_equal(p,copy) for _,p,copy in seen)
++                    assert child_count and max(child_depths)==2
++                    legal=np.asarray(z['legal'],bool)
++                    assert not counts[~legal].any() and all(counts.sum(1)==16)
++                    assert native_sha(root)==z['native_state_sha']
++                    assert ctx.root_calls==int(label!='baseline')
++                    assert [st.noise_calls for st in ctx.streams]==[int(label=='noise')]*2
++                    if label=='noise':
++                        for i,t in enumerate(trace['seats']):
++                            np.testing.assert_array_equal(t['applied_policy'],s.root.priors[i])
++                            np.testing.assert_allclose(t['raw_normalized'],r['network_prior'][i],atol=2e-7)
++                    result=dict(path=name,mode=label,counts=counts.tolist(),joint=sorted(s.root_joint_visits.items()),root_policy=s.root.priors.tolist(),trace=trace,child_count=child_count,child_depths=child_depths,network_returns_unchanged=len(seen),root_calls=ctx.root_calls,noise_calls=[st.noise_calls for st in ctx.streams])
++                    searches.append(result)
++        b,i,n=searches[-3:]
++        assert all(b[k]==i[k] for k in ('counts','joint','root_policy'))
++        assert b['root_policy']!=n['root_policy']
++    doc=dict(source=identity(),checkpoint_sha=file_sha(ckpt),model_fingerprint=e.fingerprint,recorded_roots=16,recorded_noise_calls=calls,recorded_output_sha=file_sha(out/'recorded-roots.jsonl'),raw_input_sha=file_sha(priorfile),library_sha=file_sha(lib),actual_root=z,actual_tape_terminal_verified=True,searches=searches,scope='offline roots only; no new full game, training, deployment, or win claim')
++    (out/'report.json').write_text(json.dumps(doc,indent=2));print('ROOT_PRIOR_AUDIT_OK',len(rows),calls,[(s['path'],s['mode'],s['child_count'],s['noise_calls']) for s in searches],flush=True)
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();main(a.workspace,a.out)
+diff --git a/katatank/root_prior_search.py b/katatank/root_prior_search.py
+new file mode 100644
+index 00000000..f26665cd
+--- /dev/null
++++ b/katatank/root_prior_search.py
+@@ -0,0 +1,87 @@
++"""Explicit offline-only root hook; defaults in existing search stay untouched."""
++from dataclasses import dataclass
++import hashlib
++import math
++from pathlib import Path
++from threading import Lock
++import numpy as np
++from katatank.duel_root_prior import Stream
++from katatank.nn_features import encode
++from katatank.simultaneous_search import SimultaneousSearch
++from katatank.wave_search import WaveSearch
++
++@dataclass(frozen=True)
++class RootPriorConfig:
++    temperature: float
++    noise: bool
++    concentration: float = 10.83
++    mix: float = .25
++
++    def __post_init__(self):
++        if type(self.noise) is not bool or not all(math.isfinite(x) for x in (self.temperature,self.concentration,self.mix)) or self.temperature<=0 or self.concentration<=0 or not 0<=self.mix<=1:
++            raise ValueError('invalid root prior configuration')
++
++class RootPriorContext:
++    """A caller-owned pair of independently seeded original Rand streams.
++    Reuse in sequential games/roots only; records include stream draw indices.
++    No hidden global generator or shared evaluator state.
++    """
++    def __init__(self, library, seat_seeds, config):
++        if not isinstance(config,RootPriorConfig) or len(seat_seeds)!=2 or seat_seeds[0]==seat_seeds[1] or any(type(s) is not int or not 0<=s<2**64 for s in seat_seeds):
++            raise ValueError('need independent explicit seat seeds')
++        self.config=config;self.library_sha256=hashlib.sha256(Path(library).read_bytes()).hexdigest()
++        self.streams=[];self.lock=Lock();self.closed=False
++        try:
++            for s in seat_seeds:self.streams.append(Stream(library,s))
++        except Exception:
++            self.close();raise
++        self.root_calls=0;self.failed=False
++    def close(self):
++        with self.lock:
++            self.closed=True
++            for stream in self.streams:stream.close()
++    def __enter__(self):return self
++    def __exit__(self,*args):self.close()
++    def apply(self,arena,prior):
++        with self.lock:
++            if self.closed or self.failed or arena.n!=2 or arena.terminal:raise ValueError('live 2P root and unfailed streams required')
++            # Read only from legitimate encoder mask, never derive legality from >0.
++            masks=np.stack([encode(arena,i)[2] for i in range(2)])
++            p=prior.copy();records=[]
++            cfg=self.config
++            try:
++                for i in range(2):
++                    if not masks[i].any():
++                        if p[i].any():raise ValueError('dead policy')
++                        records.append(dict(seat=i,live=False,legal=masks[i].tolist(),raw_normalized=p[i].tolist(),noise_call=None))
++                        continue
++                    rec=self.streams[i].apply(p[i],masks[i],is_root=True,temp=cfg.temperature,noise=cfg.noise,concentration=cfg.concentration,mix=cfg.mix)
++                    # Exact identity when there is no transformation; original
++                    # network marginal is double, C helper policy is float.
++                    if cfg.temperature!=1 or cfg.noise:
++                        p[i]=rec['root_policy']
++                    if (p[i,~masks[i]]!=0).any() or (p[i]<0).any() or abs(p[i].sum()-1)>2e-6 or not np.isfinite(p[i]).all():raise ValueError('invalid root result')
++                    rec.update(seat=i,live=True,raw_normalized=prior[i].tolist(),applied_policy=p[i].tolist())
++                    records.append(rec)
++            except Exception:
++                self.failed=True;raise
++            trace=dict(root_call=self.root_calls,tick=arena.tick,library_sha256=self.library_sha256,seats=records)
++            self.root_calls+=1
++            return p,trace
++
++class _RootPriorMixin:
++    def __init__(self,*args,root_prior=None,**kw):
++        super().__init__(*args,**kw)
++        if root_prior is not None and not isinstance(root_prior,RootPriorContext):raise TypeError('invalid root context')
++        self.root_prior_context=root_prior;self.root_prior_trace=None
++    def _init(self,arena,depth,evaluation=None):
++        if depth==0 and self.root_prior_context is not None and (arena.n!=2 or arena.terminal):
++            raise ValueError('root prior only for live 2P game')
++        node,new=super()._init(arena,depth,evaluation)
++        if depth==0 and new and self.root_prior_context is not None:
++            if self.root_prior_trace is not None:raise RuntimeError('duplicate root')
++            node.priors,self.root_prior_trace=self.root_prior_context.apply(arena,node.priors)
++        return node,new
++
++class RootPriorSimultaneousSearch(_RootPriorMixin,SimultaneousSearch):pass
++class RootPriorWaveSearch(_RootPriorMixin,WaveSearch):pass
+diff --git a/katatank/test_root_prior_search.py b/katatank/test_root_prior_search.py
+new file mode 100644
+index 00000000..5d8664a0
+--- /dev/null
++++ b/katatank/test_root_prior_search.py
+@@ -0,0 +1,68 @@
++import math
++import tempfile
++import unittest
++import numpy as np
++from katatank.duel_root_prior import Stream,compile_at
++from katatank.root_prior_search import RootPriorConfig,RootPriorContext
++
++def scalar_alpha(tinted,legal):
++    logs=[math.log(min(.01,x)+1e-20) for x,l in zip(tinted,legal) if l]
++    avg=sum(logs)/len(logs);pos=[max(0.,x-avg) for x in logs];s=sum(pos)
++    a=iter([.5*(v/s+1/len(pos)) if s>0 else 1/len(pos) for v in pos])
++    return [next(a) if l else 0. for l in legal]
++
++class RootPriorTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.tmp=tempfile.TemporaryDirectory();cls.lib=compile_at(cls.tmp.name)
++    @classmethod
++    def tearDownClass(cls):cls.tmp.cleanup()
++    def test_temp_alpha_order_and_zeros(self):
++        s=Stream(self.lib,73)
++        try:
++            p=[.95,.05,0,0];legal=[1,1,1,0]
++            r=s.apply(p,legal,is_root=True,temp=5,noise=True)
++            expected=np.power(p[:3],1/5);expected/=expected.sum()
++            np.testing.assert_allclose(r['post_temperature'][:3],expected,rtol=2e-6)
++            np.testing.assert_allclose(r['alpha_fraction'],scalar_alpha(r['post_temperature'],legal),rtol=1e-12)
++            self.assertGreater(r['root_policy'][2],0);self.assertEqual(r['root_policy'][3],0)
++            self.assertAlmostEqual(sum(r['root_policy']),1.,6)
++            # Nontrivial alpha change under temperature (low-probability region).
++            p=[.999,.001,0,0]
++            r=s.apply(p,legal,is_root=True,temp=.4,noise=True)
++            self.assertFalse(np.allclose(scalar_alpha(p,legal),r['alpha_fraction'],rtol=1e-6))
++        finally:s.close()
++    def test_no_draw_nonroot_and_repeat(self):
++        args=dict(temp=2.,noise=True)
++        a,b,c=(Stream(self.lib,i) for i in (4,4,5))
++        p=[.1,.9,0];l=[1,1,0]
++        try:
++            x=a.apply(p,l,is_root=False,**args)
++            self.assertEqual(x['root_policy'],x['raw']);self.assertIsNone(x['noise_call'])
++            self.assertEqual(a.noise_calls,0)
++            for i in range(3):
++                x=a.apply(p,l,is_root=True,**args);y=b.apply(p,l,is_root=True,**args);z=c.apply(p,l,is_root=True,**args)
++                self.assertEqual(x['noise_call'],i);self.assertEqual(x['root_policy'],y['root_policy'])
++                self.assertNotEqual(x['root_policy'],z['root_policy'])
++        finally:
++            for st in (a,b,c):st.close()
++    def test_invalid_values_and_masks(self):
++        a=Stream(self.lib,6)
++        try:
++            for field in ('temp','concentration','mix'):
++                for number in (float('inf'),float('-inf'),float('nan')):
++                    kw=dict(temp=1.,concentration=10.83,mix=.25);kw[field]=number
++                    with self.assertRaises(ValueError):a.apply([.2,.8],[1,1],is_root=True,noise=True,**kw)
++            for p,l in (([1.,0],[0,1]),([1,0],[1,2]),([0,0],[1,1]),([float('nan'),1],[1,1])):
++                with self.assertRaises(ValueError):a.apply(p,l,is_root=True,temp=1.,noise=True)
++            self.assertEqual(a.noise_calls,0)
++        finally:a.close()
++        with self.assertRaises(ValueError):RootPriorContext(self.lib,(1,1),RootPriorConfig(1.,True))
++        with self.assertRaises(ValueError):RootPriorConfig(float('inf'),True)
++    def test_uniform_alpha(self):
++        a=Stream(self.lib,8)
++        try:
++            x=a.apply([.5,.5,0],[1,1,0],is_root=True,temp=1.,noise=True)
++            self.assertEqual(x['alpha_fraction'],[.5,.5,0.])
++        finally:a.close()
++if __name__=='__main__':unittest.main()

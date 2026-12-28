@@ -54,7 +54,12 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     import torch
     from katago.train.metrics_pytorch import Metrics
     source=(data["schema"],data["source"])
-    if source not in (("katatank-search-visits-v1","simultaneous_marginal_search"),("katatank-shuffled-rows-v1","verified_search_window"),("katatank-sparring-reanalysis-v1","replayed_native_opponent_hero_search"),("katatank-curriculum-v1","verified_mixed_reanalysis")):
+    from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,validate_targets
+    processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE))
+    if processed:
+        validate_targets(data)
+        if auxiliary or trajectory_auxiliary or optimistic:raise ValueError("v2 auxiliary/optimistic targets not yet adapted")
+    if not processed and source not in ((OFF_RAW_SCHEMA,OFF_SOURCE),("katatank-search-visits-v1","simultaneous_marginal_search"),("katatank-shuffled-rows-v1","verified_search_window"),("katatank-sparring-reanalysis-v1","replayed_native_opponent_hero_search"),("katatank-curriculum-v1","verified_mixed_reanalysis")):
         raise ValueError("search data required")
     device=next(model.parameters()).device
     sp,g,l,i,p=[torch.from_numpy(data[k][rows]).to(device) for k in ("spatial","global_input","legal","cell","prep")]
@@ -62,6 +67,8 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     if (visits<0).any() or (visits[~l]!=0).any() or (visits.sum(1)<=0).any():raise ValueError("invalid visits")
     policy,value,raw=forward(model,sp,g,l,i,p)
     target=visits.float()/visits.sum(1,keepdim=True)
+    if processed:
+        target=torch.from_numpy(data["target_normalized"][rows]).to(device=device,dtype=target.dtype)
     points=data["row_terminal_points"][rows] if source[0] in ("katatank-shuffled-rows-v1","katatank-sparring-reanalysis-v1","katatank-curriculum-v1") else data["terminal_points"][data["seat"][rows]]
     pts=torch.from_numpy(points/100).to(device)
     v=torch.stack((pts,1-pts,torch.zeros_like(pts)),1)

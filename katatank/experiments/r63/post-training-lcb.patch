@@ -1,0 +1,714 @@
+diff --git a/katatank/LCB_PORT.md b/katatank/LCB_PORT.md
+new file mode 100644
+index 00000000..88bb9a86
+--- /dev/null
++++ b/katatank/LCB_PORT.md
+@@ -0,0 +1,117 @@
++# Restricted 2P play-selection LCB adapter (not integrated)
++
++## Pinned source and ordering
++
++Source is the unchanged KataGo fork baseline
++`7c2d949c89872bcb040e8ee1189cd3193ee4a3bb`. The already retrieved
++canonical master `74ba865fe380a9b5805749a2feae04c693c4bda5` has byte-identical
++three relevant source files:
++
++| Source | Git blob | SHA-256 |
++|---|---|---|
++| cpp/search/searchresults.cpp | 645e4e32102078e41ebde6698de0f2b54110070f | e319b39ccd8c8bafb54a92759baebbd0fc9aab7160d843adfaa5ed69b8594ecd |
++| cpp/search/searchhelpers.cpp | 45c467c60df3667795e88111a7c7c3a6e50c3d0c | 5e131aa10b7f4cd0e3f8eedb8f8fe592192f05afd6096f6545dee27c344c299d |
++| cpp/search/searchnode.h | cedbae37d40246585a35a83a08fe47d6185fee25 | aba691088ea8f5fc75aa7c90b6d1149d6dab2345d2bc87ebeb22a7634f7c30fc |
++
++The compiled component extracts the original **searchresults L197–243**
++complete LCB branch and **searchhelpers L566–617** helper (including zero-visit
++fallback), rather than approximating them. The unchanged native
++`NodeStatsAtomic::getChildWeight` / `getChildWeightSq` implementation (header
++L64–90) is provided by the existing checked native stats bridge. The caller
++must preserve the allocated child order and supply the play-selection values
++**after root reduction L141–195** and the `nonLCBBestChildWeight` determined
++**before reduction L116–139** (the original stability-adjusted goodness).
++The latter is not the parent's visit count, parent total weight, or FPU
++parentWeightPerVisit. LCB uses no parent-weight statistic. It is an intermediate
++selection adjustment, before later direct-policy fallback, pruning/subtraction,
++scaling, move sampling and policy-target writing.
++
++The original `Play::extractPolicyTarget` (cpp/program/play.cpp L917–948)
++calls getPlaySelectionValues; use of LCB in that function affects actual target
++values, not only selection of a played move. The caller must preserve raw
++marginal visit counts separately from adjusted floating selection weights.
++
++## Exact calculation and restrictions
++
++For a child with actual childVisits and edgeVisits:
++- share = edgeVisits / max(childVisits, 1);
++- W = raw weightSum × share, Q = raw weightSqSum × share²;
++- no child visits or W<=0 or Q<=0: radius=2×utilityRangeRadius×lcbStdevs and
++  LCB=−radius;
++- ESS=W²/Q, priorWeight=W/ESS³; floor utilitySqAvg to utilityAvg²+1e−8;
++- update the second moment with the prior adding range-radius² to the prior
++  variance, then W'=W+priorWeight, Q'=Q+priorWeight²;
++- ESS'=W'²/Q', radius=lcbStdevs×sqrt((adjustedSq−utilityAvg²)/ESS');
++- selfUtility is the mean plus score-ending correction from the acting player
++  perspective, and LCB=selfUtility−radius.
++- consider only weight>0 and weight>=minVisitPropForLCB×pre-reduction best
++  weight. Choose strict largest LCB in preserved child order. For non-buggy
++  mode, index zero is eligible; historical buggy mode requires index>0.
++  When a different child has larger LCB but insufficient eligibility, skip its
++  adjustment contribution. For nonnegative excessValue, original factor
++  (radius+excess)/(radius+.20×excess) is squared and multiplied by that child's
++  already-reduced weight; the best eligible weight is raised to the maximum.
++  No other child weight changes.
++
++The upstream first helper signs canonical White utility by parent.nextPla.
++Current Tank marginal stats are already per-seat self utility. The adapter
++therefore supplies self-values and the native White branch for **both seats**;
++it does not re-negate seat 1. Tests also exercise the original canonical
++White/Black sign branches explicitly.
++
++Go-specific getEndingWhiteScoreBonus (searchhelpers L370–442) applies only
++at root, using a board/ownership map, area/territory scoring, ko, captures,
++connected groups, pass/button. getScoreUtilityDiff (L283–295) additionally
++requires Go score mean/stdev, board area and recentScoreCenter. These have no
++equivalent configured in the virtual 2P scalar outcome task. The native
++adapter has explicit zero hooks, permitted **only** for unit win/loss utility,
++staticScoreUtilityFactor=dynamicScoreUtilityFactor=rootEndingBonusPoints=0.
++No four-/six-player use, hidden Go score/ownership, or fabricated visit
++moments are supported. Invalid or missing weighted data, inconsistent edge
++counts, and unsupported config fail closed. The underlying original helper
++is mathematically defined more broadly than this verified adapter.
++
++Example training configurations explicitly enable LCB:
++- selfplay8mainb18.cfg L144–146,L173: true,5.0,.15,nonbuggy=true
++  (SHA-256 fe83edefccf869826e2f0019c259a707421824c3f76fd8cab4e998dc342124c0).
++  That Go configuration has winLoss=1, staticScore=.05, dynamicScore=.30,
++  rootEndingBonusPoints=.5, hence utilityRangeRadius=1.35, not our 1.
++- selfplay2.cfg L133–135,L164: same LCB parameters; dynamicScore=.40,
++  staticScore=0, ending bonus=.5, radius=1.40
++  (SHA-256 affbb19d81aeffdc8c1acc13cb04d9a867c32c73eac3d5f62fb3a255838ab239).
++- Setup default enables LCB if absent (cpp/program/setup.cpp L760–762),
++  distinct from the raw SearchParams constructor false.
++
++The adapter's default is **disabled**. No claim that the full Go training
++configuration or the Tank experimental pipeline currently enables it.
++
++## Integration API
++
++```python
++from katatank.play_selection_lcb import build, ChildStats, Config, apply_lcb
++dll = build(tmp)
++children = []
++for action in allocated_children_in_original_order:
++    actual_edge_visits = edge_counts[action]
++    snapshot = marginal_arms[action].snapshot(seat, actual_edge_visits)
++    children.append(ChildStats.from_snapshot(snapshot, actual_edge_visits))
++result = apply_lcb(
++    dll, reduced_weights, children, pre_reduction_best_child_weight,
++    Config(enabled=True, stdevs=5.0, min_visit_prop=.15, use_non_buggy=True),
++    player_count=2, seat=seat, stats_perspective="seat-self")
++# result.weights feeds the caller's still-required prune/scale/target pathway.
++# result.lcb/radii are diagnostics. result.computed distinguishes flags.
++```
++
++Use `snapshot(seat, actual_edge_visits)`, not `snapshot(seat,0)` when the
++actual edge is visited. Source integration must prove true weighted sample
++stats; the adapter cannot authenticate a fabricated dictionary, but does not
++invent moments or substitute visit counts. Concurrency concerns are outside
++this single stable-snapshot boundary.
++
++`python -m unittest -v katatank.test_play_selection_lcb`: exact native-source
++branch against independent arithmetic using actual unequal-weight original
++native-stat accumulator fixtures. Covers index-zero compatibility, minimum
++eligibility, graph edge-weight scaling, zero-visit fallback, never/always
++flags, White/Black native sign and both self-seat semantics, unsupported
++config/invalid/missing moments. Synthetic tests only, no games or training.
+diff --git a/katatank/cpp/play_selection_lcb.cpp b/katatank/cpp/play_selection_lcb.cpp
+new file mode 100644
+index 00000000..cc78df0d
+--- /dev/null
++++ b/katatank/cpp/play_selection_lcb.cpp
+@@ -0,0 +1,60 @@
++#include <algorithm>
++#include <cmath>
++#include <memory>
++#include <vector>
++#include "upstream_tank_stats.hpp"
++// Both exact upstream source slices compiled verbatim below. These stubs are
++// intentionally limited to 2P unit win/loss utility; no Go board or score.
++using KataTankStats::NodeStatsAtomic;
++using Loc=int;
++constexpr int P_WHITE=1;
++struct SearchNode { NodeStatsAtomic stats; int nextPla=P_WHITE; };
++struct SearchChildPointer {
++ const SearchNode* child;int64_t edge;Loc loc;
++ const SearchNode* getIfAllocated() const {return child;}
++ int64_t getEdgeVisits() const {return edge;}
++ Loc getMoveLocRelaxed() const {return loc;}
++};
++struct Params {
++ double winLossUtilityFactor=1.,staticScoreUtilityFactor=0.,dynamicScoreUtilityFactor=0.;
++ double lcbStdevs=5.,minVisitPropForLCB=.15;
++ bool useLcbForSelection=false,useNonBuggyLcb=true;
++};
++struct Search {
++ Params searchParams;
++ // Only supported when both score factors and ending bonus are explicitly zero.
++ double getEndingWhiteScoreBonus(const SearchNode&,Loc) const {return 0.;}
++ double getScoreUtilityDiff(double,double,double) const {return 0.;}
++ void getSelfUtilityLCBAndRadiusZeroVisits(double&,double&) const;
++ void getSelfUtilityLCBAndRadius(const SearchNode&,const SearchNode*,int64_t,Loc,double&,double&) const;
++ void post(const SearchNode& node,const std::vector<SearchChildPointer>& children,
++   double* playSelectionValues,double nonLCBBestChildWeight,
++   bool alwaysComputeLcb,bool neverUseLcb,double* lcbBuf,double* radiusBuf) const {
++   const int numChildren=(int)children.size();
++#include "lcb_selection.inc"
++ }
++};
++#include "lcb_helpers.inc"
++extern "C" {
++struct KTStats {
++ int64_t visits,edgeVisits;
++ double weightSum,weightSqSum,utilityAvg,utilitySqAvg,scoreMeanAvg,scoreMeanSqAvg;
++};
++int kt_lcb_apply(int n,const KTStats* input,const double* values,double nonbest,double stdev,double minprop,
++ int enabled,int nonbuggy,int always,int never,int white,double* out,double* lcb,double* radius) {
++ if(n<0||n>362||!input||!values||!out||!lcb||!radius||stdev<=0.)return 1;
++ Search search;search.searchParams.lcbStdevs=stdev;search.searchParams.minVisitPropForLCB=minprop;
++ search.searchParams.useLcbForSelection=enabled!=0;search.searchParams.useNonBuggyLcb=nonbuggy!=0;
++ SearchNode parent;parent.nextPla=white?P_WHITE:0;
++ std::unique_ptr<SearchNode[]> nodes(new SearchNode[n]);
++ std::vector<SearchChildPointer> children;children.reserve(n);
++ for(int i=0;i<n;i++) {
++  const KTStats& v=input[i];auto& s=nodes[i].stats;
++  s.visits.store(v.visits);s.weightSum.store(v.weightSum);s.weightSqSum.store(v.weightSqSum);
++  s.utilityAvg.store(v.utilityAvg);s.utilitySqAvg.store(v.utilitySqAvg);
++  s.scoreMeanAvg.store(v.scoreMeanAvg);s.scoreMeanSqAvg.store(v.scoreMeanSqAvg);
++  children.push_back({&nodes[i],v.edgeVisits,i});out[i]=values[i];lcb[i]=0.;radius[i]=0.;
++ }
++ search.post(parent,children,out,nonbest,always!=0,never!=0,lcb,radius);return 0;
++}
++}
+diff --git a/katatank/duel_policy_lcb_study.py b/katatank/duel_policy_lcb_study.py
+new file mode 100644
+index 00000000..a89a6827
+--- /dev/null
++++ b/katatank/duel_policy_lcb_study.py
+@@ -0,0 +1,43 @@
++"""LCB off/on applied to the same completed wave2 root stats (one search).
++No policy/actor changed, no match strength claim.
++"""
++import argparse,json,tempfile
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_root_coverage_study import *
++from katatank.policy_target_schema import PROFILE,LCB_PROFILE,snapshot
++def main(a):
++    maps=load_maps(a.maps);root,cs=source_courses(a.courses);reg=json.load(open(a.registration))
++    assert reg['feature_schema']==FEATURE_SCHEMA and reg['model_sha']==sha(Path(a.checkpoint).read_bytes()) and reg['map_file_sha']==sha(Path(a.maps).read_bytes()) and reg['course_report_sha']==sha((root/'report.json').read_bytes())
++    out=Path(a.out);out.mkdir(exist_ok=False);torch.set_num_threads(1);e=NetworkEvaluator(load_checkpoint(a.checkpoint).model.eval())
++    chosen=[z for z in reg['entries'] if z['index'] in (0,1) and int(z['course'].split('-')[1])==0];assert len(chosen)==4
++    plan=dict(source=identity(),reg_sha=sha(Path(a.registration).read_bytes()),model_sha=reg['model_sha'],entries=chosen,depth=2,budget=32,coverage=EXPERIMENT,cpuct=1.1,leaf_batch=2,scope='earlier own train roots only; same raw stats after search, original C LCB target-only switch')
++    (out/'plan.json').write_text(json.dumps(plan,indent=2))
++    reports=[]
++    with tempfile.TemporaryDirectory() as tmp:
++        d=Path(tmp);graph=build_graph(d);libs=(build_node_stats(d),build_puct(d),build_fpu(d),build_selection(d),build_recompute(d))
++        for f in cs:
++            entries=[z for z in chosen if z['course']==f['name']]
++            if not entries:continue
++            states=replay(maps,root,f,ticks={z['tick'] for z in entries})
++            for z in entries:
++                ar=states[z['tick']];assert native_sha(ar)==z['native_state_sha'] and feature_hash(ar)==z['public_features_sha']
++                with GraphTable(graph) as t,WaveSearch(t,*libs,e,e.fingerprint.encode(),2,root_coverage_profile=EXPERIMENT,policy_target_profile=PROFILE,cpuct_exploration=1.1,leaf_batch=2) as s:
++                    v=s.run(ar,32);j=sorted(s.root_joint_visits.items());q=[[arm.snapshot(i,int(v[i,k]))['winLossValueAvg'] if (arm:=s.root.arms[i].get(k)) is not None else 0 for k in range(v.shape[1])] for i in range(2)]
++                    def evidence():
++                        return [(i,k,arm.snapshot(i,int(v[i,k]))) for i,arms in enumerate(s.root.arms) for k,arm in sorted(arms.items())]
++                    before=evidence();off=snapshot(s,v,profile=PROFILE);diag=[];on=snapshot(s,v,profile=LCB_PROFILE,diagnostics=diag)
++                    assert before==evidence() and j==sorted(s.root_joint_visits.items()) and native_sha(ar)==z['native_state_sha']
++                    rng1=np.random.default_rng(73);rng2=np.random.default_rng(73)
++                    behavior1=[int(rng1.choice(v.shape[1],p=x/x.sum())) for x in v]
++                    behavior2=[int(rng2.choice(v.shape[1],p=x/x.sum())) for x in v];assert behavior1==behavior2
++                    rr=dict(root=z,raw=v.tolist(),joint=[[list(p),c] for p,c in j],q=q,stats=before,off={k:x.tolist() for k,x in off.items()},on={k:x.tolist() for k,x in on.items()},diagnostics=diag,raw_sampling_fixture_actions=behavior1,action_note='fixed RNG demonstrative sampling only, no applied behavior or replay change',seats=[])
++                    for i in range(2):
++                        tv=float(np.abs(off['target_normalized'][i]-on['target_normalized'][i]).sum()/2);di=diag[i]
++                        rr['seats'].append(dict(seat=i,tv=tv,changed=bool(tv>1e-10),best_pre=di['best_pre'],best_lcb=di['best_lcb'],nonzero_native_weight_sq=int(np.count_nonzero(on['target_weight_sq'][i])),reason='LCB bonus changes float weights' if di['adjusted']!=di['reduced'] else 'LCB leaves reduced weights unchanged'))
++                    reports.append(rr)
++    (out/'roots.json').write_text(json.dumps(reports,indent=2));result=dict(plan=plan,roots=len(reports),seats=[dict(course=r['root']['course'],tick=r['root']['tick'],**x) for r in reports for x in r['seats']],evidence_sha=sha((out/'roots.json').read_bytes()));(out/'report.json').write_text(json.dumps(result,indent=2));print(result['seats'],flush=True)
++if __name__=='__main__':
++    p=argparse.ArgumentParser()
++    for k in ('maps','courses','checkpoint','registration','out'):p.add_argument('--'+k,required=True)
++    main(p.parse_args())
+diff --git a/katatank/play_selection_lcb.py b/katatank/play_selection_lcb.py
+new file mode 100644
+index 00000000..b17256b2
+--- /dev/null
++++ b/katatank/play_selection_lcb.py
+@@ -0,0 +1,119 @@
++"""Restricted 2P scalar-utility adapter for upstream play-selection LCB.
++
++Extract the original helper and complete LCB-after-root-reduction branch from
++fixed checked KataGo files. No score/ownership/cosmetic pass bonus adaptation.
++The caller supplies already reduced weights and the pre-reduction non-LCB
++best-child weight; this module does not recompute either.
++"""
++import ctypes as C,hashlib,math,subprocess
++from dataclasses import dataclass
++from pathlib import Path
++from katatank.node_stats_bridge import generate,ROOT
++PIN='7c2d949c89872bcb040e8ee1189cd3193ee4a3bb'
++SOURCES={
++ 'cpp/search/searchresults.cpp':('645e4e32102078e41ebde6698de0f2b54110070f','e319b39ccd8c8bafb54a92759baebbd0fc9aab7160d843adfaa5ed69b8594ecd'),
++ 'cpp/search/searchhelpers.cpp':('45c467c60df3667795e88111a7c7c3a6e50c3d0c','5e131aa10b7f4cd0e3f8eedb8f8fe592192f05afd6096f6545dee27c344c299d'),
++ 'cpp/search/searchnode.h':('cedbae37d40246585a35a83a08fe47d6185fee25','aba691088ea8f5fc75aa7c90b6d1149d6dab2345d2bc87ebeb22a7634f7c30fc'),
++}
++def exact_slice(path,start,end,first,last):
++ p=ROOT/path;data=p.read_bytes();oid=subprocess.check_output(['git','-C',str(ROOT),'hash-object',str(p)],text=True).strip()
++ if (oid,hashlib.sha256(data).hexdigest())!=SOURCES[path]:raise RuntimeError('pinned upstream source changed: '+path)
++ s=''.join(data.decode().splitlines(keepends=True)[start-1:end])
++ if not s.startswith(first) or not s.rstrip().endswith(last):raise RuntimeError('slice changed')
++ return s
++class _Stats(C.Structure):
++ _fields_=[('visits',C.c_int64),('edgeVisits',C.c_int64)]+[(k,C.c_double) for k in ('weightSum','weightSqSum','utilityAvg','utilitySqAvg','scoreMeanAvg','scoreMeanSqAvg')]
++@dataclass(frozen=True)
++class ChildStats:
++ visits:int
++ edge_visits:int
++ weight_sum:float
++ weight_sq_sum:float
++ utility_mean:float
++ utility_sq_mean:float
++ score_mean:float
++ score_sq_mean:float
++ @classmethod
++ def from_snapshot(cls,snapshot,edge_visits):
++  required=('visits','weightSum','weightSqSum','utilityAvg','utilitySqAvg','scoreMeanAvg','scoreMeanSqAvg','childWeight','childWeightSq')
++  if any(k not in snapshot for k in required):raise ValueError('explicit weighted moments and native edge snapshot required')
++  v=snapshot['visits']
++  if not math.isfinite(v) or int(v)!=v or type(edge_visits) is not int:raise ValueError('invalid visits')
++  z=cls(int(v),edge_visits,*[float(snapshot[k]) for k in required[1:7]])
++  z.validate(1.)
++  share=edge_visits/max(z.visits,1)
++  if not math.isclose(snapshot['childWeight'],z.weight_sum*share,rel_tol=1e-12,abs_tol=1e-12) or not math.isclose(snapshot['childWeightSq'],z.weight_sq_sum*share*share,rel_tol=1e-12,abs_tol=1e-12):raise ValueError('edge visit count does not match native snapshot')
++  # Current adapter supports only explicit unit win/loss utility. If caller
++  # supplies the value-head statistic, require consistency rather than coercing.
++  if 'winLossValueAvg' in snapshot and not math.isclose(snapshot['winLossValueAvg'],z.utility_mean,rel_tol=1e-9,abs_tol=1e-9):raise ValueError('not the tank win/loss-only utility')
++  return z
++ def validate(self,radius):
++  if type(self.visits) is not int or type(self.edge_visits) is not int or not 0<=self.edge_visits<=self.visits:raise ValueError('invalid stable edge visits')
++  W,Q,u,us,score,scoresq=self.weight_sum,self.weight_sq_sum,self.utility_mean,self.utility_sq_mean,self.score_mean,self.score_sq_mean
++  if not all(math.isfinite(v) for v in (W,Q,u,us,score,scoresq)) or W<0 or Q<0 or abs(u)>radius+1e-9 or us<-1e-10 or us>radius*radius+1e-9 or us<u*u-1e-9:raise ValueError('invalid weighted moments')
++  if W==0 or Q==0:
++   if W!=0 or Q!=0:raise ValueError('inconsistent zero evidence')
++  else:
++   ess=W*W/Q
++   if self.visits==0 or not math.isfinite(ess) or not 1-1e-8<=ess<=self.visits+1e-7:raise ValueError('not actual per-sample weighted statistics')
++  return self
++ def native(self):return _Stats(self.visits,self.edge_visits,self.weight_sum,self.weight_sq_sum,self.utility_mean,self.utility_sq_mean,self.score_mean,self.score_sq_mean)
++@dataclass(frozen=True)
++class Config:
++ enabled:bool=False
++ stdevs:float=5.
++ min_visit_prop:float=.15
++ use_non_buggy:bool=True
++ win_loss_factor:float=1.
++ static_score_factor:float=0.
++ dynamic_score_factor:float=0.
++ ending_bonus_points:float=0.
++ def validate(self):
++  if any(type(v) is not bool for v in (self.enabled,self.use_non_buggy)) or not math.isfinite(self.stdevs) or not 0<self.stdevs<=100 or not math.isfinite(self.min_visit_prop) or not 0<=self.min_visit_prop<=1:raise ValueError('invalid LCB config')
++  if (self.win_loss_factor,self.static_score_factor,self.dynamic_score_factor,self.ending_bonus_points)!=(1.,0.,0.,0.):raise ValueError('only explicit unit win/loss utility, no Go score/ending bonus')
++  return self
++@dataclass(frozen=True)
++class Result:
++ weights:tuple
++ lcb:tuple|None
++ radii:tuple|None
++ best_eligible_index:int|None
++ computed:bool
++
++def build(directory):
++ d=Path(directory).resolve();d.mkdir(parents=True,exist_ok=True);generate(d)
++ (d/'lcb_helpers.inc').write_text(exact_slice('cpp/search/searchhelpers.cpp',566,617,'void Search::getSelfUtilityLCBAndRadiusZeroVisits','}'))
++ (d/'lcb_selection.inc').write_text(exact_slice('cpp/search/searchresults.cpp',197,243,'  //Now compute play selection values taking into account LCB','}'))
++ lib=d/'libkt_play_selection_lcb.so'
++ subprocess.run(['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC','-I',str(d),str(ROOT/'katatank/cpp/play_selection_lcb.cpp'),'-o',str(lib)],check=True)
++ dll=C.CDLL(str(lib));D=C.c_double;I=C.c_int
++ dll.kt_lcb_apply.argtypes=[I,C.POINTER(_Stats),C.POINTER(D),D,D,D,I,I,I,I,I,C.POINTER(D),C.POINTER(D),C.POINTER(D)]
++ dll.kt_lcb_apply.restype=I
++ return dll
++
++def apply_lcb(dll,values,children,non_lcb_best_weight,config=Config(),*,player_count,seat,stats_perspective,always_compute=False,never_use=False):
++ """Current 2P marginal arm snapshots already signed for their own seat.
++
++ Zero visits/edge weight uses upstream fallback. Missing/mismatched native
++ moments fail closed. Do not pass raw visit targets as the weighted evidence.
++ Result values remain pre-prune/pre-scale; upstream remainder is caller's job.
++ """
++ config.validate()
++ if player_count!=2 or type(seat) is not int or seat not in (0,1) or stats_perspective!='seat-self':raise ValueError('requires 2P seat-self scalar utility')
++ if type(always_compute) is not bool or type(never_use) is not bool:raise ValueError('flags')
++ v=tuple(float(x) for x in values);n=len(v)
++ if n!=len(children) or n>362 or any(not math.isfinite(x) or x<0 for x in v) or not math.isfinite(non_lcb_best_weight) or (n and non_lcb_best_weight<0):raise ValueError('weights or shape')
++ for z in children:
++  if not isinstance(z,ChildStats):raise ValueError('explicit ChildStats required, not visits')
++  z.validate(1.)
++ computed=not never_use and (always_compute or (config.enabled and n>0))
++ if not n:return Result(v,() if computed else None,() if computed else None,None,computed)
++ if not computed:return Result(v,None,None,None,False)
++ d=C.c_double;arr=(_Stats*n)(*(z.native() for z in children));weights=(d*n)(*v);out=(d*n)();l=(d*n)();r=(d*n)()
++ rc=dll.kt_lcb_apply(n,arr,weights,non_lcb_best_weight,config.stdevs,config.min_visit_prop,int(config.enabled),int(config.use_non_buggy),int(always_compute),int(never_use),1,out,l,r)
++ if rc or not all(math.isfinite(x) for x in (*out,*l,*r)):raise RuntimeError('LCB native branch rejected')
++ # Diagnostic only; exact native branch already adjusted weights.
++ best=None
++ for i,x in enumerate(v):
++  if x>0 and x>=config.min_visit_prop*non_lcb_best_weight and (best is None or l[i]>l[best]):best=i
++ return Result(tuple(out),tuple(l),tuple(r),best,True)
+diff --git a/katatank/policy_target_schema.py b/katatank/policy_target_schema.py
+index e3f1cf7d..500cee7f 100644
+--- a/katatank/policy_target_schema.py
++++ b/katatank/policy_target_schema.py
+@@ -1,7 +1,7 @@
+ """Opt-in independent seat policy-target projection, not a joint distribution.
+ Original explore/inverse use compiled pinned KataGo functions. Python orchestration
+ maps searchresults.cpp:82-195,299-327,432-442 and play.cpp:917-953.
+-Only deterministic, already sampled root edges, no LCB/noise/human/pass/Go.
++Only deterministic already sampled root edges, opt-in win/loss LCB; no noise/human/pass/Go.
+ """
+ import math,subprocess
+ from functools import lru_cache
+@@ -13,6 +13,18 @@ OFF_POLICY_SCHEMA="katatank-reanalysis-policy-target-v2"
+ OFF_RAW_SCHEMA="katatank-reanalysis-raw-v1"
+ OFF_SOURCE="own_teacher_native_reanalysis"
+ PROFILE="independent-seat-no-lcb-v1"
++LCB_PROFILE="independent-seat-unit-wl-lcb-v1"
++LCB_EXTRA={"target_weight_sq","target_utility_sq"}
++def extra_fields(profile):
++    if profile==PROFILE:return EXTRA
++    if profile==LCB_PROFILE:return EXTRA|LCB_EXTRA
++    raise ValueError("unknown target policy profile")
++@lru_cache(None)
++def lcb_library():
++    import tempfile
++    from katatank.play_selection_lcb import build
++    tmp=tempfile.TemporaryDirectory()
++    return tmp,build(tmp.name)
+ EXTRA={"target_profile","target_cpuct","target_coverage_profile","target_weights","target_utilities","target_priors","target_scales","target_int16","target_normalized"}
+ ROOT=Path(__file__).resolve().parents[1]
+ @lru_cache(None)
+@@ -24,13 +36,13 @@ def verify_source():
+         ("cpp/configs/training/selfplay1.cfg","100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb")):
+         got=subprocess.check_output(["git","-C",str(ROOT),"hash-object",str(ROOT/path)],text=True).strip()
+         if got!=oid:raise RuntimeError("policy source drift "+path)
+-def policy_target(visits,weights,prior,utility,legal,scale,*,is_root=True,lcb=False,noise=False,go=False,subtract=0.,prune=1.,dll=None):
++def policy_target(visits,weights,prior,utility,legal,scale,*,is_root=True,lcb=False,noise=False,go=False,subtract=0.,prune=1.,dll=None,lcb_children=None,seat=None,lcb_diagnostics=None):
+     """Scale and quantize exactly the bounded no-LCB subset.
+     Each arm's backed weight is supplied, not an invented joint successor.
+     Unsupported options throw; an all-zero/illegal root cannot enter learner.
+     """
+     verify_source()
+-    if lcb or noise or go:raise ValueError("unsupported target configuration")
++    if noise or go or (lcb and (lcb_children is None or seat not in (0,1))):raise ValueError("unsupported target configuration")
+     if type(is_root)!=bool or not np.isfinite([scale,subtract,prune]).all() or min(scale,subtract,prune)<0:raise ValueError("target configuration")
+     v,w,p,u,legal=map(np.asarray,(visits,weights,prior,utility,legal))
+     if not (v.ndim==1 and v.shape==w.shape==p.shape==u.shape==legal.shape) or v.dtype.kind!='i' or legal.dtype!=np.bool_ or not np.isfinite([v,w,p,u]).all() or min(v.min(),w.min(),p.min())<0 or np.any(np.abs(u)>1+1e-6) or np.any(v[~legal]) or np.any(w[~legal]) or np.any(p[~legal]) or np.any(w[v==0]) or np.any(u[v==0]) or not np.isclose(p.sum(),1,rtol=0,atol=1e-6) or not np.any(v>0):raise ValueError("target stats")
+@@ -47,6 +59,15 @@ def policy_target(visits,weights,prior,utility,legal,scale,*,is_root=True,lcb=Fa
+             gap=score-u[i]
+             inv=(1e100 if gap<=0 else max(0.,scale*p[i]/gap-1)) if dll is None else dll.kt_inverse(score,scale,p[i],u[i],1)
+             out[i]=math.ceil(min(w[i],inv))
++    if lcb:
++        from katatank.play_selection_lcb import apply_lcb,Config
++        if len(lcb_children)!=len(idx):raise ValueError("LCB children")
++        for a,c in zip(idx,lcb_children):
++            if c.edge_visits!=v[a] or c.visits!=v[a] or c.weight_sum!=w[a] or c.utility_mean!=u[a] or c.score_mean!=0 or c.score_sq_mean!=0:raise ValueError("LCB backing mismatch")
++        pre=out[idx].copy()
++        result=apply_lcb(lcb_library()[1],pre,lcb_children,float(w[best]),Config(enabled=True),player_count=2,seat=int(seat),stats_perspective='seat-self')
++        out[idx]=result.weights
++        if lcb_diagnostics is not None:lcb_diagnostics.update(indices=idx.tolist(),best_pre=int(best),best_lcb=None if result.best_eligible_index is None else int(idx[result.best_eligible_index]),reduced=pre.tolist(),adjusted=list(result.weights),lcb=list(result.lcb),radii=list(result.radii))
+     maximum=out.max()
+     if not 1e-50<maximum<1e40:raise ValueError("unsupported empty/overflow target")
+     sub=min(subtract,maximum/64);cut=min(prune,maximum/64)
+@@ -58,34 +79,58 @@ def policy_target(visits,weights,prior,utility,legal,scale,*,is_root=True,lcb=Fa
+     q=np.floor(out+.5).astype(np.int16) # C++ round, nonnegative
+     if not q.any() or np.any(q[~legal]) or np.any(q[v==0]):raise ValueError("quantization support")
+     return q,q.astype(np.float64)/q.sum()
+-def snapshot(search,visits):
++def snapshot(search,visits,*,profile=None,diagnostics=None):
+     """Snapshot actual completed arms, deterministic original FPU scaling."""
+     from katatank import fpu_bridge as fpu
+     from katatank.nn_features import encode
+     n=search.root;w=np.zeros_like(visits,dtype=np.float64);u=w.copy();scale=np.zeros(len(visits));q=np.zeros_like(visits,dtype=np.int16);norm=w.copy()
++    profile=search.policy_target_profile if profile is None else profile
++    enabled=profile==LCB_PROFILE
++    if profile not in (PROFILE,LCB_PROFILE):raise ValueError("target profile")
++    if enabled and len(visits)!=2:raise ValueError("LCB 2P only")
++    w2=w.copy();u2=w.copy()
+     for i,arms in enumerate(n.arms):
+         if not arms:continue
+         s=n.stats[i]
+         # Current marginal arm edge visits equal its own child visits by construction.
+-        for a,arm in arms.items():
+-            snap=arm.snapshot(i,0)
++        children=[]
++        for a,arm in sorted(arms.items()):
++            snap=arm.snapshot(i,int(visits[i,a]))
+             if snap['visits']!=visits[i,a]:raise RuntimeError("arm visit mismatch")
+-            w[i,a]=snap['weightSum'];u[i,a]=snap['utilityAvg']
++            w[i,a]=snap['childWeight'];u[i,a]=snap['utilityAvg']
++            if enabled:
++                from katatank.play_selection_lcb import ChildStats
++                children.append(ChildStats.from_snapshot(snap,int(visits[i,a])))
++                w2[i,a]=snap['weightSqSum'];u2[i,a]=snap['utilitySqAvg']
+         _,_,_,stdev=fpu.evaluate(search.fpu,search.fp,int(s['visits']),s['weightSum'],s['utilityAvg'],s['utilitySqAvg'],n.initial[i]['utilityAvg'],1,True,1.)
+         scale[i]=search.puct.kt_scale(w[i].sum(),stdev,*search.cpuct)
+-        q[i],norm[i]=policy_target(visits[i],w[i],n.priors[i],u[i],encode(n.arena,i)[2],scale[i],dll=search.puct)
+-    return dict(target_weights=w,target_utilities=u,target_priors=n.priors.copy(),target_scales=scale,target_int16=q,target_normalized=norm)
++        diag={} if diagnostics is not None else None
++        q[i],norm[i]=policy_target(visits[i],w[i],n.priors[i],u[i],encode(n.arena,i)[2],scale[i],dll=search.puct,lcb=enabled,lcb_children=children if enabled else None,seat=i,lcb_diagnostics=diag)
++        if diagnostics is not None:diagnostics.append(diag)
++    out=dict(target_weights=w,target_utilities=u,target_priors=n.priors.copy(),target_scales=scale,target_int16=q,target_normalized=norm)
++    if enabled:out.update(target_weight_sq=w2,target_utility_sq=u2)
++    return out
+ def raw_view(data):
+     if data["schema"]!=SCHEMA:raise ValueError("target schema")
+-    return {**{k:v for k,v in data.items() if k not in EXTRA},"schema":RAW_SCHEMA}
++    return {**{k:v for k,v in data.items() if k not in EXTRA|LCB_EXTRA},"schema":RAW_SCHEMA}
+ def validate_targets(data):
+-    if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA) or data["target_profile"]!=PROFILE or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
++    if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA) or data["target_profile"] not in (PROFILE,LCB_PROFILE) or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
+     v=data["search_visits"];n=len(v)
+     for name in ("target_weights","target_utilities","target_priors","target_normalized","target_int16"):
+         x=data[name]
+         if x.shape!=v.shape or not np.isfinite(x).all() or x.dtype!=(np.int16 if name=="target_int16" else np.float64):raise ValueError("target field "+name)
+     if data["target_scales"].shape!=(n,) or data["target_scales"].dtype!=np.float64:raise ValueError("scale")
++    enabled=data["target_profile"]==LCB_PROFILE
++    if enabled:
++        for name in LCB_EXTRA:
++            x=data[name]
++            if x.shape!=v.shape or x.dtype!=np.float64 or not np.isfinite(x).all() or np.any(x[v==0]):raise ValueError("LCB moments")
++    elif any(k in data for k in LCB_EXTRA):raise ValueError("unexpected LCB evidence")
+     for i in range(n):
+-        q,p=policy_target(v[i],data["target_weights"][i],data["target_priors"][i],data["target_utilities"][i],data["legal"][i],data["target_scales"][i])
++        children=None
++        if enabled:
++            from katatank.play_selection_lcb import ChildStats
++            children=[ChildStats(int(v[i,a]),int(v[i,a]),float(data["target_weights"][i,a]),float(data["target_weight_sq"][i,a]),float(data["target_utilities"][i,a]),float(data["target_utility_sq"][i,a]),0.,0.) for a in np.flatnonzero(v[i])]
++        q,p=policy_target(v[i],data["target_weights"][i],data["target_priors"][i],data["target_utilities"][i],data["legal"][i],data["target_scales"][i],lcb=enabled,lcb_children=children,seat=int(data["seat"][i]))
+         if not np.array_equal(q,data["target_int16"][i]) or not np.array_equal(p,data["target_normalized"][i]):raise ValueError("target recomputation mismatch")
+     return data
+diff --git a/katatank/search_data.py b/katatank/search_data.py
+index ee82b0e0..b041f76d 100644
+--- a/katatank/search_data.py
++++ b/katatank/search_data.py
+@@ -14,9 +14,9 @@ def digest(arena):
+     raw,changes=arena.native_state_bytes()
+     return hashlib.sha256(raw+bytes(changes)).hexdigest()
+ def validate(data,initial,expected_fingerprint):
+-    from katatank.policy_target_schema import SCHEMA as V2,EXTRA,raw_view,validate_targets
++    from katatank.policy_target_schema import SCHEMA as V2,extra_fields,raw_view,validate_targets
+     if data.get("schema")==V2:
+-        if set(data)!=SCALARS|ARRAYS|EXTRA:raise ValueError("v2 archive fields")
++        if set(data)!=SCALARS|ARRAYS|extra_fields(data["target_profile"]):raise ValueError("v2 archive fields")
+         validate(raw_view(data),initial,expected_fingerprint)
+         return validate_targets(data)
+     if set(data)!=SCALARS|ARRAYS or data["schema"]!=SCHEMA or data["source"]!="simultaneous_marginal_search":
+@@ -102,9 +102,9 @@ def save(path,data,initial,expected_fingerprint):
+         os.unlink(tmp)
+ def read(path,initial,expected_fingerprint):
+     with np.load(path,allow_pickle=False) as z:
+-        from katatank.policy_target_schema import SCHEMA as V2,EXTRA
++        from katatank.policy_target_schema import SCHEMA as V2,extra_fields
+         schema=z["schema"].item()
+-        extra=EXTRA if schema==V2 else set()
++        extra=extra_fields(z["target_profile"].item()) if schema==V2 else set()
+         scalars=SCALARS|({"target_profile","target_cpuct","target_coverage_profile"} if extra else set())
+         if set(z.files)!=SCALARS|ARRAYS|extra or len(z.files)!=len(SCALARS|ARRAYS|extra):raise ValueError("archive fields")
+         d={}
+diff --git a/katatank/simultaneous_search.py b/katatank/simultaneous_search.py
+index 4912d200..04a69f6c 100644
+--- a/katatank/simultaneous_search.py
++++ b/katatank/simultaneous_search.py
+@@ -93,8 +93,8 @@ class SimultaneousSearch:
+         self.root_forced_events=[]
+         if root_coverage_profile!=BASELINE:
+             self.context=self.context+b"\0root-coverage:"+root_coverage_profile.encode("ascii")
+-        from katatank.policy_target_schema import PROFILE
+-        if policy_target_profile not in (None,PROFILE) or cpuct_exploration not in (1.,1.1) or (cpuct_exploration!=1. and policy_target_profile is None):raise ValueError("unsupported target profile")
++        from katatank.policy_target_schema import PROFILE,LCB_PROFILE
++        if policy_target_profile not in (None,PROFILE,LCB_PROFILE) or cpuct_exploration not in (1.,1.1) or (cpuct_exploration!=1. and policy_target_profile is None):raise ValueError("unsupported target profile")
+         self.policy_target_profile=policy_target_profile
+         self.cpuct=(cpuct_exploration,0.,500.)
+         if policy_target_profile is not None:self.context+=b"\0policy-target:"+policy_target_profile.encode()+str(cpuct_exploration).encode()
+@@ -214,8 +214,8 @@ def search_decision(arena,make_search,playouts,rng,root_values=None,root_trace=N
+             require_training_baseline(getattr(search,"root_coverage_profile","baseline"))
+             if getattr(search,"policy_target_profile",None) is not None:raise ValueError("explicit v2 collector required")
+         else:
+-            from katatank.policy_target_schema import PROFILE
+-            if search.policy_target_profile!=PROFILE:raise ValueError("policy target profile required")
++            from katatank.policy_target_schema import PROFILE,LCB_PROFILE
++            if search.policy_target_profile not in (PROFILE,LCB_PROFILE):raise ValueError("policy target profile required")
+             config=(search.policy_target_profile,search.cpuct[0],search.root_coverage_profile)
+             if target_config and target_config[0]!=config:raise ValueError("mixed search profile")
+             if not target_config:target_config.append(config)
+diff --git a/katatank/test_play_selection_lcb.py b/katatank/test_play_selection_lcb.py
+new file mode 100644
+index 00000000..b470e1b0
+--- /dev/null
++++ b/katatank/test_play_selection_lcb.py
+@@ -0,0 +1,85 @@
++"""Native pinned-source vs independent arithmetic and real weighted-stats fixtures."""
++import ctypes as C,dataclasses,math,tempfile,unittest
++from katatank import play_selection_lcb as l
++from katatank.node_stats_bridge import build_node_stats,PlayerStats
++def reference(z,stdev=5.,white=True):
++ # Independently specified mathematical form, not the compiled implementation.
++ q=z.edge_visits/max(z.visits,1);W=z.weight_sum*q;Q=z.weight_sq_sum*q*q;u=z.utility_mean;m2=z.utility_sq_mean
++ if z.visits<=0 or W<=0 or Q<=0:return -2*stdev,2*stdev
++ e=W*W/Q;prior=W/(e**3)
++ m2=max(m2,u*u+1e-8)
++ new_m2=m2+prior/(W+prior) # algebraically original weighted prior at radius 1
++ e1=(W+prior)**2/(Q+prior**2)
++ r=math.sqrt((new_m2-u*u)/e1)*stdev
++ return (u if white else -u)-r,r
++def ref_adjust(values,children,nonbest,cfg,white=True):
++ pairs=[reference(x,cfg.stdevs,white) for x in children];v=list(values)
++ ids=[i for i,w in enumerate(v) if w>0 and w>=cfg.min_visit_prop*nonbest]
++ best=max(ids,key=lambda i:pairs[i][0]) if ids else None
++ if cfg.enabled and best is not None and (cfg.use_non_buggy or best>0):
++  for i,w in enumerate(values):
++   if i==best:continue
++   e=pairs[best][0]-pairs[i][0];r=pairs[i][1]
++   if e<0:continue
++   v[best]=max(v[best],((r+e)/(r+.20*e))**2*w)
++ return v,pairs,best
++class LCB(unittest.TestCase):
++ @classmethod
++ def setUpClass(cls):
++  cls.tmp=tempfile.TemporaryDirectory();cls.dll=l.build(cls.tmp.name);cls.stats=build_node_stats(cls.tmp.name)
++ @classmethod
++ def tearDownClass(cls):cls.tmp.cleanup()
++ def sample(self,mean,n=30,spread=.1,edge=None,seat=0):
++  # Use the original compiled native accumulator with explicit unequal sample
++  # weights and actual precomputed scalar win/loss utilities. No fabricated
++  # visit moments and no game/training.
++  with PlayerStats(self.stats,2) as s:
++   for j in range(n):
++    u=mean+(spread if j%2 else -spread);w=(1+j%4)/3
++    s.append([[u,0.,0.,0.,0.,u],[-u,0.,0.,0.,0.,-u]],w)
++   edge=n if edge is None else edge
++   return l.ChildStats.from_snapshot(s.snapshot(seat,edge),edge)
++ def apply(self,v,ch,nb,cfg=l.Config(enabled=True),**kw):
++  return l.apply_lcb(self.dll,v,ch,nb,cfg,player_count=2,seat=0,stats_perspective='seat-self',**kw)
++ def check(self,v,ch,nb,cfg):
++  r=self.apply(v,ch,nb,cfg);rv,pairs,best=ref_adjust(v,ch,nb,cfg)
++  for x,y in zip(r.weights,rv):self.assertAlmostEqual(x,y,places=10)
++  for (x,y),a,b in zip(pairs,r.lcb,r.radii):self.assertAlmostEqual(x,a,places=10);self.assertAlmostEqual(y,b,places=10)
++  self.assertEqual(r.best_eligible_index,best);return r
++ def test_native_compiled_vs_math_weighted_and_promotion(self):
++  a=self.sample(.7,80,.08,edge=40);b=self.sample(-.3,80,.15,edge=60);z=self.check([10.,40.],[a,b],40.,l.Config(enabled=True))
++  self.assertEqual(z.best_eligible_index,0);self.assertGreater(z.weights[0],40.);self.assertEqual(z.weights[1],40.)
++ def test_index_zero_bug_and_minimum_weight_gate(self):
++  a=self.sample(.7,80,.05);b=self.sample(-.3,80,.2)
++  r=self.check([10.,40.],[a,b],40.,l.Config(enabled=True,use_non_buggy=False));self.assertEqual(r.weights,(10.,40.))
++  # pre-reduction best controls eligibility; weight 5 is below .15*40.
++  r=self.check([5.,40.],[a,b],40.,l.Config(enabled=True));self.assertEqual(r.best_eligible_index,1);self.assertEqual(r.weights,(5.,40.))
++ def test_zero_visits_and_flags(self):
++  z=l.ChildStats(0,0,0.,0.,0.,0.,0.,0.);a=self.sample(.1)
++  r=self.check([0.,3.],[z,a],3.,l.Config(enabled=True));self.assertEqual(r.lcb[0],-10.);self.assertEqual(r.radii[0],10.)
++  r=self.apply([0.,3.],[z,a],3.,l.Config(enabled=False),always_compute=True);self.assertTrue(r.computed);self.assertEqual(r.weights,(0.,3.))
++  r=self.apply([0.,3.],[z,a],3.,l.Config(enabled=True),never_use=True);self.assertFalse(r.computed);self.assertIsNone(r.lcb)
++  r=self.apply([0.,3.],[z,a],3.);self.assertTrue(r.computed)
++  r=self.apply([],[],-1e30,l.Config(enabled=True),always_compute=True);self.assertEqual(r.lcb,())
++ def test_white_black_native_sign_and_self_seat(self):
++  a=self.sample(.4,50);b=self.sample(-.1,40)
++  ar=(l._Stats*2)(a.native(),b.native());D=C.c_double;v=(D*2)(10,20);o=(D*2)();lo=(D*2)();rad=(D*2)()
++  for white in (1,0):
++   self.assertEqual(self.dll.kt_lcb_apply(2,ar,v,20.,5.,.15,1,1,0,0,white,o,lo,rad),0)
++   exp,pairs,_=ref_adjust([10.,20.],[a,b],20.,l.Config(enabled=True),bool(white))
++   for x,y in zip(o,exp):self.assertAlmostEqual(x,y,places=10)
++   for pair,x,y in zip(pairs,lo,rad):self.assertAlmostEqual(pair[0],x,places=10);self.assertAlmostEqual(pair[1],y,places=10)
++  seat1=self.sample(.4,50,seat=1);r=l.apply_lcb(self.dll,[1.],[seat1],1.,l.Config(enabled=True),player_count=2,seat=1,stats_perspective='seat-self')
++  self.assertAlmostEqual(r.lcb[0],reference(seat1,white=True)[0],places=10)
++ def test_missing_or_wrong_edge_and_unsupported(self):
++  with self.assertRaises(ValueError):l.ChildStats.from_snapshot({'visits':10},10)
++  with PlayerStats(self.stats,2) as s:
++   s.append([[.2,0,0,0,0,.2],[-.2,0,0,0,0,-.2]],2.)
++   with self.assertRaises(ValueError):l.ChildStats.from_snapshot(s.snapshot(0,0),1)
++  z=self.sample(.4)
++  for bad in [dataclasses.replace(z,weight_sq_sum=0.),dataclasses.replace(z,utility_sq_mean=.01),dataclasses.replace(z,edge_visits=z.visits+1),dataclasses.replace(z,weight_sq_sum=.00001)]:
++   with self.assertRaises(ValueError):self.apply([1.],[bad],1.)
++  for cfg in [l.Config(enabled=True,dynamic_score_factor=.3),l.Config(enabled=True,ending_bonus_points=.5),l.Config(enabled=True,stdevs=0)]:
++   with self.assertRaises(ValueError):self.apply([1.],[z],1.,cfg)
++  with self.assertRaises(ValueError):l.apply_lcb(self.dll,[1.],[z],1.,player_count=4,seat=0,stats_perspective='seat-self')
++  with self.assertRaises(ValueError):l.apply_lcb(self.dll,[1.],[z],1.,player_count=2,seat=0,stats_perspective='white')
+diff --git a/katatank/test_policy_lcb_integration.py b/katatank/test_policy_lcb_integration.py
+new file mode 100644
+index 00000000..573ddc95
+--- /dev/null
++++ b/katatank/test_policy_lcb_integration.py
+@@ -0,0 +1,68 @@
++import tempfile,unittest
++from pathlib import Path
++from contextlib import contextmanager
++import numpy as np,torch
++from katatank.policy_target_schema import *
++from katatank.puct_bridge import build_puct
++from katatank.nn_model import build_model,forward
++from katatank.simultaneous_search import NetworkEvaluator,SimultaneousSearch,collect_search_game
++from katatank.search_data import save,read
++from katatank.graph_bridge import build_graph,GraphTable
++from katatank.node_stats_bridge import build_node_stats
++from katatank.fpu_bridge import build_fpu
++from katatank.child_selection import build_selection
++from katatank.recompute_bridge import build_recompute
++from katatank.test_native_arena import fixture
++from katatank.td_targets import build_td,targets
++from katatank.trainer_step import TrainerStep,loss_parts
++class Target(unittest.TestCase):
++    def test_original_fixture(self):
++        v=np.array([100,20]);p=np.array([.6,.4]);u=np.array([.5,-.3]);l=np.array([1,1],bool)
++        with tempfile.TemporaryDirectory() as d:
++            dll=build_puct(d)
++            q,z=policy_target(v,v,p,u,l,12,dll=dll)
++            np.testing.assert_array_equal(q,[100,5]);np.testing.assert_allclose(z,[100/105,5/105])
++            np.testing.assert_array_equal(policy_target(v,v,p,u,l,12,is_root=False)[0],[100,20])
++            np.testing.assert_array_equal(policy_target(v[::-1],v[::-1],p[::-1],u[::-1],l,12)[0],[5,100])
++            for kw in (dict(lcb=True),dict(noise=True),dict(go=True)):
++                with self.assertRaises(ValueError):policy_target(v,v,p,u,l,12,**kw)
++            with self.assertRaises(ValueError):policy_target(v,v,p,u,np.array([1,0],bool),12)
++            for weights,expected in (([1,1],[10,10]),([60000,20000],[30000,10000])):
++                vv=np.array(weights);np.testing.assert_array_equal(policy_target(vv,vv,p,u,l,12,is_root=False,prune=0)[0],expected)
++    def test_replay_learner(self):
++        torch.set_num_threads(1);torch.manual_seed(314)
++        e=NetworkEvaluator(build_model("b2c16"))
++        with tempfile.TemporaryDirectory() as d:
++            graph=build_graph(d);libs=(build_node_stats(d),build_puct(d),build_fpu(d),build_selection(d),build_recompute(d))
++            @contextmanager
++            def search():
++                with GraphTable(graph) as t,SimultaneousSearch(t,*libs,e,e.fingerprint.encode(),2,policy_target_profile=LCB_PROFILE,cpuct_exploration=1.1) as s:yield s
++            a=fixture(2);a.match.S.maxTick=68
++            data=collect_search_game(a,e,search,8,8,processed_targets=True)
++            # Actual same fixed initial arena + same seed + same frozen evaluator,
++            # complete two trajectories; LCB target-only must never change behavior.
++            @contextmanager
++            def no_lcb():
++                with GraphTable(graph) as t,SimultaneousSearch(t,*libs,e,e.fingerprint.encode(),2,policy_target_profile=PROFILE,cpuct_exploration=1.1) as s:yield s
++            baseline=collect_search_game(a,e,no_lcb,8,8,processed_targets=True)
++            for key in ("root_joint_offsets","root_joint_actions","root_joint_counts","search_visits","search_q_wl","chosen","joint_replay","root_values","terminal_points","terminal_state_sha256"):
++                np.testing.assert_array_equal(data[key],baseline[key])
++            assert not np.array_equal(data["target_int16"],baseline["target_int16"])
++            print("LCB_TARGET_ONLY_ACTUAL_TAPE_EQUAL",len(data["joint_replay"]),data["terminal_state_sha256"],flush=True)
++            path=Path(d)/"v2.npz";save(path,data,a,e.fingerprint);got=read(path,a,e.fingerprint)
++            for k,v in data.items():np.testing.assert_array_equal(v,got[k])
++            for key in ("target_int16","target_normalized","target_utility_sq","root_joint_counts","search_visits","chosen"):
++                bad={**data,key:data[key].copy()};bad[key].flat[0]+=1
++                with self.assertRaises(ValueError):save(Path(d)/"bad.npz",bad,a,e.fingerprint)
++            model=build_model("b2c16");trainer=TrainerStep(model,8);td=targets(build_td(d),got,361);rows=np.arange(8)
++            # Actual learner receives independently reconstructed processed policy.
++            pred=loss_parts(model,got,td,rows)
++            sp,g,l,i,p=[torch.from_numpy(got[k][rows]) for k in ("spatial","global_input","legal","cell","prep")]
++            logits=forward(model,sp,g,l,i,p)[0][:,0].masked_fill(~l,-5000.)
++            expected=-(logits.log_softmax(1)*torch.from_numpy(got["target_normalized"][rows]).float()).sum()
++            self.assertAlmostEqual(float(pred[0]),float(expected),places=4)
++            with self.assertRaises(ValueError):loss_parts(model,got,td,rows,auxiliary=True)
++            before=next(model.parameters()).detach().clone();metric=trainer.step(got,td,rows)
++            self.assertFalse(torch.equal(before,next(model.parameters())))
++            print("REAL_REPLAY_AND_LEARNER",len(got["seat"]),int(np.any(got["target_normalized"]!=got["search_visits"]/got["search_visits"].sum(1,keepdims=True),axis=1).sum()),metric,flush=True)
++if __name__=="__main__":unittest.main(verbosity=2)
