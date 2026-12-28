@@ -70,7 +70,7 @@ class Stream:
   if type(is_root) is not bool or type(noise) is not bool or not all(math.isfinite(x) for x in (temp,concentration,mix)) or temp<=0 or concentration<=0 or not 0<=mix<=1:raise ValueError("invalid parameters")
   n=len(prior)
   if not self.ptr or n!=len(legal) or not 1<=n<=37 or any(x not in (0,1,False,True) for x in legal):raise ValueError('invalid input')
-  f=C.c_float*n;rr=f(*prior);l=(C.c_ubyte*n)(*legal);t=f();a=(C.c_double*n)();o=f()
+  f=C.c_float*n;rr=f(*prior);l=(C.c_ubyte*n)(*[int(x) for x in legal]);t=f();a=(C.c_double*n)();o=f()
   if self.d.kt_root(self.ptr,n,rr,l,bool(is_root),float(temp),bool(noise),float(concentration),float(mix),t,a,o):raise ValueError('invalid input or original bridge error')
   idx=self.calls;self.calls+=1
   draw=self.noise_calls if is_root and noise else None

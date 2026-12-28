@@ -59,6 +59,14 @@ class RootPriorTests(unittest.TestCase):
         finally:a.close()
         with self.assertRaises(ValueError):RootPriorContext(self.lib,(1,1),RootPriorConfig(1.,True))
         with self.assertRaises(ValueError):RootPriorConfig(float('inf'),True)
+    def test_numpy_bool_ctypes_compatibility(self):
+        a,b=Stream(self.lib,113),Stream(self.lib,113)
+        try:
+            p=[.7,.3,0.];mask=[True,True,False]
+            one=a.apply(p,np.asarray(mask,dtype=np.bool_),is_root=True,temp=1.1,noise=True)
+            two=b.apply(p,[1,1,0],is_root=True,temp=1.1,noise=True)
+            self.assertEqual(one,two)
+        finally:a.close();b.close()
     def test_uniform_alpha(self):
         a=Stream(self.lib,8)
         try:

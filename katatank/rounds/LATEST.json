@@ -1,7 +1,7 @@
 {
-  "round": "R72",
-  "path": "katatank/rounds/R72.json",
-  "sha256": "5b339858c651bcf9eec629f6eb50994499a772b8c2390eb732d26f2f375b4c77",
+  "round": "R73",
+  "path": "katatank/rounds/R73.json",
+  "sha256": "f328fd579ab7e86a1be5f9806bcc1b64196516592dddcd4486f4d2eba9647def",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -49,10 +49,12 @@
     "NEW_LINEAGE_EARLY_SEARCH_MASS",
     "FRESH_SEARCH_TO_OWN_AGENT",
     "MULTISTEP_ATTACK_VALUE_AND_TEACHER_STRENGTH",
-    "R72_RAW_EVIDENCE_MISSING"
+    "R72_RAW_EVIDENCE_MISSING",
+    "MOTION_WINDOW_NOT_ENOUGH_TO_WIN",
+    "REPRESENTATION_ORDER_AND_RESPONSE_HORIZON"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "R71 byte-for-byte restored; prior R72 original raw outputs missing. No newly certified games. Recovery recorded without promotion."
+  "status": "New 32 natural complete offline own matches, all defeat, no clock records. 24 bounded rollouts from 12 matched roots end at first injury. No Baby wins."
 }
