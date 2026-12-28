@@ -13,6 +13,7 @@ from katatank.checkpoint import load_checkpoint
 from katatank.duel_2p_train import load_maps,new_arena
 from katatank.baby7_worker import FILE_SHA,ELF_SHA
 from katatank.native_arena import action
+from katatank.duel_provenance import identity,setup_id
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 class Baby:
     def __init__(self,path):
@@ -98,10 +99,15 @@ def main():
     t=load_checkpoint(args.checkpoint,allow_v17=True);model=t.model.eval();allrows=load_maps(args.maps)
     selected=allrows[args.start:args.start+args.count];used=set(t.state.get('tank_train_maps',[]))|set(t.state.get('tank_opponent_train_maps',[]))
     if args.start<0 or len(selected)!=args.count or args.count<1 or any(g in used for g,_ in selected):raise ValueError('evaluation map overlap or range')
+    code=identity();folder=Path(str(args.out)+'.tapes');folder.mkdir(exist_ok=False)
     with open(args.out,'x',buffering=1) as f:
         for g,row in selected:
             for seat in (0,1):
-                result,_=play(model,row,seat,args.opponent,0)
+                result,tape=play(model,row,seat,args.opponent,0,collect=True)
                 result.update(map_sha256=g,model_sha256=sha(args.checkpoint),seed=row['seed'])
+                result.update(source=code,setup_sha256=setup_id(row),trained_geometry=sorted(used))
+                if result['outcome']!='invalid':
+                    tfile=folder/(g+'-'+str(seat)+'.json')
+                    tfile.write_text(json.dumps(tape,separators=(',',':')));result['tape_file_sha256']=sha(tfile)
                 print(json.dumps(result,allow_nan=False),file=f,flush=True)
 if __name__=='__main__':main()

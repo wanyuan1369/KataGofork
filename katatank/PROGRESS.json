@@ -145,6 +145,101 @@
         "outside_at_decision_start": 0,
         "stationary_under_half_unit": 268,
         "causality": "Requests do not prove shots or hits. Position/HP are observations, not death attribution."
+      },
+      "expanded_development": {
+        "experiment": "development_not_acceptance",
+        "baseline": {
+          "win": 0,
+          "draw": 0,
+          "loss": 16,
+          "invalid": 0
+        },
+        "candidate": {
+          "win": 0,
+          "draw": 0,
+          "loss": 16,
+          "invalid": 0
+        },
+        "paired_transitions": {
+          "loss->loss": 16
+        },
+        "decision": "not_promoted",
+        "next_action": "Diagnose terminal trajectories on training maps and improve the search budget/data coverage. Do not spend a 5000-match gate on a failing candidate.",
+        "base_sha256": "33ee10dfef87a6c6108c75ee3c8a96955843a30f18db13a0761cadd5ee6b0c99",
+        "candidate_sha256": "f32d762600d00d58f6d509c784b5dca465db958fa5cdac955b1d018e145c5040",
+        "baseline_log_sha256": "754675da271927c5a0d3ea0346568dca127393fa314b4095cee7b371f90f8c61",
+        "candidate_log_sha256": "35e96715414da52feaccb5d4fa4d63b6e9ec30723921c8e04275f8be518cbb13",
+        "training_report_sha256": "951dbe222c14cf0660fb965ab7a4738382b39c5f7cf786739bde69cf286ac7d1"
+      },
+      "search_budget_comparison": {
+        "S1": {
+          "rows": 751,
+          "positive_actions_histogram": {
+            "1": 745,
+            "2": 6
+          },
+          "multi_action_rows": 6,
+          "mean_visit_entropy_bits": 0.007989347536617843,
+          "terminal_points_histogram": {
+            "0.0": 751
+          },
+          "root_joint_verified_rows": 0,
+          "recorded_reanalysis_wall_seconds": null,
+          "scope": "frozen training labels only; entropy is not a strength metric"
+        },
+        "S2": {
+          "rows": 751,
+          "positive_actions_histogram": {
+            "1": 55,
+            "4": 560,
+            "5": 126,
+            "6": 7,
+            "7": 2,
+            "11": 1
+          },
+          "multi_action_rows": 696,
+          "mean_visit_entropy_bits": 1.7754520075188487,
+          "terminal_points_histogram": {
+            "0.0": 751
+          },
+          "root_joint_verified_rows": 0,
+          "recorded_reanalysis_wall_seconds": null,
+          "scope": "frozen training labels only; entropy is not a strength metric"
+        },
+        "S2_development": {
+          "experiment": "development_not_acceptance",
+          "baseline": {
+            "win": 0,
+            "draw": 0,
+            "loss": 4,
+            "invalid": 0
+          },
+          "candidate": {
+            "win": 0,
+            "draw": 0,
+            "loss": 4,
+            "invalid": 0
+          },
+          "paired_transitions": {
+            "loss->loss": 4
+          },
+          "decision": "not_promoted",
+          "next_action": "Diagnose terminal trajectories on training maps and improve the search budget/data coverage. Do not spend a 5000-match gate on a failing candidate.",
+          "base_sha256": "33ee10dfef87a6c6108c75ee3c8a96955843a30f18db13a0761cadd5ee6b0c99",
+          "candidate_sha256": "6e1fe72d7aca0bc7cd2d58307d6da66d50df5ea4d521726eaa3455496e98f949",
+          "baseline_log_sha256": "c8323ae1bf4decb7fe29ea4afcfb408c82dc78b23cd169fbc3cda8533551e76a",
+          "candidate_log_sha256": "e9fb623a3fb6c4b873f33ad5bdcec0efc9fb9a69dff2ccf180134002d2596774",
+          "training_report_sha256": "35211334af7079eea9a013715dd5920f702d8c9c64e3bf2c7e343ada44735d24"
+        },
+        "controls": "Identical four behavior tapes, identical baseline and 90 batches/720 rows; S1: 2 visits, depth 2, leaf batch 1. S2: 12 visits, depth 6, leaf batch 3. No extra behavior games. No historical measured per-root wall time."
+      },
+      "experimental_branch_ci": {
+        "commit": "83ca79ea836635ff2aaa21ba0bc0dc0d10d2fc4a",
+        "run": 52232377800,
+        "pass": 1,
+        "fail": 5,
+        "skip": 1,
+        "controller_blocker": "Separate controller intentionally requires candidate to be ancestor of pristine/katatank. All three controller jobs rejected this experimental branch BEFORE their semantic fixtures ran. Do not weaken that guard. Live upstream check also red for two changed files. No proof of central CI pass."
       }
     },
     "blockers": [
@@ -152,9 +247,17 @@
       "S1 failed all four development games. No promotion, no blind games, no 5000-game win claim.",
       "Search uses referee internals OFFLINE only. The valid evaluated policy uses public observations only, not legal deployable search.",
       "No single-file competition export or full upstream algorithm parity; partial port and bounded experiments.",
-      "Upstream SHA differs. Same-owner controller/static analysis is not third-party certification."
+      "Upstream SHA differs. Same-owner controller/static analysis is not third-party certification.",
+      "Earlier S0/S1/S2 training was done during development, not from proven clean GitHub source. Earlier NPZ marginals lack full joint-root transcript. Do not retroactively call a historical run verified from a later frozen revision.",
+      "2P action grid has 30 battle actions + 7 prep, observation is lossy 19x19; compare continuous action support vs credit assignment and input resolution on development, not on blind.",
+      "All 751 sparring return targets were loss. Search alone did not fix this. New development requires positive and negative ground truth from genuine games and multiple strength levels."
     ],
     "next": [
+      {
+        "id": "T46-0",
+        "state": "required",
+        "task": "Require clean pinned source/tree and collect full joint visit counts, complete tape, seed/spawn/rules hashes. Run strict replay gate and write actual status. Do not promote earlier batches by re-labelling them."
+      },
       {
         "id": "T45-1",
         "state": "open",
@@ -162,13 +265,14 @@
       },
       {
         "id": "T45-2",
-        "state": "in_experiment",
-        "task": "Because genuine sparring trajectories show no opponent HP decrease, compare higher-search-budget reanalysis of exactly the same four tapes with identical base weights and SGD budget. Check paired logs and persist actual outcome."
+        "state": "tested_no_promotion",
+        "task": "Because genuine sparring trajectories show no opponent HP decrease, compare higher-search-budget reanalysis of exactly the same four tapes with identical base weights and SGD budget. Check paired logs and persist actual outcome.",
+        "result": "Coverage rose 6/751 → 696/751 multi-action roots; S2 initially 0/4 (not a proof of universal strength)."
       },
       {
         "id": "T45-3",
-        "state": "open",
-        "task": "Expand new training/development geometry, train mixed real-opponent and selfplay rounds; separate HP drops, emitted vs requested shots, curvature/aim and missing action coverage. No imitation of opponent."
+        "state": "next_experiment",
+        "task": "Use rank results from actual self-play and public lower-tier opponents alongside real Baby. Keep sources, per-source wins and used training samples separate; do not clone opponent actions, invent rewards or publish model until broader paired positive results. Use frozen gate/timing."
       },
       {
         "id": "T45-4",
@@ -179,6 +283,11 @@
         "id": "T45-5",
         "state": "open",
         "task": "Only after development gate clears, freeze a public-only single-file export and independent blind maps with original opponent, validate timeout/memory/identity, before scaling acceptance."
+      },
+      {
+        "id": "T46-6",
+        "state": "blocked",
+        "task": "Independent authority must approve a scope-specific ref/SHA for controller review. Keep current controller intact and avoid claiming third-party certification."
       }
     ],
     "failure_repaired": "First sparring save failed: tank_config_name is not retained in the trainer object. Fixed by reading the verified base checkpoint and preserving opponent map history in both player-specific and generic split fields. Reanalysed the four existing tapes rather than counting new matches."

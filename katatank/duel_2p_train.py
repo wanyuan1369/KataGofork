@@ -7,6 +7,7 @@ from katatank.native_arena import NativeArena
 from katatank.trainer_step import TrainerStep
 from katatank.synchronous_training import run_cycles
 from katatank.trajectory import model_fingerprint
+from katatank.duel_provenance import identity
 
 def load_maps(path):
     maps=json.loads(Path(path).read_text())
@@ -34,7 +35,7 @@ def main():
     p.add_argument('--seed',type=int,default=122803);p.add_argument('--games',type=int,default=1)
     p.add_argument('--threads',type=int,default=2);p.add_argument('--samples',type=int,default=384)
     p.add_argument('--playouts',type=int,default=2);p.add_argument('--model',default='b2c16')
-    a=p.parse_args();rows=load_maps(a.maps)
+    a=p.parse_args();rows=load_maps(a.maps);code=identity()
     if not 1<=a.games<len(rows) or not 1<=a.threads<=8:raise ValueError('budget or missing holdout')
     torch.set_num_threads(a.threads);torch.manual_seed(a.seed)
     trainer=TrainerStep(build_model(a.model),8,swa_period=96);heads=('policy_head','value_head')
@@ -46,7 +47,7 @@ def main():
         seed=a.seed,max_memory_bytes=2*1024**3,progress=True,disk_window=True)
     after={h:head_digest(trainer.model,h) for h in heads}
     if any(before[h]==after[h] for h in heads):raise RuntimeError('policy/value parameters did not both change')
-    facts=dict(model=a.model,train_geometry=[g for g,_ in rows[:a.games]],
+    facts=dict(source=code,model=a.model,train_geometry=[g for g,_ in rows[:a.games]],
         reserved_geometry=[g for g,_ in rows[a.games:]],heads_before=before,heads_after=after,
         after_fingerprint=model_fingerprint(trainer.model),reports=reports,
         scope='Local calibrated C referee; generated games are search selfplay, not opponent results.')

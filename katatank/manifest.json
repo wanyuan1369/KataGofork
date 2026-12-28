@@ -231,7 +231,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "f25b760d3f1db2e3f2b1ba34733b9eae10115e24"
+      "oid": "6b9c3e9462f0db73d6dd92269ae4a29bffe70b57"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
@@ -1281,7 +1281,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "212e307c465c976f264754cecd53cfb8d6d876db"
+      "oid": "008452da11139ac572090f5eb539f5c50a31d1e2"
     }
   },
   "katatank/baby7_worker.py": {
@@ -1301,7 +1301,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "85460480e60563d0bde3fc586ee05105f30bc636"
+      "oid": "30060cc4090abdf4103404f09cc423da39cefe7f"
     }
   },
   "katatank/duel_2p_pool.py": {
@@ -1311,7 +1311,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "01898751d8136b18d6e42e4b26a41d12e3d42711"
+      "oid": "a4f4d937f4e171975607f99e2e8ba819dbed91b2"
     }
   },
   "katatank/duel_2p_sparring.py": {
@@ -1321,7 +1321,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "b63d1b37c58e432eda1867957e98020ea52e248e"
+      "oid": "a9339914a1f519e67613585d53fec7276e34a6b3"
     }
   },
   "katatank/duel_2p_train.py": {
@@ -1331,7 +1331,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3375bbaa7f40b0702de3b6852f396e59c9569045"
+      "oid": "85e3c0c834980e6c79e0bc2648314e71dc4b53df"
     }
   },
   "katatank/duel_ledger.py": {
@@ -1352,6 +1352,36 @@
       "mode": "100644",
       "type": "blob",
       "oid": "66d305896904ce36d92f25928f4b4e8d436c68f7"
+    }
+  },
+  "katatank/duel_frozen_gate.py": {
+    "status": "A",
+    "reason": "2P private paired evidence, source provenance or training label verification.",
+    "reference": "Pinned KataGo upstream and calibrated C referee; see DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "01ecc3602f03d5158f0ef3e2544f5a7e14076502"
+    }
+  },
+  "katatank/duel_labels.py": {
+    "status": "A",
+    "reason": "2P private paired evidence, source provenance or training label verification.",
+    "reference": "Pinned KataGo upstream and calibrated C referee; see DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1c0bf5d017490609216cd498722077eca41cc829"
+    }
+  },
+  "katatank/duel_provenance.py": {
+    "status": "A",
+    "reason": "2P private paired evidence, source provenance or training label verification.",
+    "reference": "Pinned KataGo upstream and calibrated C referee; see DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5f9d505f45983761e47c7ebe555c9a3c8cf537c3"
     }
   }
 }

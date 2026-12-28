@@ -62,3 +62,19 @@ an external read-only poller. Existing CodeQL and artifact hashes establish
 neither algorithm equivalence nor playing strength. Necessary release blockers
 are in PROGRESS.json. Carry forward verifiable findings plus open problems;
 do not set 'complete' from test counts alone.
+
+## Frozen follow-up gate
+
+Set `KATATANK_REQUIRE_CLEAN=1` from a clean reviewed commit. New pool runs
+store the re-readable complete action tapes next to the JSONL, source commit,
+tree and dirty flag, calibrated referee hash, spawn/seed/map identity and
+training map history. Verify two new logs with `duel_frozen_gate` (options
+`--maps --base-log --candidate-log --base --candidate --expected-tree --out`).
+Old S0/S1 development runs do not meet that additional provenance requirement
+and are not upgraded retroactively. `duel_labels` checks a recorded root's
+joint counts when available and reports target diversity; the old S1/S2 shards
+only preserve the marginal rows (not independently reconstructible joint roots).
+The offline diagnostic can also advance a shadow copy of the same calibrated
+referee one physics frame at a time. It requires identical native state bytes
+at every decision, then counts projectile IDs and zone-damage counters. These
+private diagnostic fields are never passed to the live policy.
