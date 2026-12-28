@@ -1,0 +1,435 @@
+diff --git a/katatank/DUEL_BOX_CERT.md b/katatank/DUEL_BOX_CERT.md
+new file mode 100644
+index 00000000..a3775507
+--- /dev/null
++++ b/katatank/DUEL_BOX_CERT.md
+@@ -0,0 +1,52 @@
++# v4 rectangular enclosure of the virtual game's projected tank centers
++This is a conservative **offline calibrated referee** sufficient condition, not
++an opponent model nor a universal safety/win result. It adds to (does not
++replace) the v3 stationary full-life witness. All release delays 0..3 use its
++same immutable C projectile solver. Non-axis-aligned, nonintegral, out-of-range, or degenerate segments
++reject only the new method; the existing v3 disk remains available.
++
++For each game frame enclose all legal enemy center motion by inflating both
++coordinates of the current rectangular hull by at most speed/60. A vertical
++wall with fixed abscissa w and ordinate interval [l,h] can correct centers
++whose distance to the closed segment is strictly less than TR. Interior
++closest points change only the normal coordinate to w ± TR; the tangent
++coordinate is unchanged. At an endpoint q, the corrected point is on its
++TR circle; each displaced coordinate lies in the same closed half-axis as
++the initial point relative to q. Far-side endpoint constraints are preserved
++by its tangent region y≤l or y≥h. Zero-distance C normal displacement is
++included by admitting both signs inside an epsilon band. The horizontal case
++exchanges coordinates. Every projection retains the input rectangle as well
++as the hull of these possible outputs; hence unchanged inputs and C early
++exits are enclosed. The updated hull is passed through the exact wall order
++four times (even if the original resolver would stop early). Every active
++frame then checks strict rectangle-to-owner distance >32.05. Thus no push
++can occur through the returned bound. The original shooter position stays
++still by the existing wall clearance and locked-shot contract. We accept a
++shot only if all four synthetic release-delay trajectories finish inside the
++proven horizon without self damage, exactly as in v3. Enemy consumption of a
++projectile cannot increase the risk from that projectile later.
++
++Projection and motion expand outward by numerical margins with nextafter.
++The new method supports integer axis wall endpoints of magnitude at most
++4096 and boxes of magnitude at most 8192. Binary64 arithmetic in C has
++integer deltas and their length-square exact (≤2^26); the only nonzero
++axis residual comes from subtraction, multiplication, one division, and
++reconstruction of the tangent closest point. With coordinate magnitudes
++≤8192 and nonzero integer lengths, the absolute interpolation error is
++bounded far below 1e-8: for interior projection, rounded t∈[0,1], and
++products and sums have magnitude ≤2^16, so the aggregate error bound
++from rounding those operations is below 2^(-36) * 8 < 1e-8. The possible
++tangent displacement in normalization is bounded by
++min(TR+epsilon, (TR+epsilon)*1e-8/(normal_gap-1e-8)+epsilon);
++when normal_gap≤1e-8 we include a full radius tangent displacement. The
++zero-d branch is enclosed. Near an endpoint within epsilon, both tangent
++signs are permitted (including cancellation flips). Capsule distance
++checks expand TR by epsilon. Every projection additionally rounds the
++outward hull by epsilon. Unsupported/out-of-range states only shorten
++the certified bound; no claim is made for malformed maps or changed referee.
++The source is the pinned local C archive verified by the existing compiler.
++Only regular documented game geometry is evaluated. The AABB may be wider
++than a circle for open-field motion, so v4 retains whichever existing v3
++result accepts first. Unit tests detect unsafe regression and include a
++known newly-enclosed window plus sampled exact C projection outcomes. Tests
++are not a proof of every game nor evidence of competitive strength.
+diff --git a/katatank/checkpoint.py b/katatank/checkpoint.py
+index 027d91aa..039f52ac 100644
+--- a/katatank/checkpoint.py
++++ b/katatank/checkpoint.py
+@@ -169,7 +169,7 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
+                 raise ValueError("invalid map history")
+             t.state[key]=ids
+     if "tank_fire_profile" in s:
+-        if s["tank_fire_profile"] not in ("unrestricted","instant-contact-2p-v1","forward-contact-2p-v2","locked-flight-2p-v3"):raise ValueError("invalid action profile")
++        if s["tank_fire_profile"] not in ("unrestricted","instant-contact-2p-v1","forward-contact-2p-v2","locked-flight-2p-v3","locked-box-2p-v4"):raise ValueError("invalid action profile")
+         t.state["tank_fire_profile"]=s["tank_fire_profile"]
+     if s.get("tank_unknown_history") or (legacy and samples):t.state["tank_unknown_history"]=True
+     t.state["global_step_samples"]=samples
+diff --git a/katatank/duel_flight_box.py b/katatank/duel_flight_box.py
+new file mode 100644
+index 00000000..9e8bc21f
+--- /dev/null
++++ b/katatank/duel_flight_box.py
+@@ -0,0 +1,95 @@
++"""Axis-aligned virtual-game wall-correction enclosure (2P local C only).
++Conservative rectangular hull of all positions attainable by arbitrary enemy
++commands, including all four ordered resolve_tank passes. No rollout samples
++are used as evidence of safety. Unsupported geometry rejects the new bound;
++the prior witness remains available. See DUEL_BOX_CERT.md.
++"""
++BOX_WRAPPER = r"""
++#define BOX_EPS (1e-7)
++#define BOX_ERROR (1e-8)
++typedef struct { double lo[2], hi[2]; } kt_box;
++static double sep(double lo,double hi,double a,double b) {
++    return lo>b?lo-b:hi<a?a-hi:0.;
++}
++static void merge_1(double *lo,double *hi,double a,double b) {
++    *lo=fmin(*lo,a);*hi=fmax(*hi,b);
++}
++/* Axis frame [normal n, tangent q]. The interior projection alters n only.
++   Each endpoint can alter both coordinates, but only within its radius-TR
++   square, and away from the endpoint in the direction of the original point.
++   Exact-zero displacement uses the wall normal and is enclosed explicitly. */
++static void box_project(kt_box *B,const Wall *w) {
++    double a[2]={w->x1,w->y1},b[2]={w->x2,w->y2};
++    int n=(a[0]==b[0])?0:1, q=1-n;
++    double r=TR+BOX_EPS;
++    double fixed=a[n],l=fmin(a[q],b[q]),h=fmax(a[q],b[q]);
++    double nn=sep(B->lo[n],B->hi[n],fixed,fixed);
++    double tt=sep(B->lo[q],B->hi[q],l,h);
++    if(nn*nn+tt*tt>r*r) return;
++    kt_box out=*B;
++    if(B->lo[q]<=h+BOX_EPS && B->hi[q]>=l-BOX_EPS) {
++        if(B->lo[n]<=fixed+BOX_EPS) merge_1(&out.lo[n],&out.hi[n],fixed-r,fixed);
++        if(B->hi[n]>=fixed-BOX_EPS) merge_1(&out.lo[n],&out.hi[n],fixed,fixed+r);
++        /* The floating referee's u*t interpolation may displace the
++           tangent by tiny error; normalizing a near-zero residual can
++           magnify this by TR/d. Enclose that case, not just exact geometry. */
++        double pad=(nn<=BOX_ERROR ? r : fmin(r, r*BOX_ERROR/(nn-BOX_ERROR)+BOX_EPS));
++        merge_1(&out.lo[q],&out.hi[q],fmax(l-BOX_EPS,B->lo[q])-pad,fmin(h+BOX_EPS,B->hi[q])+pad);
++    }
++    for(int side=0;side<2;side++) {
++        double e=side?h:l;
++        if((side?B->hi[q]<e-BOX_EPS:B->lo[q]>e+BOX_EPS))continue;
++        double qt=sep(B->lo[q],B->hi[q],e,e);
++        if(nn*nn+qt*qt>r*r)continue;
++        if(B->lo[n]<=fixed+BOX_EPS)merge_1(&out.lo[n],&out.hi[n],fixed-r,fixed);
++        if(B->hi[n]>=fixed-BOX_EPS)merge_1(&out.lo[n],&out.hi[n],fixed,fixed+r);
++        if(side || B->hi[q]>=e-BOX_EPS)merge_1(&out.lo[q],&out.hi[q],e,e+r);
++        if(!side || B->lo[q]<=e+BOX_EPS)merge_1(&out.lo[q],&out.hi[q],e-r,e);
++    }
++    for(int i=0;i<2;i++){B->lo[i]=nextafter(out.lo[i]-BOX_EPS,-INFINITY);B->hi[i]=nextafter(out.hi[i]+BOX_EPS,INFINITY);}
++}
++static int box_bound(MatchState *base,double ex,double ey,double speed) {
++    for(int w=0;w<base->nWalls;w++){
++        const Wall *s=&base->walls[w];
++        if(!isfinite(s->x1)||!isfinite(s->x2)||!isfinite(s->y1)||!isfinite(s->y2)
++          || fabs(s->x1)>4096 || fabs(s->x2)>4096 || fabs(s->y1)>4096 || fabs(s->y2)>4096
++          || s->x1!=floor(s->x1) || s->x2!=floor(s->x2) || s->y1!=floor(s->y1) || s->y2!=floor(s->y2)
++          || ((s->x1==s->x2)==(s->y1==s->y2)))return 0;  /* diagonal or point => unsupported */
++    }
++    const double x=base->tanks[0].x,y=base->tanks[0].y;
++    kt_box B={{ex,ey},{ex,ey}};
++    int bound=0;
++    while(bound<610 && bound<base->maxTick-base->tick) {
++      for(int i=0;i<2;i++){B.lo[i]=nextafter(B.lo[i]-speed/60.-BOX_EPS,-INFINITY);B.hi[i]=nextafter(B.hi[i]+speed/60.+BOX_EPS,INFINITY);}
++      for(int j=0;j<4;j++) {
++         for(int k=0;k<base->nWalls;k++){
++           for(int u=0;u<2;u++)if(B.lo[u]<-8192 || B.hi[u]>8192 || !isfinite(B.lo[u]) || !isfinite(B.hi[u]))return bound;
++           box_project(&B,&base->walls[k]);
++         }
++         /* Unlike resolve_tank's optional early exit, four applications are
++            safe: we retain the unchanged input each projection; sets grow. */
++      }
++      double dx=sep(B.lo[0],B.hi[0],x,x),dy=sep(B.lo[1],B.hi[1],y,y);
++      if(dx*dx+dy*dy<=32.05*32.05)break;
++      bound++;
++    }
++    return bound;
++}
++int kt_witness_box(MatchState *base,double ex,double ey,double speed,int *dur) {
++   return kt_flight_test(base,box_bound(base,ex,ey,speed),dur);
++}
++int kt_box_bound(MatchState *base,double ex,double ey,double speed) {
++   return box_bound(base,ex,ey,speed);
++}
++void kt_box_test(double *out,double *box,double *w) {
++  kt_box b={{box[0],box[1]},{box[2],box[3]}};
++  Wall wall;wall.x1=w[0];wall.y1=w[1];wall.x2=w[2];wall.y2=w[3];
++  box_project(&b,&wall);out[0]=b.lo[0];out[1]=b.lo[1];out[2]=b.hi[0];out[3]=b.hi[1];
++}
++void kt_exact_project_test(double *out,double x,double y,double *w) {
++  MatchState S={0};Tank t={0};
++  S.nWalls=1; S.walls[0].x1=w[0]; S.walls[0].y1=w[1];
++  S.walls[0].x2=w[2]; S.walls[0].y2=w[3];
++  t.x=x;t.y=y;resolve_tank(&S,&t);out[0]=t.x;out[1]=t.y;
++}
++"""
+diff --git a/katatank/duel_flight_oracle.py b/katatank/duel_flight_oracle.py
+index 5a2c077b..3e85a6ff 100644
+--- a/katatank/duel_flight_oracle.py
++++ b/katatank/duel_flight_oracle.py
+@@ -8,7 +8,9 @@ import ctypes as C,hashlib,json,math,subprocess,tempfile,zipfile
+ from pathlib import Path
+ from katatank.referee_build import ARCHIVE,ARCHIVE_SHA,SOURCE_SHA,checked,load
+ from katatank.native_arena import NativeArena
+-from katatank.duel_safe_fire import point_segment
++from katatank.duel_safe_fire import point_segment,profile
++from katatank.duel_flight_box import BOX_WRAPPER
++from katatank.duel_reverse_witness import REVERSE_WRAPPER
+ WRAPPER=r"""
+ /* Exactly the upstream calibrated game bodies above; this wrapper encloses
+  enemy travel while the remaining projectile trajectory is audited. */
+@@ -62,9 +64,14 @@ def compiler():
+     with zipfile.ZipFile(ARCHIVE) as z:src=checked(z.read('referee.c'),SOURCE_SHA['referee.c'])
+     # Decline if the reachability invariant (4 wall passes, no other movement)
+     # no longer matches the source. The archive/blob hashes bind all semantics.
+-    f=d/'flight.c';f.write_bytes(src+b'\n'+TEST.encode()+WRAPPER.encode())
++    f=d/'flight.c';f.write_bytes(src+b'\n'+TEST.encode()+WRAPPER.encode()+BOX_WRAPPER.encode()+REVERSE_WRAPPER.encode())
+     so=d/'flight.so';subprocess.run(['gcc','-O3','-fPIC','-shared',str(f),'-lm','-o',str(so)],check=True,capture_output=True)
+     lib=C.CDLL(str(so));lib.kt_witness.argtypes=[C.POINTER(load().CMatchState),C.c_double,C.c_double,C.c_double,C.POINTER(C.c_double),C.c_int,C.POINTER(C.c_int)];lib.kt_witness.restype=C.c_int
++    lib.kt_witness_box.argtypes=[C.POINTER(load().CMatchState),C.c_double,C.c_double,C.c_double,C.POINTER(C.c_int)];lib.kt_witness_box.restype=C.c_int
++    lib.kt_reverse_witness.argtypes=lib.kt_witness_box.argtypes;lib.kt_reverse_witness.restype=C.c_int
++    lib.kt_box_bound.argtypes=lib.kt_witness_box.argtypes[:-1];lib.kt_box_bound.restype=C.c_int
++    lib.kt_box_test.argtypes=[C.POINTER(C.c_double)]*3
++    lib.kt_exact_project_test.argtypes=[C.POINTER(C.c_double),C.c_double,C.c_double,C.POINTER(C.c_double)]
+     return lib
+ @lru_cache(maxsize=16)
+ def template(map_json,tank_type):
+@@ -73,7 +80,7 @@ def template(map_json,tank_type):
+     # Actual match or hidden referee state can never be passed to this API.
+     a=NativeArena(m,[dict(x=x,y=y,angle=0),dict(x=x+80,y=y,angle=0)],[tank_type,'scout'],seed=0)
+     return bytes(a.match.S)
+-def full_flight(o,c):
++def full_flight(o,c,mode=None):
+     if o['phase']!='battle' or len(o['players'])!=2 or c['physicsHz']!=60 or c['decisionHz']!=15 or c['maxSeconds']!=120 or o['rules']['version']!='tank-library-v1':return False,0
+     me=o['self'];e=next(v for v in o['players'] if v['id']!=me['id']);x,y,ex,ey=me['x'],me['y'],e['x'],e['y']
+     if not me['alive'] or not e['alive'] or c['playerId']!=me['id'] or any(b['ownerId']==me['id'] for b in o['bullets']):return False,0
+@@ -88,5 +95,12 @@ def full_flight(o,c):
+     t=s.tanks[0];s.nTanks=1;s.tick=o['tick']
+     t.x,t.y,t.angle=x,y,me['angle'];t.mv=0;t.tn=0;t.cooldown=0;t.hp=10000
+     if t.bulletSpeed!=me['bulletSpeed'] or not all(math.isfinite(a) for a in (x,y,ex,ey,t.angle,e['moveSpeed'],*dd)):return False,0
+-    duration=C.c_int();v=compiler().kt_witness(C.byref(s),ex,ey,e['moveSpeed'],(C.c_double*len(dd))(*dd),len(dd),C.byref(duration))
++    duration=C.c_int()
++    if mode=="locked-reverse-2p-experimental":
++        if t.moveSpeed!=me["moveSpeed"] or t.turnSpeed!=me["turnSpeed"]:return False,0
++        v=compiler().kt_reverse_witness(C.byref(s),ex,ey,e["moveSpeed"],C.byref(duration))
++        return bool(v),duration.value
++    v=compiler().kt_witness(C.byref(s),ex,ey,e['moveSpeed'],(C.c_double*len(dd))(*dd),len(dd),C.byref(duration))
++    if not v and (mode or profile())=="locked-box-2p-v4":
++        v=compiler().kt_witness_box(C.byref(s),ex,ey,e["moveSpeed"],C.byref(duration))
+     return bool(v),duration.value
+diff --git a/katatank/duel_public_guide.py b/katatank/duel_public_guide.py
+index 21ea091d..86beb0cf 100644
+--- a/katatank/duel_public_guide.py
++++ b/katatank/duel_public_guide.py
+@@ -69,9 +69,9 @@ class Guide:
+             dt=(o['tick']-self.prev[2])/60
+             if dt>0:self.enemy_v=((ex-self.prev[0])/dt,(ey-self.prev[1])/dt)
+         self.prev=(ex,ey,o['tick'])
+-        locked=profile()=='locked-flight-2p-v3'
++        locked=profile() in ('locked-flight-2p-v3','locked-box-2p-v4')
+         if locked and any(b['ownerId']==z['id'] for b in o['bullets']):return {}
+-        if profile() in ('forward-contact-2p-v2','locked-flight-2p-v3'):
++        if profile() in ('forward-contact-2p-v2','locked-flight-2p-v3','locked-box-2p-v4'):
+             gate=certifier(o,c);shots=[i for i,a in enumerate(ACTIONS[7:],7) if a['fire'] and gate(a)]
+             if not shots and locked:
+                 from katatank.duel_flight_oracle import full_flight
+@@ -129,7 +129,7 @@ def main():
+     t=load_checkpoint(a.checkpoint);model=ModelPrior(t.model);code=identity();maps=load_maps(a.maps)[a.start:a.start+a.count];timing=json.loads(Path(a.timing_head).read_text()) if a.timing_head else None
+     if not maps or (timing and timing['schema']!='public-timing-geometry-v1'):raise ValueError('map or head')
+     if set(t.state.get('tank_train_maps',[]))&{g for g,_ in maps}:raise ValueError('map overlap')
+-    if profile()=='locked-flight-2p-v3':
++    if profile() in ('locked-flight-2p-v3','locked-box-2p-v4'):
+         from katatank.duel_flight_oracle import compiler
+         compiler()  # initialization, counted separately from decision budget
+     folder=Path(a.out+'.tapes');folder.mkdir(exist_ok=False)
+diff --git a/katatank/duel_reverse_witness.py b/katatank/duel_reverse_witness.py
+new file mode 100644
+index 00000000..98ee8809
+--- /dev/null
++++ b/katatank/duel_reverse_witness.py
+@@ -0,0 +1,60 @@
++"""Virtual local-game counterfactual. Commit to a documented reverse action
++for the entire lifespan; native C checks all four possible release delays.
++No policy consumes this experimental witness until its separate lock invariant
++is implemented. Uses verified public map/poses/config only."""
++REVERSE_WRAPPER=r"""
++static int kt_reverse_bound(MatchState *base,double ex,double ey,double speed){
++    for(int w=0;w<base->nWalls;w++){
++        const Wall *s=&base->walls[w];
++        if(!isfinite(s->x1)||!isfinite(s->x2)||!isfinite(s->y1)||!isfinite(s->y2)
++          || fabs(s->x1)>4096 || fabs(s->x2)>4096 || fabs(s->y1)>4096 || fabs(s->y2)>4096
++          || s->x1!=floor(s->x1)||s->x2!=floor(s->x2)||s->y1!=floor(s->y1)||s->y2!=floor(s->y2)
++          || ((s->x1==s->x2)==(s->y1==s->y2)))return 0;
++    }
++    kt_box B={{ex,ey},{ex,ey}};
++    Tank t=base->tanks[0];
++    int bound=0;
++    while(bound<610 && bound<base->maxTick-base->tick){
++      /* Same immutable C expression/order as step_one_frame. */
++      t.tn=0.;t.mv=-1.;
++      t.angle += clampd(t.tn,-1.,1.)*t.turnSpeed*DT;
++      double mv=clampd(t.mv,-1.,1.),dist=mv*t.moveSpeed*DT;
++      t.x+=cos(t.angle)*dist;t.y+=sin(t.angle)*dist;
++      resolve_tank(base,&t);
++      if(!isfinite(t.x)||!isfinite(t.y)||fabs(t.x)>8192||fabs(t.y)>8192)return bound;
++      for(int i=0;i<2;i++){
++          B.lo[i]=nextafter(B.lo[i]-speed/60.-BOX_EPS,-INFINITY);
++          B.hi[i]=nextafter(B.hi[i]+speed/60.+BOX_EPS,INFINITY);
++      }
++      for(int j=0;j<4;j++)for(int k=0;k<base->nWalls;k++){
++         for(int u=0;u<2;u++)if(B.lo[u]<-8192 || B.hi[u]>8192 || !isfinite(B.lo[u]) || !isfinite(B.hi[u]))return bound;
++         box_project(&B,&base->walls[k]);
++      }
++      double dx=sep(B.lo[0],B.hi[0],t.x,t.x),dy=sep(B.lo[1],B.hi[1],t.y,t.y);
++      if(dx*dx+dy*dy<=32.05*32.05)break;
++      bound++;
++    }
++    return bound;
++}
++int kt_reverse_witness(MatchState *base,double ex,double ey,double speed,int *dur){
++   int bound=kt_reverse_bound(base,ex,ey,speed);
++   if(bound<4)return 0;
++   int maxd=0;
++   for(int delay=0;delay<4;delay++){
++      MatchState s=*base;
++      int ended=0;
++      for(int frame=1;frame<=bound;frame++){
++         s.tanks[0].mv=-1.;s.tanks[0].tn=0.;
++         s.tanks[0].fire=frame==delay+1;
++         int hp=s.tanks[0].hp;
++         step_one_frame(&s);
++         if(s.tanks[0].hp!=hp || s.nextBulletId!=(frame>=delay+1?1:0))return 0;
++         if(s.tick>=s.maxTick || (frame>=delay+1 && s.tanks[0].inFlight==0)){
++            ended=1;if(frame>maxd)maxd=frame;break;
++         }
++      }
++      if(!ended)return 0;
++   }
++   *dur=maxd;return 1;
++}
++"""
+diff --git a/katatank/duel_safe_fire.py b/katatank/duel_safe_fire.py
+index e8d6e733..f4dd7939 100644
+--- a/katatank/duel_safe_fire.py
++++ b/katatank/duel_safe_fire.py
+@@ -7,7 +7,7 @@ import math,os
+ PROFILE='instant-contact-2p-v1'
+ def profile():
+     mode=os.environ.get('KATATANK_FIRE_PROFILE','unrestricted')
+-    if mode not in ('unrestricted',PROFILE,'forward-contact-2p-v2','locked-flight-2p-v3'):raise ValueError('unknown fire profile')
++    if mode not in ('unrestricted',PROFILE,'forward-contact-2p-v2','locked-flight-2p-v3','locked-box-2p-v4'):raise ValueError('unknown fire profile')
+     return mode
+ def point_segment(x,y,ax,ay,bx,by):
+     dx,dy=bx-ax,by-ay;n=dx*dx+dy*dy
+diff --git a/katatank/duel_safety_gate.py b/katatank/duel_safety_gate.py
+index a070370e..c689a09d 100644
+--- a/katatank/duel_safety_gate.py
++++ b/katatank/duel_safety_gate.py
+@@ -18,7 +18,7 @@ def main():
+         for line in log.read_text().splitlines():
+             f=json.loads(line);seat=f['seat'];g=f['map_sha256'];r=mp[g]
+             if f['outcome']=='invalid':facts.append(dict(map=g,seat=seat,valid=False));continue
+-            mode=f['source']['fire_profile'];guard=mode in (PROFILE,'forward-contact-2p-v2','locked-flight-2p-v3')
++            mode=f['source']['fire_profile'];guard=mode in (PROFILE,'forward-contact-2p-v2','locked-flight-2p-v3','locked-box-2p-v4')
+             if args.require_guard and not guard:raise ValueError('guard not enabled')
+             if f['setup_sha256']!=setup_id(r):raise ValueError('setup mismatch')
+             fn=Path(str(log)+'.tapes')/(g+'-'+str(seat)+'.json');raw=fn.read_bytes()
+@@ -27,13 +27,13 @@ def main():
+             for tick,acts in tape:
+                 if tick!=a.tick:raise ValueError('tick')
+                 o,cfg=a.observation(seat);cert=contact(o,cfg)
+-                if mode in ('forward-contact-2p-v2','locked-flight-2p-v3'):
++                if mode in ('forward-contact-2p-v2','locked-flight-2p-v3','locked-box-2p-v4'):
+                     gate=certifier(o,cfg);extra=False
+-                    if mode=='locked-flight-2p-v3' and o['phase']=='battle':
++                    if mode in ('locked-flight-2p-v3','locked-box-2p-v4') and o['phase']=='battle':
+                         from katatank.duel_flight_oracle import full_flight
+                         if any(b['ownerId']==o['self']['id'] for b in o['bullets']):
+                             if acts[seat].get('fire') or acts[seat].get('move',0)!=0:raise ValueError('locked shot plan abandoned')
+-                        else:extra=full_flight(o,cfg)[0]
++                        else:extra=full_flight(o,cfg,mode=mode)[0]
+                     eligible+=int(any(gate(z) for z in ACTIONS[7:] if z['fire']) or extra)
+                     if acts[seat].get('fire') and not gate(acts[seat]) and not(extra and acts[seat].get('move',0)==0 and acts[seat].get('turn',0)==0):raise ValueError('uncertified wide shot')
+                 else:eligible+=int(cert)
+diff --git a/katatank/nn_features.py b/katatank/nn_features.py
+index ae7f0ecc..2d328df2 100644
+--- a/katatank/nn_features.py
++++ b/katatank/nn_features.py
+@@ -111,8 +111,8 @@ def encode_public(obs,configuration):
+     if not terminal:
+         from katatank.duel_safe_fire import profile,contact,allowed
+         guarded=profile()!='unrestricted' and n==2 and not prep
+-        use_wide=guarded and profile() in ('forward-contact-2p-v2','locked-flight-2p-v3')
+-        locked=guarded and profile()=='locked-flight-2p-v3';live_own=locked and any(b['ownerId']==me['id'] for b in obs['bullets'])
++        use_wide=guarded and profile() in ('forward-contact-2p-v2','locked-flight-2p-v3','locked-box-2p-v4')
++        locked=guarded and profile() in ('locked-flight-2p-v3','locked-box-2p-v4');live_own=locked and any(b['ownerId']==me['id'] for b in obs['bullets'])
+         if use_wide:
+             from katatank.duel_forward_cert import certifier
+             gate=certifier(obs,configuration)
+diff --git a/katatank/test_duel_flight_box.py b/katatank/test_duel_flight_box.py
+new file mode 100644
+index 00000000..eac0139d
+--- /dev/null
++++ b/katatank/test_duel_flight_box.py
+@@ -0,0 +1,54 @@
++"""Sampled native regression tests complement (not replace) the set argument."""
++import ctypes as C,math,random,unittest
++from katatank.native_arena import NativeArena
++from katatank.duel_flight_oracle import compiler,full_flight
++class BoxFlight(unittest.TestCase):
++ def test_corner_interior_and_zero_projection(self):
++    lib=compiler();rng=random.Random(9923)
++    for w in ((10.,0.,10.,60.),(10.,60.,10.,0.),(-50.,-12.,50.,-12.),(50.,-12.,-50.,-12.)):
++       wall=(C.c_double*4)(*w)
++       for _ in range(150):
++          x=rng.uniform(-65,65);y=rng.uniform(-30,80);lx=rng.random()*25;ly=rng.random()*25
++          box=(C.c_double*4)(x,y,x+lx,y+ly);out=(C.c_double*4)()
++          lib.kt_box_test(out,box,wall)
++          pts=[(x,y),(x+lx,y+ly),(x,y+ly),(x+lx,y)]
++          pts.extend((x+rng.random()*lx,y+rng.random()*ly) for i in range(8))
++          if x<=w[0]<=x+lx and y<=w[1]<=y+ly:pts.append((w[0],w[1]))
++          for a,b in pts:
++             exact=(C.c_double*2)()
++             lib.kt_exact_project_test(exact,a,b,wall)
++             self.assertTrue(out[0]<=exact[0]<=out[2] and out[1]<=exact[1]<=out[3],(tuple(box),tuple(wall),tuple(exact),tuple(out)))
++ def test_near_zero_floating_tangent_amplification(self):
++    lib=compiler();wall=(C.c_double*4)(1710,117,1710,1193)
++    for sign in (-1,1):
++      for j in range(1,40):
++       for gap in (0.,1e-12,1e-11,1e-8,1e-5):
++        x=1710+sign*gap;y=1193-j*13.37
++        box=(C.c_double*4)(x,y,x,y);out=(C.c_double*4)();exact=(C.c_double*2)()
++        lib.kt_box_test(out,box,wall);lib.kt_exact_project_test(exact,x,y,wall)
++        self.assertTrue(out[0]<=exact[0]<=out[2] and out[1]<=exact[1]<=out[3],(x,y,tuple(out),tuple(exact)))
++ def make(self,enemy_x=1303,enemy_y=500,theta=math.pi/4):
++    m=dict(width=1728,height=1152,outline=[{'x':x,'y':y} for x,y in ((0,0),(1728,0),(1728,1152),(0,1152))],walls=[dict(x1=x,y1=120,x2=x,y2=850) for x in (320,400,1320)],nodes=[])
++    a=NativeArena(m,[dict(x=360,y=300,angle=theta),dict(x=enemy_x,y=enemy_y,angle=0)],['sniper','heavy'],seed=7)
++    for _ in range(15):a.advance([{},{}])
++    return a
++ def test_new_eligible_and_all_release_frames(self):
++    a=self.make();o,c=a.observation(0)
++    self.assertFalse(full_flight(o,c,mode='locked-flight-2p-v3')[0])
++    ok,n=full_flight(o,c,mode='locked-box-2p-v4')
++    self.assertTrue(ok);self.assertEqual(n,60)
++    count=0
++    for delay in range(4):
++      for move in (-1,0,1):
++       for turn in (-1,0,1):
++        b=a.clone();s=b.match.S;s.tanks[0].cooldown=delay;hp=s.tanks[0].hp
++        for tick in range(0,n+3,4):b.advance([{'fire':tick==0},{'move':move,'turn':turn}])
++        self.assertEqual(s.nextBulletId,1)
++        self.assertEqual(s.tanks[0].hp,hp);self.assertEqual(s.tanks[0].inFlight,0);count+=1
++    self.assertEqual(count,36)
++ def test_bad_geometry_and_possible_contact(self):
++    a=self.make(enemy_x=363,enemy_y=332)
++    o,c=a.observation(0);self.assertFalse(full_flight(o,c,mode='locked-box-2p-v4')[0])
++    # Unsupported diagonal wall rejects only the new box method.
++    a=self.make();s=a.match.S;w=s.walls[0];w.x2+=12.
++    self.assertEqual(compiler().kt_box_bound(C.byref(s),1303,500,96),0)

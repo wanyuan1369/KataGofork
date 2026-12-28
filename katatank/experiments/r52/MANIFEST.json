@@ -1,0 +1,143 @@
+{
+  "simulation-motion": {
+    "base_commit": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_commit": "31f22c36a4cbc4b4d2b83d8b601a63fedf1ddd6d",
+    "expected_tree": "f576f13b39f9945b7714c165240df910d741ec91",
+    "patch_sha256": "aa8f452933c341bd4b2c91021c832114f89d2778ff3fbb9de0058f8500d13be3",
+    "path": "simulation-motion.patch",
+    "changed_paths": [
+      "katatank/duel_public_guide.py",
+      "katatank/duel_public_rollout.py"
+    ],
+    "note": "32 effective development games, no wins; 2 types; original local rollout not a guaranteed opponent prediction."
+  },
+  "face-angle-ablation": {
+    "base_commit": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_commit": "0add6639e50859b311fc49e1cbf466cc47f3a5f0",
+    "expected_tree": "9e7ae2b6208d96ed8615dcfa4f06f0fc34073c00",
+    "patch_sha256": "91d5f9d872c599c6cab316a8423eb30c5d50ec1e66395a512b24c1a147a4af86",
+    "path": "face-angle-ablation.patch",
+    "changed_paths": [
+      "katatank/duel_public_guide.py"
+    ],
+    "note": "Two complete 16-game arms: 8 versus 14 hits zero own damage; 32 losses. Additional brake arm has 2 invalid."
+  },
+  "own-learning-head": {
+    "base_commit": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_commit": "90bbed9768e0e88e534b19fe4c1714978e9aa939",
+    "expected_tree": "fae4be7eb78d5d90c1e13d6b442afc4fb3f746e0",
+    "patch_sha256": "da912959477d9b267bdf5de9f8dfe07246f1779362e865f8da5308582634d89d",
+    "path": "own-learning-head.patch",
+    "changed_paths": [
+      "katatank/duel_learned_move.py"
+    ],
+    "note": "16 losses, 1 real hit. Self-origin teacher not Baby. Not promoted."
+  },
+  "event-window-trainer": {
+    "base_commit": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_commit": "a388797b077fa77954f803eb5c305895d8e61bf0",
+    "expected_tree": "66c8f66d0a407861a5d2fa30ed373eeb23df96b9",
+    "patch_sha256": "3ae6ca21af7c17815f2af6cda5f327b0b5143ef3c89cc829d0ee8ecbcb2ce830",
+    "path": "event-window-trainer.patch",
+    "changed_paths": [
+      "katatank/duel_danger_spar.py",
+      "katatank/duel_hard_move.py",
+      "katatank/duel_learned_move.py"
+    ],
+    "note": "Own original event-targeted training and contrastive curriculum, not a release."
+  },
+  "risk-gated-runner": {
+    "base_commit": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_commit": "e257f4cc074ad3d45664316b94ea095dd0477b25",
+    "expected_tree": "4af9e75cdb24762e6df4bab746f5fca2505520a5",
+    "patch_sha256": "472bf793c4e88f0348cf27b81cbe35a86e49fae89f809d9cc848ea7f5da1fbcf",
+    "path": "risk-gated-runner.patch",
+    "changed_paths": [
+      "katatank/duel_danger_spar.py",
+      "katatank/duel_hard_move.py",
+      "katatank/duel_learned_move.py"
+    ],
+    "note": "16 losses, 17 hits, 0 self hit, same 56 incoming direct hits."
+  },
+  "threat-ranker": {
+    "base_commit": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_commit": "e9977fa5d4ec253519fd288abeedfadca218a4fd",
+    "expected_tree": "c28231cfd29995b694542296f6acc7c697e91ae2",
+    "patch_sha256": "15bec7b10a52e5c41a8a229628f57cf993a1da555294aac597f1c29602fcccc5",
+    "path": "threat-ranker.patch",
+    "changed_paths": [
+      "katatank/duel_danger_spar.py",
+      "katatank/duel_hard_move.py",
+      "katatank/duel_learned_move.py",
+      "katatank/duel_threat_risk.py"
+    ],
+    "note": "15 valid losses, one invalid, 2 hits. No promotion."
+  },
+  "box-certificate": {
+    "base_commit": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_commit": "d8f59258b8eb9c057571da926f4449e59768ebff",
+    "expected_tree": "2f9d7931bdf2825dedd7fcb292892e4170335a34",
+    "patch_sha256": "8cf5bb10213a22feb7f8abd8d693216e37159bbbf789aafec494b8c221c252a0",
+    "path": "box-certificate.patch",
+    "changed_paths": [
+      "katatank/DUEL_BOX_CERT.md",
+      "katatank/checkpoint.py",
+      "katatank/duel_flight_box.py",
+      "katatank/duel_flight_oracle.py",
+      "katatank/duel_public_guide.py",
+      "katatank/duel_safe_fire.py",
+      "katatank/duel_safety_gate.py",
+      "katatank/nn_features.py",
+      "katatank/test_duel_flight_box.py"
+    ],
+    "note": "Only bounded axis-aligned certified subset; 16 valid losses; 0 of 3843 tested ed states added long-fire window."
+  },
+  "cross-certificate": {
+    "base_commit": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_commit": "34377c3529ca22ecb53fe6ff69edb038e99246fb",
+    "expected_tree": "6bbb185452aaa9bfba10acd055a92703dafc27b8",
+    "patch_sha256": "f6ac6bc2f872fb16172f7954f17d9d70c61f81807c28823448aa78802a36f632",
+    "path": "cross-certificate.patch",
+    "changed_paths": [
+      "katatank/duel_crossing_cert.py",
+      "katatank/duel_crossing_coverage.py",
+      "katatank/test_duel_crossing_cert.py"
+    ],
+    "note": "Original controls have illustrative mathematically admissible cases, 0 of 3843 additional ed opportunities. No paired wins."
+  },
+  "reverse-certificate": {
+    "base_commit": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_commit": "8c734e4c7ba3f751a10e3025d51b6be88e92b542",
+    "expected_tree": "4209fddd230fcc23177dcd00a2afd1e2a5e46c6f",
+    "patch_sha256": "0ab1ffdc5d39510f8954600df2e756af93c50a558a2d9103368e0b2e08c2f02b",
+    "path": "reverse-certificate.patch",
+    "changed_paths": [
+      "katatank/DUEL_BOX_CERT.md",
+      "katatank/checkpoint.py",
+      "katatank/duel_flight_box.py",
+      "katatank/duel_flight_oracle.py",
+      "katatank/duel_public_guide.py",
+      "katatank/duel_reverse_witness.py",
+      "katatank/duel_safe_fire.py",
+      "katatank/duel_safety_gate.py",
+      "katatank/nn_features.py",
+      "katatank/test_duel_flight_box.py"
+    ],
+    "note": "Negative coverage study only, 0 of 3843 new windows; not promoted."
+  },
+  "true-fire-label-study": {
+    "base_commit": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_commit": "caf157cf78dd0a4bdaa7bb4b059ad8f08186a5b7",
+    "expected_tree": "b3604ef871670cd540e8c8b595c7ae62eecc80a3",
+    "patch_sha256": "21dc5e30fd4960b1bc94b61b44e95952054a0dd7f6cbfc3aa798f0604235eb76",
+    "path": "true-fire-label-study.patch",
+    "changed_paths": [
+      "katatank/duel_actual_fire_labels.py",
+      "katatank/duel_custom_timing_curriculum.py",
+      "katatank/duel_fire_practice.py",
+      "katatank/duel_timing.py",
+      "katatank/duel_train_actual_pairs.py"
+    ],
+    "note": "Do not call own impact supervision KataGo search visits. Genuine-hit label support is extremely sparse; select exact revision and read its report separately."
+  }
+}

@@ -1,0 +1,167 @@
+diff --git a/katatank/duel_crossing_cert.py b/katatank/duel_crossing_cert.py
+new file mode 100644
+index 00000000..35c541e6
+--- /dev/null
++++ b/katatank/duel_crossing_cert.py
+@@ -0,0 +1,68 @@
++"""Sufficient collision-window certificate for stationary sprites in the offline game.
++
++Only legal public observations. At every possible spawn frame, track the
++opposing sprite's longitudinal separation from the projectile frame-end point.
++If separation is positive at the muzzle and nonpositive by a finite horizon,
++the adjacent endpoints across the first crossing differ by at most (v+b)/60.
++One of those endpoints is therefore within (v+b)/120 longitudinal units.
++At launch the muzzle endpoint is explicitly tested by the C collision loop;
++later frame-end positions are also tested. Bound the lateral displacement
++by sum v/60 min(1, |sin(theta)| + omega*j/60) from the public initial heading.
++Square the two bounds to obtain a sufficient radius intersection. The wall
++and push exclusions prove the free-motion hypothesis before using it.
++Unknown cooldown, future controls, or geometry are never inferred.
++Only this game's finite pre-shrink interval, stationary throughout; no claim
++about success outside the accepted subset, enemy projectiles, or game victory.
++"""
++import math
++from katatank.duel_forward_cert import clipdist,EPS
++from katatank.duel_safe_fire import point_segment
++
++def crossing(o,c):
++    try:return _crossing(o,c)
++    except (ValueError,TypeError,KeyError,IndexError,ZeroDivisionError,OverflowError,StopIteration):return False
++
++def _crossing(o,c):
++    if o["phase"]!="battle" or o["rules"]["version"]!="tank-library-v1" or c["physicsHz"]!=60 or c["decisionHz"]!=15 or len(o["players"])!=2:return False
++    me=o["self"];enemy=next(v for v in o["players"] if v["id"]!=me["id"])
++    if not(me["alive"] and enemy["alive"]) or c["playerId"]!=me["id"] or any(b["ownerId"]==me["id"] for b in o["bullets"]):return False
++    x,y,a=me["x"],me["y"],me["angle"];ex,ey=enemy["x"],enemy["y"];ea=enemy["angle"]
++    ev,omega,bv=enemy["moveSpeed"],enemy["turnSpeed"],me["bulletSpeed"]
++    if not all(math.isfinite(v) for v in (x,y,a,ex,ey,ea,ev,omega,bv)) or not(0<ev<=165 and 0<omega<=4.125 and 0<bv<=225):return False
++    if me["tankType"] not in ("scout","heavy","sniper","assault","cruiser","barrage"):return False
++    radius=16+(6.5 if me["tankType"]=="heavy" else 5.)
++    ux,uy=math.cos(a),math.sin(a)
++    longitudinal=(ex-x)*ux+(ey-y)*uy
++    lateral=abs((ey-y)*ux-(ex-x)*uy)
++    step=(bv+ev)/120.
++    if longitudinal-38<=4*ev/60+EPS or lateral+EPS>=radius or bv<=ev:return False
++    m=o["map"];outline=m["outline"]
++    if len(outline)<3:return False
++    walls=[(w["x1"],w["y1"],w["x2"],w["y2"]) for w in m["walls"]]
++    walls.extend((p["x"],p["y"],outline[(j+1)%len(outline)]["x"],outline[(j+1)%len(outline)]["y"]) for j,p in enumerate(outline))
++    if not all(math.isfinite(v) for w in walls for v in w) or not walls:return False
++    # Own center cannot be wall-corrected; enemy disk cannot contact any wall
++    # or either tank's collision disk at any earlier frame.
++    if min(point_segment(x,y,*w) for w in walls)<=16+EPS:return False
++    if o["zone"]["scale"]!=1:return False
++    ec=min(point_segment(ex,ey,*w) for w in walls)
++    tc=math.hypot(ex-x,ey-y)
++    horizon=int(min(36,60*min(o["zone"]["startSeconds"],c["stormStart"])-o["tick"]))
++    h=abs(math.sin(ea-a));lat=lateral
++    # The latest possible release has the smallest forward coordinate. A
++    # common final horizon suffices for earlier releases as well. Each earlier
++    # projectile travels farther; exclude reflections along that full tube.
++    for f in range(1,horizon+1):
++        op=ev*f/60.
++        lat+=ev/60.*min(1.,h+omega*f/60.)
++        if math.hypot(lat,step)>=radius-EPS:break
++        if ec<=16+op+EPS or tc<=32+op+EPS:break
++        latest_end=38+bv*(f-3)/60.
++        if f<4 or longitudinal+op+EPS>=latest_end:continue
++        earliest_end=38+bv*f/60.
++        end=(x+ux*earliest_end,y+uy*earliest_end)
++        # No wall reflection through the final endpoint, even if muzzle inside
++        # a wall neighborhood. It stays forward of the own stationary center.
++        if any(clipdist((x,y),end,*w)<=radius-16+EPS for w in walls):return False
++        return True
++    return False
+diff --git a/katatank/duel_crossing_coverage.py b/katatank/duel_crossing_coverage.py
+new file mode 100644
+index 00000000..84aea581
+--- /dev/null
++++ b/katatank/duel_crossing_coverage.py
+@@ -0,0 +1,42 @@
++"""Read-only replay coverage of new geometry certificate on historical game tape."""
++import argparse,collections,hashlib,json,time
++from pathlib import Path
++from katatank.duel_crossing_cert import crossing
++from katatank.duel_forward_cert import certifier
++from katatank.duel_flight_oracle import full_flight
++from katatank.duel_2p_train import load_maps,new_arena
++from katatank.duel_provenance import setup_id,identity
++SHOT=dict(move=0,turn=0,fire=True)
++def sha(b):return hashlib.sha256(b).hexdigest()
++def main():
++ p=argparse.ArgumentParser()
++ for k in ('maps','log','out'):p.add_argument('--'+k,required=True)
++ a=p.parse_args()
++ maps=dict(load_maps(a.maps));log=Path(a.log);rows=[]
++ for line in log.read_text().splitlines():
++  f=json.loads(line)
++  if f['outcome']=='invalid':continue
++  g=f['map_sha256'];seat=f['seat'];r=maps[g]
++  if setup_id(r)!=f['setup_sha256']:raise ValueError('setup')
++  raw=(Path(str(log)+'.tapes')/(g+'-'+str(seat)+'.json')).read_bytes()
++  if sha(raw)!=f['tape_file_sha256']:raise ValueError('tape')
++  ar=new_arena(r);new=old=added=eligible=0;max_us=0.;ids=[]
++  for tick,acts in json.loads(raw):
++   assert ar.tick==tick
++   o,c=ar.observation(seat)
++   if o['phase']=='battle':
++    ts=time.perf_counter_ns();yes=crossing(o,c);elapsed=(time.perf_counter_ns()-ts)/1000
++    eligible+=1;max_us=max(max_us,elapsed)
++    if yes:
++      new+=1
++      legacy=certifier(o,c)(SHOT) or full_flight(o,c)[0]
++      old+=int(legacy)
++      if not legacy:added+=1;ids.append(tick)
++   ar.advance(acts)
++  b,cc=ar.native_state_bytes()
++  if not ar.terminal or sha(b+bytes(cc))!=f['terminal_state_sha256']:raise ValueError('terminal')
++  rows.append(dict(map=g,seat=seat,battle_frames=eligible,crossing=new,old_among_crossings=old,added_stationary=added,ticks=ids,peak_us=max_us))
++ out=dict(source=identity(),source_log_sha256=sha(log.read_bytes()),scope='counterfactual geometry eligibility on historical public observations only, not extra shots or wins',games=len(rows),aggregate={k:sum(r[k] for r in rows) for k in ('battle_frames','crossing','old_among_crossings','added_stationary')},rows=rows)
++ with open(a.out,'x') as file:json.dump(out,file,indent=2)
++ print(out['aggregate'])
++if __name__=='__main__':main()
+diff --git a/katatank/test_duel_crossing_cert.py b/katatank/test_duel_crossing_cert.py
+new file mode 100644
+index 00000000..aea928aa
+--- /dev/null
++++ b/katatank/test_duel_crossing_cert.py
+@@ -0,0 +1,39 @@
++import copy,random,unittest
++from itertools import product
++from katatank.native_arena import NativeArena
++from katatank.duel_crossing_cert import crossing
++from katatank.duel_forward_cert import certifier
++SHOT=dict(move=0,turn=0,fire=True)
++def arena():
++    m=dict(width=1728,height=1152,outline=[{'x':x,'y':y} for x,y in ((0,0),(1728,0),(1728,1152),(0,1152))],walls=[],nodes=[])
++    a=NativeArena(m,[dict(x=700,y=600,angle=0),dict(x=769,y=600,angle=0)],['scout','heavy'],seed=3)
++    a.match.S.tick=60
++    return a
++class CrossingTests(unittest.TestCase):
++    def test_addition_for_every_delay(self):
++        a=arena();o,c=a.observation(0)
++        self.assertFalse(certifier(o,c)(SHOT));self.assertTrue(crossing(o,c))
++        rng=random.Random(90210)
++        for delay in range(4):
++            for n in range(52):
++                b=a.clone();s=b.match.S;s.tanks[0].cooldown=delay
++                for j in range(10):
++                    if n<9: mv,tr=list(product((-1,0,1),repeat=2))[n]
++                    else:mv,tr=rng.uniform(-1,1),rng.uniform(-1,1)
++                    b.advance([SHOT if j==0 else {},dict(move=mv,turn=tr,fire=False)])
++                self.assertEqual(s.nextBulletId,1)
++                self.assertEqual(s.tanks[0].inFlight,0)
++                self.assertEqual(s.tanks[0].hp,3)
++                self.assertEqual(s.tanks[1].hp,4)
++    def test_refusals(self):
++        o,c=arena().observation(0)
++        for v in ('wall','angle','lateral','far','late','push','own'):
++            a=copy.deepcopy(o)
++            if v=='wall':a['map']['walls'].append(dict(x1=743,y1=400,x2=743,y2=800))
++            elif v=='angle':a['players'][1]['angle']=1.4
++            elif v=='lateral':a['players'][1]['y']=630
++            elif v=='far':a['players'][1]['x']=950
++            elif v=='late':a['tick']=1190
++            elif v=='push':a['players'][1]['x']=740
++            elif v=='own':a['bullets'].append(dict(ownerId=a['self']['id']))
++            self.assertFalse(crossing(a,c),v)

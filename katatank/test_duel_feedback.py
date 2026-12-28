@@ -204,3 +204,29 @@ class Feedback(unittest.TestCase):
     raw=enc(safety);(self.d/'safety').write_bytes(raw);m['files']['safety']['sha256']=H(raw);atomic(self.p,m)
     r=finalize(self.s,self.p)
     self.assertEqual(r['issues']['SELF_HIT']['state'],'open');self.assertEqual(r['issues']['SELF_HIT']['observed']['self_hits'],1)
+ def test_review_immutable_idempotent_and_nonpromoting(self):
+    from katatank.duel_feedback import review_overlay
+    self.hybrid_fixture('stage_error');finalize(self.s,self.p)
+    receipt=(self.s/'receipt-a.json').read_bytes()
+    r=review_overlay(self.s,self.p);self.assertEqual(r,review_overlay(self.s,self.p))
+    self.assertEqual(receipt,(self.s/'receipt-a.json').read_bytes())
+    self.assertTrue(all(z['state']!='verified' for z in r['issues'].values()))
+    self.assertIn('NN_ONLY_FIRE',r['next'])
+    with self.assertRaises(ValueError):self.lease('NN_ONLY_FIRE',recipe='unimplemented')
+ def test_review_blocks_valid_pass_and_active_lease(self):
+    from katatank.duel_feedback import review_overlay
+    self.hybrid_fixture();finalize(self.s,self.p)
+    with self.assertRaises(ValueError):review_overlay(self.s,self.p)
+ def test_review_blocks_fake_promotion_and_bad_binding(self):
+    from katatank.duel_feedback import review_overlay
+    m=self.hybrid_fixture('stage_error');finalize(self.s,self.p)
+    changed=dict(m,round_id='future');atomic(self.p,changed)
+    with self.assertRaises(ValueError):review_overlay(self.s,self.p)
+    atomic(self.p,m)
+    with patch('katatank.duel_feedback.derive',return_value=({'EVIDENCE':dict(state='verified',integrity='verified',execution='failed')},{},False)):
+        with self.assertRaises(ValueError):review_overlay(self.s,self.p)
+ def test_review_rejects_active_lease(self):
+    from katatank.duel_feedback import review_overlay
+    self.hybrid_fixture('stage_error');finalize(self.s,self.p)
+    self.lease('EVIDENCE')
+    with self.assertRaises(ValueError):review_overlay(self.s,self.p)

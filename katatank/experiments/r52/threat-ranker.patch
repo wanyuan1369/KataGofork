@@ -1,0 +1,603 @@
+diff --git a/katatank/duel_danger_spar.py b/katatank/duel_danger_spar.py
+new file mode 100644
+index 00000000..2370e304
+--- /dev/null
++++ b/katatank/duel_danger_spar.py
+@@ -0,0 +1,142 @@
++"""Physical-risk curriculum from exact game events in private TRAIN maps.
++
++Baby is only an unmodified sandboxed sparring opponent. The recorded match
++terminal and public observation are practice data. For counterfactual labels,
++all opposing future actions are our own predefined legal idle/forward/back
++no-fire alternatives; the opponent's recorded future commands are never a
++label. Existing projectiles simply advance in the native referee clone.
++The validated head is not a universal safe-motion certificate.
++"""
++import argparse,hashlib,json,math,tempfile,time
++from pathlib import Path
++import numpy as np,torch
++from torch import nn
++from katatank.duel_learned_move import Guide,Head,visible_features,M,ACTIONS
++from katatank.duel_2p_pool import Baby,load_maps,new_arena,sha
++from katatank.duel_provenance import identity,setup_id
++from katatank.duel_event_oracle import Oracle
++from katatank.checkpoint import load_checkpoint
++from katatank.trajectory import ModelPrior
++from katatank.nn_features import encode_public
++from katatank.duel_safe_fire import profile
++from katatank.native_arena import action
++
++def collect(maps,opp,base,root):
++    teacher=ModelPrior(load_checkpoint(base).model.eval());root.mkdir(exist_ok=False);facts=[];code=identity()
++    rng=np.random.default_rng(2031)
++    from katatank.duel_flight_oracle import compiler
++    compiler()
++    for j,(g,r) in enumerate(maps[:6]):
++        for seat in (0,1):
++            a=new_arena(r);guide=Guide('sniper');tape=[];peak=[0.,0.];calls=[0,0];op=Baby(opp)
++            f=dict(map=g,seat=seat,index=j,setup=setup_id(r),seed=r['seed'],opponent=op.info,source=code,outcome='invalid')
++            try:
++                while not a.terminal:
++                    move=[None,None]
++                    for s in (0,1):
++                        o,c=a.observation(s);t=time.perf_counter()
++                        if s==seat:move[s]=guide.choose(o,c,teacher([encode_public(o,c)])[0])
++                        else:move[s]=op.call(o,c)
++                        action(move[s]);ms=(time.perf_counter()-t)*1000;peak[s]=max(ms,peak[s]);calls[s]+=1
++                        if ms>100:raise TimeoutError('deadline')
++                    tape.append([a.tick,move]);a.advance(move)
++                sc,_=a.scores();raw,ch=a.native_state_bytes()
++                f.update(outcome='valid',score=sc[seat],terminal_sha=hashlib.sha256(raw+bytes(ch)).hexdigest(),native_fallback_frames=0)
++            except Exception as ex:f['invalid']=dict(reason=type(ex).__name__,tick=a.tick)
++            finally:op.close()
++            f.update(peak_ms=peak,calls=calls);p=root/f'{j}-{seat}.json';p.write_text(json.dumps(tape,separators=(',',':')));f['tape_sha']=sha(p)
++            facts.append(f);print(json.dumps({k:v for k,v in f.items() if k not in ('source','opponent')}),flush=True)
++    (root/'facts.json').write_text(json.dumps(facts,indent=2))
++    return facts
++
++def mine(maps,base,root,facts,out):
++    teacher=ModelPrior(load_checkpoint(base).model.eval());samples=[];records=[];rng=np.random.default_rng(20533)
++    # Each 4-tick public decision is evaluated as a held move across 16
++    # physics frames under three predeclared non-firing enemy responses.
++    # It is a conservative short-horizon surrogate, not exact adaptive risk.
++    responses=({},dict(move=1,turn=0,fire=False),dict(move=-1,turn=0,fire=False))
++    with tempfile.TemporaryDirectory() as tmp:
++        oracle=Oracle(tmp)
++        for f in facts:
++            if f['outcome']!='valid':continue
++            j,seat=f['index'],f['seat'];g,r=maps[j];file=root/f'{j}-{seat}.json';tape=json.load(open(file))
++            if g!=f['map'] or sha(file)!=f['tape_sha']:raise ValueError('source')
++            a=new_arena(r);events=[]
++            for tick,acts in tape:
++                if a.tick!=tick:raise ValueError('tick')
++                events.extend(oracle.step(a,acts))
++            raw,ch=a.native_state_bytes()
++            if hashlib.sha256(raw+bytes(ch)).hexdigest()!=f['terminal_sha'] or not a.terminal:raise ValueError('native terminal')
++            damage=[e for e in events if e['owner']!=seat and e['victim']==seat];first=min((e['tick'] for e in damage),default=None)
++            hit_dec=(first//4)*4 if first is not None else -1
++            # Every pre-hit decision in the fixed window plus 12 independent
++            # controls sampled from decisions outside it. Do not discard
++            # uninformative states: keep them but label their category.
++            near=set(range(max(60,hit_dec-44),hit_dec+1,4)) if first is not None else set()
++            other=[tick for tick,_ in tape if tick>=60 and tick not in near]
++            control=set(rng.choice(other,size=min(12,len(other)),replace=False).tolist()) if other else set()
++            a=new_arena(r);guide=Guide('sniper');counts={}
++            for tick,acts in tape:
++                o,c=a.observation(seat);me=o['self'];d=acts[seat]
++                if tick in near or tick in control:
++                    if d.get('fire') or any(b['ownerId']==me['id'] for b in o['bullets']):
++                        cat='guarded_own_projectile_or_release';counts[cat]=counts.get(cat,0)+1
++                    else:
++                        enemy=[b for b in o['bullets'] if b['ownerId']!=me['id']]
++                        # No pending enemy-fire action is reconstructed.
++                        losses=[]
++                        for i in M:
++                            scenario=[]
++                            for response in responses:
++                                b=a.clone();act=[None,None];act[seat]=ACTIONS[i];act[1-seat]=response;hp=b.match.S.tanks[seat].hp
++                                for _ in range(4):
++                                    if b.terminal:break
++                                    b.advance(act)
++                                scenario.append(max(0,hp-b.match.S.tanks[seat].hp))
++                            losses.append(max(scenario))
++                        l=np.asarray(losses,np.float32);pvec=teacher([encode_public(o,c)])[0];ref=next(k for k,i in enumerate(M) if all(ACTIONS[i][q]==d.get(q,False if q=='fire' else 0) for q in ('move','turn','fire')))
++                        mask=l==l.min();target=ref if mask[ref] else int(np.argmax(mask*(1+pvec[list(M)])))
++                        cat='action_distinguishes_damage' if l.min()!=l.max() else 'all_actions_hurt' if l.min()>0 else 'all_actions_no_hp_loss'
++                        if not enemy and cat=='all_actions_no_hp_loss':cat='no_enemy_visible_projectile'
++                        counts[cat]=counts.get(cat,0)+1
++                        samples.append((visible_features(o,guide,pvec),target,f['score']/100,j,l,ref,tick,seat,cat,tick in near))
++                a.advance(acts)
++            records.append(dict(map=g,seat=seat,index=j,first_enemy_event_tick=first,enemy_events=damage,windows=len(near),controls=len(control),counts=counts))
++            print(json.dumps({k:v for k,v in records[-1].items() if k!='enemy_events'}),flush=True)
++    if not samples:raise ValueError('no samples')
++    x,y,v,j,l,ref,tick,seat,kind,near=map(np.stack,zip(*samples))
++    np.savez_compressed(out/'danger.npz',x=x,y=y,value=v,map_index=j,hp_losses=l,teacher=ref,tick=tick,seat=seat,category=kind,first_hit_window=near)
++    (out/'event_labels.json').write_text(json.dumps(records,indent=2))
++    return x,y,v,j,l,ref,kind,near,records
++
++def run(a):
++    torch.set_num_threads(1);torch.manual_seed(3321);md=identity();maps=load_maps(a.maps);out=Path(a.out);out.mkdir(exist_ok=False);oldroot=Path(a.previous)
++    oldreport=json.load(open(oldroot/'report.json'))
++    if sha(oldroot/'head.pt')!=oldreport['head_sha'] or sha(a.checkpoint)!=oldreport['backbone_sha']:raise ValueError('prior')
++    if profile()!='locked-flight-2p-v3':raise ValueError('guard')
++    native=Path(a.reuse_training) if a.reuse_training else out/'native_training'
++    f=json.load(open(native/'facts.json')) if a.reuse_training else collect(maps,a.opponent,a.checkpoint,native)
++    if len(f)!=12 or {(r['index'],r['seat']) for r in f}!={(i,s) for i in range(6) for s in (0,1)}:raise ValueError('training match coverage')
++    x,y,v,j,l,ref,kind,near,records=mine(maps,a.checkpoint,native,f,out)
++    tr=np.flatnonzero(j<4);ho=np.flatnonzero(j>=4);hard=(l.max(1)!=l.min(1));ht=tr[hard[tr]];hh=ho[hard[ho]]
++    support=dict(train_rows=len(tr),validation_rows=len(ho),train_informative=len(ht),validation_informative=len(hh),categories_by_split={name:{str(k):int(n) for k,n in zip(*np.unique(kind[idx],return_counts=True))} for name,idx in [('train',tr),('validation',ho)]})
++    (out/'support.json').write_text(json.dumps(support,indent=2));print(json.dumps(support),flush=True)
++    if len(ht)<4 or len(hh)<4:raise ValueError('insufficient independent action-distinguishing samples; no checkpoint')
++    original={k:v for k,v in np.load(oldroot/'data.npz').items()};oi=np.flatnonzero(original['map_index']<4);oh=np.flatnonzero(original['map_index']>=4)
++    net=Head();net.load_state_dict(torch.load(oldroot/'head.pt',weights_only=True));optimizer=torch.optim.AdamW(net.parameters(),lr=.001,weight_decay=.005);rng=np.random.default_rng(65241)
++    def metric(x,y,l,rows):
++        with torch.no_grad():q,_=net(torch.from_numpy(x[rows]));s=q.argmax(1).numpy()
++        return dict(n=len(rows),native_minimum=int((l[rows,s]==l[rows].min(1)).sum()),mean_hp_loss=float(l[rows,s].mean()),target_accuracy=float((s==y[rows]).mean()))
++    before=dict(hard=metric(x,y,l,hh),all=metric(x,y,l,ho),ordinary=metric(original['x'],original['y'],original['hp_losses'],oh));loss=[]
++    for step in range(320):
++        ii=rng.choice(ht,32,replace=True);jj=rng.choice(tr,16,replace=True);kk=rng.choice(oi,32,replace=True);b=np.concatenate((ii,jj))
++        data=np.concatenate((x[b],original['x'][kk]));target=np.concatenate((y[b],original['y'][kk]));value=np.concatenate((v[b],original['value'][kk]));pen=np.concatenate((l[b],original['hp_losses'][kk]));p=torch.from_numpy(pen-pen.min(1,keepdims=True))
++        q,h=net(torch.from_numpy(data));L=nn.functional.cross_entropy(q,torch.tensor(target))+.35*nn.functional.binary_cross_entropy_with_logits(h,torch.tensor(value,dtype=torch.float32))+3*(q.softmax(1)*p).sum(1).mean()
++        optimizer.zero_grad();L.backward();optimizer.step();loss.append(float(L.item()))
++    after=dict(hard=metric(x,y,l,hh),all=metric(x,y,l,ho),ordinary=metric(original['x'],original['y'],original['hp_losses'],oh));pth=out/'head.pt';torch.save(net.state_dict(),pth)
++    rep=dict(source=md,backbone_sha=sha(a.checkpoint),head_sha=sha(pth),previous_head_sha=sha(oldroot/'head.pt'),train_maps=[g for g,_ in maps[:4]],validation_maps=[g for g,_ in maps[4:6]],training_facts_sha=sha(native/'facts.json'),training_source_commits=sorted({r['source']['commit'] for r in f}),danger_sha=sha(out/'danger.npz'),event_labels_sha=sha(out/'event_labels.json'),support=support,before=before,after=after,loss=loss,scope='private train-only authentic opponent practice, counterfactuals use only own three independent non-firing opponent actions. Not an official or holdout win.')
++    (out/'report.json').write_text(json.dumps(rep,indent=2));print(json.dumps({k:v for k,v in rep.items() if k!='loss'}))
++if __name__=='__main__':
++    p=argparse.ArgumentParser()
++    for k in ('maps','checkpoint','previous','opponent','out'):p.add_argument('--'+k,required=True)
++    p.add_argument('--reuse-training');run(p.parse_args())
+diff --git a/katatank/duel_hard_move.py b/katatank/duel_hard_move.py
+new file mode 100644
+index 00000000..8b82b4f6
+--- /dev/null
++++ b/katatank/duel_hard_move.py
+@@ -0,0 +1,74 @@
++"""Mine rare game danger states from our own complete training tapes.
++No external opponent is used in this experiment. The original C referee
++produces exact short-horizon labels; long-term outcome comes from the
++previously verified terminal match. The learned movement score remains a
++public-feature heuristic and not a certified evasion guarantee.
++"""
++import argparse,json,math
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_learned_move import Guide,Head,visible_features,M,ACTIONS
++from katatank.duel_2p_pool import load_maps,new_arena,sha
++from katatank.duel_provenance import identity
++from katatank.checkpoint import load_checkpoint
++from katatank.trajectory import ModelPrior
++from katatank.nn_features import encode_public
++from katatank.duel_safe_fire import profile
++def main():
++    p=argparse.ArgumentParser()
++    for k in ('maps','checkpoint','source','out'):p.add_argument('--'+k,required=True)
++    a=p.parse_args();torch.set_num_threads(1);torch.manual_seed(717)
++    src=Path(a.source);dst=Path(a.out);dst.mkdir(exist_ok=False);source=identity()
++    if profile()!='locked-flight-2p-v3':raise ValueError('guard')
++    meta=json.load(open(src/'report.json'));maps=load_maps(a.maps);model=ModelPrior(load_checkpoint(a.checkpoint).model.eval())
++    if sha(a.checkpoint)!=meta['backbone_sha'] or sha(src/'data.npz')!=meta['data_sha']:raise ValueError('old dataset identity')
++    old={k:v for k,v in np.load(src/'data.npz').items()}
++    mined=[];facts=[]
++    for f in meta['facts']:
++        idx=next(i for i,(g,r) in enumerate(maps[:6]) if g==f['map']);seat=f['seat'];r=maps[idx][1];file=src/f'{idx}-{seat}.json'
++        if sha(file)!=f['tape_sha']:raise ValueError('tape')
++        tape=json.load(open(file));arena=new_arena(r);guide=Guide('sniper' if seat==0 else 'track',chassis=None if seat==0 else 'heavy');n=0;eligible=0
++        for tick,acts in tape:
++            if arena.tick!=tick:raise ValueError('tick')
++            o,c=arena.observation(seat);me=o['self'];d=acts[seat]
++            # Rare nearby hostile game projectiles. No label for fire or
++            # pending own projectile. Sample all decisions, not every 16th.
++            if o['phase']=='battle' and not d.get('fire') and not any(b['ownerId']==me['id'] for b in o['bullets']) and any(b['ownerId']!=me['id'] and math.hypot(b['x']-me['x'],b['y']-me['y'])<=100 for b in o['bullets']):
++                eligible+=1;losses=[]
++                for i in M:
++                    b=arena.clone();move=list(acts);move[seat]=ACTIONS[i];hp=b.match.S.tanks[seat].hp
++                    for _ in range(4):
++                        if b.terminal:break
++                        b.advance(move)
++                    losses.append(max(0,hp-b.match.S.tanks[seat].hp))
++                # informative counterfactuals only, otherwise do not invent
++                # evidence by counting all equally safe actions
++                if min(losses)!=max(losses):
++                    pvec=model([encode_public(o,c)])[0];ref=next(j for j,i in enumerate(M) if all(ACTIONS[i][k]==d.get(k,False if k=='fire' else 0) for k in ('move','turn','fire')))
++                    mask=np.asarray(losses)==min(losses);target=ref if mask[ref] else int(np.argmax(mask*(1+pvec[list(M)])))
++                    mined.append((visible_features(o,guide,pvec),target,f['score']/100,idx,np.array(losses,dtype=np.float32),ref,tick,seat));n+=1
++            arena.advance(acts)
++        raw,ch=arena.native_state_bytes()
++        import hashlib
++        if not arena.terminal or hashlib.sha256(raw+bytes(ch)).hexdigest()!=f['native_terminal_sha']:raise ValueError('terminal')
++        row=dict(map=f['map'],seat=seat,eligible=eligible,informative=n);facts.append(row);print(json.dumps(row),flush=True)
++    if not mined:raise RuntimeError('no informative danger state')
++    nx,ny,nv,ni,nl,nr,nt,ns=map(np.stack,zip(*mined));data=dict(x=nx,y=ny,value=nv,map_index=ni,hp_losses=nl,teacher=nr,tick=nt,seat=ns)
++    np.savez_compressed(dst/'danger.npz',**data);tr=np.flatnonzero(ni<4);ho=np.flatnonzero(ni>=4)
++    if not len(tr) or not len(ho):raise RuntimeError('informative train/holdout empty')
++    net=Head();net.load_state_dict(torch.load(src/'head.pt',weights_only=True));op=torch.optim.AdamW(net.parameters(),lr=.001,weight_decay=.005);rng=np.random.default_rng(773383)
++    def metrics(x,y,l,idx):
++        with torch.no_grad():q,_=net(torch.from_numpy(x[idx]));pick=q.argmax(1).numpy()
++        return dict(n=len(idx),native_minimum=int((l[idx,pick]==l[idx].min(1)).sum()),mean_counterfactual_hp_loss=float(np.mean(l[idx,pick])),teacher_target_accuracy=float(np.mean(pick==y[idx])))
++    oldhold=np.flatnonzero(old['map_index']>=4);oldtrain=np.flatnonzero(old['map_index']<4)
++    before=dict(hard=metrics(nx,ny,nl,ho),ordinary=metrics(old['x'],old['y'],old['hp_losses'],oldhold));loss=[]
++    for step in range(240):
++        ix=rng.choice(tr,size=32,replace=True);j=rng.choice(oldtrain,size=32,replace=True)
++        x=np.concatenate((nx[ix],old['x'][j]));y=np.concatenate((ny[ix],old['y'][j]));v=np.concatenate((nv[ix],old['value'][j]));l=np.concatenate((nl[ix],old['hp_losses'][j]))
++        q,pv=net(torch.from_numpy(x));penalty=torch.from_numpy(l-l.min(1,keepdims=True))
++        cost=nn.functional.cross_entropy(q,torch.tensor(y))+.35*nn.functional.binary_cross_entropy_with_logits(pv,torch.tensor(v,dtype=torch.float32))+2*(q.softmax(1)*penalty).sum(1).mean()
++        op.zero_grad();cost.backward();op.step();loss.append(cost.item())
++    after=dict(hard=metrics(nx,ny,nl,ho),ordinary=metrics(old['x'],old['y'],old['hp_losses'],oldhold));pth=dst/'head.pt';torch.save(net.state_dict(),pth)
++    rep=dict(source=source,backbone_sha=sha(a.checkpoint),head_sha=sha(pth),original_head_sha=sha(src/'head.pt'),train_maps=meta['train_maps'],validation_maps=meta['validation_maps'],facts=facts,before=before,after=after,loss=loss,danger_sha=sha(dst/'danger.npz'),scope='only own complete tapes, original-referee 16-frame counterfactual labels, no Baby sources/actions or dev maps')
++    (dst/'report.json').write_text(json.dumps(rep,indent=2));print(json.dumps({k:v for k,v in rep.items() if k not in ('loss','facts')}))
++if __name__=='__main__':main()
+diff --git a/katatank/duel_learned_move.py b/katatank/duel_learned_move.py
+new file mode 100644
+index 00000000..eb81a9d2
+--- /dev/null
++++ b/katatank/duel_learned_move.py
+@@ -0,0 +1,212 @@
++"""Learn a public-only candidate action scorer from our own game policy.
++
++Training uses original local C referee in selfplay and weak practice, and
++native 16-frame counterfactuals against fixed *own* policy commands. Candidate
++features are public and geometric, targets are not opponent imitation.
++Deployment retains original hard virtual projectile safety certificate.
++The small learned movement head is experimental, not original KataGo.
++"""
++import argparse, collections, hashlib, json, math, os, time
++from pathlib import Path
++import numpy as np
++import torch
++from torch import nn
++from katatank.duel_public_guide import Guide
++from katatank.duel_2p_pool import Baby, sha, load_maps, new_arena
++from katatank.duel_provenance import identity, setup_id
++from katatank.checkpoint import load_checkpoint
++from katatank.nn_features import ACTIONS, encode_public
++from katatank.trajectory import ModelPrior
++from katatank.duel_safe_fire import profile
++from katatank.native_arena import action
++from katatank.duel_curriculum import benchmark_move
++M=tuple(i for i in range(7,len(ACTIONS)) if not ACTIONS[i]['fire'])
++ACT=np.asarray([[ACTIONS[i]['move'],ACTIONS[i]['turn']] for i in M],dtype=np.float64)
++HORIZONS=np.array([4,8,12,16])
++NFEAT=36
++
++def visible_features(o,guide,prior):
++    """Candidate-wise vectors; no any native state or opponent source."""
++    a=o['self'];e=next(p for p in o['players'] if p['id']!=a['id'])
++    x,y,theta=a['x'],a['y'],a['angle'];ex,ey=e['x'],e['y'];z=o['zone']
++    tx,ty=(ex,ey) if o['time']<z['startSeconds'] else (z['cx'],z['cy'])
++    # The existing original guide's public navigation graph is reused. Its
++    # immutable wall approximation is only a feature, not a safety proof.
++    if guide.graph is None:guide.grid(o['map'])
++    if math.hypot(tx-x,ty-y)>96:
++        tx,ty=guide.next(guide.node(x,y),guide.node(tx,ty))
++    dx,dy=tx-x,ty-y;near=math.hypot(ex-x,ey-y)<100 and o['time']<z['startSeconds']
++    angles=theta+ACT[:,1,None]*a['turnSpeed']/60*np.arange(1,17)
++    X=x+np.cumsum(np.cos(angles)*ACT[:,0,None]*a['moveSpeed']/60,axis=1)
++    Y=y+np.cumsum(np.sin(angles)*ACT[:,0,None]*a['moveSpeed']/60,axis=1)
++    k=HORIZONS-1;px,py,th=X[:,k],Y[:,k],angles[:,k]
++    ix=np.clip((px/24).astype(int),0,guide.graph.shape[1]-1);iy=np.clip((py/24).astype(int),0,guide.graph.shape[0]-1)
++    bad=~guide.graph[iy,ix]
++    targetdist=np.hypot(tx-px,ty-py)
++    err=np.abs(np.remainder(np.arctan2(ty-py,tx-px)-th+math.pi,math.tau)-math.pi)
++    danger=np.full_like(px,120.)
++    for b in o['bullets']:
++        if b['ownerId']==a['id']:continue
++        d=np.hypot(px-b['x']-b['vx']*HORIZONS/60,py-b['y']-b['vy']*HORIZONS/60)
++        danger=np.minimum(danger,d)
++    # Actual future C motion provides supervised labels offline. These
++    # features are deliberately cheaper approximations evaluated online.
++    glob=np.array([min(math.hypot(ex-x,ey-y),1000)/500,
++         math.cos(math.atan2(ey-y,ex-x)-theta),math.sin(math.atan2(ey-y,ex-x)-theta),
++         math.cos(e['angle']-theta),math.sin(e['angle']-theta),
++         a['hp']/5,e['hp']/5,min(o['time']/120,1),z['scale'],
++         a['moveSpeed']/165,a['turnSpeed']/4.125,len(o['bullets'])/20,
++         float(near),float(o['time']<z['startSeconds']),
++         min(math.hypot(x-z['cx'],y-z['cy']),1000)/500,
++         min(math.hypot(dx,dy),1000)/500],dtype=np.float64)
++    v=np.column_stack([ACT,np.asarray(prior)[list(M)],np.tile(glob,(len(M),1)),
++        targetdist/500,err/math.pi,bad,danger/120,
++        (np.hypot(ex-px[:,-1],ey-py[:,-1])-45)/500])
++    assert v.shape==(len(M),NFEAT),v.shape
++    return v.astype(np.float32)
++
++class Head(nn.Module):
++    def __init__(self):
++        super().__init__();self.trunk=nn.Sequential(nn.Linear(NFEAT,48),nn.SiLU(),nn.Linear(48,32),nn.SiLU());self.actor=nn.Linear(32,1);self.gamevalue=nn.Linear(32,1)
++    def forward(self,x):
++        q=self.trunk(x);return self.actor(q).squeeze(-1),self.gamevalue(q.mean(dim=-2)).squeeze(-1)
++
++def cfg_features(o,c,guide,prior):
++    move=guide.choose(o,c,prior)
++    if o['phase']!='battle' or move.get('fire') or any(b['ownerId']==o['self']['id'] for b in o['bullets']):return move,None
++    return move,visible_features(o,guide,prior)
++
++def collect(maps,base,out):
++    t=load_checkpoint(base);teacher=ModelPrior(t.model.eval());rng=np.random.default_rng(81493)
++    rows=[];facts=[];out.mkdir(exist_ok=False)
++    for j,(g,r) in enumerate(maps[:6]):
++        # Two policies from our own code; two weak practice forms deliberately
++        # diversify terminal outcomes. No Baby calls during training.
++        for seat in (0,1):
++            a=new_arena(r);guides=[Guide('sniper'),Guide('track',chassis='heavy')];records=[];tape=[];start=time.monotonic()
++            kind=('selfplay','idle','patrol')[j%3]
++            while not a.terminal:
++                ticks=a.tick;ps=[];moves=[];f=None
++                for s in (0,1):
++                    o,c=a.observation(s);p=teacher([encode_public(o,c)])[0];ps.append(p)
++                    if s!=seat and kind!='selfplay':
++                        moves.append(benchmark_move(kind,o,c))
++                    elif s==seat:
++                        d,v=cfg_features(o,c,guides[s],p);moves.append(d);f=v
++                    else:moves.append(guides[s].choose(o,c,p))
++                # Declarative sampling: each sixteenth decision, cap 120 per
++                # game; counterfactual outcomes from pinned native C only.
++                if f is not None and ticks%16==0 and len(records)<120:
++                    ref=M.index(next(i for i in M if all(ACTIONS[i][k]==moves[seat].get(k,False if k=='fire' else 0) for k in ('move','turn','fire'))))
++                    losses=[]
++                    for i in M:
++                        b=a.clone();acts=list(moves);acts[seat]=ACTIONS[i]
++                        own0=b.match.S.tanks[seat].hp
++                        for _ in range(4):
++                            if b.terminal:break
++                            b.advance(acts)
++                        # 16 frames against own current command only. HP loss
++                        # is an exact local counterfactual, not a game-wide claim.
++                        losses.append(max(0,own0-b.match.S.tanks[seat].hp))
++                    best=min(losses)
++                    # Preserve the teacher in ties, reject its action where
++                    # an alternative loses less observed HP. Honest auxiliary label.
++                    mask=np.asarray(losses)==best;target=ref if mask[ref] else int(np.argmax(mask*(1+np.asarray(ps[seat])[list(M)])))
++                    records.append((ticks,f,target,np.asarray(losses,dtype=np.float32),ref))
++                tape.append([ticks,moves]);a.advance(moves)
++            pts,_=a.scores();raw,c=a.native_state_bytes()
++            replay=new_arena(r)
++            for tick,acts in tape:
++                if tick!=replay.tick:raise ValueError('tick')
++                replay.advance(acts)
++            if replay.native_state_bytes()!=a.native_state_bytes():raise ValueError('terminal replay mismatch')
++            pth=out/f'{j}-{seat}.json';pth.write_text(json.dumps(tape,separators=(',',':')))
++            for ticks,x,target,losses,ref in records:rows.append((x,target,pts[seat]/100,j,losses,ref,ticks,seat))
++            facts.append(dict(map=g,seat=seat,kind=kind,tick=a.tick,score=pts[seat],count=len(records),native_terminal_sha=hashlib.sha256(raw+bytes(c)).hexdigest(),tape_sha=sha(pth),seconds=time.monotonic()-start))
++            print(json.dumps(facts[-1]),flush=True)
++    x,y,v,idx,loss,ref,ticks,seats=map(np.stack,zip(*rows))
++    np.savez_compressed(out/'data.npz',x=x,y=y,value=v,map_index=idx,hp_losses=loss,teacher=ref,tick=ticks,seat=seats)
++    (out/'games.json').write_text(json.dumps(facts,indent=2))
++    return x,y,v,idx,loss,ref,facts
++
++def train(a):
++    torch.set_num_threads(1);torch.manual_seed(44518);maps=load_maps(a.maps);out=Path(a.out)
++    code=identity()
++    if profile()!='locked-flight-2p-v3':raise ValueError('fire guard')
++    x,y,v,idx,loss,ref,facts=collect(maps,a.checkpoint,out)
++    tr=np.flatnonzero(idx<4);hold=np.flatnonzero(idx>=4)
++    if not len(tr) or not len(hold) or np.unique(v[tr]).size<2:raise ValueError('no variation')
++    net=Head();rng=np.random.default_rng(165177);opt=torch.optim.AdamW(net.parameters(),lr=.003,weight_decay=.005)
++    def metrics(rows):
++        with torch.no_grad():
++            q,p=net(torch.from_numpy(x[rows]));_,guess=q.max(dim=1);guess=guess.numpy()
++            return dict(n=len(rows),chosen_native_minimum=int(np.sum(loss[rows,guess]==loss[rows].min(1))),
++             own_teacher_agreement=float(np.mean(guess==ref[rows])),
++             target_accuracy=float(np.mean(guess==y[rows])),xent=float(nn.functional.cross_entropy(q,torch.tensor(y[rows])).item()),
++             terminal_brier=float(np.mean((torch.sigmoid(p).numpy()-v[rows])**2)))
++    before=metrics(hold);trainloss=[]
++    for epoch in range(40):
++        for i in range(0,len(tr),64):
++            rows=rng.permutation(tr)[i:i+64]
++            q,p=net(torch.from_numpy(x[rows]));l=nn.functional.cross_entropy(q,torch.tensor(y[rows]))+.35*nn.functional.binary_cross_entropy_with_logits(p,torch.tensor(v[rows],dtype=torch.float32))
++            opt.zero_grad();l.backward();opt.step();trainloss.append(float(l.item()))
++    after=metrics(hold);p=out/'head.pt';torch.save(net.state_dict(),p)
++    report=dict(source=code,backbone_sha=sha(a.checkpoint),head_sha=sha(p),train_maps=[g for g,_ in maps[:4]],validation_maps=[g for g,_ in maps[4:6]],facts=facts,train_rows=len(tr),validation_rows=len(hold),before=before,after=after,loss=trainloss,training_changed_teacher=int(np.sum(ref[tr]!=y[tr])),training_terminal_hist={str(k):int(n) for k,n in zip(*np.unique(v[tr],return_counts=True))},data_sha=sha(out/'data.npz'),no_baby_training=True)
++    (out/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps({k:v for k,v in report.items() if k not in ('loss','facts')}),flush=True)
++
++class Learner(Guide):
++    def __init__(self,net,risk_gate=False):
++        super().__init__('sniper');self.net=net;self.risk_gate=risk_gate;self.overrides=0;self.considered=0
++    def choose(self,o,c,p):
++        d=super().choose(o,c,p)
++        if self.net is None or o['phase']!='battle' or d.get('fire') or any(b['ownerId']==o['self']['id'] for b in o['bullets']):return d
++        # The new danger head was trained on a 16-frame held-move
++        # horizon. Never replace the original navigation outside the
++        # documented reachable-distance neighborhood of a visible hostile
++        # game projectile. This is a cheap routing condition only, NOT
++        # a mathematical safety proof in the presence of wall projection.
++        if self.risk_gate:
++            z=o['self']
++            near=any(b['ownerId']!=z['id'] and math.hypot(b['x']-z['x'],b['y']-z['y'])<=22.5+(z['moveSpeed']+math.hypot(b['vx'],b['vy']))*16/60 for b in o['bullets'])
++            if not near:return d
++        self.considered+=1
++        x=visible_features(o,self,p)
++        with torch.no_grad():q,_=self.net(torch.from_numpy(x));ans=dict(ACTIONS[M[int(q.argmax())]])
++        if ans!=d:self.overrides+=1
++        return ans
++
++def evaluate(a):
++    torch.set_num_threads(1);t=load_checkpoint(a.checkpoint);prior=ModelPrior(t.model.eval());code=identity()
++    r=json.load(open(Path(a.head).parent/'report.json'))
++    if sha(a.head)!=r['head_sha'] or sha(a.checkpoint)!=r['backbone_sha']:raise ValueError('identity')
++    used=set(r['train_maps']+r['validation_maps'])|set(t.state.get('tank_train_maps',[]))
++    maps=load_maps(a.maps)
++    if used&{g for g,_ in maps}:raise ValueError('split')
++    if profile()!='locked-flight-2p-v3':raise ValueError('guard')
++    net=Head();net.load_state_dict(torch.load(a.head,weights_only=True));net.eval()
++    from katatank.duel_flight_oracle import compiler
++    compiler()
++    folder=Path(a.out+'.tapes');folder.mkdir(exist_ok=False)
++    with open(a.out,'x',buffering=1) as output:
++        for g,row  in maps:
++            for seat in (0,1):
++                arena=new_arena(row);guide=Learner(net if not a.baseline else None,a.risk_gate);op=Baby(a.opponent);peak=[0.,0.];calls=[0,0];tape=[];h=hashlib.sha256();f=dict(outcome='invalid',invalid=None,map_sha256=g,setup_sha256=setup_id(row),seed=row['seed'],model_sha256=sha(a.checkpoint),movement_head_sha256=None if a.baseline else sha(a.head),seat=seat,opponent=op.info,source=code,policy='movement-guide-ablation-original' if a.baseline else 'learned-public-movement-head-plus-guard-not-pure-katago',trained_geometry=sorted(used),risk_gated=a.risk_gate)
++                try:
++                    while not arena.terminal:
++                        moves=[None,None]
++                        for s in (0,1):
++                            o,c=arena.observation(s);at=time.perf_counter()
++                            if s==seat:moves[s]=guide.choose(o,c,prior([encode_public(o,c)])[0])
++                            else:moves[s]=op.call(o,c)
++                            action(moves[s]);ms=(time.perf_counter()-at)*1000;peak[s]=max(peak[s],ms);calls[s]+=1
++                            if ms>100:raise TimeoutError('deadline')
++                        tape.append([arena.tick,moves]);h.update(json.dumps(moves,separators=(',',':'),sort_keys=True).encode()+b'\n');arena.advance(moves)
++                    pts,_=arena.scores();raw,c=arena.native_state_bytes();q=folder/(g+'-'+str(seat)+'.json');q.write_text(json.dumps(tape,separators=(',',':')));f.update(outcome={0:'loss',50:'draw',100:'win'}[pts[seat]],scores=[pts[0],pts[1]],terminal_state_sha256=hashlib.sha256(raw+bytes(c)).hexdigest(),tape_file_sha256=sha(q),trace_sha256=h.hexdigest(),native_fallback_frames=0)
++                except Exception as ex:f['invalid']=dict(reason=type(ex).__name__,tick=arena.tick)
++                finally:op.close()
++                f.update(tick=arena.tick,peak_ms=peak,calls=calls,movement_head_considered=guide.considered,movement_head_overrides=guide.overrides);print(json.dumps(f),file=output,flush=True);print(g[:8],seat,f['outcome'],flush=True)
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('stage',choices=('train','eval'))
++    for n in ('maps','checkpoint','out'):p.add_argument('--'+n,required=True)
++    p.add_argument('--head');p.add_argument('--opponent');p.add_argument('--baseline',action='store_true');p.add_argument('--risk-gate',action='store_true');a=p.parse_args()
++    train(a) if a.stage=='train' else evaluate(a)
+diff --git a/katatank/duel_threat_risk.py b/katatank/duel_threat_risk.py
+new file mode 100644
+index 00000000..89db58ef
+--- /dev/null
++++ b/katatank/duel_threat_risk.py
+@@ -0,0 +1,151 @@
++"""Train game-risk regression for potential new hostile projectiles.
++
++The private TRAIN match tape is used only to establish public game positions,
++existing projectiles, exact terminal and oracle event ticks. To label each
++own non-firing action, independently force two synthetic release-delay
++hypotheses and several known legal enemy game controls in the original C local
++referee clone. This does NOT infer the actual enemy cooldown or future action.
++A learned risk score is an experimental ranker, never a formal safety proof.
++"""
++import argparse,hashlib,json,math,time
++from pathlib import Path
++import numpy as np,torch
++from torch import nn
++from katatank.duel_learned_move import Guide,visible_features,M,ACTIONS,ACT
++from katatank.duel_2p_pool import load_maps,new_arena,sha,Baby
++from katatank.duel_provenance import identity,setup_id
++from katatank.checkpoint import load_checkpoint
++from katatank.trajectory import ModelPrior
++from katatank.nn_features import encode_public
++from katatank.duel_safe_fire import profile
++from katatank.native_arena import action
++
++def features(o,guide,p):
++    x=visible_features(o,guide,p);a=o['self'];e=next(z for z in o['players'] if z['id']!=a['id'])
++    theta=a['angle'];angle=theta+ACT[:,1,None]*a['turnSpeed']*np.arange(1,17)/60
++    X=a['x']+np.cumsum(np.cos(angle)*ACT[:,0,None]*a['moveSpeed']/60,axis=1)
++    Y=a['y']+np.cumsum(np.sin(angle)*ACT[:,0,None]*a['moveSpeed']/60,axis=1)
++    phi=e['angle'];ux,uy=math.cos(phi),math.sin(phi);clear=np.full(len(M),200.)
++    for delay in (1,2,3,4):
++        frames=np.arange(delay,17);dist=38+e['bulletSpeed']*(frames-delay+1)/60
++        sep=np.hypot(X[:,frames-1]-(e['x']+ux*dist),Y[:,frames-1]-(e['y']+uy*dist))
++        clear=np.minimum(clear,sep.min(1))
++    dx,dy=a['x']-e['x'],a['y']-e['y'];bearing=math.atan2(dy,dx)-phi
++    capacity=e['maxBullets']-sum(b['ownerId']==e['id'] for b in o['bullets'])
++    g=[min(math.hypot(dx,dy),1000)/500,math.cos(bearing),math.sin(bearing),e['moveSpeed']/165,e['turnSpeed']/4.125,e['bulletSpeed']/225,max(0,capacity)/10,float(capacity>0)]
++    return np.column_stack((x,np.tile(g,(len(M),1)),clear/200)).astype(np.float32)
++class Risk(nn.Module):
++    def __init__(self):super().__init__();self.net=nn.Sequential(nn.Linear(45,48),nn.SiLU(),nn.Linear(48,24),nn.SiLU(),nn.Linear(24,1))
++    def forward(self,x):return self.net(x).squeeze(-1)
++
++def mine(a,maps,out):
++    source=Path(a.training);facts=json.load(open(source/'facts.json'));event=json.load(open(a.labels))
++    lookup={(r['index'],r['seat']):r for r in event};rows=[];t=ModelPrior(load_checkpoint(a.checkpoint).model.eval());rng=np.random.default_rng(2393);stats=[]
++    # Synthetic future enemy controls declared before seeing development logs.
++    # Native referee will enforce capacity and cooldown per scenario.
++    controls=[({},None)]+[(dict(move=m,turn=turn,fire=True),cd) for m,turn in [(0,0),(1,0),(-1,0),(0,1),(0,-1)] for cd in (0,3)]
++    for f in facts:
++        if f['outcome']!='valid':continue
++        i,seat=f['index'],f['seat'];g,r=maps[i];raw=source/f'{i}-{seat}.json'
++        if sha(raw)!=f['tape_sha'] or g!=f['map']:raise ValueError('source')
++        tape=json.load(open(raw));event_row=lookup[i,seat];first=event_row['first_enemy_event_tick'];near=set(range(max(60,first//4*4-44),first//4*4+1,4)) if first is not None else set()
++        other=[k for k,_ in tape if k>=60 and k not in near];control=set(rng.choice(other,min(16,len(other)),replace=False).tolist()) if other else set()
++        ar=new_arena(r);guide=Guide('sniper');n=0;changed=0
++        for tick,acts in tape:
++            if tick!=ar.tick:raise ValueError('tick')
++            if tick in near or tick in control:
++                o,c=ar.observation(seat);d=acts[seat];me=o['self']
++                if o['phase']=='battle' and not d.get('fire') and not any(b['ownerId']==me['id'] for b in o['bullets']):
++                    pvec=t([encode_public(o,c)])[0];v=features(o,guide,pvec);loss=[]
++                    for action_id in M:
++                        risks=[]
++                        for cmd,delay in controls:
++                            b=ar.clone()
++                            # Counterfactual, not real hidden enemy phase or
++                            # opponent imitation. cd0 or cd3 are both legal
++                            # release phases in the documented 10-frame game.
++                            if delay is not None:b.match.S.tanks[1-seat].cooldown=delay
++                            h=b.match.S.tanks[seat].hp;m=[None,None];m[seat]=ACTIONS[action_id];m[1-seat]=cmd
++                            for _ in range(4):
++                                if b.terminal:break
++                                b.advance(m)
++                            risks.append(max(0,h-b.match.S.tanks[seat].hp))
++                        loss.append(max(risks))
++                    damage=np.array(loss,dtype=np.float32);base=next(q for q,id_ in enumerate(M) if all(ACTIONS[id_][k]==d.get(k,False if k=='fire' else 0) for k in ('move','turn','fire')))
++                    rows.append((v,damage,base,i,seat,tick,tick in near,f['score']/100));n+=1;changed+=int(damage.max()!=damage.min())
++            ar.advance(acts)
++        raw,ch=ar.native_state_bytes()
++        if not ar.terminal or hashlib.sha256(raw+bytes(ch)).hexdigest()!=f['terminal_sha']:raise ValueError('terminal')
++        row=dict(map=g,index=i,seat=seat,rows=n,informative=changed);stats.append(row);print(json.dumps(row),flush=True)
++    data={k:v for k,v in zip(('x','risk','base','map_index','seat','tick','first_event_window','terminal'),map(np.stack,zip(*rows)))}
++    np.savez_compressed(out/'threat-data.npz',**data)
++    return data,stats
++def select(p,base):
++    # Keep the original action unless its predicted probability is high and
++    # a competing move is predicted low. No threshold fit on dev data.
++    al=p.argmin(1);return np.where((p[np.arange(len(p)),base]>=.5)&(p[np.arange(len(p)),al]<.5),al,base)
++def train(a):
++    torch.set_num_threads(1);torch.manual_seed(33218);out=Path(a.out);out.mkdir(exist_ok=False);maps=load_maps(a.maps);source=identity()
++    if profile()!='locked-flight-2p-v3':raise ValueError('guard')
++    d,stats=mine(a,maps,out);x,y,b,idx=(d[k] for k in ('x','risk','base','map_index'));tr=np.flatnonzero(idx<4);ho=np.flatnonzero(idx>=4)
++    label=(y>0).astype(np.float32);inform=y.max(1)!=y.min(1);hi=ho[inform[ho]];ti=tr[inform[tr]]
++    if len(ti)<4 or len(hi)<4:raise RuntimeError('insufficient distinctions')
++    net=Risk();opt=torch.optim.AdamW(net.parameters(),lr=.003,weight_decay=.005);rng=np.random.default_rng(456)
++    def metrics(i):
++        with torch.no_grad():p=torch.sigmoid(net(torch.from_numpy(x[i]))).numpy()
++        chosen=select(p,b[i]);row=np.arange(len(i))
++        return dict(n=len(i),positive_actions=int(label[i].sum()),brier=float(((p-label[i])**2).mean()),base_hp_loss=float(y[i,b[i]].mean()),chosen_hp_loss=float(y[i,chosen].mean()),base_native_min=int((y[i,b[i]]==y[i].min(1)).sum()),chosen_native_min=int((y[i,chosen]==y[i].min(1)).sum()),overridden=int((chosen!=b[i]).sum()))
++    before=dict(all=metrics(ho),informative=metrics(hi));loss=[]
++    for step in range(320):
++        i=np.concatenate((rng.choice(ti,32,replace=True),rng.choice(tr,32,replace=True)))
++        q=net(torch.from_numpy(x[i]));z=torch.from_numpy(label[i]);L=nn.functional.binary_cross_entropy_with_logits(q,z)
++        opt.zero_grad();L.backward();opt.step();loss.append(float(L.item()))
++    after=dict(all=metrics(ho),informative=metrics(hi));p=out/'risk.pt';torch.save(net.state_dict(),p)
++    rep=dict(source=source,backbone_sha=sha(a.checkpoint),head_sha=sha(p),train_maps=[g for g,_ in maps[:4]],validation_maps=[g for g,_ in maps[4:6]],tape_facts_sha=sha(Path(a.training)/'facts.json'),event_labels_sha=sha(a.labels),native_rule_scenarios=11,train_informative=len(ti),validation_informative=len(hi),stats=stats,before=before,after=after,loss=loss,scope='synthetic own game control scenarios attached to replayed train-only authentic positions, not exact enemy behavior or deployment guarantee')
++    rep['development_test_allowed']=after['informative']['chosen_hp_loss']<after['informative']['base_hp_loss'] and after['informative']['overridden']>=4 and after['all']['chosen_hp_loss']<=after['all']['base_hp_loss']
++    (out/'report.json').write_text(json.dumps(rep,indent=2));print(json.dumps({k:v for k,v in rep.items() if k not in ('loss','stats')}))
++class RiskGuide(Guide):
++    def __init__(self,net):super().__init__('sniper');self.net=net;self.considered=0;self.overridden=0
++    def choose(self,o,c,p):
++        d=super().choose(o,c,p)
++        if o['phase']!='battle' or d.get('fire') or any(b['ownerId']==o['self']['id'] for b in o['bullets']):return d
++        z=o['self'];e=next(q for q in o['players'] if q['id']!=z['id'])
++        maxrange=38+22.5+(z['moveSpeed']+e['moveSpeed']+e['bulletSpeed'])*16/60
++        near=math.hypot(e['x']-z['x'],e['y']-z['y'])<=maxrange or any(b['ownerId']!=z['id'] and math.hypot(b['x']-z['x'],b['y']-z['y'])<=22.5+(z['moveSpeed']+math.hypot(b['vx'],b['vy']))*16/60 for b in o['bullets'])
++        if not near:return d
++        self.considered+=1;base=next(k for k,i in enumerate(M) if all(ACTIONS[i][j]==d.get(j,False if j=='fire' else 0) for j in ('move','turn','fire')))
++        x=features(o,self,p)
++        with torch.no_grad():q=torch.sigmoid(self.net(torch.from_numpy(x))).numpy()[None,:]
++        chosen=int(select(q,np.array([base]))[0]);self.overridden+=int(chosen!=base);return dict(ACTIONS[M[chosen]])
++
++def evaluate(a):
++    torch.set_num_threads(1);t=load_checkpoint(a.checkpoint);prior=ModelPrior(t.model.eval());code=identity();r=json.load(open(Path(a.head).parent/'report.json'))
++    if not r['development_test_allowed'] or sha(a.head)!=r['head_sha'] or sha(a.checkpoint)!=r['backbone_sha']:raise ValueError('unqualified candidate')
++    used=set(r['train_maps']+r['validation_maps'])|set(t.state.get('tank_train_maps',[]));maps=load_maps(a.maps)
++    if used&{g for g,_ in maps} or profile()!='locked-flight-2p-v3':raise ValueError('split or guard')
++    net=Risk();net.load_state_dict(torch.load(a.head,weights_only=True));net.eval()
++    from katatank.duel_flight_oracle import compiler
++    compiler();folder=Path(a.out+'.tapes');folder.mkdir(exist_ok=False)
++    with open(a.out,'x',buffering=1) as output:
++        for g,row in maps:
++            for seat in (0,1):
++                arena=new_arena(row);guide=RiskGuide(net);op=Baby(a.opponent);peak=[0.,0.];calls=[0,0];tape=[];h=hashlib.sha256();f=dict(outcome='invalid',invalid=None,map_sha256=g,setup_sha256=setup_id(row),seed=row['seed'],model_sha256=sha(a.checkpoint),movement_head_sha256=sha(a.head),seat=seat,opponent=op.info,source=code,policy='learned-public-threat-risk-residual-not-pure-katago',trained_geometry=sorted(used))
++                try:
++                    while not arena.terminal:
++                        moves=[None,None]
++                        for s in (0,1):
++                            o,c=arena.observation(s);at=time.perf_counter()
++                            if s==seat:moves[s]=guide.choose(o,c,prior([encode_public(o,c)])[0])
++                            else:moves[s]=op.call(o,c)
++                            action(moves[s]);ms=(time.perf_counter()-at)*1000;peak[s]=max(peak[s],ms);calls[s]+=1
++                            if ms>100:raise TimeoutError('deadline')
++                        tape.append([arena.tick,moves]);h.update(json.dumps(moves,separators=(',',':'),sort_keys=True).encode()+b'\n');arena.advance(moves)
++                    pts,_=arena.scores();raw,c=arena.native_state_bytes();q=folder/(g+'-'+str(seat)+'.json');q.write_text(json.dumps(tape,separators=(',',':')));f.update(outcome={0:'loss',50:'draw',100:'win'}[pts[seat]],scores=[pts[0],pts[1]],terminal_state_sha256=hashlib.sha256(raw+bytes(c)).hexdigest(),tape_file_sha256=sha(q),trace_sha256=h.hexdigest(),native_fallback_frames=0)
++                except Exception as ex:f['invalid']=dict(reason=type(ex).__name__,tick=arena.tick)
++                finally:op.close()
++                f.update(tick=arena.tick,peak_ms=peak,calls=calls,movement_head_considered=guide.considered,movement_head_overrides=guide.overridden);print(json.dumps(f),file=output,flush=True);print(g[:8],seat,f['outcome'],flush=True)
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('stage',choices=('train','eval'))
++    for k in ('maps','checkpoint','out'):p.add_argument('--'+k,required=True)
++    for k in ('training','labels','head','opponent'):p.add_argument('--'+k)
++    a=p.parse_args();train(a) if a.stage=='train' else evaluate(a)

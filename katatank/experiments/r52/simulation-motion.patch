@@ -1,0 +1,178 @@
+diff --git a/katatank/duel_public_guide.py b/katatank/duel_public_guide.py
+index 21ea091d..85382f5b 100644
+--- a/katatank/duel_public_guide.py
++++ b/katatank/duel_public_guide.py
+@@ -14,7 +14,7 @@ from katatank.duel_safe_fire import contact,profile
+ from katatank.duel_forward_cert import certifier
+ from katatank.native_arena import action
+ class Guide:
+-    def __init__(self,style='contact',timing=None,chassis=None):self.chassis=chassis;self.prev=None;self.enemy_v=(0.,0.);self.timing=timing;self.graph=None;self.last=None;self.style=style;self.shelter=None;self.next_cover_tick=-1
++    def __init__(self,style='contact',timing=None,chassis=None):self.chassis=chassis;self.prev=None;self.last_enemy_angle=None;self.last_enemy_ctrl=(0.,0.);self.enemy_v=(0.,0.);self.timing=timing;self.graph=None;self.last=None;self.style=style;self.shelter=None;self.next_cover_tick=-1
+     def grid(self,m):
+         step=24.;w,h=m['width'],m['height'];nx=math.ceil(w/step);ny=math.ceil(h/step)
+         gx,gy=np.meshgrid((np.arange(nx)+.5)*step,(np.arange(ny)+.5)*step);free=np.ones_like(gx,dtype=bool)
+@@ -67,8 +67,12 @@ class Guide:
+         e=next(p for p in o['players'] if p['id']!=z['id']);ex,ey=e['x'],e['y']
+         if self.prev is not None:
+             dt=(o['tick']-self.prev[2])/60
+-            if dt>0:self.enemy_v=((ex-self.prev[0])/dt,(ey-self.prev[1])/dt)
+-        self.prev=(ex,ey,o['tick'])
++            if dt>0:
++                self.enemy_v=((ex-self.prev[0])/dt,(ey-self.prev[1])/dt)
++                m=max(-1.,min(1.,(self.enemy_v[0]*math.cos(e['angle'])+self.enemy_v[1]*math.sin(e['angle']))/e['moveSpeed']))
++                t=max(-1.,min(1.,math.remainder(e['angle']-self.last_enemy_angle,math.tau)/(dt*e['turnSpeed']))) if self.last_enemy_angle is not None else 0.
++                self.last_enemy_ctrl=(m,t)
++        self.prev=(ex,ey,o['tick']);self.last_enemy_angle=e['angle']
+         locked=profile()=='locked-flight-2p-v3'
+         if locked and any(b['ownerId']==z['id'] for b in o['bullets']):return {}
+         if profile() in ('forward-contact-2p-v2','locked-flight-2p-v3'):
+@@ -96,10 +100,43 @@ class Guide:
+         # inside the public zone to chasing an uncertifiable shot.
+         d=math.hypot(ex-x,ey-y)
+         tx,ty=(ex,ey) if o['time']<zone['startSeconds'] else (zone['cx'],zone['cy'])
+-        if self.style not in ('contact','sniper','track'):tx,ty=self.refuge(o,x,y,ex,ey)
++        if self.style not in ('contact','sniper','track','motion'):tx,ty=self.refuge(o,x,y,ex,ey)
+         src=self.node(x,y);dst=self.node(tx,ty)
+         if math.hypot(tx-x,ty-y)>96:tx,ty=self.next(src,dst)
+         want=math.atan2(ty-y,tx-x);v=z['moveSpeed'];turn=z['turnSpeed'];near=self.style in ('contact','sniper','track') and d<100 and o['time']<zone['startSeconds']
++        if self.style=='motion':
++            from katatank.duel_public_rollout import forecast
++            # Attack target stays inside the currently visible zone; otherwise
++            # return toward the legal safe area. No hidden opponent state.
++            if o['time']>=zone['startSeconds']:
++                from katatank.duel_forward_cert import zone_scale
++                def margin(xx,yy):
++                    sc=zone_scale(zone,(o['tick']+24)/60)
++                    cx,cy=zone['cx'],zone['cy'];m=o['map']['outline'];v=[]
++                    for k,a in enumerate(m):
++                        b=m[(k+1)%len(m)];ax=cx+(a['x']-cx)*sc;ay=cy+(a['y']-cy)*sc;dx=b['x']-a['x'];dy=b['y']-a['y'];nx,ny=-dy,dx
++                        if (cx-a['x'])*nx+(cy-a['y'])*ny<0:nx,ny=-nx,-ny
++                        v.append(((xx-ax)*nx+(yy-ay)*ny)/math.hypot(dx,dy))
++                    return min(v)
++                if margin(x,y)>40 and margin(ex,ey)>16:
++                    tx,ty=ex,ey
++                    if d>96:tx,ty=self.next(src,self.node(tx,ty))
++            near=d<110 and math.hypot(ex-tx,ey-ty)<10
++            rows=forecast(o,c,tx,ty,*self.last_enemy_ctrl)
++            def cost(i):
++                vs=rows[i]
++                hp_old=max(v[0] for v in vs[:2]);hp_new=vs[2][0]
++                # prioritise observed threats. New opponent action is merely a
++                # synthetic fire-ready scenario with smaller weight. Costs
++                # and lookahead lengths are engineering priors, not trained.
++                result=hp_old*1000 + max(0,hp_new-hp_old)*110
++                result+=sum(max(0,22-v[4])*5 for v in vs)/3
++                if near:
++                    result+=sum(abs(v[2]-49)+32*v[3] for v in vs)/3
++                else:
++                    result+=sum(v[2]+6*v[3] for v in vs)/3
++                return result-.2*float(prior[i])
++            return dict(ACTIONS[min(rows,key=cost)])
+         # Original prior only resolves near-ties in this explicitly hybrid
+         # exploration policy. It must not be represented as NN-only strength.
+         score=[]
+@@ -125,13 +162,16 @@ def main():
+     import time,hashlib
+     p=argparse.ArgumentParser()
+     for k in ('maps','opponent','checkpoint','out'):p.add_argument('--'+k,required=True)
+-    p.add_argument('--chassis',choices=['scout','cruiser','barrage','sniper','heavy','assault']);p.add_argument('--timing-head');p.add_argument('--start',type=int,default=0);p.add_argument('--seats',choices=['both','0','1'],default='both');p.add_argument('--style',choices=['contact','cover','orbit','sniper','track'],default='contact');p.add_argument('--count',type=int,default=8);a=p.parse_args();torch.set_num_threads(1)
++    p.add_argument('--chassis',choices=['scout','cruiser','barrage','sniper','heavy','assault']);p.add_argument('--timing-head');p.add_argument('--start',type=int,default=0);p.add_argument('--seats',choices=['both','0','1'],default='both');p.add_argument('--style',choices=['contact','cover','orbit','sniper','track','motion'],default='contact');p.add_argument('--count',type=int,default=8);a=p.parse_args();torch.set_num_threads(1)
+     t=load_checkpoint(a.checkpoint);model=ModelPrior(t.model);code=identity();maps=load_maps(a.maps)[a.start:a.start+a.count];timing=json.loads(Path(a.timing_head).read_text()) if a.timing_head else None
+     if not maps or (timing and timing['schema']!='public-timing-geometry-v1'):raise ValueError('map or head')
+     if set(t.state.get('tank_train_maps',[]))&{g for g,_ in maps}:raise ValueError('map overlap')
+     if profile()=='locked-flight-2p-v3':
+         from katatank.duel_flight_oracle import compiler
+         compiler()  # initialization, counted separately from decision budget
++    if a.style=='motion':
++        from katatank.duel_public_rollout import compiler as motion_compiler
++        motion_compiler()
+     folder=Path(a.out+'.tapes');folder.mkdir(exist_ok=False)
+     with open(a.out,'x',buffering=1) as output:
+         for g,row in maps:
+diff --git a/katatank/duel_public_rollout.py b/katatank/duel_public_rollout.py
+new file mode 100644
+index 00000000..2269674e
+--- /dev/null
++++ b/katatank/duel_public_rollout.py
+@@ -0,0 +1,81 @@
++"""Public-observation-only movement counterfactuals for the virtual 2P referee.
++
++No reconstruction from privileged match objects. Observed projectiles use
++their public age and motion and a conservative unknown bounce-count bound.
++All hypothetical opponent actions are explicitly synthetic scenarios, not reads
++of the original opponent. No firing is selected here, and no safety claim is
++made about opponent departures from the scenario.
++"""
++from functools import lru_cache
++import ctypes as C
++import json,math,subprocess,tempfile,zipfile
++from pathlib import Path
++from katatank.referee_build import ARCHIVE,ARCHIVE_SHA,SOURCE_SHA,checked,load
++from katatank.duel_flight_oracle import template
++from katatank.duel_forward_cert import zone_scale
++from katatank.nn_features import ACTIONS
++
++# Output 6 fields for each scenario: loss, enemy loss, target distance, aim
++# error, final zone margin and movement from initial state. Deliberately use
++# the unchanged calibrated arcade-game solver rather than point sampling.
++CODE=r"""
++void kt_public_forecast(MatchState *base, const double *moves, int n,
++    double emove, double eturn, double tx, double ty, int horizon, double *out) {
++ for(int a=0;a<n;a++) for(int sc=0;sc<3;sc++) {
++   MatchState st=*base;
++   Tank *me=&st.tanks[0], *en=&st.tanks[1];
++   me->mv=moves[a*2];me->tn=moves[a*2+1];me->fire=0;
++   en->mv=sc==0?0:emove;en->tn=sc==0?0:eturn;en->fire=sc==2;
++   if(sc==2)en->cooldown=0;
++   // Ignore synthetic kill rewards in risk score by using inflated HP.
++   me->hp=en->hp=1000;
++   for(int j=0;j<horizon && st.tick<st.maxTick;j++) {
++     step_one_frame(&st);
++   }
++   double *v=out+(a*3+sc)*6;
++   double dx=en->x-me->x,dy=en->y-me->y;
++   v[0]=1000-me->hp;v[1]=1000-en->hp;
++   v[2]=hypot(me->x-tx,me->y-ty);
++   v[3]=fabs(remainder(atan2(dy,dx)-me->angle,6.2831853071795864769));
++   v[4]=zone_margin(&st,me->x,me->y,zone_scale_at(&st,(double)st.tick/60.0));
++   v[5]=hypot(me->x-base->tanks[0].x,me->y-base->tanks[0].y);
++ }
++}
++"""
++_TMP=None
++@lru_cache(maxsize=1)
++def compiler():
++    global _TMP
++    checked(ARCHIVE.read_bytes(),ARCHIVE_SHA)
++    with zipfile.ZipFile(ARCHIVE) as z: src=checked(z.read('referee.c'),SOURCE_SHA['referee.c'])
++    _TMP=tempfile.TemporaryDirectory(prefix='public-game-rollout-')
++    d=Path(_TMP.name);c=d/'forecast.c';so=d/'forecast.so';c.write_bytes(src+b'\n'+CODE.encode())
++    subprocess.run(['gcc','-O3','-fPIC','-shared',str(c),'-lm','-o',str(so)],check=True,capture_output=True)
++    mod=C.CDLL(str(so));mod.kt_public_forecast.argtypes=[C.POINTER(load().CMatchState),C.POINTER(C.c_double),C.c_int,C.c_double,C.c_double,C.c_double,C.c_double,C.c_int,C.POINTER(C.c_double)];mod.kt_public_forecast.restype=None
++    return mod
++
++def public_model(o,c):
++    if o['phase']!='battle' or len(o['players'])!=2 or c['physicsHz']!=60 or c['decisionHz']!=15 or o['rules']['version']!='tank-library-v1':raise ValueError('unsupported public game')
++    me=o['self'];enemy=next(p for p in o['players'] if p['id']!=me['id'])
++    R=load();s=R.CMatchState.from_buffer_copy(template(json.dumps(o['map'],sort_keys=True,separators=(',',':')),me['tankType']));s.tick=o['tick']
++    if abs(zone_scale(o['zone'],o['tick']/60)-o['zone']['scale'])>1e-9:raise ValueError('zone')
++    s.nextBulletId=len(o['bullets']);s.pickupAvail=0
++    for j,p in enumerate((me,enemy)):
++        t=s.tanks[j];t.tankType=R.TYPE_IDX[p['tankType']];t.x=p['x'];t.y=p['y'];t.angle=p['angle'];t.alive=int(p['alive'])
++        t.moveSpeed=p['moveSpeed'];t.turnSpeed=p['turnSpeed'];t.bulletSpeed=p['bulletSpeed'];t.maxBullets=p['maxBullets'];t.hp=p['hp'];t.maxHp=p['maxHp'];t.cooldown=10;t.inFlight=0;t.outTicks=round(p['outsideSeconds']*60)
++    if len(o['bullets'])>len(s.bullets):raise ValueError('bullet capacity')
++    for j,p in enumerate(o['bullets']):
++        b=s.bullets[j];b.id=j;b.owner=0 if p['ownerId']==me['id'] else 1;b.tankType=R.TYPE_IDX[p['tankType']];b.active=1;b.x=p['x'];b.y=p['y'];b.vx=p['vx'];b.vy=p['vy'];b.age=p['age'];b.bounces=0
++        b.r=R.TANK_TYPES[p['tankType']]['bulletRadius']
++        # Unknown actual historical bounce count => assume maximum lifetime.
++        b.bounceLimit=3 if p['tankType']=='sniper' else 4 if p['tankType']=='assault' else 999999
++        s.tanks[b.owner].inFlight+=1
++    return s
++
++def forecast(o,c,tx,ty,emove,eturn,horizon=24):
++    s=public_model(o,c)
++    ids=[i for i,a in enumerate(ACTIONS[7:],7) if not a['fire']]
++    pairs=(C.c_double*(2*len(ids)))(*(v for i in ids for v in (ACTIONS[i]['move'],ACTIONS[i]['turn'])))
++    data=(C.c_double*(18*len(ids)))()
++    compiler().kt_public_forecast(C.byref(s),pairs,len(ids),emove,eturn,tx,ty,horizon,data)
++    return {i:[tuple(data[pos*18+j*6:pos*18+(j+1)*6]) for j in range(3)] for pos,i in enumerate(ids)}

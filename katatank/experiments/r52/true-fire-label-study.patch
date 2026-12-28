@@ -1,0 +1,342 @@
+diff --git a/katatank/duel_actual_fire_labels.py b/katatank/duel_actual_fire_labels.py
+new file mode 100644
+index 00000000..30cc35fd
+--- /dev/null
++++ b/katatank/duel_actual_fire_labels.py
+@@ -0,0 +1,61 @@
++"""Private offline virtual-game timing-label audit; opposing actions replay only."""
++import argparse,collections,hashlib,json,tempfile
++from pathlib import Path
++import numpy as np
++from katatank.duel_2p_train import load_maps,new_arena
++from katatank.duel_provenance import setup_id,identity
++from katatank.duel_event_oracle import Oracle
++from katatank.duel_fire_funnel import physics,unrestricted
++from katatank.nn_features import ACTIONS,encode_public
++from katatank.native_arena import action
++def sha(b):return hashlib.sha256(b).hexdigest()
++def audit(ar,actslog,seat,oracle):
++    pending=[];events=[];counts=collections.Counter();decisions=[]
++    for tick,acts in actslog:
++        if ar.tick!=tick:raise ValueError('tick')
++        o,c=ar.observation(seat);shadow=ar.clone();lo=ar.match.S.nextBulletId
++        if o['phase']=='battle':
++            encoded=encode_public(o,c);mask=encoded[2];valid=mask[[bool(v.get('fire')) for v in ACTIONS]]
++            own=action(acts[seat]);selected=next((i for i,z in enumerate(ACTIONS[7:],7) if action(z)==own),None)
++            if selected is None:counts['not_discrete']+=1
++            elif not mask[selected]:raise ValueError('actual action failed public mask')
++            counts['battle']+=1;counts['window']+=int(valid.any());counts['requested']+=int(own['fire'])
++            timing,emitted=physics(shadow,acts,seat)
++            counts['emitted']+=emitted;counts['request_no_spawn']+=int(own['fire'] and not emitted)
++            counts['window_holding']+=int(valid.any() and not own['fire']);counts['ready_but_holding']+=int(valid.any() and not own['fire'] and any(v['cooldown']==0 and v['free_slots']>0 and v['pool_free'] for v in timing))
++            decisions.append(dict(tick=tick,window=bool(valid.any()),requested=own['fire'],emitted=emitted,action=own))
++            if emitted:pending.append((tick,selected,lo,shadow.match.S.nextBulletId,unrestricted(o,c)))
++        else:shadow.advance(acts)
++        events+=oracle.step(ar,acts)
++        if shadow.native_state_bytes()!=ar.native_state_bytes():raise ValueError('native frame mismatch')
++    raw,cc=ar.native_state_bytes()
++    if not ar.terminal:raise ValueError('not terminal')
++    points,_=ar.scores();hits=[v for v in events if v['owner']==seat and v['victim']!=seat];bad=[v for v in events if v['owner']==seat and v['victim']==seat]
++    counts['hits']=len(hits);counts['self_hits']=len(bad)
++    rows=[];labels=[]
++    for tick,i,lo,hi,features in pending:
++        actual=[v for v in hits if lo<=v['projectile_id']<hi]
++        if actual and not any(lo<=v['projectile_id']<hi for v in bad) and i is not None:
++            rows.append(features); labels.append(dict(tick=tick,action=i,terminal=float(points[seat]),hits=actual))
++    return counts,decisions,events,rows,labels,sha(raw+bytes(cc)),float(points[seat])
++def main():
++ p=argparse.ArgumentParser()
++ for k in ('maps','tapes','out'):p.add_argument('--'+k,required=True)
++ a=p.parse_args();d=Path(a.tapes);out=Path(a.out);out.mkdir(exist_ok=False)
++ maps=load_maps(a.maps)[:6];facts=json.loads((d/'facts.json').read_bytes());allrows=[];alllabels=[];reports=[];total=collections.Counter()
++ with tempfile.TemporaryDirectory() as tmp:
++  oracle=Oracle(tmp)
++  for f in facts:
++   i=f['index'];g,r=maps[i];s=f['seat']
++   if g!=f['map'] or setup_id(r)!=f['setup']:raise ValueError('setup')
++   b=(d/f'{i}-{s}.json').read_bytes()
++   if sha(b)!=f['tape_sha']:raise ValueError('tape')
++   if f['outcome']!='valid' or f['source']['dirty'] or f['native_fallback_frames']!=0:raise ValueError('invalid source')
++   n,dec,events,rows,labels,term,points=audit(new_arena(r),json.loads(b),s,oracle)
++   if term!=f['terminal_sha'] or points!=f['score']:raise ValueError('terminal')
++   total.update(n);allrows+=rows;alllabels.extend(dict(z,index=i,seat=s,map=g) for z in labels)
++   reports.append(dict(index=i,seat=s,map=g,counts=dict(n),score=points,events=events,decisions=dec))
++ print(dict(total),flush=True)
++ (out/'report.json').write_text(json.dumps(dict(source=identity(),scope='actual original training-tape replay only, no opponent supervision',total=dict(total),labels=alllabels,rows=reports),indent=2))
++ if allrows:np.savez_compressed(out/'hit-features.npz',**{str(i):a for i,a in enumerate(map(np.stack,zip(*allrows)))})
++if __name__=='__main__':main()
+diff --git a/katatank/duel_custom_timing_curriculum.py b/katatank/duel_custom_timing_curriculum.py
+new file mode 100644
+index 00000000..a08ad581
+--- /dev/null
++++ b/katatank/duel_custom_timing_curriculum.py
+@@ -0,0 +1,84 @@
++"""Custom initial-position, original map geometry timing curriculum. These are
++controlled own games, not normal spawn distribution or native Baby victories.
++Negative arm deliberately tests unsafe action under controlled game simulation,
++never deployed. Both alternatives run in the unmodified referee to terminal.
++"""
++import argparse,json,math,tempfile
++from pathlib import Path
++import numpy as np
++from katatank.duel_2p_train import load_maps
++from katatank.native_arena import NativeArena
++from katatank.duel_event_oracle import Oracle
++from katatank.duel_safe_fire import point_segment
++from katatank.duel_forward_cert import certifier
++from katatank.duel_fire_funnel import unrestricted
++from katatank.duel_actual_fire_labels import sha
++from katatank.nn_features import ACTIONS
++from katatank.duel_provenance import identity
++SHOT=dict(move=0,turn=0,fire=True);HOLD=dict(move=0,turn=0,fire=False)
++F,H=ACTIONS.index(SHOT),ACTIONS.index(HOLD)
++def safe_location(m,x,y,clear=19.):
++    outline=m['outline'];cx=sum(p['x'] for p in outline)/len(outline);cy=sum(p['y'] for p in outline)/len(outline)
++    for i,p in enumerate(outline):
++        q=outline[(i+1)%len(outline)];dx,dy=q['x']-p['x'],q['y']-p['y'];cross=lambda x,y:dx*(y-p['y'])-dy*(x-p['x'])
++        if math.copysign(1.,cross(cx,cy))*cross(x,y)<=clear*math.hypot(dx,dy):return False
++    return all(point_segment(x,y,w['x1'],w['y1'],w['x2'],w['y2'])>clear for w in m['walls'])
++def proposed(m,rng,positive):
++    angle=float(rng.uniform(-math.pi,math.pi));ux,uy=math.cos(angle),math.sin(angle)
++    if positive:
++        x,y=float(rng.uniform(m['width']*.3,m['width']*.7)),float(rng.uniform(m['height']*.3,m['height']*.7))
++        d=float(rng.uniform(48,52));ex,ey=x+d*ux,y+d*uy
++    else:
++        w=m['walls'][int(rng.integers(len(m['walls'])))];dx,dy=w['x2']-w['x1'],w['y2']-w['y1'];length=math.hypot(dx,dy)
++        if length<100:return None
++        u=float(rng.uniform(.3,.7));cx,cy=w['x1']+u*dx,w['y1']+u*dy;sign=float(rng.choice([-1.,1.]))
++        ux,uy=dy/length*sign,-dx/length*sign;angle=math.atan2(uy,ux);d=float(rng.uniform(35,42));x,y=cx-d*ux,cy-d*uy
++        ex,ey=float(rng.uniform(m['width']*.3,m['width']*.7)),float(rng.uniform(m['height']*.3,m['height']*.7))
++        if math.hypot(ex-x,ey-y)<100:return None
++    if not safe_location(m,x,y) or not safe_location(m,ex,ey):return None
++    return [dict(x=x,y=y,angle=angle),dict(x=ex,y=ey,angle=angle+math.pi)]
++def play(a,oracle,fire):
++    logs=[];events=[]
++    while not a.terminal:
++        tick=a.tick;acts=[SHOT if fire and tick==60 else HOLD,HOLD]
++        logs.append([tick,acts]);events.extend(oracle.step(a,acts))
++    raw,c=a.native_state_bytes();points,_=a.scores()
++    return logs,events,sha(raw+bytes(c)),float(points[0])
++def main():
++ p=argparse.ArgumentParser();p.add_argument('--maps',required=True);p.add_argument('--out',required=True);a=p.parse_args()
++ out=Path(a.out);out.mkdir(exist_ok=False);source=identity();rng=np.random.default_rng(380111);evidence=[];rows=[]
++ with tempfile.TemporaryDirectory() as tmp:
++  oracle=Oracle(tmp)
++  for i,(geo,r) in enumerate(load_maps(a.maps)[:6]):
++   for positive in (True,False):
++    done=0
++    for attempt in range(1000):
++       spawns=proposed(r['map'],rng,positive)
++       if spawns is None:continue
++       seed=int(rng.integers(1,2**31));ar=NativeArena(r['map'],spawns,['scout','heavy'],seed=seed)
++       for j in range(15):ar.advance([HOLD,HOLD])
++       o,c=ar.observation(0)
++       if any(math.dist((z['x'],z['y']),(s['x'],s['y']))>1e-7 for z,s in zip(o['players'],spawns)):continue
++       safe=bool(certifier(o,c)(SHOT))
++       if positive!=safe:continue
++       # Quickly probe actual single shooting event before committing full two games.
++       test=ar.clone();ev=[]
++       for j in range(36):
++          if test.terminal:break
++          ev+=oracle.step(test,[SHOT if j==0 else HOLD,HOLD])
++       good=any(e['owner']==0 and e['victim']==1 for e in ev);bad=any(e['owner']==0 and e['victim']==0 for e in ev)
++       if (positive and not(good and not bad)) or (not positive and not(bad and not good)):continue
++       shoot=play(ar.clone(),oracle,True);hold=play(ar.clone(),oracle,False)
++       if any(e['owner']==0 for e in hold[1]):raise ValueError('control emission')
++       prefix=f'{i}-{int(positive)}-{done}'
++       fact=dict(index=i,map=geo,custom=True,spawns=spawns,seed=seed,hit=int(positive),scope='matched custom full games on original geometry',certificate=safe,fire=F,hold=H,actual_events=shoot[1],control_events=hold[1],actual_terminal=shoot[2],control_terminal=hold[2],actual_score=shoot[3],control_score=hold[3])
++       for tag,res in [('shoot',shoot),('hold',hold)]:
++          # Include full prep tape in persisted evidence.
++          logs=[[t,[HOLD,HOLD]] for t in range(0,60,4)]+res[0]
++          b=json.dumps(logs,separators=(',',':')).encode();(out/f'{prefix}-{tag}.json').write_bytes(b);fact[tag+'_tape_sha']=sha(b)
++       rows.append((*unrestricted(o,c),int(positive),F,H));evidence.append(fact);done+=1;print(i,positive,done,flush=True)
++       if done>=3:break
++    if done<3:print('missing support',i,positive,done,flush=True)
++ (out/'report.json').write_text(json.dumps(dict(source=source,scope='custom initial-position controlled full-game results, not official-spawn or native opposition',rows=evidence),indent=2))
++ if rows:np.savez_compressed(out/'pairs.npz',**{str(i):x for i,x in enumerate(map(np.stack,zip(*rows)))})
++if __name__=='__main__':main()
+diff --git a/katatank/duel_fire_practice.py b/katatank/duel_fire_practice.py
+new file mode 100644
+index 00000000..56f49831
+--- /dev/null
++++ b/katatank/duel_fire_practice.py
+@@ -0,0 +1,36 @@
++"""Produce full games and own timing evidence on six predeclared train geometries."""
++import argparse,hashlib,json,time,tempfile
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_2p_train import load_maps,new_arena
++from katatank.duel_provenance import setup_id,identity
++from katatank.duel_public_guide import Guide
++from katatank.duel_curriculum import benchmark_move
++from katatank.checkpoint import load_checkpoint
++from katatank.trajectory import ModelPrior
++from katatank.nn_features import encode_public
++from katatank.duel_actual_fire_labels import audit,sha
++from katatank.duel_event_oracle import Oracle
++def main():
++ p=argparse.ArgumentParser()
++ for k in ('maps','checkpoint','out'):p.add_argument('--'+k,required=True)
++ a=p.parse_args();torch.set_num_threads(1);model=ModelPrior(load_checkpoint(a.checkpoint).model);maps=load_maps(a.maps)[:6];out=Path(a.out);out.mkdir(exist_ok=False)
++ allrows=[];labels=[];facts=[]
++ with tempfile.TemporaryDirectory() as tmp:
++  oracle=Oracle(tmp)
++  for i,(g,r) in enumerate(maps):
++   for name in ('idle','patrol'):
++    seat=i%2;ar=new_arena(r);guide=Guide('sniper');tape=[];peak=0.
++    while not ar.terminal:
++     o,c=ar.observation(seat);t=time.perf_counter()
++     own=guide.choose(o,c,model([encode_public(o,c)])[0]);peak=max(peak,(time.perf_counter()-t)*1000)
++     u,v=ar.observation(1-seat);weak=benchmark_move(name,u,v);acts=[None,None];acts[seat]=own;acts[1-seat]=weak;tape.append([ar.tick,acts]);ar.advance(acts)
++    raw,cc=ar.native_state_bytes();b=json.dumps(tape,separators=(',',':')).encode();(out/f'{i}-{name}.json').write_bytes(b)
++    n,dec,ev,rows,lab,term,pts=audit(new_arena(r),tape,seat,oracle)
++    if term!=sha(raw+bytes(cc)):raise ValueError('native recheck')
++    facts.append(dict(index=i,map=g,setup=setup_id(r),scope='own-guide-vs-weak',opponent=name,seat=seat,score=pts,counts=dict(n),tape_sha=sha(b),terminal_sha=term,peak_ms=peak,events=ev))
++    allrows.extend(rows);labels.extend(dict(z,index=i,map=g,seat=seat,practice=name) for z in lab)
++    (out/'facts.json').write_text(json.dumps(facts,indent=2));print(i,name,pts,n,flush=True)
++ if allrows:np.savez_compressed(out/'features.npz',**{str(i):x for i,x in enumerate(map(np.stack,zip(*allrows)))})
++ (out/'report.json').write_text(json.dumps(dict(source=identity(),checkpoint=sha(Path(a.checkpoint).read_bytes()),facts=facts,labels=labels),indent=2))
++if __name__=='__main__':main()
+diff --git a/katatank/duel_timing.py b/katatank/duel_timing.py
+index 7f4742dd..3a3396c2 100644
+--- a/katatank/duel_timing.py
++++ b/katatank/duel_timing.py
+@@ -51,9 +51,17 @@ def prepare(seeds,oracle):
+     return list(map(np.stack,zip(*rows))),facts
+ def timing_logits(model,inputs):
+     from katatank.nn_model import forward
+-    sp,g,l,i,p,target=inputs;device=next(model.parameters()).device
++    sp,g,l,i,p,target=inputs[:6];device=next(model.parameters()).device
+     terms=[torch.as_tensor(x,device=device) for x in (sp,g,l,i,p)];logits,_,_=forward(model,*terms)
+-    return logits[:,0,F]-logits[:,0,H],torch.as_tensor(target,device=device,dtype=logits.dtype)
++    if len(inputs)==6:
++        score=logits[:,0,F]-logits[:,0,H]
++    elif len(inputs)==8:
++        fi,ho=map(lambda x:torch.as_tensor(x,device=device,dtype=torch.long),inputs[6:])
++        if not all(7<=int(j)<len(ACTIONS) and ACTIONS[int(j)].get('fire') and ACTIONS[int(k)]==dict(ACTIONS[int(j)],fire=False) for j,k in zip(fi,ho)):raise ValueError('not a matched firing/withholding action')
++        idx=torch.arange(len(fi),device=device);score=logits[idx,0,fi]-logits[idx,0,ho]
++    else:raise ValueError('unexpected timing dataset')
++    return score,torch.as_tensor(target,device=device,dtype=logits.dtype)
++
+ def metrics(model,ds):
+     model.eval();est=[]
+     with torch.inference_mode():
+diff --git a/katatank/duel_train_actual_pairs.py b/katatank/duel_train_actual_pairs.py
+new file mode 100644
+index 00000000..6df51594
+--- /dev/null
++++ b/katatank/duel_train_actual_pairs.py
+@@ -0,0 +1,113 @@
++"""Train on observed own shot utility, separate from genuine search labels.
++
++Auxiliary pairs compare chosen public action with precisely the same movement
++but fire withheld. The target is an actual shot's hit outcome in the frozen
++recorded path, NOT a proof withholding would have won. Control only verifies
++one-step own emission/no emission. Opponent commands are replay inputs, never
++targets. No search visits synthesized. Weak curriculum stays separately tagged.
++"""
++import argparse,hashlib,json,tempfile,collections
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_2p_train import load_maps,new_arena,head_digest
++from katatank.duel_provenance import identity,setup_id
++from katatank.duel_fire_funnel import unrestricted,physics
++from katatank.duel_actual_fire_labels import sha
++from katatank.nn_features import ACTIONS
++from katatank.native_arena import action
++from katatank.duel_timing import timing_logits
++from katatank.checkpoint import load_checkpoint,save_checkpoint
++from katatank.search_data import read
++from katatank.td_targets import build_td,targets
++from katatank.trajectory import model_fingerprint
++def extract(maps,folder,facts):
++    rows=[];evidence=[]
++    for f in facts:
++        i=f['index'];seat=f['seat'];g,r=maps[i]
++        if g!=f['map']:raise ValueError('map')
++        suffix=f['opponent'] if isinstance(f.get('opponent'),str) else seat
++        path=folder/(f"{i}-{suffix}.json");raw=path.read_bytes()
++        if sha(raw)!=f['tape_sha']:raise ValueError('tape')
++        ar=new_arena(r)
++        for tick,acts in json.loads(raw):
++            assert ar.tick==tick
++            own=action(acts[seat])
++            if tick>=60 and own['fire']:
++                o,c=ar.observation(seat);lo=ar.match.S.nextBulletId
++                probe=ar.clone();_,emitted=physics(probe,acts,seat);hi=probe.match.S.nextBulletId
++                if emitted:
++                    fi=next(k for k,z in enumerate(ACTIONS[7:],7) if action(z)==own)
++                    held=own.copy();held['fire']=False;ho=next(k for k,z in enumerate(ACTIONS[7:],7) if action(z)==held)
++                    control=ar.clone();alt=acts.copy();alt[seat]=held;_,withheld=physics(control,alt,seat)
++                    assert withheld==0
++                    ownhits=[z for z in f['events'] if z['owner']==seat and lo<=z['projectile_id']<hi]
++                    hit=any(z['victim']!=seat for z in ownhits);selfhit=any(z['victim']==seat for z in ownhits)
++                    if selfhit:raise ValueError('unexpected self damage')
++                    rows.append((*unrestricted(o,c),int(hit),fi,ho));evidence.append(dict(index=i,map=g,seat=seat,tick=tick,scope='own-guide-vs-weak' if isinstance(f.get('opponent'),str) else 'original-native-training',practice=f.get('opponent') if isinstance(f.get('opponent'),str) else None,fire=fi,hold=ho,shot_ids=[lo,hi],actual_fired=emitted,withheld_fired=withheld,hit=int(hit),score=f['score'],events=ownhits))
++                ar.advance(acts)
++            else:ar.advance(acts)
++        raw,cc=ar.native_state_bytes()
++        if not ar.terminal or sha(raw+bytes(cc))!=f['terminal_sha']:raise ValueError('terminal')
++    return rows,evidence
++def metrics(m,ds):
++    m.eval();out=[]
++    with torch.inference_mode():
++        for i in range(0,len(ds[5]),16):
++            out.extend(torch.sigmoid(timing_logits(m,[z[i:i+16] for z in ds])[0]).cpu().tolist())
++    y=ds[5];p=np.asarray(out)
++    return dict(n=len(y),positive=int(y.sum()),negatives=int((1-y).sum()),hit_prefer_fire=int((p[y==1]>.5).sum()),miss_prefer_hold=int((p[y==0]<.5).sum()),brier=float(((p-y)**2).mean()))
++def main():
++ p=argparse.ArgumentParser()
++ for k in ('maps','census','tapes','practice','custom','base','mixed','out'):p.add_argument('--'+k,required=True)
++ a=p.parse_args();torch.set_num_threads(1);torch.manual_seed(48139);out=Path(a.out);out.mkdir(exist_ok=False)
++ maps=load_maps(a.maps);source=identity();tf=Path(a.tapes);pr=Path(a.practice);rep=json.loads((Path(a.census)/'report.json').read_bytes());orig=json.loads((tf/'facts.json').read_bytes());rr=[]
++ for f,j in zip(orig,rep['rows']):
++    if f['index']!=j['index'] or f['seat']!=j['seat']:raise ValueError('record')
++    rr.append({**f,'events':j['events']})
++ rows,ev=extract(maps,tf,rr)
++ r2,e2=extract(maps,pr,json.loads((pr/'facts.json').read_bytes()))
++ rows.extend(r2);ev.extend(e2)
++ cu=Path(a.custom);cr=json.loads((cu/'report.json').read_bytes())
++ with np.load(cu/'pairs.npz',allow_pickle=False) as z:
++    arrays=[z[str(i)] for i in range(8)]
++    rows.extend(zip(*arrays));ev.extend(cr['rows'])
++ if len(ev)!=len(rows):raise ValueError('label count')
++ for x in cr['rows']:
++    if x['index']>5 or not x['custom'] or x['hit']!=int(x['certificate']):raise ValueError('custom evidence')
++ (out/'pairs.json').write_text(json.dumps(ev,indent=2))
++ tr=[i for i,e in enumerate(ev) if e['index']<4];va=[i for i,e in enumerate(ev) if 4<=e['index']<6]
++ hist=lambda ids:{k:{'positive':sum(e['index']==k and e['hit'] for i in ids for e in [ev[i]]),'miss':sum(e['index']==k and not e['hit'] for i in ids for e in [ev[i]])} for k in range(6)}
++ data=list(map(np.stack,zip(*rows)));np.savez_compressed(out/'pairs.npz',**{str(i):x for i,x in enumerate(data)})
++ report=dict(source=source,base_sha256=sha(Path(a.base).read_bytes()),counts_train=hist(tr),counts_holdout=hist(va),scope='observed actual hit/miss in own recorded full games + matched one-step no-emission control; weak separate; not search visits or guaranteed action superiority')
++ report['base_exposure']= 'S2 trained on geometries 0..2; actual P/V/TD update only uses rows from maps 0..3'; print(report,flush=True)
++ pos=[i for i in tr if ev[i]['hit']];neg=[i for i in tr if not ev[i]['hit']]
++ if len(pos)<4 or len({ev[i]['index'] for i in pos})<2 or len(neg)<4 or not any(ev[i]['hit'] for i in va) or not any(not ev[i]['hit'] for i in va):
++    report['status']='insufficient support';(out/'report.json').write_text(json.dumps(report,indent=2));return
++ t=load_checkpoint(a.base);root=Path(a.mixed);rp=json.loads((root/'report.json').read_bytes())
++ cols=('spatial','global_input','legal','cell','prep','search_visits','row_terminal_points','td');groups=[]
++ with tempfile.TemporaryDirectory() as tmp:
++    td=build_td(tmp);m=dict(maps)
++    for row in rp['facts']:
++        if row['map_sha256'] not in {g for g,_ in maps[:4]}:continue
++        files=[f for f in root.glob('*.npz') if sha(f.read_bytes())==row['shard_sha256']]
++        if len(files)!=1:raise ValueError('source binding')
++        fn=files[0]
++        if row['source']=='selfplay':
++            with np.load(fn,allow_pickle=False) as z:fp=z['model_fingerprint'].item()
++            d=read(fn,new_arena(m[row['map_sha256']]),fp);d['td']=targets(td,d,361);d['row_terminal_points']=d['terminal_points'][d['seat']]
++        else:
++            with np.load(fn,allow_pickle=False) as z:d={k:z[k] for k in cols}
++        groups.append({k:d[k] for k in cols})
++ real={k:np.concatenate([z[k] for z in groups]) for k in cols};real.update(schema='katatank-curriculum-v1',source='verified_mixed_reanalysis')
++ held=[a[va] for a in data];before=metrics(t.model,held);rng=np.random.default_rng(6811)
++ initial={k:head_digest(t.model,k) for k in ('policy_head','value_head')}
++ losses=[]
++ for i in range(48):
++    inds=rng.choice(len(real['td']),8,replace=False);pairs=np.concatenate((rng.choice(pos,4,replace=False),rng.choice(neg,4,replace=False)))
++    losses.append(t.step(real,real['td'],inds,timing_batch=[a[pairs] for a in data])['loss_sum'])
++ after=metrics(t.model,held);final={k:head_digest(t.model,k) for k in initial}
++ ck=out/'candidate.ckpt';save_checkpoint(t,ck,torch.load(a.base,map_location='cpu',weights_only=True)['train_state']['tank_config_name'])
++ assert model_fingerprint(load_checkpoint(ck).model)==model_fingerprint(t.model)
++ report.update(status='trained_experimental',candidate_sha256=sha(ck.read_bytes()),before=before,after=after,optimizer_steps=48,real_search_rows=384,auxiliary_rows=384,heads_before=initial,heads_after=final,loss=losses)
++ (out/'report.json').write_text(json.dumps(report,indent=2))
++if __name__=='__main__':main()

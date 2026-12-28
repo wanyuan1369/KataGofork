@@ -222,6 +222,63 @@ def derive(manifest,base):
         for z in out.values():z['assessment_subject']=dict(kind='frozen-own-hybrid' if is_hybrid else 'tested-network',weight=manifest['candidate_sha'],code=next(iter(b.values()))['source'].get('commit'),policy_sha256=f.get('policy_binding',{}).get('policy_sha256'))
         return out,proof,not failed_stages
     except (ValueError,KeyError,TypeError,IndexError,OSError) as ex:return {'EVIDENCE':dict(issue('EVIDENCE','open',str(ex),proof,scope),integrity='unverified',execution='unknown')},proof,False
+def review_source():
+    root=Path(__file__).resolve().parent.parent
+    def git(*args):return subprocess.check_output(['git','-C',str(root),*args])
+    return dict(commit=git('rev-parse','HEAD').decode().strip(),tree=git('rev-parse','HEAD^{tree}').decode().strip(),
+                dirty=bool(git('status','--porcelain')),tracked_diff_sha256=digest(git('diff','--binary','HEAD','--')),
+                analyzer_sha256=digest(Path(__file__).read_bytes()))
+def next_open(issues):
+    return [k for k,v in sorted(issues.items(),key=lambda item:(item[1]['priority'],item[0])) if v['state'] in ('open','unknown')]
+def review_overlay(store,manifest):
+    """Non-promoting review of the current immutable receipt, no new match."""
+    mp=Path(manifest).resolve();raw=mp.read_bytes();m=json.loads(raw);rid=m.get('round_id')
+    with locked(store) as s:
+        q=meta(s)
+        if q.get('lease'):raise ValueError('active lease blocks migration')
+        if not rid or rid!=q['last_round']:raise ValueError('review requires latest receipt')
+        f=s/('receipt-'+rid+'.json');rr=f.read_bytes();rec=json.loads(rr)
+        if rec['round_id']!=rid or rec['revision']!=q['revision'] or rec['manifest_sha256']!=digest(raw):raise ValueError('receipt/manifest/revision mismatch')
+        if rec['complete']:raise ValueError('only recorded incomplete rounds are reviewable')
+        if q.get('review'):
+            ref=q['review'];doc=(s/ref['file']).read_bytes()
+            if digest(doc)!=ref['sha256']:raise ValueError('review pointer digest mismatch')
+            review=json.loads(doc)
+            if review['receipt_sha256']!=digest(rr) or review['manifest_sha256']!=digest(raw) or review['issues']!=q['issues']:raise ValueError('review pointer binding mismatch')
+            return review
+        if rec['issues']!=q['issues']:raise ValueError('queue differs from immutable receipt')
+        # Require original parent/claim relationship, not merely user-supplied round ID.
+        if rec['revision']>1:
+            parent=m.get('parent')
+            if not isinstance(parent,str) or not re.fullmatch('[a-zA-Z0-9_-]{1,80}',parent):raise ValueError('invalid previous parent')
+            prev=json.loads((s/('receipt-'+parent+'.json')).read_bytes())
+            if prev['round_id']!=parent or prev['revision']!=rec['revision']-1:raise ValueError('incorrect previous revision')
+            if not any(c.get('claim_id')==m.get('claim_id') and c.get('parent')==parent and c.get('revision')==prev['revision'] and c.get('round_id')==rid for c in q['claims']):raise ValueError('original claim missing')
+        issues,proof,complete=derive(m,mp.parent)
+        ev=issues.get('EVIDENCE',{})
+        if complete or ev.get('integrity')!='verified' or ev.get('execution')!='failed':raise ValueError('review requires independently linked recorded failure with full available evidence')
+        merged=dict(q['issues'])
+        for name,new in issues.items():
+            if new['state']=='verified':raise ValueError('review cannot promote; use a fresh evaluated round')
+            old=merged.get(name,{})
+            z=dict(new,first_seen=old.get('first_seen',rid),last_checked=rid,review_only=True,
+                   original_state=old.get('state'),original_receipt_sha256=digest(rr))
+            merged[name]=z
+        for name,old in list(merged.items()):
+            if old.get('state')=='verified':
+                merged[name]=dict(old,state='unknown',diagnosis='Verified status belongs to prior evidence; latest failed round cannot establish it.',review_only=True,original_state='verified',original_receipt_sha256=digest(rr))
+        doc=dict(schema='katatank-failure-review-v1',round_id=rid,revision=q['revision'],original_parent=m.get('parent'),receipt_sha256=digest(rr),manifest_sha256=digest(raw),
+                 original_complete=rec['complete'],original_issues=rec['issues'],issues=merged,evidence=proof,next=next_open(merged),source=review_source())
+        # Immutable WAL: write review before queue pointer. If interrupted, only
+        # the identical document can be reused (never replace a published review).
+        name='review-'+rid+'-'+digest(json.dumps(doc,sort_keys=True,separators=(',',':')).encode())+'.json'
+        path=s/name
+        if path.exists():
+            if json.loads(path.read_bytes())!=doc:raise ValueError('immutable review mismatch')
+        else:atomic(path,doc)
+        q['issues']=merged;q['review']=dict(file=name,sha256=digest(path.read_bytes()))
+        atomic(s/'queue.json',q);return doc
+
 def finalize(store,manifest):
     mp=Path(manifest).resolve();m=json.loads(mp.read_bytes());base=mp.parent
     rid=m.get('round_id','')
@@ -257,7 +314,7 @@ def finalize(store,manifest):
             z.update(first_seen=old.get('first_seen',rid),last_checked=rid)
             if old.get('state')=='open' and z['state']=='verified':z['closed_by']=rid
             q['issues'][k]=z
-        q['revision']+=1;q['last_round']=rid;q['updated_utc']=stamp();q['lease']=None;q['schema']='katatank-open-queue-v2'
+        q['revision']+=1;q['last_round']=rid;q['updated_utc']=stamp();q['lease']=None;q['schema']='katatank-open-queue-v2';q.pop('review',None)
         result=dict(round_id=rid,revision=q['revision'],manifest_sha256=key,complete=complete,issues=q['issues'],evidence=proof,closed=[k for k,v in issues.items() if v.get('closed_by')==rid],next=[k for k,v in sorted(q['issues'].items(),key=lambda kv:(kv[1]['priority'],kv[0])) if v['state'] in ('open','unknown')])
         # Pending write-ahead receipt before the queue pointer, then finish its
         # immutable publication. Restart can recover if the last rename failed.
@@ -270,9 +327,16 @@ def claim(store,issue_id=None,*,scope,repair,round_id,recipe_sha256):
         if not pred.exists() and pending.exists():os.replace(pending,pred)
         rec=json.loads(pred.read_bytes())
         if rec['revision']!=q['revision']:raise ValueError('stale/corrupt receipt')
-        if not rec['next']:raise ValueError('nothing open')
-        pick=issue_id or rec['next'][0]
-        if pick not in rec['next']:raise ValueError('not an open issue')
+        if q.get('review'):
+            ref=q['review'];raw=(s/ref['file']).read_bytes()
+            if digest(raw)!=ref['sha256']:raise ValueError('review pointer digest mismatch')
+            overlay=json.loads(raw)
+            if overlay['round_id']!=q['last_round'] or overlay['revision']!=q['revision'] or overlay['receipt_sha256']!=digest(pred.read_bytes()) or overlay['issues']!=q['issues']:raise ValueError('review pointer binding mismatch')
+            available=overlay['next']
+        else:available=rec['next']
+        if not available:raise ValueError('nothing open')
+        pick=issue_id or available[0]
+        if pick not in available:raise ValueError('not an open issue')
         if q['issues'][pick]['scope']!=scope:raise ValueError('scope differs from open issue')
         if REPAIR_ISSUES.get(repair)!=pick:raise ValueError('unreviewed repair')
         if not re.fullmatch(r'[a-zA-Z0-9_-]{1,80}',round_id) or not re.fullmatch(r'[0-9a-f]{64}',recipe_sha256):raise ValueError('bad recipe identity')
@@ -284,14 +348,14 @@ def claim(store,issue_id=None,*,scope,repair,round_id,recipe_sha256):
         v=dict(**binding,claimed_utc=stamp(),module=q['issues'][pick]['module'],acceptance=q['issues'][pick]['acceptance'])
         v['claim_id']=digest(json.dumps(v,sort_keys=True).encode());q['claims'].append(v);q['lease']=v;atomic(s/'queue.json',q);return v
 def main():
-    p=argparse.ArgumentParser();p.add_argument('action',choices=('finalize','claim','status','diagnose'));p.add_argument('--store');p.add_argument('--manifest');p.add_argument('--issue');p.add_argument('--scope');p.add_argument('--repair');p.add_argument('--round-id');p.add_argument('--recipe-sha256');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=('finalize','claim','status','diagnose','review'));p.add_argument('--store');p.add_argument('--manifest');p.add_argument('--issue');p.add_argument('--scope');p.add_argument('--repair');p.add_argument('--round-id');p.add_argument('--recipe-sha256');a=p.parse_args()
     if a.action=='diagnose':
         path=Path(a.manifest).resolve();raw=path.read_bytes();m=json.loads(raw)
         issues,proof,complete=derive(m,path.parent)
         print(json.dumps(dict(round_id=m['round_id'],manifest_sha256=digest(raw),diagnostic_only=True,complete=complete,issues=issues,evidence=proof),ensure_ascii=False,indent=2))
         raise SystemExit(0 if complete else 2)
     if not a.store:p.error('--store required except for read-only diagnose')
-    r=finalize(a.store,a.manifest) if a.action=='finalize' else claim(a.store,a.issue,scope=a.scope,repair=a.repair,round_id=a.round_id,recipe_sha256=a.recipe_sha256) if a.action=='claim' else meta(Path(a.store))
+    r=review_overlay(a.store,a.manifest) if a.action=='review' else finalize(a.store,a.manifest) if a.action=='finalize' else claim(a.store,a.issue,scope=a.scope,repair=a.repair,round_id=a.round_id,recipe_sha256=a.recipe_sha256) if a.action=='claim' else meta(Path(a.store))
     print(json.dumps(r,ensure_ascii=False,indent=2))
     if a.action=='finalize' and not r['complete']:raise SystemExit(2)
 if __name__=='__main__':main()

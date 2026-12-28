@@ -1,0 +1,69 @@
+diff --git a/katatank/duel_public_guide.py b/katatank/duel_public_guide.py
+index 21ea091d..954237bd 100644
+--- a/katatank/duel_public_guide.py
++++ b/katatank/duel_public_guide.py
+@@ -121,11 +121,37 @@ class Guide:
+             cost+=(abs(distance-(54 if self.style=='track' else 45)) if near else distance)+(31 if near else 5)*angle - .1*float(prior[i])
+             score.append((cost,i))
+         return dict(ACTIONS[min(score)[1]])
++def face_pulse(o,base,guide,variant):
++    # Preregistered public trigger. No inference about the opponent's private
++    # policy. The candidate ONLY adjusts non-firing actions, never the
++    # existing fire certificate or its lock.
++    if o['phase']!='battle' or base.get('fire') or base.get('move',0)<=0:return base,None
++    z=o['self'];e=next(p for p in o['players'] if p['id']!=z['id'])
++    dx,dy=e['x']-z['x'],e['y']-z['y'];d=math.hypot(dx,dy);theta=math.atan2(dy,dx)
++    a=math.remainder(theta-z['angle'],math.tau);b=math.remainder(theta+math.pi-e['angle'],math.tau)
++    progress=-(guide.enemy_v[0]*dx+guide.enemy_v[1]*dy)/max(1.,d)
++    if not(58<=d<=150 and abs(a)<=.30 and abs(b)<=.30 and progress>=.2*e['moveSpeed']):return base,None
++    from katatank.duel_safe_fire import point_segment
++    # Avoid modifying near-wall or own-projectile lock behavior.
++    if any(q['ownerId']==z['id'] for q in o['bullets']) or any(point_segment(z['x'],z['y'],v['x1'],v['y1'],v['x2'],v['y2'])<30 for v in o['map']['walls']):return base,None
++    trial=dict(base)
++    if variant=='steer':
++        # 0.12 rad target offset on the side opposite the visible opponent's
++        # heading bias, not a claim about its response. Symmetric ties use
++        # the public seat order. Maximum adjustment capped at 0.5 command.
++        sign=1 if b>0 else -1 if b<0 else (1 if z['id']==o['players'][0]['id'] else -1)
++        turn=max(-1.,min(1.,math.remainder(theta+sign*.12-z['angle'],math.tau)*15/z['turnSpeed']))
++        trial['turn']=max(-1.,min(1.,float(base.get('turn',0))+max(-.5,min(.5,turn-float(base.get('turn',0))))))
++    elif variant=='brake':
++        # Isolated separate arm; do not combine with steering intervention.
++        trial['move']=.5*float(base['move'])
++    elif variant!='control':raise ValueError(variant)
++    return trial,dict(tick=o['tick'],distance=d,own_error=a,enemy_error=b,enemy_approach_speed=progress,variant=variant,control_action=base,actual_action=trial)
+ def main():
+     import time,hashlib
+     p=argparse.ArgumentParser()
+     for k in ('maps','opponent','checkpoint','out'):p.add_argument('--'+k,required=True)
+-    p.add_argument('--chassis',choices=['scout','cruiser','barrage','sniper','heavy','assault']);p.add_argument('--timing-head');p.add_argument('--start',type=int,default=0);p.add_argument('--seats',choices=['both','0','1'],default='both');p.add_argument('--style',choices=['contact','cover','orbit','sniper','track'],default='contact');p.add_argument('--count',type=int,default=8);a=p.parse_args();torch.set_num_threads(1)
++    p.add_argument('--pulse',choices=['none','control','steer','brake'],default='none');p.add_argument('--chassis',choices=['scout','cruiser','barrage','sniper','heavy','assault']);p.add_argument('--timing-head');p.add_argument('--start',type=int,default=0);p.add_argument('--seats',choices=['both','0','1'],default='both');p.add_argument('--style',choices=['contact','cover','orbit','sniper','track'],default='contact');p.add_argument('--count',type=int,default=8);a=p.parse_args();torch.set_num_threads(1)
+     t=load_checkpoint(a.checkpoint);model=ModelPrior(t.model);code=identity();maps=load_maps(a.maps)[a.start:a.start+a.count];timing=json.loads(Path(a.timing_head).read_text()) if a.timing_head else None
+     if not maps or (timing and timing['schema']!='public-timing-geometry-v1'):raise ValueError('map or head')
+     if set(t.state.get('tank_train_maps',[]))&{g for g,_ in maps}:raise ValueError('map overlap')
+@@ -136,7 +162,7 @@ def main():
+     with open(a.out,'x',buffering=1) as output:
+         for g,row in maps:
+             for seat in ((0,1) if a.seats=='both' else (int(a.seats),)):
+-                arena=new_arena(row);guide=Guide(a.style,timing,a.chassis);op=Baby(a.opponent);peak=[0.,0.];calls=[0,0];tape=[];h=hashlib.sha256();f=dict(outcome='invalid',invalid=None,map_sha256=g,setup_sha256=setup_id(row),seed=row['seed'],model_sha256=sha(a.checkpoint),seat=seat,opponent=op.info,source=code,policy='experimental_public_'+a.style+'_guide_with_network_tiebreak_not_pure_KataGo',initial_type_override=a.chassis,timing_head_sha256=sha(a.timing_head) if a.timing_head else None,trained_geometry=t.state.get('tank_train_maps',[]))
++                arena=new_arena(row);guide=Guide(a.style,timing,a.chassis);op=Baby(a.opponent);peak=[0.,0.];calls=[0,0];tape=[];h=hashlib.sha256();pulse_events=[];f=dict(pulse_variant=a.pulse,outcome='invalid',invalid=None,map_sha256=g,setup_sha256=setup_id(row),seed=row['seed'],model_sha256=sha(a.checkpoint),seat=seat,opponent=op.info,source=code,policy='experimental_public_'+a.style+'_guide_with_network_tiebreak_not_pure_KataGo',initial_type_override=a.chassis,timing_head_sha256=sha(a.timing_head) if a.timing_head else None,trained_geometry=t.state.get('tank_train_maps',[]))
+                 try:
+                     while not arena.terminal:
+                         moves=[None,None]
+@@ -144,6 +170,9 @@ def main():
+                             o,c=arena.observation(s);at=time.perf_counter()
+                             if s==seat:
+                                 pvec=model([encode_public(o,c)])[0];moves[s]=guide.choose(o,c,pvec)
++                                if a.pulse!='none':
++                                    moves[s],evt=face_pulse(o,moves[s],guide,a.pulse)
++                                    if evt:pulse_events.append(evt)
+                             else:moves[s]=op.call(o,c)
+                             action(moves[s]);elapsed=(time.perf_counter()-at)*1000;peak[s]=max(peak[s],elapsed);calls[s]+=1
+                             if elapsed>100:raise TimeoutError('deadline')
+@@ -152,5 +181,5 @@ def main():
+                     f.update(outcome={0:'loss',50:'draw',100:'win'}[points[seat]],scores=[points[0],points[1]],terminal_state_sha256=hashlib.sha256(raw+bytes(c)).hexdigest(),tape_file_sha256=sha(q),trace_sha256=h.hexdigest(),native_fallback_frames=0)
+                 except Exception as err:f['invalid']=dict(reason=type(err).__name__,tick=arena.tick)
+                 finally:op.close()
+-                f.update(tick=arena.tick,peak_ms=peak,calls=calls);print(json.dumps(f),file=output)
++                f.update(tick=arena.tick,peak_ms=peak,calls=calls,pulse_events=pulse_events);print(json.dumps(f),file=output)
+ if __name__=='__main__':main()
