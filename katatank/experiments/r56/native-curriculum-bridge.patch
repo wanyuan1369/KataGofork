@@ -1,0 +1,149 @@
+diff --git a/katatank/duel_curriculum_bridge.py b/katatank/duel_curriculum_bridge.py
+new file mode 100644
+index 00000000..08228528
+--- /dev/null
++++ b/katatank/duel_curriculum_bridge.py
+@@ -0,0 +1,143 @@
++"""Synthetic-spawn 2P curriculum versus the unchanged native opponent.
++No website submissions, no standard-start victory claims. Geometry and seed
++are copied from the original development-training map, but spawn coordinates
++have changed in the synthetic arms. Both seats prepare and choose normally.
++"""
++import argparse,hashlib,json,math,time,tempfile,collections
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_2p_train import load_maps,new_arena
++from katatank.duel_provenance import setup_id,identity
++from katatank.duel_2p_pool import Baby,sha
++from katatank.duel_public_guide import Guide
++from katatank.checkpoint import load_checkpoint
++from katatank.trajectory import ModelPrior
++from katatank.nn_features import encode_public,ACTIONS
++from katatank.native_arena import action
++from katatank.duel_forward_cert import clipdist
++from katatank.duel_flight_oracle import compiler
++from katatank.duel_event_oracle import Oracle
++from katatank.duel_fire_funnel import physics
++from katatank.duel_safe_fire import profile
++
++def digest(b):return hashlib.sha256(b).hexdigest()
++def native(a):
++ raw,c=a.native_state_bytes();return digest(raw+bytes(c))
++def dump(p,v):p.write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n')
++def mkplan(path,out):
++ rows=load_maps(path)[:4];out.mkdir(exist_ok=False)
++ result=[]
++ for i,(g,r) in enumerate(rows):
++    m=r['map'];w,h=m['width'],m['height'];walls=[(z['x1'],z['y1'],z['x2'],z['y2']) for z in m['walls']]
++    centers=sorted(((float(x),float(y)) for x in range(96,int(w)-95,24) for y in range(96,int(h)-95,24)),key=lambda q:((q[0]-w/2)**2+(q[1]-h/2)**2,q))
++    for label,d,offset in [('near',46.,0.),('medium',128.,math.pi/6),('standard',None,None)]:
++      z=r.copy();found=None
++      if d is not None:
++        # No use of opponent behaviour or observed outcomes in selection.
++        for x,y in centers:
++          for ux,uy,angle in ((1.,0.,0.),(0.,1.,math.pi/2)):
++            a=(x-ux*d/2,y-uy*d/2);b=(x+ux*d/2,y+uy*d/2)
++            if min(clipdist(a,b,*q) for q in walls)>50.:
++              z['spawns']=[dict(x=a[0],y=a[1],angle=angle+offset),dict(x=b[0],y=b[1],angle=angle+math.pi+offset)]
++              found=dict(center=[x,y],axis=[ux,uy],minimum_segment_clearance=min(clipdist(a,b,*q) for q in walls));break
++          if found:break
++        if found is None:
++            result.append(dict(index=i,level=label,scope='synthetic-spawn curriculum',status='no legal layout',distance=d,offset=offset));continue
++      arena=new_arena(z)
++      # Initial local state must preserve two normal full-health scouts, no
++      # projectiles, no consumed cooldown and original preparation clock.
++      S=arena.match.S
++      if S.tick!=0 or S.nextBulletId!=0 or any(t.hp!=t.maxHp or t.cooldown!=0 for t in S.tanks[:2]):raise ValueError('nonstandard initial rules')
++      # Preparation is not stepped here or pre-edited in actual games.
++      p=out/f'{i}-{label}.json';dump(p,z)
++      result.append(dict(index=i,level=label,status='planned',scope='original standard opening' if d is None else 'synthetic-spawn curriculum, never standard/heldout wins',map=g,setup=setup_id(z),seed=r['seed'],distance=d,offset=offset,layout=found,initial_state=native(arena),file=p.name,sha256=digest(p.read_bytes())))
++ dump(out/'manifest.json',dict(schema='katatank-real-opponent-curriculum-v1',source=identity(),selection='both seats on same geometric pair; nearest center by fixed 24-unit lattice, horizontal then vertical, >50 segment clearance; no opponent inspection; no changes to map, config, HP, preparation or type choices',rules='original pinned local C only. Synthetic spawn distance/angle not official standard. Source file used for initial states, normal actions only thereafter.',levels=result))
++ print([(z['index'],z['level'],z.get('status'),z.get('layout')) for z in result],flush=True)
++def match(plan,out,model_path,opp_path,index,level):
++    manifest=json.loads((plan/'manifest.json').read_bytes())
++    item=next(z for z in manifest['levels'] if z['index']==index and z['level']==level)
++    if item['status']!='planned':raise ValueError('unavailable plan')
++    raw=(plan/item['file']).read_bytes();r=json.loads(raw)
++    if digest(raw)!=item['sha256'] or setup_id(r)!=item['setup']:raise ValueError('changed preregistration')
++    torch.set_num_threads(1);torch.manual_seed(11124);model=load_checkpoint(model_path,allow_v17=True);prior=ModelPrior(model.model);compiler()
++    src=identity()
++    if src['dirty']:raise ValueError('not frozen')
++    out.mkdir(exist_ok=False);data=out/'tapes';data.mkdir()
++    result=[]
++    for seat in (0,1):
++        a=new_arena(r)
++        if native(a)!=item['initial_state']:raise ValueError('initial state')
++        guide=Guide('sniper',None,None);op=Baby(opp_path);peak=[0.,0.];calls=[0,0];tape=[];trace=hashlib.sha256()
++        f=dict(index=index,level=level,scope=item['scope'],map_sha256=item['map'],setup_sha256=item['setup'],seed=item['seed'],initial_state_sha256=item['initial_state'],model_sha256=sha(model_path),seat=seat,opponent=op.info,source=src,policy='unchanged_public_sniper_guide_with_frozen_network_tiebreak_not_pure_KataGo',initial_types=['scout','scout'],outcome='invalid',invalid=None)
++        try:
++            while not a.terminal:
++                acts=[None,None]
++                for s in (0,1):
++                    o,c=a.observation(s);st=time.perf_counter()
++                    if s==seat:
++                        acts[s]=guide.choose(o,c,prior([encode_public(o,c)])[0])
++                    else:acts[s]=op.call(o,c)
++                    action(acts[s]);ms=(time.perf_counter()-st)*1000;peak[s]=max(peak[s],ms);calls[s]+=1
++                    if ms>100:raise TimeoutError('deadline')
++                tape.append([a.tick,acts]);trace.update(json.dumps(acts,sort_keys=True,separators=(',',':')).encode()+b'\n');a.advance(acts)
++            points,_=a.scores();f.update(outcome={0:'loss',50:'draw',100:'win'}[points[seat]],scores=[points[0],points[1]],terminal_state_sha256=native(a),trace_sha256=trace.hexdigest(),native_fallback_frames=0)
++        except Exception as exc:f['invalid']=dict(reason=type(exc).__name__,tick=a.tick)
++        finally:op.close()
++        raw=json.dumps(tape,separators=(',',':')).encode();path=data/f'{seat}.json';path.write_bytes(raw)
++        f.update(tick=a.tick,peak_ms=peak,calls=calls,tape_file_sha256=digest(raw))
++        result.append(f)
++        with (out/'matches.jsonl').open('a') as h:h.write(json.dumps(f)+'\n')
++        print(level,index,seat,f['outcome'],flush=True)
++    dump(out/'report.json',dict(scope=item['scope'],preregister_manifest_sha256=digest((plan/'manifest.json').read_bytes()),planned=item,model_sha256=sha(model_path),results=result))
++def audit(plan,out):
++    report=json.loads((out/'report.json').read_bytes());item=report['planned'];r=json.loads((plan/item['file']).read_bytes())
++    if digest((plan/item['file']).read_bytes())!=item['sha256'] or digest((plan/'manifest.json').read_bytes())!=report['preregister_manifest_sha256']:raise ValueError('prereg')
++    fire=np.array([bool(x.get('fire')) for x in ACTIONS]);res=[]
++    with tempfile.TemporaryDirectory() as tmp:
++      oracle=Oracle(tmp)
++      for f in report['results']:
++        seat=f['seat'];a=new_arena(r);raw=(out/'tapes'/f'{seat}.json').read_bytes();tape=json.loads(raw)
++        if digest(raw)!=f['tape_file_sha256']:raise ValueError('tape')
++        if f['outcome']=='invalid':
++            res.append(dict(seat=seat,outcome='invalid',reason=f['invalid']));continue
++        events=[];counts=collections.Counter();first={};trace=hashlib.sha256();battle_open=None;distance=[]
++        for tick,acts in tape:
++            if a.tick!=tick:raise ValueError('tick')
++            o,c=a.observation(seat);hp_before=[a.match.S.tanks[i].hp for i in (0,1)]
++            if tick>=60:
++                if battle_open is None:
++                    battle_open=dict(tick=tick,players=[dict(tank_type=p['tankType'],hp=p['hp'],max_hp=p['maxHp'],x=p['x'],y=p['y'],angle=p['angle']) for p in o['players']])
++                    if any(p['hp']!=p['max_hp'] for p in battle_open['players']):raise ValueError('initial course nerf')
++                feat=encode_public(o,c);window=bool(feat[2][fire].any());counts['battle_decisions']+=1;counts['certified_windows']+=window
++                foe=next(p for p in o['players'] if p['id']!=o['self']['id']);distance.append(math.hypot(foe['x']-o['self']['x'],foe['y']-o['self']['y']))
++                if window:first.setdefault('window',tick)
++                for s in (0,1):
++                    role='own' if s==seat else 'other'
++                    if acts[s].get('fire'):
++                        counts[role+'_fire_requests']+=1;first.setdefault(role+'_fire_request',tick)
++                    shadow=a.clone();timing,emitted=physics(shadow,acts,s)
++                    if emitted:
++                        counts[role+'_emitted']+=emitted;first.setdefault(role+'_emitted',tick)
++                    # trace both sides using same immutable canonical state
++                own=action(acts[seat]);selected=next((j for j,v in enumerate(ACTIONS[7:],7) if action(v)==own),None)
++                if selected is None or not feat[2][selected]:raise ValueError('own action violated cert mask')
++                if window and not acts[seat].get('fire'):counts['certified_but_no_request']+=1
++            trace.update(json.dumps(acts,sort_keys=True,separators=(',',':')).encode()+b'\n')
++            events+=oracle.step(a,acts)
++            for i,old in enumerate(hp_before):
++                if a.match.S.tanks[i].hp<old:first.setdefault(('own' if i==seat else 'other')+'_any_hp_drop_decision',tick)
++            if tick>=60 and shadow.native_state_bytes()!=a.native_state_bytes():raise ValueError('physics mismatch')
++            for v in events[-4:]:
++                if v['victim']==seat:first.setdefault('own_projectile_damage',v['tick'])
++                if v['victim']!=seat:first.setdefault('other_projectile_damage',v['tick'])
++        points,_=a.scores();assert a.terminal and native(a)==f['terminal_state_sha256'] and [points[i] for i in (0,1)]==f['scores'] and trace.hexdigest()==f['trace_sha256']
++        ownhits=[v for v in events if v['owner']==seat and v['victim']!=seat];selfhits=[v for v in events if v['owner']==seat and v['victim']==seat]
++        res.append(dict(seat=seat,outcome=f['outcome'],score=f['scores'][seat],counts=dict(counts),first=first,battle_open=battle_open,minimum_distance=min(distance,default=None),own_hit_events=ownhits,self_hit_events=selfhits,all_projectile_events=events,storm_hits=list(a.match.S.stormHits[:2]),verified_terminal=True,verified_state_sha256=native(a)))
++    dump(out/'audit.json',dict(scope=item['scope'],results=res,source_report_sha256=digest((out/'report.json').read_bytes()),safety='cert-window provenance and original C replay; finite matches only, not universal'))
++    print(json.dumps([(z['seat'],z['outcome'],z.get('counts'),z.get('first')) for z in res]),flush=True)
++if __name__=='__main__':
++ p=argparse.ArgumentParser();p.add_argument('command',choices=['plan','match','audit']);p.add_argument('--maps');p.add_argument('--plan');p.add_argument('--out',required=True);p.add_argument('--model');p.add_argument('--opponent');p.add_argument('--index',type=int);p.add_argument('--level');a=p.parse_args()
++ if profile()!='locked-flight-2p-v3':raise ValueError('profile')
++ if a.command=='plan':mkplan(a.maps,Path(a.out))
++ elif a.command=='match':match(Path(a.plan),Path(a.out),a.model,a.opponent,a.index,a.level)
++ else:audit(Path(a.plan),Path(a.out))

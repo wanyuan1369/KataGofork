@@ -1,0 +1,154 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R56",
+  "previous": {
+    "round": "R55",
+    "path": "katatank/rounds/R55.json",
+    "sha256": "ba1ae08ac3747f819fd278e4747754262e45092066cc801257258e15b5f9da3b",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "FROM_START_TO_WINDOW",
+      "POLICY_TARGET_SCOPE",
+      "PERFORMANCE",
+      "NN_ONLY_FIRE",
+      "NATIVE_WINS",
+      "INDEPENDENT"
+    ],
+    "private_verified_queue_seed": "S6Q3",
+    "private_queue_revision": 4,
+    "private_receipt_sha256": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
+    "status": "Three bounded repair recipes executed. Actual pure network hit once on 16 valid losses, not a strong release."
+  },
+  "release": "BLOCKED",
+  "scope": "Native opponent real code; altered symmetric origins are curriculum only. All initial W/D/L/invalid results preserved; do not replace with retries.",
+  "evidence_sha256": {
+    "bridge-plan/manifest.json": "66e84c40de19dff9ce13785ccb9f0f162f27675869a98e4b62cfaa49af63b388",
+    "r56-live-next-plan.json": "f177ce5589030f0c4e549ef8942db49664b4981ac2dec35a6d47fe0ed8ae0327",
+    "r56-original-starts-negative-control.json": "9aa1fc5de82821f8348facd519274cd7c6c040c3b140e0aa2cec83d6557dc2b5",
+    "r56-verify-tests.log": "b346197fd32260ecae50e99d9193cb6fa8816673e52d65168bc5f872b4a452d3",
+    "window-search-holdout-merged/report.json": "0a31e54aaf1b552e3edd5fe4b4ae135e9cb4b359ba20b3794b4211191ac66a3a",
+    "window-search-holdout-merged/roots.jsonl": "c59466c8c5a2e723d40b932db2b6d3d3c00d93c91856907e7a1bbd4eca55bda2",
+    "r55-github-connector-final.json": "5e2f5d5fd5be36108eaa3d9349dab72a3ed89c08c7ffd521496cf6aa1eafc4b2",
+    "approach-diverse/preregister.json": "f0b6f3da62103be040849a3a22c30bf26225e20ec8b7f9c6844a467da7cd4b31",
+    "approach-search-amendment.json": "7d75d7ffec9633c1ca95adcd33ad0d3b99633592c77745d184b3175d06621a97",
+    "bridge-0-near/matches.jsonl": "f368f217197d8498bc76ac76baf18dfc1a07653d119acb6f67a3d50c166df2f8",
+    "bridge-0-near/audit.json": "0d304e9f5b181ca99c3f0230446a0692d356efe4881a9518fe4ac8cfc28f962c",
+    "bridge-0-near/report.json": "c3231cf48875924587eec76a3487a89ff3551a977f89cd510ca3c8c44e121ff6",
+    "bridge-1-near/matches.jsonl": "fdd4a5c210498663a8dfc346fcad5ce34e679b8f6da686735bf3682b0f8665fc",
+    "bridge-1-near/audit.json": "e5a34980b53daa1eee2a509e7982560b7d3f64d72812be9cf9d9990ef947bf8f",
+    "bridge-1-near/report.json": "0621570e6d92475fc585c96d318fbffc9b40511d8c143627dd7994a924d6dabc",
+    "bridge-2-near/matches.jsonl": "6aab9675d29537c8e5b64e9c27cd37ccece49dead8df0eaea123e7e626cdff55",
+    "bridge-2-near/audit.json": "8fe5917a01ed981194dda9762ea7fa55f8ccff9373e087efb15884085b3ac87e",
+    "bridge-2-near/report.json": "d354b4ef56de9813d68136c5380eb073e81082999df6b5aa0b94683e8ddba682",
+    "bridge-3-near/matches.jsonl": "dd383c7c391c6d8f7b504a90b7f4a291df938184c030278a8402cf220313465d",
+    "bridge-3-near/audit.json": "1e8026a8abc6818d6308198a75ee5e38504a3ded7d3297e248bd5ea0126c2345",
+    "bridge-3-near/report.json": "f4a85c0044f189c562d26b7e9f84a13724418f8990dff0ef56139ca0e79a80f8",
+    "bridge-0-medium/matches.jsonl": "d81e335e5430345d1d0e43e1484b14bdf38fcbd0681bfa3606b60bf9b53ab8c5",
+    "bridge-0-medium/audit.json": "e07c02eba8a5a452032268a2e0fdd7478e162ab9ae8932698891fae1aaf06ff1",
+    "bridge-0-medium/report.json": "de5538668530dfda0c52d9731253a3bada7a3026bbf86baf1b29435a079582d2",
+    "bridge-1-medium/matches.jsonl": "5816436475fe7fb6b24c8f86f2f87d303f3eff759982b3e957e3499c144038be",
+    "bridge-1-medium/audit.json": "f839440384af53e9a500a0ff1273be143a5af5b1419b5e356cf4e8868c991e4f",
+    "bridge-1-medium/report.json": "02af24643565f90776595887a017d90349b46f96796e10ba5ad139a074c94c3d",
+    "bridge-2-medium/matches.jsonl": "2320466bbed0f0606d286bd9caeea19b60df2a65bc362787a47feea47a537b7e",
+    "bridge-2-medium/audit.json": "b0e0568b80f3d6cf67d6c153c0f55354b31cb3aad3ed2785c5d3c89957adcaf0",
+    "bridge-2-medium/report.json": "ea395cc72d6d893e570a7b8659cc6116ef5c00f326aab168d87142c9520af176",
+    "bridge-3-medium/matches.jsonl": "35fcbc0ded13190e4a9aba67e02f368d32e999be715039d99e46f64e803069b6",
+    "bridge-3-medium/audit.json": "26e1c7865c76a0de50d49335fc1b90e30b92570d021f09ec51bef527ee8c47aa",
+    "bridge-3-medium/report.json": "edbfebdf584a04233b54a6191e4ba1aca6f16b36de039f41ea3d11555b7a2ac7",
+    "bridge-0-standard/matches.jsonl": "30647c054ecc9294da00883f4cae7022d7b87cfc4f93b61eae6cb5d8bdabed19",
+    "bridge-0-standard/audit.json": "1e2eddd18c612798ea14b9a77b1bd1c890c291a42d9116bc40672e9a96feba03",
+    "bridge-0-standard/report.json": "aefdffa88245cf795f3a2c04399866c9b825132c3ee76719fcc5108d548fba41",
+    "bridge-1-standard/matches.jsonl": "acf4d374ac058a822931964857ab5d82c70a2f9151639c84cb4315d42b3cd4de",
+    "bridge-1-standard/audit.json": "edc594749699e526f292b9f9c459dd8d48964391b62815896cad8cbdff5c17c1",
+    "bridge-1-standard/report.json": "02118f906287e17ead39aed8dd0be78d37495986e8154f4811547a1ec0ab276c",
+    "bridge-2-standard/matches.jsonl": "315773b0c62242f0fcb9817624e89c11b141815ef12500d9a8d19ac2244e50b4",
+    "bridge-2-standard/audit.json": "f5412969366190c475b0e755427bb3a756335cbce931a5ea5f92024ef736fe5f",
+    "bridge-2-standard/report.json": "eabda94d18cc3a96959fb7adae612ea60806ceadb108faec94f1f0577fcc1207",
+    "bridge-3-standard/matches.jsonl": "b6d54c297c37837e65dd3bfa4c1a3992630623279df23e7c12465b4bad7ba4d9",
+    "bridge-3-standard/audit.json": "a3bbc289d60fd8a28b430590d3a733569f7a41576e82b13c53567ae0a97386b8",
+    "bridge-3-standard/report.json": "06527ea4a3016c5b75af160e228c68eeda5aa2f04ddce2329c4d49714953e26f"
+  },
+  "bridge": {
+    "planned_total": 24,
+    "geometries": 4,
+    "seats_per_geometry": 2,
+    "normal_preparation_and_auto_chassis_both_sides": true,
+    "near_center_46_opposite_course": {
+      "win": 7,
+      "invalid": 1
+    },
+    "medium_128_with_angle_course": {
+      "loss": 6,
+      "invalid": 2
+    },
+    "normal_starts_same_four": {
+      "loss": 8
+    },
+    "our_policy": "own frozen S4 neural prior with public movement guide, not autonomous pure network; offline development",
+    "near_first_pair": "Both scored three hits. Chassis were normally selected: sniper started 4 HP, scout 3 HP. A toy game state can be won; no standalone ranking or all-win proof."
+  },
+  "holdout_search": {
+    "geometries": 2,
+    "historic_games": 4,
+    "planned_group_position_rows": 914,
+    "distinct_positions": 815,
+    "searches_at_two_budgets": 1828,
+    "true_normal_starts_new_games": 0,
+    "eight_visit": {
+      "legal_fire_windows": 117,
+      "roots_exploring_fire": 3,
+      "fire_visits": 6
+    },
+    "thirtytwo_visit": {
+      "legal_fire_windows": 117,
+      "roots_exploring_fire": 116,
+      "fire_visits": 241,
+      "actual_hit_action_explored": 2,
+      "actual_hit_windows": 4,
+      "missed_shot_windows_explored": 110
+    },
+    "warning": "Predicates include old repeated shots from single maps; conditional overlap, not independent match outcomes. A search visit is not a correct shot."
+  },
+  "normal_scope_guard": "Preregistered ordinary 8-map development roster enforced by map+setup+seed+seat aggregate fingerprint. Actual custom near win substituted into normal roster is rejected. Distinct normal 4 training maps are also not the 8-map gate.",
+  "auto_continuation": {
+    "private_queue_revision": 4,
+    "actual_previous_round": "S6Q3",
+    "historical_recipe_count": 3,
+    "current_planner_status": "needs_new_reviewed_repair",
+    "open_tasks": 8,
+    "already_run": [
+      "S4Q1",
+      "S5Q2",
+      "S6Q3"
+    ],
+    "new_games_from_planner": 0,
+    "new_algorithm_scope": "Only one audited, hash-bound and evidence-bound recipe starts per call; this historic catalog contained no still-unrun qualified recipe."
+  },
+  "next": [
+    {
+      "id": "APPROACH_NATIVE_BRIDGE",
+      "status": "active",
+      "accept": "Mix original C true visit/terminal labels from registered near, medium and standard starts, evaluated separately. Fresh V2 schema; never supervise on Baby commands or count synthetic wins as normal."
+    },
+    {
+      "id": "FROM_START_TO_WINDOW",
+      "status": "active",
+      "accept": "Use the recorded diverse own approach cases and actual negative controls. Learn positioning from full starting states on heldout geometries; only a real increase in naturally reached opportunities is progress, not on-window classification alone."
+    },
+    {
+      "id": "NATIVE_WINS",
+      "status": "open",
+      "accept": "No verified normal-opening win; require genuine robust victories and independent heldout testing."
+    },
+    {
+      "id": "PERFORMANCE",
+      "status": "open",
+      "accept": "Unresolved 100 ms and deployment resource gate, never replace failed rows."
+    },
+    {
+      "id": "INDEPENDENT",
+      "status": "open",
+      "accept": "Current same-owner controller ancestry and upstream drift still block external semantic approval."
+    }
+  ]
+}

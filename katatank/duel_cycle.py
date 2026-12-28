@@ -8,8 +8,10 @@ from katatank.duel_feedback import atomic,claim,finalize,meta
 from katatank.duel_hybrid_binding import REPAIR,binding
 from katatank.duel_performance_binding import PERFORMANCE_REPAIR,HISTORICAL_SHA
 def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def execute(recipe,store):
-    rp=Path(recipe).resolve();r=json.loads(rp.read_bytes());root=rp.parent
+def execute(recipe,store,*,expected_recipe_sha=None,expected_basis=None):
+    rp=Path(recipe).resolve();raw=rp.read_bytes();r=json.loads(raw);root=rp.parent
+    if expected_recipe_sha is not None and hashlib.sha256(raw).hexdigest()!=expected_recipe_sha:raise ValueError('recipe changed before execution')
+    if expected_basis is not None and r.get('expected_basis')!=expected_basis:raise ValueError('unregistered execution basis')
     hybrid=r['repair']==REPAIR and r['issue']=='NO_WINDOW'
     performance=r['repair']==PERFORMANCE_REPAIR and r['issue']=='PERFORMANCE'
     inference=hybrid or performance
@@ -31,12 +33,14 @@ def execute(recipe,store):
         if origin.get('candidate_sha256',origin.get('checkpoint_sha256'))!=h(base):raise ValueError('weight origin mismatch')
     else:
         train,trainmaps=(f(k) for k in ('baseline_train','train_maps'));tapes=f('tape_store') if 'tape_store' in r else None
-    scope=r['scope'];recipe_sha256=h(rp)
+    scope=r['scope'];recipe_sha256=hashlib.sha256(raw).hexdigest()
     controls=f('controls') if 'controls' in r else None
     # Validate input paths before claiming; exclusive round mkdir prevents two
     # identical recipes running concurrently. Different active leases reject.
     out.mkdir(exist_ok=False)
-    v=claim(store,r['issue'],scope=scope,repair=r['repair'],round_id=r['round_id'],recipe_sha256=recipe_sha256)
+    try:v=claim(store,r['issue'],scope=scope,repair=r['repair'],round_id=r['round_id'],recipe_sha256=recipe_sha256,expected_basis=r.get('expected_basis'))
+    except BaseException:
+        out.rmdir();raise
     atomic(out/'claim.json',v)
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',KATATANK_FIRE_PROFILE='locked-flight-2p-v3' if inference else 'instant-contact-2p-v1',KATATANK_REQUIRE_CLEAN='1')
     events=[]

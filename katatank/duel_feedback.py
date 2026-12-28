@@ -166,6 +166,8 @@ def derive(manifest,base):
     try:
         failed_stages=check_stages((base/proof['stages']['file']).resolve(),obj['stages'],manifest['repair']) if 'stages' in obj else []
         a,aa=check_rows(obj['baseline'],manifest['baseline_sha']);b,bb=check_rows(obj['candidate'],manifest['candidate_sha'])
+        from katatank.duel_development_roster import require as require_roster
+        roster=require_roster(manifest['scope'],b.keys())
         if len(a)!=manifest['expected_games'] or set(a)!=set(b) or len(b)<2:raise ValueError('unpaired/predeclared count')
         summ=obj['safety'];f=obj['funnel'];train=obj['training'];ci=obj['ci']
         if train.get('candidate_sha256',train.get('checkpoint_sha256'))!=manifest['candidate_sha']:raise ValueError('training checkpoint mismatch')
@@ -240,7 +242,7 @@ def derive(manifest,base):
         if failure_rows:
             out['PERFORMANCE']['diagnosis']+=' Recorded failure locations: '+json.dumps(failure_rows,sort_keys=True)
             out['PERFORMANCE']['next_repair_intent']='Profile the retained exact candidate and opponent decisions separately around recorded map/setup/seed/seat/tick; if original partial tape exists replay only that prefix with same frozen source and parameters. Without tape, label any new serial same-map rerun as a diagnostic, not reproduction. Preserve original failure and 100 ms gate; do not substitute retry for official result.'
-        observed=dict(valid=valid,expected_games=manifest['expected_games'],WDL=dict(w),own_shots=shots,hits_on_opponent=hits,self_hits=self_n,selfshot_deaths=death,failed_stages=failed_stages)
+        observed=dict(roster=roster,valid=valid,expected_games=manifest['expected_games'],WDL=dict(w),own_shots=shots,hits_on_opponent=hits,self_hits=self_n,selfshot_deaths=death,failed_stages=failed_stages)
         for z in out.values():z['observed']=observed
         for z in out.values():z['assessment_subject']=dict(kind='frozen-own-hybrid' if is_hybrid else 'tested-network',weight=manifest['candidate_sha'],code=next(iter(b.values()))['source'].get('commit'),policy_sha256=f.get('policy_binding',{}).get('policy_sha256'))
         return out,proof,not failed_stages
@@ -342,7 +344,7 @@ def finalize(store,manifest):
         # Pending write-ahead receipt before the queue pointer, then finish its
         # immutable publication. Restart can recover if the last rename failed.
         t=s/('pending-'+rid+'.json');atomic(t,result);atomic(s/'queue.json',q);os.replace(t,f);return result
-def claim(store,issue_id=None,*,scope,repair,round_id,recipe_sha256):
+def claim(store,issue_id=None,*,scope,repair,round_id,recipe_sha256,expected_basis=None):
     with locked(store) as s:
         q=meta(s)
         if not q['last_round']:raise ValueError('finalize a real round before starting')
@@ -350,13 +352,16 @@ def claim(store,issue_id=None,*,scope,repair,round_id,recipe_sha256):
         if not pred.exists() and pending.exists():os.replace(pending,pred)
         rec=json.loads(pred.read_bytes())
         if rec['revision']!=q['revision']:raise ValueError('stale/corrupt receipt')
+        if expected_basis is not None and expected_basis!=dict(parent=q['last_round'],revision=q['revision'],receipt_sha256=digest(pred.read_bytes()),review_sha256=q.get('review',{}).get('sha256')):raise ValueError('stale recipe basis under exclusive claim')
         if q.get('review'):
             ref=q['review'];raw=(s/ref['file']).read_bytes()
             if digest(raw)!=ref['sha256']:raise ValueError('review pointer digest mismatch')
             overlay=json.loads(raw)
             if overlay['round_id']!=q['last_round'] or overlay['revision']!=q['revision'] or overlay['receipt_sha256']!=digest(pred.read_bytes()) or overlay['issues']!=q['issues']:raise ValueError('review pointer binding mismatch')
             available=overlay['next']
-        else:available=rec['next']
+        else:
+            if rec['issues']!=q['issues']:raise ValueError('queue issues differ from immutable receipt')
+            available=rec['next']
         if not available:raise ValueError('nothing open')
         pick=issue_id or available[0]
         if pick not in available:raise ValueError('not an open issue')

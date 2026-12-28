@@ -1,18 +1,17 @@
 {
-  "round": "R55",
-  "path": "katatank/rounds/R55.json",
-  "sha256": "ba1ae08ac3747f819fd278e4747754262e45092066cc801257258e15b5f9da3b",
+  "round": "R56",
+  "path": "katatank/rounds/R56.json",
+  "sha256": "8d35198efde30cf0c7c540cacf8b30be62dcc1bc7106064fbddcd6eb363283bd",
   "release": "BLOCKED",
   "open_task_ids": [
+    "APPROACH_NATIVE_BRIDGE",
     "FROM_START_TO_WINDOW",
-    "POLICY_TARGET_SCOPE",
-    "PERFORMANCE",
-    "NN_ONLY_FIRE",
     "NATIVE_WINS",
+    "PERFORMANCE",
     "INDEPENDENT"
   ],
   "private_verified_queue_seed": "S6Q3",
   "private_queue_revision": 4,
   "private_receipt_sha256": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
-  "status": "Three bounded repair recipes executed. Actual pure network hit once on 16 valid losses, not a strong release."
+  "status": "True native wins only in symmetric 46-unit constructed starts. Zero standard wins. Queue 4 preserved; next recipe must be reviewed."
 }

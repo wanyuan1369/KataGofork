@@ -463,7 +463,7 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "S6Q3 rejected. R55 authentic network-only subcell-v2 training achieved 1 hit in 16 valid genuine losses, not a win. Version-aware admission rejects incompatible historical labels. See latest ledger.",
+    "round_end": "R56: four preregistered training geometries, real Baby near custom 7 wins/1 invalid; angled medium 6 losses/2 invalid; normal starts 8 losses. No approved release or normal-start victory.",
     "current_evidence": {
       "weight_updates": 0,
       "code": "c17d9e06061fadad44c4c77c8af822a5142405cd",
@@ -488,7 +488,7 @@
       "cause": "One 119.64ms candidate timeout at tick 224, invalid retained. Scope-specific safety step nonzero blocks promotion despite zero own-damage in valid games; evidence output is not success."
     },
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R55.json",
+    "latest_evidence_ledger": "katatank/rounds/R56.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "new_unresolved_evidence": [
       {
@@ -547,6 +547,33 @@
         "id": "INDEPENDENT",
         "status": "open",
         "accept": "Resolve external upstream/controller semantic review without weakening ancestry or altering pristine fork."
+      }
+    ],
+    "r56_tasks": [
+      {
+        "id": "APPROACH_NATIVE_BRIDGE",
+        "status": "active",
+        "accept": "Mix original C true visit/terminal labels from registered near, medium and standard starts, evaluated separately. Fresh V2 schema; never supervise on Baby commands or count synthetic wins as normal."
+      },
+      {
+        "id": "FROM_START_TO_WINDOW",
+        "status": "active",
+        "accept": "Use the recorded diverse own approach cases and actual negative controls. Learn positioning from full starting states on heldout geometries; only a real increase in naturally reached opportunities is progress, not on-window classification alone."
+      },
+      {
+        "id": "NATIVE_WINS",
+        "status": "open",
+        "accept": "No verified normal-opening win; require genuine robust victories and independent heldout testing."
+      },
+      {
+        "id": "PERFORMANCE",
+        "status": "open",
+        "accept": "Unresolved 100 ms and deployment resource gate, never replace failed rows."
+      },
+      {
+        "id": "INDEPENDENT",
+        "status": "open",
+        "accept": "Current same-owner controller ancestry and upstream drift still block external semantic approval."
       }
     ]
   }
