@@ -26,7 +26,7 @@ def meta(s):return json.loads((s/'queue.json').read_bytes()) if (s/'queue.json')
 SPECS={
  'EVIDENCE':(0,'duel_feedback','Supply every required artifact, hash and provenance; re-run checker on a fresh round.',('manifest',)),
  'PERFORMANCE':(1,'duel_2p_pool','Both arms have exactly the predeclared map/seat keys, correct native hashes, no fallback/errors, no step over 100 ms.',('candidate','baseline')),
- 'SELF_HIT':(1,'duel_safe_fire/duel_flight_oracle','No source-owned projectile damage or lethal self-shot in valid frozen paired games including at least two opponent hits; synthetic controls also required.',('safety','candidate')),
+ 'SELF_HIT':(1,'duel_safe_fire/duel_flight_oracle','No source-owned projectile damage or lethal self-shot in valid frozen paired games including at least two opponent hits; synthetic controls also required.',('safety','candidate','controls')),
  'NO_FIRE':(2,'duel_fire_funnel/duel_timing','At least two distinct maps with actual emitted shots and enemy hits under the public-only guard; terminal replays show zero self damage.',('safety','funnel')),
  'NO_WINDOW':(2,'duel_public_guide/duel_forward_cert','At least two maps reach a public certified opportunity, with real hits, using only legal observations; do not relax disputed physics.',('safety','funnel')),
  'NATIVE_WINS':(3,'duel_curriculum/duel_public_guide','At least two different predeclared maps produce outright wins across both seats collectively; valid, no self damage and at least two maps with hits. Then test wider heldout maps, not release.',('candidate','safety','training')),
@@ -52,8 +52,77 @@ def check_rows(r,model):
         d[k]=z
     if any((g,setup,seed,1-s) not in d for g,setup,seed,s in d):raise ValueError('missing reverse seats')
     return d,invalid
+# These are *normalized* required names, not arbitrary labels from a caller.
+# External controller/API adapter must resolve real GitHub job names/IDs.
+CI_REQUIRED=frozenset(('evidence-contract','compare','separate-controller/independent',
+    'separate-controller/semantic-probes','separate-controller/optimizer-probes','separate-controller/controller-staging',
+    'required-verdict'))
+CONTROL_REQUIRED=frozenset(('wall-reflection-positive','clear-lane-negative','self-reflection-rejected'))
+REPAIR_ISSUES={'timing-physics-v1':'NO_FIRE','evidence-recheck-v1':'EVIDENCE'}
+def verify_ci(ci,b):
+    commits={z['source'].get('commit') for z in b.values()}
+    trees={z['source'].get('tree') for z in b.values()}
+    jobs=ci.get('jobs',{})
+    if ci.get('conclusion')=='startup_failure':
+        return False, 'GitHub startup failure; account email verification required if the run page reports it; verify exact run before retrying. '+str(ci.get('startup_reason','No executed jobs.'))
+    ok=(len(commits)==1 and ci.get('commit') in commits and re.fullmatch(r'[0-9a-f]{40}',str(ci.get('commit'))) is not None
+        and len(trees)==1 and ci.get('tree') in trees and ci.get('conclusion')=='success'
+        and set(jobs)>=CI_REQUIRED and ci.get('executed_jobs')==len(jobs)
+        and all(z=='success' for z in jobs.values())
+        and ci.get('live_three_way_pass') is True and ci.get('independent_semantics_executed') is True)
+    return ok,'Exact candidate SHA/tree, required named jobs and independent semantic checks must all pass.'
+def verify_controls(c,b,base):
+    # This file is an independently captured control log, not a candidate's
+    # claimed success bit; local hashes alone do not authenticate its issuer.
+    try:
+        source=(base/c['evidence_file']).resolve()
+        if base not in source.parents or digest(source.read_bytes())!=c['evidence_sha256']:return False
+    except (OSError,ValueError,KeyError,TypeError):return False
+    return (c.get('independent') is True and c.get('commit') in {z['source'].get('commit') for z in b.values()}
+        and c.get('tree') in {z['source'].get('tree') for z in b.values()}
+        and c.get('authority') not in (None,'','candidate','self')
+        and c.get('evidence_sha256') not in (None,'')
+        and set(c.get('controls',{}))>=CONTROL_REQUIRED
+        and all(z=='success' for z in c.get('controls',{}).values()))
+def verified_tapes(manifest,base,proof,a,b,f):
+    # Structural linkage only. Physics correctness still depends on referee replay
+    # and external audit. Never treat a digest as a third-party signature.
+    expected={}
+    for arm,rows_ in [('baseline',a),('candidate',b)]:
+        folder=Path(str(base/proof[arm]['file'])+'.tapes')
+        for k,z in rows_.items():
+            if z['outcome']=='invalid':continue
+            g,_,__,seat=k
+            if not re.fullmatch(r'[0-9a-f]{64}',g):raise ValueError('invalid map hash')
+            if z.get('source',{}).get('dirty') is not False:raise ValueError('dirty or unbound source')
+            p=(folder/(g+'-'+str(seat)+'.json')).resolve()
+            if base not in p.parents:raise ValueError('tape outside evidence root')
+            raw=p.read_bytes()
+            if digest(raw)!=z.get('tape_file_sha256'):raise ValueError('tape hash mismatch')
+            tape=json.loads(raw)
+            trace=b''.join(json.dumps(acts,separators=(',',':'),sort_keys=True).encode()+b'\n' for tick,acts in tape)
+            if digest(trace)!=z.get('trace_sha256'):raise ValueError('action trace hash mismatch')
+            if len(tape)!=z['calls'][seat]:raise ValueError('decision count mismatch')
+            if arm=='candidate':
+                for tick,acts in tape:
+                    key=g,seat,tick
+                    if key in expected:raise ValueError('duplicate tape tick')
+                    expected[key]=bool(acts[seat].get('fire'))
+    p=(base/proof['funnel']['file']).parent/'decisions.jsonl'
+    p=p.resolve()
+    if base not in p.parents:raise ValueError('decision trace outside evidence root')
+    raw=p.read_bytes()
+    if digest(raw)!=f.get('decisions_sha256'):raise ValueError('decision trace hash mismatch')
+    hist=collections.Counter();seen=set()
+    for z in rows(raw):
+        k=z['map'],z['seat'],z['tick']
+        if k in seen or k not in expected or z['requested']!=expected[k]:raise ValueError('decision trace not linked to tape')
+        seen.add(k)
+        if z['reason']!='preparation':hist[z['reason']]+=1
+    if seen!=set(expected) or dict(hist)!=f['attribution']:raise ValueError('decision trace coverage/attribution mismatch')
+    return True
 def derive(manifest,base):
-    req=('baseline','candidate','safety','funnel','ci','training')
+    req=('baseline','candidate','safety','funnel','ci','training')+ (('controls',) if 'controls' in manifest.get('files',{}) else ())
     proof={};obj={};err=[]
     for k in req:
         try:
@@ -72,6 +141,7 @@ def derive(manifest,base):
         summ=obj['safety'];f=obj['funnel'];train=obj['training'];ci=obj['ci']
         if train.get('candidate_sha256',train.get('checkpoint_sha256'))!=manifest['candidate_sha']:raise ValueError('training checkpoint mismatch')
         if f.get('model_sha256')!=manifest['candidate_sha'] or f.get('source_eval_sha256')!=proof['candidate']['sha256'] or not f.get('active_decisions') or sum(f['attribution'].values())!=f['active_decisions']:raise ValueError('per-decision attribution missing, stale, or not exhaustive')
+        if manifest.get('schema')=='katatank-batch-manifest-v2' and summ.get('source_eval_sha256')!=proof['candidate']['sha256']:raise ValueError('safety report not linked to candidate eval')
         details=summ['details']
         if len(details)!=len(b) or {(r['map'],r['seat']) for r in details}!={(k[0],k[-1]) for k in b}:raise ValueError('safety coverage mismatch')
         rr={(x['map'],x['seat']):x for x in details};valid=sum(x['valid'] for x in details);w=collections.Counter()
@@ -82,14 +152,17 @@ def derive(manifest,base):
         if dict(w)!=summ['WDL'] or valid!=summ['valid']:raise ValueError('WDL sum mismatch')
         self_n=sum(len(z['self_hit_events']) for z in details if z['valid']);death=sum(z['fatal_selfshot'] for z in details if z['valid']);shots=sum(z['own_shots'] for z in details if z['valid']);hits=sum(len(z['hit_opponent_events']) for z in details if z['valid'])
         if (self_n,death,shots,hits)!=(summ['self_hits'],summ['selfshot_deaths'],summ['own_shots'],summ['hits_on_opponent']):raise ValueError('safety counters differ from confirmed games')
-        if not ci.get('tree') or not ci.get('run') or not ci.get('jobs'):raise ValueError('missing independent CI health')
+        if not ci.get('tree') or not ci.get('run') or (not ci.get('jobs') and not (ci.get('conclusion')=='startup_failure' and ci.get('executed_jobs')==0)):raise ValueError('missing independent CI health')
         if set(z['source']['tree'] for z in b.values())!={ci['tree']}:raise ValueError('CI tree differs from evaluated tree')
+        if manifest.get('schema')!='katatank-batch-manifest-v2':raise ValueError('legacy manifest: cannot promote; repeat under v2 evidence contract')
+        verified_tapes(manifest,base,proof,a,b,f)
+        ci_ok,ci_why=verify_ci(ci,b);controls_ok=verify_controls(obj.get('controls',{}),b,base)
         timed=aa+bb;strict=len(b)>=16 and not timed and all(z['valid'] and not z.get('unknown_projectiles') for z in details)
         hitmaps={z['map'] for z in details if z['valid'] and z['own_shots'] and z['hit_opponent_events']};windows={z['map'] for z in details if z['valid'] and z['contact_certificate_frames']};wins=[k for k,z in b.items() if z['outcome']=='win']
         clean=strict and self_n==0 and death==0;off=clean and len(hitmaps)>=2
-        states={'EVIDENCE':(True,'Required artifact digests, model, pair and scope matched.'),'PERFORMANCE':(strict,f'{timed} invalid/fallback/timeout across both arms.'),'SELF_HIT':(off,f'{self_n} own hits; {death} selfshot deaths; {len(hitmaps)} maps with enemy hits.'),'NO_FIRE':(off,f'{shots} actual shots, {hits} hits, {len(hitmaps)} distinct maps with verified hits.'),'NO_WINDOW':(off and len(windows)>=2,f'{len(windows)} maps with a certified opportunity; causes: '+json.dumps(f['attribution'],sort_keys=True)),'NATIVE_WINS':(off and len({k[0] for k in wins})>=2 and len({k[-1] for k in wins})==2,f'{dict(w)}; need wins on >=2 different maps across both seats.'),'UPSTREAM':(ci['live_three_way_pass'] is True and ci['independent_semantics_executed'] is True and all(v=='success' for v in ci['jobs'].values()),'Live refs and scope-specific independent verifier must both pass.')}
+        states={'EVIDENCE':(True,'Required artifact digests, model, pair and scope matched.'),'PERFORMANCE':(strict,f'{timed} invalid/fallback/timeout across both arms.'),'SELF_HIT':(off and controls_ok,f'independent controls={controls_ok}; {self_n} own hits; {death} selfshot deaths; {len(hitmaps)} maps with enemy hits.'),'NO_FIRE':(off,f'{shots} actual shots, {hits} hits, {len(hitmaps)} distinct maps with verified hits.'),'NO_WINDOW':(off and len(windows)>=2,f'{len(windows)} maps with a certified opportunity; causes: '+json.dumps(f['attribution'],sort_keys=True)),'NATIVE_WINS':(off and len({k[0] for k in wins})>=2 and len({k[-1] for k in wins})==2,f'{dict(w)}; need wins on >=2 different maps across both seats.'),'UPSTREAM':(ci_ok,ci_why)}
         return {k:issue(k,'verified' if passed else 'open',why,proof,scope) for k,(passed,why) in states.items()},proof,True
-    except (ValueError,KeyError,TypeError,IndexError) as ex:return {'EVIDENCE':issue('EVIDENCE','open',str(ex),proof,scope)},proof,False
+    except (ValueError,KeyError,TypeError,IndexError,OSError) as ex:return {'EVIDENCE':issue('EVIDENCE','open',str(ex),proof,scope)},proof,False
 def finalize(store,manifest):
     mp=Path(manifest).resolve();m=json.loads(mp.read_bytes());base=mp.parent
     rid=m.get('round_id','')
@@ -107,19 +180,30 @@ def finalize(store,manifest):
             if q['last_round']!=rid and q['revision']<r['revision']:raise ValueError('incomplete queue transaction, reconcile receipt');return r
             return r
         if m.get('parent')!=q['last_round']:raise ValueError('stale parent')
-        if q['last_round'] and not any(v['parent']==q['last_round'] and v.get('claim_id')==m.get('claim_id') for v in q['claims']):raise ValueError('round has not consumed a live issue claim')
+        if q['last_round']:
+            v=q.get('lease')
+            if not v or any(v.get(k)!=m.get(k) for k in ('parent','scope','claim_id','issue','repair','round_id','recipe_sha256')) or v['revision']!=q['revision']:
+                raise ValueError('round has not consumed its exact live issue/scope/recipe lease')
+            if REPAIR_ISSUES.get(v['repair'])!=v['issue']:raise ValueError('unreviewed issue/repair binding')
+        elif m.get('claim_id'):raise ValueError('bootstrap cannot consume a lease')
         issues,proof,complete=derive(m,base)
+        # A fresh incomplete record invalidates previous green status; preserve its
+        # history, but never let absent evidence stay green.
+        if not complete:
+            for k,old in q['issues'].items():
+                if k not in issues and old.get('state')=='verified':
+                    issues[k]=issue(k,'unknown','Current round lacks verified evidence; prior result is historical only.',proof,m.get('scope','2p-development'))
         for k,z in issues.items():
             old=q['issues'].get(k,{})
             z.update(first_seen=old.get('first_seen',rid),last_checked=rid)
             if old.get('state')=='open' and z['state']=='verified':z['closed_by']=rid
             q['issues'][k]=z
-        q['revision']+=1;q['last_round']=rid;q['updated_utc']=stamp()
-        result=dict(round_id=rid,revision=q['revision'],manifest_sha256=key,complete=complete,issues=q['issues'],evidence=proof,closed=[k for k,v in issues.items() if v.get('closed_by')==rid],next=[k for k,v in sorted(q['issues'].items(),key=lambda kv:(kv[1]['priority'],kv[0])) if v['state']=='open'])
+        q['revision']+=1;q['last_round']=rid;q['updated_utc']=stamp();q['lease']=None;q['schema']='katatank-open-queue-v2'
+        result=dict(round_id=rid,revision=q['revision'],manifest_sha256=key,complete=complete,issues=q['issues'],evidence=proof,closed=[k for k,v in issues.items() if v.get('closed_by')==rid],next=[k for k,v in sorted(q['issues'].items(),key=lambda kv:(kv[1]['priority'],kv[0])) if v['state'] in ('open','unknown')])
         # Pending write-ahead receipt before the queue pointer, then finish its
         # immutable publication. Restart can recover if the last rename failed.
         t=s/('pending-'+rid+'.json');atomic(t,result);atomic(s/'queue.json',q);os.replace(t,f);return result
-def claim(store,issue_id=None):
+def claim(store,issue_id=None,*,scope,repair,round_id,recipe_sha256):
     with locked(store) as s:
         q=meta(s)
         if not q['last_round']:raise ValueError('finalize a real round before starting')
@@ -130,11 +214,19 @@ def claim(store,issue_id=None):
         if not rec['next']:raise ValueError('nothing open')
         pick=issue_id or rec['next'][0]
         if pick not in rec['next']:raise ValueError('not an open issue')
-        v=dict(issue=pick,parent=q['last_round'],revision=q['revision'],claimed_utc=stamp(),module=q['issues'][pick]['module'],acceptance=q['issues'][pick]['acceptance'])
-        v['claim_id']=digest(json.dumps(v,sort_keys=True).encode());q['claims'].append(v);atomic(s/'queue.json',q);return v
+        if q['issues'][pick]['scope']!=scope:raise ValueError('scope differs from open issue')
+        if REPAIR_ISSUES.get(repair)!=pick:raise ValueError('unreviewed repair')
+        if not re.fullmatch(r'[a-zA-Z0-9_-]{1,80}',round_id) or not re.fullmatch(r'[0-9a-f]{64}',recipe_sha256):raise ValueError('bad recipe identity')
+        binding=dict(issue=pick,parent=q['last_round'],revision=q['revision'],scope=scope,repair=repair,round_id=round_id,recipe_sha256=recipe_sha256)
+        old=q.get('lease')
+        if old:
+            if all(old.get(k)==v for k,v in binding.items()):return old
+            raise ValueError('another active round lease; finish or archive it first')
+        v=dict(**binding,claimed_utc=stamp(),module=q['issues'][pick]['module'],acceptance=q['issues'][pick]['acceptance'])
+        v['claim_id']=digest(json.dumps(v,sort_keys=True).encode());q['claims'].append(v);q['lease']=v;atomic(s/'queue.json',q);return v
 def main():
-    p=argparse.ArgumentParser();p.add_argument('action',choices=('finalize','claim','status'));p.add_argument('--store',required=True);p.add_argument('--manifest');p.add_argument('--issue');a=p.parse_args()
-    r=finalize(a.store,a.manifest) if a.action=='finalize' else claim(a.store,a.issue) if a.action=='claim' else meta(Path(a.store))
+    p=argparse.ArgumentParser();p.add_argument('action',choices=('finalize','claim','status'));p.add_argument('--store',required=True);p.add_argument('--manifest');p.add_argument('--issue');p.add_argument('--scope');p.add_argument('--repair');p.add_argument('--round-id');p.add_argument('--recipe-sha256');a=p.parse_args()
+    r=finalize(a.store,a.manifest) if a.action=='finalize' else claim(a.store,a.issue,scope=a.scope,repair=a.repair,round_id=a.round_id,recipe_sha256=a.recipe_sha256) if a.action=='claim' else meta(Path(a.store))
     print(json.dumps(r,ensure_ascii=False,indent=2))
     if a.action=='finalize' and not r['complete']:raise SystemExit(2)
 if __name__=='__main__':main()

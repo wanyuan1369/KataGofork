@@ -1,0 +1,54 @@
+# 2P private feedback v2 (no release promotion)
+The executable bounded repair is still only `NO_FIRE / timing-physics-v1`.
+`evidence-recheck-v1` is a binding for manual evidence reconciliation; there
+is no automatic repair for arbitrary source-code defects, native wins, or CI.
+No website submission, GitHub protection changes, automatic merge, or blind-map
+access is performed. Existing frozen v1 receipts remain historical facts; a new
+v1 manifest cannot make the queue green. v2 finalization updates the queue schema,
+preserves issue history, but an incomplete round demotes earlier green issues to
+`unknown` and returns them to the next queue.
+ 
+## Evidence and continuation
+Use a **new** round ID; do not modify a prior manifest. Existing v1 private
+queue revisions can be consumed by the v2 runner with a new v2 lease:
+`python -m katatank.duel_cycle --recipe PRIVATE/new-recipe.json --store PRIVATE/round-queue`.
+A recipe includes explicit scope, round ID, issue, repair, maps and input files.
+The runner checks private-root paths before claiming, claims exactly one active
+round, persists step exit/log SHA even on a subprocess timeout, and emits an
+immutable receipt and next-task list. The claim binds the exact recipe bytes
+and round ID; identical claims are idempotent, conflicting claims reject.
+The exclusive output directory prevents simultaneous identical runs.
+A killed process or filesystem error between claiming and receipt publication
+can still leave an active lease. Do **not** clear/reset the queue blindly.
+Inspect persisted claim/steps and finalize that same claim with a truthful
+failure manifest under a new recovery process. A pending receipt can recover
+when the queue already points to that revision (covered by a negative test).
+Automatic arbitrary mid-step resume and abandoned-lease recovery are not implemented.
+
+A v2 evidence manifest binds candidate/baseline result hashes, checkpoint
+identity, each clean run's tape hash and canonical action trace hash, call count,
+and candidate decision trace hash with map/seat/tick/fire/full coverage. The
+safety producer also reports the SHA of the exact candidate result file.
+These are structural checks; they do not prove the underlying execution was
+honest, nor do they replace independent referee replay or blind testing.
+
+## CI/control gates
+The v2 CI record requires exact candidate commit and tree, successful normalized
+mandatory job keys (see CI_REQUIRED in duel_feedback.py), executed_jobs equal
+to the recorded job count, and positive live/independent semantics. Read the exact run with `python -m katatank.duel_ci_snapshot --run RUN --commit SHA --out PRIVATE/new-ci.json`. This fixed-repository, branch- and workflow-bound read checks the commit tree, reported job set, actual job steps and outcomes over verified HTTPS. It cannot create a separate organizational attestation. An unexplained startup failure
+must block; the observed GitHub run's email-verification error requires the
+account owner/authorized run actor to resolve it. Merely changing YAML cannot
+solve that actor verification issue. Do not invent normalized successes.
+SELF_HIT cannot close without an additional independent controls record,
+bound to exact candidate commit/tree and the archived raw control log's SHA.
+The recognized fixture labels are wall-reflection-positive, clear-lane-negative,
+self-reflection-rejected. The filename is relative to the private manifest root.
+These fields improve evidence linkage, not cryptographic authentication;
+a trusted external controller/attestation and its verification are still needed.
+Hashing a self-authored assertion is not independent verification.
+ 
+Unit tests are synthetic contract controls (including positive and independent
+single-factor negative fixtures); no match or native opponent is run by them.
+Re-execute a v2 batch against real frozen code and use the actual CI result
+before reporting any task closed. A local contract-test pass does not imply an
+Actions pass, victory, safety over all maps, or competitive readiness.

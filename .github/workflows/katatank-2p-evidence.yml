@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with: {persist-credentials: false}
       - name: Negative controls for invalid and overlap cases
-        run: python -m unittest -v katatank.test_duel_ledger katatank.test_duel_feedback katatank.test_duel_round
+        run: python -m unittest -v katatank.test_duel_ledger katatank.test_duel_feedback katatank.test_duel_ci_snapshot katatank.test_duel_round
       - name: Continuation and limitations must remain machine-readable
         run: |
           python - <<'PY'

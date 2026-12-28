@@ -1,0 +1,148 @@
+{
+  "schema": "katatank-executable-round-v2",
+  "round": "R49",
+  "release": "BLOCKED",
+  "evidence": {
+    "S4Q1-manifest.json": "4d00f53d84efd7bdd5a87e999264533bb5334ce68413eb65f876a641e366428d",
+    "S4Q1/claim.json": "2c82f441823ccb794052bfd4134ba7c55d8af762e7cd7d07658df453332b19bf",
+    "S4Q1/steps.json": "9ace1c18bc6e40d8c36c90171e6d9ecb4d1cabf76dca2ccbc9261a5fb7eee89d",
+    "S4Q1/model/report.json": "5c69e4a54163d71a26f8593565b06d1b3614078e39cf197aa563ab9e4a932d50",
+    "S4Q1/matches.jsonl": "b7af58fcd791ba970ed3c5f3ef6226ea5e5990616c56ea5f2288063a54f92497",
+    "S4Q1/safety.json": "e971898f9e76f4e0fd14889202926ca2893362532285011fbee01a6ba13e74b0",
+    "S4Q1/funnel/report.json": "b790d0db4d4ea3ce9f9e6e1fdea7e894085e0a333275508d2fb546d002b027b0",
+    "S4Q1/funnel/decisions.jsonl": "559c93a78912bf25cba884aab576d524823dd0e52a60db1f3cbeadabb27ac846",
+    "round-queue/receipt-S4Q1.json": "10364fa08ce1272dad4160ab720cb93039487aa0d88840c34f490bed81926622",
+    "ed-flight.jsonl": "a4893d05ea89050a1a5d7d0ad540e19814f01005ec67728b923ecbc9a7719012",
+    "ed-flight-verdict.json": "38b2f1e26741024369dc691f57d6231a014f096fb4f9bf51df5f842108c6c8ea",
+    "github-email-gate.json": "1dc379825f5ad9cc9e620094aa42486b800cfd8a2937b75542ff527de0a52925",
+    "queue-hardening-tests.log": "77da7d0c4f4357336b40df1dd90ddfc3a9acc1421c737f4aff113af45ac62e9c",
+    "r49-tests.log": "adc53e3b496c0df389a403007f4c5c96ac37671dfcadc966d27e8c71f0f80d9a"
+  },
+  "previous_public": {
+    "round": "R48",
+    "path": "katatank/rounds/R48.json",
+    "sha256": "558faa80560ad302334abdae44af19e017f5a0ce332bf0a5119adca1dd4ea92b",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "never_fired",
+      "real_offense",
+      "not_blind",
+      "independent"
+    ],
+    "private_verified_queue_seed": "S3-frozen-2P",
+    "status": "research only; not an online win"
+  },
+  "source": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+  "source_tree": "d4bc0858fc7a46a96ede5e51a8975083c3eb3e85",
+  "private_round": {
+    "parent": "S3-frozen-2P",
+    "id": "S4Q1",
+    "revision": 2,
+    "issue": "NO_FIRE",
+    "next": [
+      "SELF_HIT",
+      "NO_FIRE",
+      "NO_WINDOW",
+      "NATIVE_WINS",
+      "UPSTREAM"
+    ],
+    "complete": true,
+    "repaired": false
+  },
+  "training": {
+    "steps": 96,
+    "real_rows": 768,
+    "auxiliary_rows": 768,
+    "model_sha256": "f68563ef34413b74c520b0feb12d11a1719c70c504ab938a50eb30a5c677f21f",
+    "holdout_before": {
+      "n": 80,
+      "mean_safe": 0.5745362028479576,
+      "mean_selfhit": 0.5739556655287743,
+      "brier": 0.2552254060979027,
+      "safe_prefer_fire": 40,
+      "selfhit_prefer_hold": 0
+    },
+    "holdout_after": {
+      "n": 80,
+      "mean_safe": 0.5712169468402862,
+      "mean_selfhit": 0.5700939282774925,
+      "brier": 0.25445897470802514,
+      "safe_prefer_fire": 40,
+      "selfhit_prefer_hold": 0
+    }
+  },
+  "firing_failure": {
+    "outside_contact_distance_even_if_aimed": 3236
+  },
+  "greedy_nn_v1": {
+    "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+    "safety_gate": "sample_pass",
+    "games": 16,
+    "valid": 16,
+    "WDL": {
+      "loss": 16
+    },
+    "own_shots": 0,
+    "self_hits": 0,
+    "hits_on_opponent": 0,
+    "selfshot_deaths": 0,
+    "eligible_decisions": 0
+  },
+  "experimental_hybrid_v3": {
+    "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+    "safety_gate": "sample_pass",
+    "games": 16,
+    "valid": 16,
+    "WDL": {
+      "loss": 16
+    },
+    "own_shots": 11,
+    "self_hits": 0,
+    "hits_on_opponent": 11,
+    "selfshot_deaths": 0,
+    "eligible_decisions": 18
+  },
+  "hybrid_distinct_maps_hit": 6,
+  "ci": {
+    "run": 52235990893,
+    "executed_jobs": 0,
+    "conclusion": "startup_failure",
+    "actor": "wanyuan1369",
+    "error": "Please verify your email address to run GitHub Actions workflows.",
+    "upstream": "74ba865fe380a9b5805749a2feae04c693c4bda5",
+    "fork": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
+    "independent_semantic": "No fixtures ran on this commit; older controller rejected candidate ancestry before fixtures. Independent organization not established."
+  },
+  "next": [
+    {
+      "id": "SELF_HIT",
+      "diagnosis": "0 own hits; 0 selfshot deaths; 0 maps with enemy hits.",
+      "acceptance": "No source-owned projectile damage or lethal self-shot in valid frozen paired games including at least two opponent hits; synthetic controls also required."
+    },
+    {
+      "id": "NO_FIRE",
+      "diagnosis": "0 actual shots, 0 hits, 0 distinct maps with verified hits.",
+      "acceptance": "At least two distinct maps with actual emitted shots and enemy hits under the public-only guard; terminal replays show zero self damage."
+    },
+    {
+      "id": "NO_WINDOW",
+      "diagnosis": "0 maps with a certified opportunity; causes: {\"outside_contact_distance_even_if_aimed\": 3236}",
+      "acceptance": "At least two maps reach a public certified opportunity, with real hits, using only legal observations; do not relax disputed physics."
+    },
+    {
+      "id": "NATIVE_WINS",
+      "diagnosis": "{'loss': 16}; need wins on >=2 different maps across both seats.",
+      "acceptance": "At least two different predeclared maps produce outright wins across both seats collectively; valid, no self damage and at least two maps with hits. Then test wider heldout maps, not release."
+    },
+    {
+      "id": "UPSTREAM",
+      "diagnosis": "Live refs and scope-specific independent verifier must both pass.",
+      "acceptance": "Matching reviewed/live three-way baseline and confirmed semantic controller checks for this exact tree. Red/skipped/incomplete is not pass."
+    }
+  ],
+  "research_next": "Measure on predeclared development geometry and both seats whether public motion risk planning and own trained public motion policy change terminal WDL. Track all shots, hits, own damage, timing and uncertainty; separate from blind tests and from pure KataGo-network play.",
+  "requested_work_still_open": [
+    "No official Baby source identity verification, no single-file/resource equivalence, no independent external attestation, no blind wins or universal proof.",
+    "V2 evidence integrity checks are validated with test controls; no general automatic code repair or completed v2 real-game validation yet."
+  ]
+}

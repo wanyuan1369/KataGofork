@@ -1,14 +1,17 @@
 {
-  "round": "R48",
-  "path": "katatank/rounds/R48.json",
-  "sha256": "558faa80560ad302334abdae44af19e017f5a0ce332bf0a5119adca1dd4ea92b",
+  "round": "R49",
+  "path": "katatank/rounds/R49.json",
+  "sha256": "3659140d604d7c16b30a162bdf4bbfcb774bbc03912285cf426d6aab0f874554",
   "release": "BLOCKED",
   "open_task_ids": [
-    "never_fired",
-    "real_offense",
-    "not_blind",
-    "independent"
+    "SELF_HIT",
+    "NO_FIRE",
+    "NO_WINDOW",
+    "NATIVE_WINS",
+    "UPSTREAM"
   ],
-  "private_verified_queue_seed": "S3-frozen-2P",
-  "status": "research only; not an online win"
+  "private_verified_queue_seed": "S4Q1",
+  "private_queue_revision": 2,
+  "private_receipt_sha256": "10364fa08ce1272dad4160ab720cb93039487aa0d88840c34f490bed81926622",
+  "status": "One real automatic repair attempt, no model promotion."
 }

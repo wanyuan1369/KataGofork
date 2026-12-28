@@ -452,13 +452,17 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_cycle --recipe \"$PRIVATE/next-repair.json\" --store \"$PRIVATE/round-queue\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R48.json",
+      "immutable_round": "katatank/rounds/R49.json",
       "queue": "private/round-queue/queue.json",
-      "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes."
+      "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
+      "last_actual_private_round": "S4Q1",
+      "revision": 2,
+      "receipt_sha256": "10364fa08ce1272dad4160ab720cb93039487aa0d88840c34f490bed81926622"
     },
     "constraints": [
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
-    ]
+    ],
+    "round_end": "S4Q1 actually consumed S3 NO_FIRE, 96 training updates and 16 valid clean real Baby losses, zero emissions across 3236 battle decisions (all outside contact range). Separate clean public motion/certification hybrid: 16 valid real losses, 11 shots and 11 hits across 6 maps, 0 own damage, at most 2 hits/game. Do not mix models, call either a win or count zero shots as strength."
   }
 }
