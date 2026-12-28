@@ -77,7 +77,7 @@ def frames(oa,ob,acts,macts,err):
   if a.terminal or b.terminal:require(a.terminal and b.terminal,'asymmetric termination inside decision');break
   load()._LIB.step_n_frames(C.byref(S),1);load()._LIB.step_n_frames(C.byref(T),1);cmp(a,b,err);n+=1
  return a,b,n
-def validate_game(root,row,mirror,f,oracle,dll,out):
+def validate_game(root,row,mirror,f,oracle,dll,out,*,target_handler=None):
  p=root/f"full-{row['index']}-{f['seat']}-{f['mode']}";require(sha(p/'actual-search.npz')==f['labels_sha'] and sha(p/'trace.json.gz')==f['trace_sha'],'frozen data')
  with np.load(p/'actual-search.npz',allow_pickle=False) as z:x={k:z[k].copy() for k in z.files}
  t=json.loads(gzip.decompress((p/'trace.json.gz').read_bytes()));a,b=initial(row),initial(mirror);err={};cmp(a,b,err);count=0;decisions=[];obs=[];events=[]
@@ -108,7 +108,8 @@ def validate_game(root,row,mirror,f,oracle,dll,out):
  for k,vals in zip(('spatial','global_input','legal','cell','prep'),zip(*obs)):y[k]=np.stack(vals)
  for name in ('root_wl','root_nr','td','terminal_points','target_scales','seat','tick'):require(np.array_equal(x[name],y[name]),'invariant target')
  y.update(schema=CONDITIONAL_SCHEMA,source=CONDITIONAL_SOURCE,hero_seat=seat,conditional_mode=f['mode'],corpus_receipt_sha=INDEP,target_profile=LCB_PROFILE,target_cpuct=1.1,target_coverage_profile='upstream-selfplay1-coverage-diagnostic')
- validate_targets(y)
+ if target_handler is None:validate_targets(y)
+ else:y=target_handler(x,y)
  wl=(np.clip(y['root_wl'],-1,1)+1)/2;vv=np.column_stack((wl,1-wl,np.zeros_like(wl)));p0=mpts[seat]/100;vv=np.vstack((vv,[p0,1-p0,0.]));td=np.stack([[mixture(dll,vv,j,h) for h in factors(361)] for j in range(len(wl))]);require(np.array_equal(td,y['td']),'original TD invariant exact')
  pref=f"{row['index']}-{seat}-{f['mode']}";np.savez_compressed(out/(pref+'.npz'),**y);dump(out/(pref+'-tape.json'),dict(map=mirror['map_sha'],source_map=row['map_sha'],seat=seat,mode=f['mode'],prep='15 neutral decisions',decisions=decisions,terminal=native(b),points=f['points']))
  return dict(key=pref,map=mirror['map_sha'],source_map=row['map_sha'],frames=count,rows=len(obs),max_abs_errors=err,events=len(events),outcome=f['points'][seat],source_label_sha=f['labels_sha'],mirror_label_sha=sha(out/(pref+'.npz')),mirror_tape_sha=sha(out/(pref+'-tape.json')),all_legal_permutation=True,all_targets_recompute=True)

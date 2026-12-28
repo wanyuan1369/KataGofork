@@ -13,8 +13,13 @@ OFF_POLICY_SCHEMA="katatank-reanalysis-policy-target-v2"
 INTEGRATED_SCHEMA="katatank-integrated-selfplay-v1"
 CONDITIONAL_SCHEMA="katatank-r75-conditional-pvt-v1"
 CONDITIONAL_SOURCE="conditional_responsive_marginal_search"
-# Scope this experimental target type to the exact independently replayed R75 corpus.
-CONDITIONAL_CORPUS_SHA="22980f4d6dd3ec25556b95f920f87a4ae48677b21ee37e265a288662bd37491d"
+# Exact independently replayed full-source receipt used by the actual loader.
+# The learner checks the separate registered corpus manifest as well.
+CONDITIONAL_CORPUS_SHA="c94150e7e6e03116f6181c78c2243cb3497ce321a4cda0993758c0fcb83bf806"
+CONDITIONAL_CATALOG_SHA="22980f4d6dd3ec25556b95f920f87a4ae48677b21ee37e265a288662bd37491d"
+REFLECTED_SCHEMA="katatank-r78-stored-policy-reflection-v1"
+REFLECTED_SOURCE="conditional_responsive_marginal_search_stored_reflection"
+REFLECTED_RECEIPT_SHA="3e996aea22ac32b8d1d4f167a45a8a382f8b8c829dda1b92c05bc4b80f3bbf76"
 OFF_RAW_SCHEMA="katatank-reanalysis-raw-v1"
 OFF_SOURCE="own_teacher_native_reanalysis"
 PROFILE="independent-seat-no-lcb-v1"
@@ -121,7 +126,31 @@ def snapshot(search,visits,*,profile=None,diagnostics=None):
 def raw_view(data):
     if data["schema"] not in (SCHEMA,INTEGRATED_SCHEMA):raise ValueError("target schema")
     return {**{k:v for k,v in data.items() if k not in EXTRA|LCB_EXTRA},"schema":RAW_SCHEMA}
+def validate_reflected_stored_targets(data):
+    """Validate an augmentation of an already settled, independently
+    verified originating target, not a new LCB/search calculation."""
+    from katatank.nn_features import ACTIONS
+    perm=np.array([ACTIONS.index(dict(a,turn=-a['turn']) if 'turn' in a else a) for a in ACTIONS])
+    origin=data.get("origin")
+    if (data.get("source")!=REFLECTED_SOURCE or data.get("transform")!="x_reflection"
+        or data.get("reflection_receipt_sha")!=REFLECTED_RECEIPT_SHA
+        or not isinstance(origin,dict) or origin.get("schema")!=CONDITIONAL_SCHEMA):
+        raise ValueError("stored reflection identity/origin")
+    validate_targets(origin)
+    for k in ("search_visits","search_q_wl","target_weights","target_utilities","target_priors","target_int16","target_normalized","target_weight_sq","target_utility_sq","legal"):
+        if k not in origin or k not in data or not np.array_equal(data[k],origin[k][:,perm]):
+            raise ValueError("stored target permutation mismatch "+k)
+    for k in ("terminal_points","target_scales","seat","hero_seat","conditional_mode","corpus_receipt_sha","target_profile","target_cpuct","target_coverage_profile"):
+        if not np.array_equal(data[k],origin[k]):raise ValueError("stored target scalar mismatch "+k)
+    if not np.array_equal(data["chosen"],perm[origin["chosen"]]):raise ValueError("stored action permutation mismatch")
+    # These are settled targets, so floating reduction/LCB tie order is never
+    # re-run on the reflected index order. Inverse permutation is exact.
+    if not np.array_equal(data["target_int16"][:,perm],origin["target_int16"]) or not np.array_equal(data["target_normalized"][:,perm],origin["target_normalized"]):
+        raise ValueError("stored target inverse permutation mismatch")
+    return data
+
 def validate_targets(data):
+    if data.get("schema")==REFLECTED_SCHEMA:return validate_reflected_stored_targets(data)
     if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA) or data["target_profile"] not in (PROFILE,LCB_PROFILE) or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
     v=data["search_visits"];n=len(v)
     if data["schema"]==CONDITIONAL_SCHEMA:

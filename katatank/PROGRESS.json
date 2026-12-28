@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R77.json",
+      "immutable_round": "katatank/rounds/R78.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -466,7 +466,7 @@
     ],
     "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R77.json",
+    "latest_evidence_ledger": "katatank/rounds/R78.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,14 +578,16 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R77.json",
+      "ledger": "katatank/rounds/R78.json",
       "release": "BLOCKED",
       "new_responsive_Baby_matches": 0,
-      "side_receipts": 29,
-      "bounded_decisions": 151,
+      "side_receipts": 30,
       "mirror_physical_frames": 1876,
       "strict_recomputed_target_rejected": 1,
-      "training_steps": 0,
+      "stored_target_rows": 238,
+      "matched_optimizer_steps": 2040,
+      "local_student_losses": 47,
+      "local_student_timeouts": 1,
       "live": "BLOCKED"
     },
     "current_actionable_tasks": [
@@ -906,6 +908,12 @@
         "id": "ORIGINAL_STORED_TARGET_TRANSFORM_NOT_RESEARCH",
         "diagnosis": "Original early-temperature increased actual sampled alternatives but worsened immediate attack and the full-course gate failed. Exact native replay reflection preserved physical/game constraints, but rerunning LCB in mirrored action index order changes a genuine tie. Fail-closed corpus rejected.",
         "acceptance": "Use a separately preregistered original data-reader style symmetry operation on already settled genuine target arrays, preserving physical mask, outcome, target mass, ties and inverse mapping. Do not rerun selection or rewrite teacher labels; preserve original tie failure. Test actual budget-matched fresh learner on independent new full games. Never count the mirrored replay as an independent game or declare a general geometric theorem beyond checked states."
+      },
+      {
+        "status": "open",
+        "id": "STORED_REFLECTION_AND_DATA_DIVERSITY",
+        "diagnosis": "One physical reflection of all original stored targets is valid and now explicitly admitted using the actual independent source receipt. Same-budget randomized augmentation improves numeric rank but not matched pure-student outcomes or independent offensive wins.",
+        "acceptance": "Retain validated stored-target symmetry as optional original training procedure; generate genuinely new diverse natural-terminal original-search datasets including negative examples, multi-action processed targets and actual alternative exploration. Compare affordable original V15 capacities with actual local deadlines and later verified true native standard opponent, no mirror win double-counting."
       }
     ]
   }

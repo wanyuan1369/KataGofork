@@ -1,7 +1,7 @@
 {
-  "round": "R77",
-  "path": "katatank/rounds/R77.json",
-  "sha256": "7774493195661fcaf7a29efb8380cbaba20cada446c258c175823caa40d4d670",
+  "round": "R78",
+  "path": "katatank/rounds/R78.json",
+  "sha256": "5daceb8e90e1b7730857f8334e549dfc04f9f4a22f7e10136b0e1494777caff5",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -56,10 +56,11 @@
     "GUIDED_SEARCH_TO_FAST_STUDENT",
     "GUIDE_LABEL_DEGENERACY_AND_ORIGINAL_WARMUP",
     "ORIGINAL_AUGMENTATION_AND_BEHAVIOR_TEMPERATURE",
-    "ORIGINAL_STORED_TARGET_TRANSFORM_NOT_RESEARCH"
+    "ORIGINAL_STORED_TARGET_TRANSFORM_NOT_RESEARCH",
+    "STORED_REFLECTION_AND_DATA_DIVERSITY"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "Original schedule increased real exploration but failed attack gate. Strict mirrored policy recalculation fails at exact LCB tie; entire augmentation rejected, no training or Baby game."
+  "status": "Stored symmetry exact and true loader repaired; matched teacher-only student augmentation did not improve outcomes. Original strict LCB tie rejection remains. No Baby game."
 }

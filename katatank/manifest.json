@@ -12,7 +12,7 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "object": {
       "mode": "100644",
-      "oid": "07cbca5c59de2a5e7d4d015b2963cce3530f86c7",
+      "oid": "8e1033949f694e999ce125c90f454c9888e27f7c",
       "type": "blob"
     },
     "previous_reviews": [
@@ -141,10 +141,19 @@
         },
         "reason": "Add new matched original warmup and prior receipt negative controls.",
         "reference": "250 local tests, new scope and actual bytes gates."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "07cbca5c59de2a5e7d4d015b2963cce3530f86c7",
+          "type": "blob"
+        },
+        "reason": "Exercise R77 original behavior probability and physical-target distinction controls.",
+        "reference": "253 local tests."
       }
     ],
-    "reason": "Exercise R77 original behavior probability and physical-target distinction controls.",
-    "reference": "253 local tests.",
+    "reason": "Exercise distinct catalog/source/reflection receipt controls.",
+    "reference": "R78 synthetic negative controls plus actual loader replay.",
     "status": "A"
   },
   ".github/workflows/katatank-audit.yml": {
@@ -420,7 +429,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "a148a5066a332545b68ddbcc473edc55cec6883d",
+      "oid": "1e59a6a190be1ece5cd13a7e97ca8453e25cd4f0",
       "type": "blob"
     },
     "previous_reviews": [
@@ -549,10 +558,19 @@
         },
         "reason": "Keep original warmup and soft prior failures as separate current diagnostics.",
         "reference": "28 verified side receipts, raw results not deployment."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a148a5066a332545b68ddbcc473edc55cec6883d",
+          "type": "blob"
+        },
+        "reason": "Record original schedule failure and strictly rejected augmentation, not strength.",
+        "reference": "29 real side receipts."
       }
     ],
-    "reason": "Record original schedule failure and strictly rejected augmentation, not strength.",
-    "reference": "29 real side receipts.",
+    "reason": "Persist failed matched training and true loader repair.",
+    "reference": "Thirty typed observations; no standard native wins.",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -743,6 +761,16 @@
     },
     "reason": "Explain actual Go formula mapping and real native action-index LCΒ tie.",
     "reference": "151 bounded roots and 1876 physical replay frames, 1 stored target mismatch.",
+    "status": "A"
+  },
+  "katatank/R78_STORED_SYMMETRY.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "197b4d329e5f6f82fe44232eafa81e4d60805868",
+      "type": "blob"
+    },
+    "reason": "Distinguish original stored target symmetry from LCB recalculation and record no gain.",
+    "reference": "Actual 238 row original and mirror loader / 1876 physical frames.",
     "status": "A"
   },
   "katatank/README.md": {
@@ -2590,11 +2618,22 @@
   "katatank/duel_r77_reflect_verify.py": {
     "object": {
       "mode": "100644",
-      "oid": "dd90d15e5889af01ee5e77a1638a9a84886dc42e",
+      "oid": "0e77ea0deb4ee4d3488190e084d2f0262975fce4",
       "type": "blob"
     },
-    "reason": "Replay both public game action tapes under a rigid reflected geometry, rejecting any label mismatch.",
-    "reference": "69502d31 exact original strict failure; no training.",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "dd90d15e5889af01ee5e77a1638a9a84886dc42e",
+          "type": "blob"
+        },
+        "reason": "Replay both public game action tapes under a rigid reflected geometry, rejecting any label mismatch.",
+        "reference": "69502d31 exact original strict failure; no training."
+      }
+    ],
+    "reason": "Retain strict old recomputation and explicitly switch stored mode for new experiment.",
+    "reference": "R77 original failure retained; R78 stored proof.",
     "status": "A"
   },
   "katatank/duel_r77_temp.py": {
@@ -2625,6 +2664,46 @@
     },
     "reason": "Verify actual conditioned native branches and genuine root samples, censored phase no TD.",
     "reference": "151 independent roots, 16 nonterminal branches.",
+    "status": "A"
+  },
+  "katatank/duel_r78_augmentation_ab.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "bf4ed6446967e1b04933f849b1ad7abc20935966",
+      "type": "blob"
+    },
+    "reason": "Matched same seed and sample-order training with original stored symmetry only.",
+    "reference": "Exact original and reflected 158 rows, 1020 optimizer updates per arm.",
+    "status": "A"
+  },
+  "katatank/duel_r78_registered_eval.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "3eeccb3450b40ae40f3de0dd455d0bb36f88fea1",
+      "type": "blob"
+    },
+    "reason": "Evaluate original and symmetry ablations on independent registered own-rival maps.",
+    "reference": "48 complete local attempts, 47 valid losses and one timeout.",
+    "status": "A"
+  },
+  "katatank/duel_r78_stored_aug_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "b393691fef60f67778310a763b2c3e6a80321774",
+      "type": "blob"
+    },
+    "reason": "Recompute stored arrays, strict loader receipts, batch identity and every clock/firing trace.",
+    "reference": "Actual evidence replay and six new contract tests.",
+    "status": "A"
+  },
+  "katatank/duel_r78_stored_reflection.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "979c0f873d0229fc2c709ef3b3f9bcaa677b5ba6",
+      "type": "blob"
+    },
+    "reason": "Separate exact target tensor involution from failed LCB tie recomputation.",
+    "reference": "16 complete pairs, 1876 frames and 238 rows.",
     "status": "A"
   },
   "katatank/duel_ray_bound.py": {
@@ -2690,7 +2769,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "9798baaec634fbae1813656bccb09ce3d1bf46ca",
+      "oid": "7427d8fb529dce2ed408e6e3c94663c0aac46ccb",
       "type": "blob"
     },
     "previous_reviews": [
@@ -2819,10 +2898,19 @@
         },
         "reason": "Include exact R76 comparison in next persistent nonpromotion chain.",
         "reference": "28 actual typed records based on unchanged S7Q4."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "9798baaec634fbae1813656bccb09ce3d1bf46ca",
+          "type": "blob"
+        },
+        "reason": "Expose new original-option failure receipt in same persistent plan.",
+        "reference": "29 actual index entries under S7Q4."
       }
     ],
-    "reason": "Expose new original-option failure receipt in same persistent plan.",
-    "reference": "29 actual index entries under S7Q4.",
+    "reason": "Add typed receipt replay for R78, not automatic promotion.",
+    "reference": "R78StoredSymmetry receipt 7d4378d8.",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -3685,7 +3773,7 @@
   "katatank/policy_target_schema.py": {
     "object": {
       "mode": "100644",
-      "oid": "3d2fee14ea98504ad62143384dc0cb77caf609d3",
+      "oid": "301b1c055bbd6420aafe0d31a3424eddd62968c3",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3706,10 +3794,19 @@
         },
         "reason": "Distinguish true integrated-search NPZ from earlier projected-label data and keep Q/raw visits disjoint.",
         "reference": "cpp/program/play.cpp and katatank/duel_integrated_verify.py"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "3d2fee14ea98504ad62143384dc0cb77caf609d3",
+          "type": "blob"
+        },
+        "reason": "Isolate exact reviewed one-seat conditional source and require the genuine R75 corpus digest instead of format only.",
+        "reference": "Actual 238 rows pass; counterfeit hex digest and mixed seat fail."
       }
     ],
-    "reason": "Isolate exact reviewed one-seat conditional source and require the genuine R75 corpus digest instead of format only.",
-    "reference": "Actual 238 rows pass; counterfeit hex digest and mixed seat fail.",
+    "reason": "Correct real source receipt and distinguish stored reflected targets; reject arbitrary evidence hashes.",
+    "reference": "Original source independent c94150e7, catalog 22980f4d, mirror 3e996aea.",
     "status": "A"
   },
   "katatank/preflight.sh": {
@@ -3815,7 +3912,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "bce9afce60375d80ac4b1716fa044b299269ecd8",
+      "oid": "22449bc38254fb947128aaf31ce31be87bc1eb88",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3944,10 +4041,19 @@
         },
         "reason": "Advance current public checkpoint without presenting experimental option as promoted.",
         "reference": "R76 ledger and exact previous immutable anchor."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "bce9afce60375d80ac4b1716fa044b299269ecd8",
+          "type": "blob"
+        },
+        "reason": "Advance pointer to actual failed research checkpoint, keep release blocked.",
+        "reference": "R77 round exact chain."
       }
     ],
-    "reason": "Advance pointer to actual failed research checkpoint, keep release blocked.",
-    "reference": "R77 round exact chain.",
+    "reason": "Bind the new ledger by SHA256, preserving all open tasks.",
+    "reference": "R78 immutable ledger chain inherits R77.",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -4208,6 +4314,16 @@
     },
     "reason": "Bind full raw sources, exact Git objects and numerical tie counterexample to new task.",
     "reference": "114 private hash references.",
+    "status": "A"
+  },
+  "katatank/rounds/R78.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "07997d60cf1356b7b0afad2bc1220e81a4a9572f",
+      "type": "blob"
+    },
+    "reason": "Record independently rechecked R78 artifacts and all unresolved requirements.",
+    "reference": "184 evidence files, matched 48 local attempts.",
     "status": "A"
   },
   "katatank/search_data.py": {
@@ -4741,6 +4857,16 @@
     "reference": "Three local controls inside 253 tests.",
     "status": "A"
   },
+  "katatank/test_duel_r78_stored_augmentation.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "39a9a742e5f29aad88acf8f7ac96be6472d3626c",
+      "type": "blob"
+    },
+    "reason": "Negative controls for mismatched source, duplicate tape, missing replay and false rejection.",
+    "reference": "Six stdlib tests and two local NumPy source admission controls.",
+    "status": "A"
+  },
   "katatank/test_duel_ray_bound.py": {
     "object": {
       "mode": "100644",
@@ -5035,7 +5161,7 @@
   "katatank/trainer_step.py": {
     "object": {
       "mode": "100644",
-      "oid": "a54366d856e9876f064a6351744bd9fc0f07a601",
+      "oid": "54d881e3b82c873eb5236962119397a81b078979",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5056,10 +5182,19 @@
         },
         "reason": "Select validated player soft target only for supported processed schema and keep true integrated raw/target semantics.",
         "reference": "python/katago/train/metrics_pytorch.py and katatank/policy_target_schema.py"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a54366d856e9876f064a6351744bd9fc0f07a601",
+          "type": "blob"
+        },
+        "reason": "Permit only explicit one-seat policy schema through actual original P/V/TD path and log separate true loss sums.",
+        "reference": "Same original training source pinned; no Go auxiliary head or fake opponent visit support."
       }
     ],
-    "reason": "Permit only explicit one-seat policy schema through actual original P/V/TD path and log separate true loss sums.",
-    "reference": "Same original training source pinned; no Go auxiliary head or fake opponent visit support.",
+    "reason": "Consume validated explicit R78 reflected source through original PVT loss only.",
+    "reference": "No original Python training path modification; true A/B experimental checkpoint.",
     "status": "A"
   },
   "katatank/training_window.py": {
