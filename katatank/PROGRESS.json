@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R67.json",
+      "immutable_round": "katatank/rounds/R68.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -464,9 +464,9 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "R67: reproduced 720 optimizer updates byte-for-byte; trained six complete models and collected actionable root comparisons. No new ordinary win or official qualification in this checkpoint.",
+    "round_end": "R68: complete six trained checkpoints, actual local exports and native original-spawn development controls. No ordinary standard victory, no blind opening or official release.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R67.json",
+    "latest_evidence_ledger": "katatank/rounds/R68.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,10 +578,14 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R67.json",
+      "ledger": "katatank/rounds/R68.json",
       "release": "BLOCKED",
-      "new_native_games": 0,
-      "side_receipts": 10
+      "ordinary_native_schedules": [
+        96,
+        32,
+        96
+      ],
+      "side_receipts": 12
     },
     "current_actionable_tasks": [
       {
@@ -641,8 +645,8 @@
       {
         "status": "open",
         "id": "PERFORMANCE",
-        "diagnosis": "Registered processed/raw invalids remain separate from WDL; timing failures include actor seat.",
-        "acceptance": "Diagnose own vs opponent timing by exact original invalid prefix; reruns cannot replace original failure."
+        "diagnosis": "Keep invalid timed rows as failures of the required ordinary test, not disqualified cases to rerun and erase.",
+        "acceptance": "Retain first/combat maxima, compare actual compiled vs model runtime with identical observed features and require all registered original games valid at the true limit; local CPU is not server proof."
       },
       {
         "status": "open",
@@ -753,10 +757,10 @@
         "acceptance": "Use paired runner state at the transition, retain training sampling and actual C course and measure per-source contributions and followup on additional geometry."
       },
       {
-        "status": "open",
         "id": "WHOLE_MAP_MULTISEED_TRANSFER",
-        "diagnosis": "Three independent fresh learners retained informative channels but missed the registered classification gate. Continuing the single-ray model on the same course caused full silence for these 61 rows.",
-        "acceptance": "Use paired multi-seed old vs mixed diverse own training geometry and track complete heldout games under preregistration; keep all failures and never infer native success from label matching."
+        "status": "open",
+        "diagnosis": "All six models completed 192 true updates; source-paired mixed curriculum improved neither active self-authored wins nor ordinary native wins. The 4+2 withheld practice maps were not accessed.",
+        "acceptance": "Preserve negative controls, propose a genuinely different movement-to-certified-window objective and verify full ordinary source/seat/time comparisons; never simply relax the old holdout gate after seeing results."
       },
       {
         "id": "OFFENSIVE_COURSE_COVERAGE",
@@ -775,6 +779,24 @@
         "status": "open",
         "diagnosis": "Uniform testing of six frozen known-development actors is separate from the protected-course gate. No blind win or standard promotion here.",
         "acceptance": "Preserve all registered known original map/seat rows, timeout/fallback, active hits, self-hits; do not select only the winning checkpoint or evade failed heldout initial gate."
+      },
+      {
+        "status": "open",
+        "id": "ORDINARY_FIRE_TRANSFER",
+        "diagnosis": "Large differences in supervised course actions did not transfer to ordinary Baby matches. Preserve every native loss and distinguish no certified opportunities from certified actions not selected.",
+        "acceptance": "Verify action-mask keys and real shots per complete valid trajectory across each original spawn. A new candidate must demonstrate active damage, zero self-hits and multiple ordinary native development wins without winning by fallback or timeout."
+      },
+      {
+        "status": "open",
+        "id": "REACH_FIRST_SAFE_WINDOW",
+        "diagnosis": "Across the complete standard tapes the current public shield allowed no fire window before taking damage. This diagnoses the reached states and current sufficient certificate jointly; not all possible paths or the engine legal action space.",
+        "acceptance": "Use original pre-damage controls and public-safe action histories to distinguish moving to a certificate from an unnecessarily narrow certificate; validate real causal evidence, then compare all paired native original starts without opponent fallback, self-hits or deadlines."
+      },
+      {
+        "id": "STANDALONE_DEPLOYMENT",
+        "status": "open",
+        "diagnosis": "Six local NumPy actor files preserve the nine registered original observation examples; actual complete fresh process results have separate records. User platform resources and official ABI remain unverified.",
+        "acceptance": "Measured first and all later decisions under true resource envelope. Native self certification and no opponent fallback. No user-site submission without their direction."
       }
     ]
   }

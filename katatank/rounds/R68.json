@@ -1,0 +1,1299 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R68",
+  "previous": {
+    "round": "R67",
+    "path": "katatank/rounds/R67.json",
+    "sha256": "b42bdf1726b79f9811ac3389cf2ccadd4ed20f36add52f90f08a187e58416c34",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "SEQUENCE_TRANSFER",
+      "ELIGIBLE_POLICY_FIRE",
+      "MOTION_REGRESSION",
+      "PREPARATION_NOT_SUFFICIENT",
+      "LEARN_FIRE_MASS",
+      "JOINT_MOVEMENT_FIRE",
+      "MATCHED_PROJECTION_EVAL",
+      "ACTIVE_ORIGINAL_METHOD",
+      "NATIVE_WINS",
+      "PERFORMANCE",
+      "NN_ONLY_FIRE",
+      "FIRST_DAMAGE",
+      "WARMSTART_TRANSFER",
+      "UPSTREAM_CI",
+      "ORIGINAL_STACK_TRANSFER",
+      "REAL_NATIVE_WINS",
+      "MULTISTEP_CREDIT",
+      "FIRST_COMBAT_DEADLINE",
+      "STEADY_COMBAT_DEADLINE",
+      "ORDINARY_GENERATION_TRANSFER",
+      "ORDINARY_WINDOW_CREATION",
+      "COURSE_TO_ACTION_MARGIN",
+      "FULL_TREE_ADMISSION",
+      "SOURCE_LR_AND_GRADIENTS",
+      "INACTIVE_POLICY_REPRESENTATION",
+      "TRAINING_OPTIMIZER_NOT_ONLY",
+      "RESPONSIVE_POLICY_HEAD_TRANSFER",
+      "SOURCE_OF_COLLAPSED_HEAD",
+      "WHOLE_MAP_MULTISEED_TRANSFER",
+      "OFFENSIVE_COURSE_COVERAGE",
+      "ACTIONABLE_SEARCH_TARGET",
+      "STANDARD_MULTISEED_EVALUATION"
+    ],
+    "private_verified_queue_seed": "S7Q4",
+    "private_queue_revision": 5,
+    "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "status": "R67: reproduced 720 optimizer updates byte-for-byte; trained six complete models and collected actionable root comparisons. No new ordinary win or official qualification in this checkpoint."
+  },
+  "release": "BLOCKED",
+  "scope": "2P cloud CPU only; offline original referee; no external submission. Keep six-model Torch, true selfplay generation and independently cold executable trials separate.",
+  "fidelity_note": "katatank/R68_NATIVE_TRANSFER.zh.md",
+  "evidence_sha256": {
+    "r68-mix/registration.json": "cd05845a72c5716569286d8a4a5f8f99231d0933500b4d39a104550baa439d6d",
+    "r68-mix/report.json": "bb794a18db5abd725c4acac93af76f276f40626a23b5da2d6abb4b0413c728bd",
+    "r68-mix/partial.json": "34e3250ebfc54fa52a5bb212346ef461110f5c3b5636234d0d1ee35f62f21416",
+    "r68-mix/final-summary.json": "47d272e3af7bedb5c649a0768d025c801b5d25e87b19848e33828621b6ab0b47",
+    "r68-mix/old-617/before.json": "794f318e1c09cc53fa6506104832af71f28af06c39d6579aa07657f7da2a8251",
+    "r68-mix/old-617/candidate.ckpt": "25c568323f74e3087f1664c920f41e12848c70ece5e7abf33cc3417ff6bccbd7",
+    "r68-mix/old-617/report.json": "959fdfb705345bcff2888fcc9de4daed4dde738b3250aca032571f88700ec115",
+    "r68-mix/old-617/periodic.json": "e49edf028633bc62ea8f8fd2b03d7115e81ced4f89360db84d814f382dd22014",
+    "r68-mix/old-617/steps.jsonl": "8e7bf5be9ed8b254173be5400ff8796b674ef2d503895c02412eae1e1e960559",
+    "r68-mix/mixed-122803/before.json": "4011ed9322665512275074f18e1c77af1d09d4eff784d600e6a93d8208db35be",
+    "r68-mix/mixed-122803/candidate.ckpt": "b3467b4ef8c4c4ecd170b01e773ebfc3fcedfacd94e3daa39b78d90388590b19",
+    "r68-mix/mixed-122803/report.json": "31444f787ff07456db875c9caf9b4fe7215826e482c63c87d06a81ae4e6a27aa",
+    "r68-mix/mixed-122803/periodic.json": "e51d326cf72c4f51e63e0eb0bdafd303d8ac63a4ba2d1ac41c2eaee9f9f2f43b",
+    "r68-mix/mixed-122803/steps.jsonl": "58fd645093eef3a6c3425bbc26019cd2785b678681657d8e5ab6edc5612e9c05",
+    "r68-mix/old-122803/before.json": "4011ed9322665512275074f18e1c77af1d09d4eff784d600e6a93d8208db35be",
+    "r68-mix/old-122803/candidate.ckpt": "0e44e5416466740e454507111852a61c9cb57880da88314a797fbd72ab7e41c4",
+    "r68-mix/old-122803/report.json": "bb0dc1a4f1367227807622c8b9de5029b34e825b3979023d8cd1e336eb6f6caa",
+    "r68-mix/old-122803/periodic.json": "2c733834e9ba743eb92b70f4f1643a0f57d37b6355a018330b0deb2dde60eb44",
+    "r68-mix/old-122803/steps.jsonl": "c1a4c906f51abc0c183e5e3fa987003346770a5b69a87f6ad2543891bfa726c5",
+    "r68-mix/old-671228/before.json": "f58aa99990ce6f8107ef3512e54dd7f895b90fca302317408df4d3f5f13b6c5b",
+    "r68-mix/old-671228/candidate.ckpt": "89beeb5e802ca99ff037c4e4ea1b9f4a685cbdbf618a8de42248d762a571cfd6",
+    "r68-mix/old-671228/report.json": "b02124dda0f454d8c88b17ed665c7f18195c1be56aafde1ed11aff100a450205",
+    "r68-mix/old-671228/periodic.json": "9902932026c3d81c2cff302f90ae58b4eab25a19916568b029be4a023dcd5d81",
+    "r68-mix/old-671228/steps.jsonl": "ed59a6afe10eb658040f96024deba0ea2d58e19d128e7e6ec964e03b7ba4c438",
+    "r68-mix/mixed-617/before.json": "794f318e1c09cc53fa6506104832af71f28af06c39d6579aa07657f7da2a8251",
+    "r68-mix/mixed-617/candidate.ckpt": "f4a15709065af92402fda9543eab2743ea0c31c1d632fb3ea5eebb5a13714a14",
+    "r68-mix/mixed-617/report.json": "83c6922c981397371aa63ba119f6c76bb900b066cc312cf0aab3e9499daf76df",
+    "r68-mix/mixed-617/periodic.json": "0e9e53fd63f2b5528d5e8062fdaf757d3651cc4066c2dcebaceb78424f330314",
+    "r68-mix/mixed-617/steps.jsonl": "81d50436bee8a7ef13241ef1beec014a3d944f9edeed058837c5420fd6f56e43",
+    "r68-mix/mixed-671228/before.json": "f58aa99990ce6f8107ef3512e54dd7f895b90fca302317408df4d3f5f13b6c5b",
+    "r68-mix/mixed-671228/candidate.ckpt": "de65ea775ceab24179123111b5816c7944cb687b27c48abf6b04d98b599ea0b3",
+    "r68-mix/mixed-671228/report.json": "b8f85992e50247d0abc802e520f109be6bdff00cf208a54495287c87c758420d",
+    "r68-mix/mixed-671228/periodic.json": "7c7656928c6909b867957ae014b112658a4d2140cdaf6846d7014736255cae85",
+    "r68-mix/mixed-671228/steps.jsonl": "167175f7334c7a87d171bf811538cb0a3d1e67a8ed0c8cf4879884e80e19e63b",
+    "r68-train-map-diag/old-122803-1-0.json": "33d281a7eb2fc5eb99799cb0f644280a2b28712337d89161a27c734332cdf0cc",
+    "r68-train-map-diag/mixed-122803-1-1.json": "e4f6285ace5b06e8c165648f22ad6c6243bde575aab690bf2985ff686fe51d45",
+    "r68-train-map-diag/old-671228-0-0.json": "effa187803c1cca302d13cec7e9f26f52914f4fe64e3c6c5d86cb5eb8eccb695",
+    "r68-train-map-diag/old-671228-1-0.json": "15b8a5a337b92ec775e9b67f21714db08b7d93f6d8a69663d57e024b3b584de8",
+    "r68-train-map-diag/old-671228-1-1.json": "078d5a39f4a8b77dc0aab6aaa36aea2bca900bba2c87404b508d281ae443f077",
+    "r68-train-map-diag/old-671228-2-1.json": "b886443a1fc1567dde1bd19960f12fdc9c61aa63ebace03b6c30d3fcbc86ab74",
+    "r68-train-map-diag/old-617-0-1.json": "ff42a6420870d66197b57dde8958315914ee2c6a743dbeed6da149ba93b7b54a",
+    "r68-train-map-diag/old-122803-0-0.json": "ceb7ba99433eb33018640d8ce44c443a50cb71992ac92c6e69ccb12a60b246ab",
+    "r68-train-map-diag/old-671228-3-1.json": "99c8e416a1c952698e7e5decc0b940f0cd1218987d8947652c3cd096fe2460fd",
+    "r68-train-map-diag/old-617-3-0.json": "23954b465d421fab915cb25944ce22b60b3e47f08e0b1cedfb13b4b2acd02ed6",
+    "r68-train-map-diag/mixed-617-1-1.json": "f78049701a695b67ac9d76f47690dce31637e4b29f0df7f2cc5bd568620dd2ac",
+    "r68-train-map-diag/mixed-617-3-1.json": "55d5fced0a185300696dbd030526a805e8ac312886ccafa0418f7e42a1012107",
+    "r68-train-map-diag/mixed-671228-1-1.json": "4efc47ab23d54e56f008c4501dd924018d3b8a6b9248859cc655a2d51175a469",
+    "r68-train-map-diag/mixed-122803-2-0.json": "a9b415a0f1a61941d56bdb60ac052e8d5f5cc60ee7b85c23187688c9d0de224b",
+    "r68-train-map-diag/old-671228-0-1.json": "65ea8f10721e5993a4083ca154f0d8f0c788efed6141e1ddaca437351b0ea82b",
+    "r68-train-map-diag/mixed-617-0-0.json": "e3109f070b5f8ad550e739218d11ec77f43396f1710319b0851f46f66f6863e0",
+    "r68-train-map-diag/mixed-671228-3-0.json": "8d9e9538f91f848227b98d4bef173e849ffce548a3ac4b01b1bec7e32dce4395",
+    "r68-train-map-diag/mixed-122803-3-1.json": "726b4e422ec9ac5c0203a7f065558e3a79808bc5f14d604e08a2b3ddc764737f",
+    "r68-train-map-diag/mixed-617-1-0.json": "7ba544c49316c66cccb852029ab9317de699a6544430444d900561909589c1d8",
+    "r68-train-map-diag/mixed-617-3-0.json": "23954b465d421fab915cb25944ce22b60b3e47f08e0b1cedfb13b4b2acd02ed6",
+    "r68-train-map-diag/matches.jsonl": "4f681f7d8fa0bd1df00ff91f43735b751537be256b22ff0c767447f2e04996c1",
+    "r68-train-map-diag/old-617-3-1.json": "652940233c8ff66a6fd836b703dae4b8239f4c15284c89dcb9155b4e9218e7c0",
+    "r68-train-map-diag/mixed-617-2-1.json": "bcb3f70943c25e0f554c21f764e2a45359744f893d8417cdca5d8c350cc2954e",
+    "r68-train-map-diag/registration.json": "57c6f78017ea51bbaecf24b50086b20ae199723b8dd88ac31a3db13bbd1d42f6",
+    "r68-train-map-diag/old-122803-2-0.json": "a9b415a0f1a61941d56bdb60ac052e8d5f5cc60ee7b85c23187688c9d0de224b",
+    "r68-train-map-diag/report.json": "0d7b05924c34303cb601f8583c33e7f42d2d015d50b604c69538e354a3d1483f",
+    "r68-train-map-diag/mixed-617-2-0.json": "5c3638f893b078b4a2e6166f2437fb24af9e85fec9b81503288f3ce27f1fcda8",
+    "r68-train-map-diag/old-617-1-0.json": "79ed5f7012f90b8ba286f5d39de693a95ce76a98a3265f4e216606f8380233fd",
+    "r68-train-map-diag/old-122803-2-1.json": "481b4e309d1e6ca2d14e41941d319bd13f068568773b293111904a206135c064",
+    "r68-train-map-diag/mixed-671228-2-1.json": "45dadb499f625d598548f4815efa4e09f3597d126c8a8ce7aba6a8627d8013e1",
+    "r68-train-map-diag/mixed-122803-3-0.json": "3a56547abd67748dda3c589c4b0a9a811485150f8fbfb9636932f82b3f17e61b",
+    "r68-train-map-diag/old-617-1-1.json": "67ae29e54a38056f840889ced82d4dd4db26649d4fa5849e1ada76efc109258a",
+    "r68-train-map-diag/old-671228-3-0.json": "e14664edfd6b2af3d98ddf428e9b538e38ddb819ea8f4bfff7f84e17036c4f6a",
+    "r68-train-map-diag/mixed-671228-3-1.json": "4ed3345181882cfbe3966075070b37e5960b0b0d0a63fb4c4fcf5048aaf65a4f",
+    "r68-train-map-diag/mixed-671228-2-0.json": "89fa241a0ec44ef29e55225bedd30f5615a37369fb4ff0480547416877807f4c",
+    "r68-train-map-diag/old-122803-3-0.json": "3a56547abd67748dda3c589c4b0a9a811485150f8fbfb9636932f82b3f17e61b",
+    "r68-train-map-diag/old-122803-1-1.json": "e4f6285ace5b06e8c165648f22ad6c6243bde575aab690bf2985ff686fe51d45",
+    "r68-train-map-diag/mixed-122803-0-0.json": "ceb7ba99433eb33018640d8ce44c443a50cb71992ac92c6e69ccb12a60b246ab",
+    "r68-train-map-diag/final-summary.json": "55a8a958bdca18964d4d363a5b93c0585d9aa465e919b28986a25641cbb50074",
+    "r68-train-map-diag/mixed-122803-0-1.json": "ef3562d652fe54b3c9f02b7ce3cea2c564b99ad2063527df5e37fc89a1c64a63",
+    "r68-train-map-diag/old-122803-0-1.json": "ef3562d652fe54b3c9f02b7ce3cea2c564b99ad2063527df5e37fc89a1c64a63",
+    "r68-train-map-diag/old-617-2-1.json": "3bcf932a2d1f336d72ccb8785b117f2b625b9bc942910d052f0f8ccc2379fd7b",
+    "r68-train-map-diag/old-671228-2-0.json": "029542cc24aee2f19a464bbca58947bad2195d41baa000e2c68b3076d04a4689",
+    "r68-train-map-diag/mixed-617-0-1.json": "055c2375e719bd52ca59ead993f3ff23e186aaa6eeb31c66e6e41ff17bfa839f",
+    "r68-train-map-diag/old-617-0-0.json": "cdccf00824ebf411d253eca5d77a3973c1b90fb87ed2ebcecaced4554f4a63b4",
+    "r68-train-map-diag/mixed-671228-0-1.json": "61878ce1d7f95ddffe285301b0aa6d014b827012ec9864156dad6fb37de92ae2",
+    "r68-train-map-diag/mixed-122803-2-1.json": "481b4e309d1e6ca2d14e41941d319bd13f068568773b293111904a206135c064",
+    "r68-train-map-diag/mixed-671228-0-0.json": "687b5ce35a9b5615c8124c513cc5bbf48d49efac2fc837841a229e3308842b8f",
+    "r68-train-map-diag/old-617-2-0.json": "7d236ddede9f95e202d53824fb3bfb27515ea7d59a8d913cfd9eb1e974132888",
+    "r68-train-map-diag/mixed-671228-1-0.json": "b4eda52796497fe6fba02953e612345795e1a3bebf406aa37f6942ac189b932f",
+    "r68-train-map-diag/old-122803-3-1.json": "726b4e422ec9ac5c0203a7f065558e3a79808bc5f14d604e08a2b3ddc764737f",
+    "r68-train-map-diag/mixed-122803-1-0.json": "33d281a7eb2fc5eb99799cb0f644280a2b28712337d89161a27c734332cdf0cc",
+    "r68-ordinary-96/mixed-671228-verdict.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-ordinary-96/old-617.jsonl": "4571462f214ff81110433511bff22ef21cf39490732da6307c891677d330dda0",
+    "r68-ordinary-96/mixed-671228-verdict.json": "2cdb33ff964ab9a18e831c3457bab1fa485a04e3b4441f6d6e5ce4055a044f29",
+    "r68-ordinary-96/mixed-671228.jsonl": "177eb8ff6033d5129ee6c01abb06e08e2239716d26e2d117801fafa2d963ddda",
+    "r68-ordinary-96/mixed-122803-verdict.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-ordinary-96/mixed-122803.jsonl": "af865f09bff6c60ee37836619ffa34820a128428241085dcbb154f1858ff3781",
+    "r68-ordinary-96/conclusion.json": "7fa9795284b77bd8188b98192d230d5f6d5c76907ecb500eedc5fdf2d9dca8c6",
+    "r68-ordinary-96/old-617-verdict.json": "866ed6d67f6537c7127f796be88e34d1d189bb2ee4dc558cbb2260d658a260e2",
+    "r68-ordinary-96/old-671228-verdict.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-ordinary-96/registration.json": "15248f8e22274d971a1eaad396b600dab5e0260b23200b82ce0ddcf5a220f806",
+    "r68-ordinary-96/mixed-122803-verdict.json": "01fbd4d33d4c001d2ce49f8b0d21a2b65146c9b5a142ca12999f5b3078a1f199",
+    "r68-ordinary-96/old-122803-verdict.json": "b08027879dd1f163783d87147ad44d283dca97a2194ea19b8b902c7b826c1998",
+    "r68-ordinary-96/old-671228-verdict.json": "f74e107df6fa0bcd251b0271b18b6334b8a6d2ac7f6baadf6919fdbd521b4362",
+    "r68-ordinary-96/mixed-617-verdict.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-ordinary-96/old-617-verdict.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-ordinary-96/old-122803-verdict.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-ordinary-96/old-671228.jsonl": "297fac7795e5f7b7893cf45b20581386f80c6d5ab4c748c420dd4bb70faadd68",
+    "r68-ordinary-96/mixed-617-verdict.json": "122bd50422a5db5df0b42e652c1cc72266b87f45f30b57090228dd49056ea4c4",
+    "r68-ordinary-96/old-122803.jsonl": "d0043fec312275c358c03b2119e289dfd083455db87b1ff3d85ff31e17178091",
+    "r68-ordinary-96/mixed-617.jsonl": "9c8387c61312ef5b441fa8a7e246a7a90b1b0bc5f0cb1a3a6b4f0fab8e3e3a44",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "ffc0b0aad57c9fc1b3454425b4ee623aa41ed4afe3cb72b3348f07a5896e4bcd",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "c99042d8330f77ef295138e4557bf95d82c5fc23e34c013366b682135490a861",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "34a2147a9ba9b3518c99a8ad9362a2169cf3246589ab4fb3c1bf6e4b123bb657",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "1b7bbc95ee66a36ba552d85a6ffc42bcfe367baa65d865002899b2ebef4e81c0",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "15877ae1bc3899f7f6f6d9dde9d973d911e0488c352b9d4057e9807e0bf95559",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "d36256039d535057f2deb7dacdab15fb6340bd9c7c387ed5bc59bb79517894f5",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "c7f164b5752703f2c6df4c76ae01d5a2480ca9e63b5bb27776a98c1d44aaef87",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "37b6da7227af80880f38a7931fd7daa47efb9c103ee697ad62862553e4544d68",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "b74915543e0b12cd497eec6a5c1c03915a3f74ba2ca340699d71ce48570c23ce",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "7436a77c83a6b73b703381744d40408cc767a2f691cb1c076ec3d42197c66b5b",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "6e9b941d648fcf00ae132f2d4299acebfec3a7da61a368199c91cda9984a70f0",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "f73d5f7db1bc9e799bcde51d635f47bcb6a35953f72c8dd9d275d41fc4c7b676",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "a6b30efca9b91e3d1a7587c6fe784c6c31314a9c4ffe946800353ed1532453a9",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "7276c805a9b4d07b53cf48795e3c66c6cf16842691225ce509c3f1c65fe59215",
+    "r68-ordinary-96/mixed-122803.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "b8287413ab2ea4e38f99b476954f5578061c84cdb50ae91a3efb21cca0a94283",
+    "r68-ordinary-96/old-122803.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "ffc0b0aad57c9fc1b3454425b4ee623aa41ed4afe3cb72b3348f07a5896e4bcd",
+    "r68-ordinary-96/old-122803.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "8aad213b63466805febb42df729fb84df8f0952d6788a70ac1c7d023c57f2b4f",
+    "r68-ordinary-96/old-122803.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "34a2147a9ba9b3518c99a8ad9362a2169cf3246589ab4fb3c1bf6e4b123bb657",
+    "r68-ordinary-96/old-122803.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "11f7203d05afdb6125d7e57e8bdae4c44f10939cd100ea3cd6a2a758d150735d",
+    "r68-ordinary-96/old-122803.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "c87c84bba198c672bd795f6debddf8caff9d3e0aa2220318b3fa3d3b1f653853",
+    "r68-ordinary-96/old-122803.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "4d84fd45d8a23ac09c938c0e01d415e887816506bde62a38ff964ef6cbee7c02",
+    "r68-ordinary-96/old-122803.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "c7f164b5752703f2c6df4c76ae01d5a2480ca9e63b5bb27776a98c1d44aaef87",
+    "r68-ordinary-96/old-122803.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "37b6da7227af80880f38a7931fd7daa47efb9c103ee697ad62862553e4544d68",
+    "r68-ordinary-96/old-122803.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "086e15c1891c53f025620d0249c4dfc3294093701b3cad2f223ddfaafb4a79c2",
+    "r68-ordinary-96/old-122803.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "af2158797802660dee5376fed18cbd8b21436cef1f0c91331fe319796e29fa2d",
+    "r68-ordinary-96/old-122803.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "14421bd4db06bd9e72b7006369580ef836780e2ef11dfbb2bf4704caf94a580a",
+    "r68-ordinary-96/old-122803.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "98e0a1236d13db62892432942162ca387d49e195e65014543aa3682fe6809210",
+    "r68-ordinary-96/old-122803.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "111d961c0fe8b46feae0607fc5761189a4dfe06ee224c3abc370a3c5c3377e97",
+    "r68-ordinary-96/old-122803.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "b8aac7ab30855b4f94c155a03c9b000bcf2b383383448978fbad46904e39603a",
+    "r68-ordinary-96/old-122803.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "b8287413ab2ea4e38f99b476954f5578061c84cdb50ae91a3efb21cca0a94283",
+    "r68-ordinary-96/old-671228.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "b0c46ba02dff0204ce2c28d8e12773f53ef6955950da8f78ac96637edea1f572",
+    "r68-ordinary-96/old-671228.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "7859e4eacc4b120f5c562c34e5768f324fbd060b026bc0739cec910f3bdb1427",
+    "r68-ordinary-96/old-671228.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "910811c17743d9fa3b630f6e0b00cd2c077cccea244bfe1c1e7d03cc9bc594af",
+    "r68-ordinary-96/old-671228.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "cc46ea36669d91b1593c70f17e09410f7ddccd8eea8a7894be2965b03465b0b3",
+    "r68-ordinary-96/old-671228.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "677b5e106e9a28c72d7e62896b0fd2811cbd679ef0bfdef12881f715e67b731d",
+    "r68-ordinary-96/old-671228.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "38ed3e1f13028a306b2989f0a05471d6cddc8cfb6ec1e00e880c4c48110e0349",
+    "r68-ordinary-96/old-671228.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "cf4461b3e34abb590a5a35ed5ec22a6dd23df415cae1d35f1b6cf0d4386da7df",
+    "r68-ordinary-96/old-671228.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "5f3c216eb2d0fbbd215c48b38f03013e079e5d7cf428e27c95ddf5f49bddb5e6",
+    "r68-ordinary-96/old-671228.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "a0dcd63aa21897936d900f754c2a16ea7d312c42f080a0fca8ebe6207b0cabc6",
+    "r68-ordinary-96/old-671228.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "dad9cc4cdbfbecf2f3a1bc93ba2842f8bf84cff3267f27780b7983612f999558",
+    "r68-ordinary-96/old-671228.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "71f0f04d8e84a6dd5a19a8c6e3bb74965bc2955adce68ef526f8a915ac3586d2",
+    "r68-ordinary-96/old-671228.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "36b206f3c197d5d407ebb0cd39f9fad48ba95fdc1ab65dd339ad40ab1c37aa52",
+    "r68-ordinary-96/old-671228.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "aee644c22ddd40bcd4456d52921cb4def6a9371e945da4b45418152b6126ac73",
+    "r68-ordinary-96/old-671228.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "7b0bb0f27efbd53cf4ac97608f6b6f850ca5da71f42218d638d334aa7be05674",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "75690e6f719a21bba8b1586ae2d80a694c1bed86c3f4b31301468455451bc3c6",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "4e785533d396515b9b5523218665a50e2fd2f0afa4f464a53571c1d82c7e95fc",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "9113e4d30032a91f4d9d5eb9d818cedec4c3ebb7fad7698f00ed504570330db0",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "613ead2d357e932d618f88554165fb02fb8321689dc949cc22204a94374af460",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "f50d43999339ff2bbac809af32c77e9f7d0e6986e8d7e3fc66f480aa529babac",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "bfa84f0afc2520823b8782df2a49a632e333a2b8e9918522b0187ce03678ac09",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "2dea2a3599afeba8dd93f9bd7fa0852593218265fd21bf64f3dd9eec22cea59d",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "bf9948f18180ec2661e58f0a532ae0c8b18b3bead69065feee47c2982c955af3",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "c39bfddafd46d23eab8606a72192873a9eddcafbb41027318b342caaa3404ead",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "0472826ed4d4bebfac8b225143a267b5cdc048bbe11bd06b4938f45c1edaa8ee",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "a34ecbdddb04456747354e779ab6f09d6b1e630c61910b9c1f9ada885310e913",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "5c424dff070c627bbeaf19eda7c75b8d678065e57186775a9e22254befba7692",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "582aae21dec8641aca4e8815936ee529b72901cb157bbeba8bd4485c44032595",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "d2c2dd0fddc563b7392fe6d873cc808f3b03796abf5ea6803f5d814cabf2a233",
+    "r68-ordinary-96/mixed-671228.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "5b0b684bf44b9414c3b2668e679f8132a73598168b9498961e5f7611c80507c3",
+    "r68-ordinary-96/mixed-617.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "69a07bda60c9e79832978088cf66971f2d9b098f7934071c46334741b3222365",
+    "r68-ordinary-96/mixed-617.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "711f29f80e937d252c1c08be910e88188cb8ccefbe6fa733063105d8c40ec582",
+    "r68-ordinary-96/mixed-617.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "bfe6d3897b28e91b04b5b62fe100cbfdf420b0a09923dd690fc48ce01c000fa8",
+    "r68-ordinary-96/mixed-617.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "bff697d69e8b44b8115a5cdfaaafa4befd10573dd898e25f83b099ed7b4c3463",
+    "r68-ordinary-96/mixed-617.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "5a5567df0eb99d6e794b70f3dc57ab71804c547deb641eae506728513206cdd0",
+    "r68-ordinary-96/old-617.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "b12f301a1c0deedf9dab7c3cdaf43cbd8a932bd1f1b17bc6aafabf29484a081b",
+    "r68-ordinary-96/old-617.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "123e6a9c3dd97b2951cfcb149586872ea74f183d22295f013fac7357de25e9ab",
+    "r68-ordinary-96/old-617.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "dc747b485d9cd14e7e2e48e93f832e53fad18bcbe89031fc91d363cb527678a9",
+    "r68-ordinary-96/old-617.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "03b32256f3a1ad4bb71f4d86dec6a39d2f7bdbb2f8f748ed53d4c158068dcd78",
+    "r68-ordinary-96/old-617.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "7265460271140ef1fec502b760e549d31188a7b8e844d8eed06675541f770082",
+    "r68-ordinary-96/old-617.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "b66b40beba41a17f8041c4a85be6a9c21fa0acf080f6c8d8d46b1869e12814c0",
+    "r68-ordinary-96/old-617.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "2cdcf5dd72bf36f7bfb0486e123871458be7b3061683b3254c27d6ebd2eb1c0c",
+    "r68-ordinary-generation/offspring-verdict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-ordinary-generation/parent-verdict.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-ordinary-generation/offspring.jsonl": "4da8c4697ce204422efa8dec1c4df30d8b1e853f09e3bf158b70036535ab4fa9",
+    "r68-ordinary-generation/conclusion.json": "e24e7898514b683c7d8c22e58b0c5ed7736f2044fe5f3c52bc533adbcb2f4ded",
+    "r68-ordinary-generation/parent-verdict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-ordinary-generation/registration.json": "32dfb47b952bb4d57425955f6575591d3e2a72a8bfe4d7db0865e535a2eb2a5f",
+    "r68-ordinary-generation/offspring.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-ordinary-generation/parent.jsonl": "44e26b92309e7a80ca0ebb904f7758170554b015f000ad87e16d83edf2e86ac3",
+    "r68-ordinary-generation/offspring-verdict.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-ordinary-generation/offspring-verdict.json": "07bda9ec2306d6f58046ad0772612ac29d550a60a60a44bd200f26ec98cc4206",
+    "r68-ordinary-generation/parent-verdict.json": "6ecab4b5fb60fd06392405654def3344f9650edb135cdfaf2e722e5da092a327",
+    "r68-ordinary-generation/parent.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-ordinary-generation/parent.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "4246c88a43623ee28157beb2c00e003a98926d98e31c28631b186962fc700af5",
+    "r68-ordinary-generation/parent.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "29cf5edb0f1af1236605159b9d20c388dce676f526dc22d81f4c451ec088314f",
+    "r68-ordinary-generation/parent.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "3767dc52585fd59b03a2e4b7a9f68b13d120057b1c250ec4297c0377d14eaedd",
+    "r68-ordinary-generation/parent.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "5ed571623f472eeec8ecdc3316ac0950d5b93c59cc477877ca050bfd1a235d57",
+    "r68-ordinary-generation/parent.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "2e57d571e7022bf3d50f56d6af32287a5d5a634c11feeb5732a16bdb226f8c0f",
+    "r68-ordinary-generation/parent.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "7c1df584094b44955ef84a5dae836ca0c073e7892bdda6e088f21b33f658d502",
+    "r68-ordinary-generation/parent.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "972ba59faa287f1f1a9687bf5e70b9d72b968e2eb131869bccd0d5b58ac9e1c4",
+    "r68-ordinary-generation/parent.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "f618a6cdb4cb0307dad90e91ac3387e2c80763186833ea7cfa3c1f6392cbcce8",
+    "r68-ordinary-generation/parent.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "768320d4ce95d4e6b0c0df1792eac6b0f9e3c3959071326051c6641e021fffc3",
+    "r68-ordinary-generation/parent.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "404d5d7fb16eb62d967ae61feb6d9a9cff82fca58f0a08c07da169bb729dff60",
+    "r68-ordinary-generation/parent.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "d49ebc81fe683f7c31ac89f9349ed76aac70dabac47761fe0c6558ec006f24e3",
+    "r68-ordinary-generation/parent.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "dd4003121e932246e7b7fd5427fdc8991349ce2c6e8e1b8267a34c2ccde5d4d3",
+    "r68-ordinary-generation/parent.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "148f6bd91636ac2420b0811bfdb0120f4ec8f7c2978d0391ed795d04fd6efc8a",
+    "r68-ordinary-generation/parent.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "834a8a628007d1bcf664c44defba14600df87d7aa29d788290ce8b4226861460",
+    "r68-ordinary-generation/parent.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "8e4e7acf58da76aa0e8ee3f66850ebb7f96171034d15d766b9bd505c0fc1c607",
+    "r68-ordinary-generation/offspring.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "4246c88a43623ee28157beb2c00e003a98926d98e31c28631b186962fc700af5",
+    "r68-ordinary-generation/offspring.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "29cf5edb0f1af1236605159b9d20c388dce676f526dc22d81f4c451ec088314f",
+    "r68-ordinary-generation/offspring.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "252402d966363cbbd2985f502a1b67bc8bd6a0741c5ba41a312956975f6e54a2",
+    "r68-ordinary-generation/offspring.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "fcad920b73aba963b9290e4cb3e0b417bc73fa25d9a5c7ac3dcb3252aea04bfa",
+    "r68-ordinary-generation/offspring.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "2e57d571e7022bf3d50f56d6af32287a5d5a634c11feeb5732a16bdb226f8c0f",
+    "r68-ordinary-generation/offspring.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "fb790df5b9fb1ac8ffe8fabbd6df2b63dafdafa8a0176233cb02ca72fc142a09",
+    "r68-ordinary-generation/offspring.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "972ba59faa287f1f1a9687bf5e70b9d72b968e2eb131869bccd0d5b58ac9e1c4",
+    "r68-ordinary-generation/offspring.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "f618a6cdb4cb0307dad90e91ac3387e2c80763186833ea7cfa3c1f6392cbcce8",
+    "r68-ordinary-generation/offspring.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "db566e5600f4bbc4a60424f864a82bd90bc75f7a07cdc04848e0595c919dd117",
+    "r68-ordinary-generation/offspring.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "404d5d7fb16eb62d967ae61feb6d9a9cff82fca58f0a08c07da169bb729dff60",
+    "r68-ordinary-generation/offspring.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "d49ebc81fe683f7c31ac89f9349ed76aac70dabac47761fe0c6558ec006f24e3",
+    "r68-ordinary-generation/offspring.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "dd4003121e932246e7b7fd5427fdc8991349ce2c6e8e1b8267a34c2ccde5d4d3",
+    "r68-ordinary-generation/offspring.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "3362d6cfdd1476823b92fb40d56f2200817d76de7c7936d3ebcc75b593a66e80",
+    "r68-ordinary-generation/offspring.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "9b6e8b198126f743d16b316510cd66e540c5fee28a2e1c6471f5f169c625234c",
+    "r68-ordinary-generation/offspring.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "bd71800bfafd1d9fd04425aeb0e82ec54c842ceb011a8c4d824fae8b7a47198d",
+    "r68-six-local-verified/mixed-122803.py": "760c1e1c70464a9fa2870845f54d5c8aff62a102b192e70593b8eef4a2aa9dba",
+    "r68-six-local-verified/mixed-617.py": "6a12bbfb68dc93356a42d1cd6d5d2ebe56a3d7e5ad75724b1aa398217447038b",
+    "r68-six-local-verified/mixed-671228.py": "c87ac7b8f8249658be96e6e81027453ae04424cacbda30a047b27f507d6190cf",
+    "r68-six-local-verified/old-671228.py": "c482a37aaa762874cc4fe2d55bf63910d1826cbb1ce9991a15716827344f0a4c",
+    "r68-six-local-verified/report.json": "07094275f0689eb65c360a1995cc3f3d7b165e8440bc53435dbb160559ce46af",
+    "r68-six-local-verified/old-122803.py": "51c931c14396619168492bd5a3f28cf729a1c63c4e5f4d72ae03827be01e0597",
+    "r68-six-local-verified/old-617.py": "a32517fe182d54df4730149bc5f43a960d5bdf9c5b7f0daab72c928b0ce9efba",
+    "r68-six-standalone-native/old-671228-export.json": "1bef2d04d901d7f5b49bb40af63b00dd3906097095034598f2dd9273c8f291e8",
+    "r68-six-standalone-native/mixed-122803-export.json": "0db86598d5a3671458cd1c0875c830c2116d287ea051202cc2e30b2750f4791b",
+    "r68-six-standalone-native/old-122803-export.json": "f36da40d3ae3a8dde6bd1472a86e60505fbcf262adc76209f4b4f69c9a58e75a",
+    "r68-six-standalone-native/registration.json": "d6f65aec08dfb1404ec59912513e033c28b7546c0a24987b61469559081a8ed6",
+    "r68-six-standalone-native/report.json": "1b399c6dc4ed2f54724221c684a6efdfc3110f60c17d2edb536c2d9d0c40e3cf",
+    "r68-six-standalone-native/mixed-617-export.json": "eeb1a9785635646de2c9383fe51dabd191a7b3abd815ba5c8e75634204d696b1",
+    "r68-six-standalone-native/old-617-export.json": "2133590f048ad436c39e6b8d79e4c647d21fbbcdfa37f7889dda1cc42e460207",
+    "r68-six-standalone-native/mixed-671228-export.json": "41fa73e60fc68611f51aa03adecec3fac05c212ddbfed9ced73ea37bbf1de904",
+    "r68-six-standalone-native/all-safety.json": "be52286956e4ff25a35662cd93d00786a4e15f897cbebdf905d2ac20c2cb0038",
+    "r68-six-standalone-native/old-617/safety.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-six-standalone-native/old-617/ordinary.jsonl": "4a10aa2794174e84e09bc073ac49585f2ed6be89e3bc179e6cf3e1076e35f0ae",
+    "r68-six-standalone-native/old-617/registration.json": "ca0576fffd16544e1ffe1ae640c257a6e9d989c162a8cb3eb545fb2ee78667b4",
+    "r68-six-standalone-native/old-617/safety.json": "829931866390ed6ccb1108e9ec6d6289216e0936100f479b173dec7b9a22b1f4",
+    "r68-six-standalone-native/old-617/safety.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-six-standalone-native/mixed-122803/safety.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl": "109e3813bf7cf98caa8b2e65499a8508ebdf77aab49887e9e1ce28dda7b26c47",
+    "r68-six-standalone-native/mixed-122803/registration.json": "640741316f63e01b0f595dcfa0c4a08fd83f8667dbb29b79cb449be46e470e9f",
+    "r68-six-standalone-native/mixed-122803/safety.json": "c94ac60690c4f2eda7baf126b66fad40ca70cf921491ed2f9db353607eb685eb",
+    "r68-six-standalone-native/mixed-122803/safety.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-six-standalone-native/old-122803/safety.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl": "3f7741ad31aae03cce509b02fb1fb900929d28c7e247ef6111dbb3761c819d1c",
+    "r68-six-standalone-native/old-122803/registration.json": "734a44d11b3bd05b727e9ed6f06055c7105f26d798b33b34a75b98f5b664906a",
+    "r68-six-standalone-native/old-122803/safety.json": "890611e1f1842d3b3df0eb9e34774d228a86668e36cfe8c9e41cf8263f2746c4",
+    "r68-six-standalone-native/old-122803/safety.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-six-standalone-native/old-671228/safety.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl": "56c740e0ddcd649b3fdf387b4fe35fc98051bd55a85c16bf480bfee10b2859a6",
+    "r68-six-standalone-native/old-671228/registration.json": "6fc2624c03714f1f00d549c8906cb0e070959d671e182fa669449b1b781190ff",
+    "r68-six-standalone-native/old-671228/safety.json": "adcb729b26f5f6d096041dec9378be02e6676415e2189024c49dfedece75b3f8",
+    "r68-six-standalone-native/old-671228/safety.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-six-standalone-native/mixed-617/safety.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl": "9475e86212188f3452210718a9a1c153222dc5ecc7d298c1b257c91885f5bc55",
+    "r68-six-standalone-native/mixed-617/registration.json": "12f03e2e331cfb1e816720d33889c4ea578d35df0a67bd832b79fa3b14e1d0c7",
+    "r68-six-standalone-native/mixed-617/safety.json": "f40719b7cacabc76744c935e3e8ac782f2b98ed3dbd754d1e3f65da2a0c267e6",
+    "r68-six-standalone-native/mixed-617/safety.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-six-standalone-native/mixed-671228/safety.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl": "3e057c73867da467ab0fff9401c970151a912db6eab0411a1f3b49f1534ed7fb",
+    "r68-six-standalone-native/mixed-671228/registration.json": "dcf3c42ed41798ed8d103350bbaa98141de5c25c5208fa7cd2bd146509f58216",
+    "r68-six-standalone-native/mixed-671228/safety.json": "8bbd68177544f1967766c0d5f751a83d12d24fc9f7583d98f7156be1b9dd7fc2",
+    "r68-six-standalone-native/mixed-671228/safety.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "8d3104f108a4320a299da9043306e03e106b6c9ad80e3966c577d4546609f633",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "123e6a9c3dd97b2951cfcb149586872ea74f183d22295f013fac7357de25e9ab",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-0.json": "60660d243a2c0757f5729bef359aed06e61f1bb036d675c71f41e05b3a7a10a7",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "25e448fa4f64505b2ba776574dcc79e7e459868f0f83c2fae7980c2dd3db1ee9",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "74d382b933b3c9c86aa171272e4747dd1e00c896d9f7c42682372f6a90e5dd2c",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "dc747b485d9cd14e7e2e48e93f832e53fad18bcbe89031fc91d363cb527678a9",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "624166ac70482e847953844caa2d45ef1ff193276364f59ff7dbcc1a74476066",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "292517ee9e48045a5e5096fd4d3a702f33018ef811608a186c3fa39377ba70b4",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "1f5a73b7324469f3f3172d4a78af27174eef423af34e28b9c888d2b60205eab1",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "03b32256f3a1ad4bb71f4d86dec6a39d2f7bdbb2f8f748ed53d4c158068dcd78",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "449d539521bc0bd82568ecb6b277512f330a5b94b644d52ab29ed6bb1fb6c48f",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "1717b797675080bdf6c5a71683f96394a53a22dba82d40b7cd1ae7f66427a707",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "d15899c361996222f53b85cf8244e5c1d8d05c026c9fa0eba89be5d201760826",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "ed1efef6f3eb1091f3ed1fc1a22c58cf35dbc35db9958ce125e88e0f1d7e901e",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "6446e17b97b8ad36acdc45c01d13e99b26be2ab4013f4b4db27559e9d4bc7b8e",
+    "r68-six-standalone-native/old-617/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "4400db116b98477d8d9c9eecf79f3bf6b7ec1a91bf0b80969a8ded5c37e48d8f",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "1ee4fa132c5703b8483d90c0463e4ff029deeb2e0852e5f57a3d31fcaa38905e",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "06e2898a7af7cb30b62d76f80a2590ee79c307f3357d229b65e7094b4e3e4693",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-0.json": "87dc464e035a81d113e22e6dc90ce86339f17d9bf757da2b412623afc32d4f40",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "34a2147a9ba9b3518c99a8ad9362a2169cf3246589ab4fb3c1bf6e4b123bb657",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "11f7203d05afdb6125d7e57e8bdae4c44f10939cd100ea3cd6a2a758d150735d",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "c87c84bba198c672bd795f6debddf8caff9d3e0aa2220318b3fa3d3b1f653853",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "8438cb715bc13197a7f2eb1daab4137c6c0fcc9c5d7c827ab50151fac198169f",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "c7f164b5752703f2c6df4c76ae01d5a2480ca9e63b5bb27776a98c1d44aaef87",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "bb488593ce2cbe037f46298a8ba643ac61bbf89fd1f800015564dd2acc3c5d6d",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "c606e43aa484bc449420e2bed45ae0e6c9ff5de026fcdaef2a89760cbe466587",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "081d02d89100b6f9f5dfa48834ce55d1a2d798122029b3e90cb7b5141df24a19",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "14421bd4db06bd9e72b7006369580ef836780e2ef11dfbb2bf4704caf94a580a",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "f46383576b656ffc9d68fc79d13f42772f457defa52922acc75fe7055330edc1",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "a6b30efca9b91e3d1a7587c6fe784c6c31314a9c4ffe946800353ed1532453a9",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "b8aac7ab30855b4f94c155a03c9b000bcf2b383383448978fbad46904e39603a",
+    "r68-six-standalone-native/mixed-122803/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "e283f6a7c03002235e2875953c1732de2aedd4cdc5bdf18147ba3d49c014685b",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "ffc0b0aad57c9fc1b3454425b4ee623aa41ed4afe3cb72b3348f07a5896e4bcd",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "3b2aed91a2ac034fd687592542adc6af934fe5fd850e27cc263a5bed97f91306",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-0.json": "00644059cd8326c1ae59003f0edd34a7ccc7ed66d9a9597c8c5b7fab15b23706",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "536740c2c559a1121c4c01d8131865bffcc602eba8fc2558fa70bf6ff8442e1e",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "11f7203d05afdb6125d7e57e8bdae4c44f10939cd100ea3cd6a2a758d150735d",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "15877ae1bc3899f7f6f6d9dde9d973d911e0488c352b9d4057e9807e0bf95559",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "9e7a5ffaaa1df53baed87e8a0ba5d9b3377cf2ee7ef9dd176d65a90280797deb",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "c7f164b5752703f2c6df4c76ae01d5a2480ca9e63b5bb27776a98c1d44aaef87",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "37b6da7227af80880f38a7931fd7daa47efb9c103ee697ad62862553e4544d68",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "f0028395a4ab641e0e21cab2a8802e60bf28e20247fa5fabd944088a3e141f8d",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "af2158797802660dee5376fed18cbd8b21436cef1f0c91331fe319796e29fa2d",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "14421bd4db06bd9e72b7006369580ef836780e2ef11dfbb2bf4704caf94a580a",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "b57e54ca4b771d655d643fdc384cc8e855d82fe2cd05e0e6389c97f3a9e9fd08",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "fc193d0b55f00e6ec5a4e311d44736ccee2be54188f9b9341174406860df4b9a",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "7276c805a9b4d07b53cf48795e3c66c6cf16842691225ce509c3f1c65fe59215",
+    "r68-six-standalone-native/old-122803/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "15418644a834f3c341b410547c967b176783b951ebe4993e21e1f8ab50a1acdc",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "1929a202d85ab83e8ff2b9ca1f19b86f3b5ce6450be00a4ce60954f7653847ae",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "7859e4eacc4b120f5c562c34e5768f324fbd060b026bc0739cec910f3bdb1427",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-0.json": "2295c132415a2fefda5951b1c5ad716165b7b0cdbfad63556613d344907312e8",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "3c6ed7d448c17aebd2cf52a24da031c5624c1f100096475c7fa721c39b06af7a",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "cc46ea36669d91b1593c70f17e09410f7ddccd8eea8a7894be2965b03465b0b3",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "677b5e106e9a28c72d7e62896b0fd2811cbd679ef0bfdef12881f715e67b731d",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "fa4df0e19908e6c19fb6ea446e3e280240553d1eedd1acee95f3f5647fc4ecc0",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "ae0c2c4cde2d104720d35f119bad14c98d479a5d1d22d58b1f5b18c1787dc37f",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "5f3c216eb2d0fbbd215c48b38f03013e079e5d7cf428e27c95ddf5f49bddb5e6",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "9b567adda2482f5136800b551e8c4c6fb949ab10e79e3f335e049ea57f9d1df9",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "dad9cc4cdbfbecf2f3a1bc93ba2842f8bf84cff3267f27780b7983612f999558",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "fb38cc7a372ab033bbcb078d97a7614ffaca2e0a48dd20dfcc6f8c1467cd2b87",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "3b3bbe4b5613fdca5a4a1c6f14721e0dd5cfa15fa9c9b5fc54594a4ee8abc3d3",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "0b541ab790a6fc648c36d27a3e958351bdf2e217e10cc2d7d7c9ef4ca626f8de",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "128899c0bc45a235e5266322c182f7721a9eb37d1585c458449c439d52c31832",
+    "r68-six-standalone-native/old-671228/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "252ffd4c180fa6704c29f3b05fb940004867071a6ba30cec74c4465e848398ca",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "69a07bda60c9e79832978088cf66971f2d9b098f7934071c46334741b3222365",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "7f7981fe66d7f6388a6bcd31c5f02a06d731f765d09620ee4c542ee4609858d5",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-0.json": "22f2aecd4a34d7a2304c42dcbe3b19078b48344bf4ae694fc72614e08cb05473",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "e2e35398e18de812c236104ff3664d443dd89be94b1a836f68153454283a7c52",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "e83be1ed708327760ec5d378da5355e2963e3d8b30c29dd71ef38f6c3e9f7a42",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "bfe6d3897b28e91b04b5b62fe100cbfdf420b0a09923dd690fc48ce01c000fa8",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "bbed16c24213d17251193a27b3aa2533a6ea587a5087ed90bb4050306f273fbc",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "bff697d69e8b44b8115a5cdfaaafa4befd10573dd898e25f83b099ed7b4c3463",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "5a5567df0eb99d6e794b70f3dc57ab71804c547deb641eae506728513206cdd0",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "50e69f1a8b6a9cd134761bf915d4fb39430735b62af03bb6b0b7db0ede02fb27",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "3842541f25d78e56f9144c508858e73dba8e781424298f6b0178863d64988078",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "57d2f151892e7671d205564b055c407383351f10e3551831539423e192ec3b32",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "35243703b6a2c13ea3c7185c794024c45d71539e48ef28031befa3849e0bddd7",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "28dd554e94d1e5d197a8fb49d8c41d6af05ee01700ccdaa64a81f042eccec269",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "d0d39148b201a3220bd2d822f91f66162a6bbffe7b532b923794853e0a2daa2e",
+    "r68-six-standalone-native/mixed-617/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "7cb76220cffee9f8a81d3ddc1a9f6cd59e74bfc4e5ae859d5062c398a5dcc2a5",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "75690e6f719a21bba8b1586ae2d80a694c1bed86c3f4b31301468455451bc3c6",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "22030781e0be5af47e5bb0d480308bb653a1052ce7ec584f9c6c7a1f5ddeb971",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-0.json": "c42022a12c3639333a0537110a4c25f02c425aa1efb5d59d9af8be623cf2dc1d",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "9113e4d30032a91f4d9d5eb9d818cedec4c3ebb7fad7698f00ed504570330db0",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "613ead2d357e932d618f88554165fb02fb8321689dc949cc22204a94374af460",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "65c2ed9539d3b5e0017d0ba93ae662aac827287b352d73fc840b2e06b6b7a71e",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "bfa84f0afc2520823b8782df2a49a632e333a2b8e9918522b0187ce03678ac09",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "2dea2a3599afeba8dd93f9bd7fa0852593218265fd21bf64f3dd9eec22cea59d",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "ab7d5a2deaf352cfc3ead32a6655df1a8315c028e055c29280f988ee4d87806e",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "e667b7ad453305ac0331beb10f88fdd8edad0e4386bc2c03a7032f4cda564890",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "25daddf7ae620a21e00e13890c479bf53c4ebbc03f4b5e04f18b48dec0c423e1",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "a34ecbdddb04456747354e779ab6f09d6b1e630c61910b9c1f9ada885310e913",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "5c424dff070c627bbeaf19eda7c75b8d678065e57186775a9e22254befba7692",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "582aae21dec8641aca4e8815936ee529b72901cb157bbeba8bd4485c44032595",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "d2c2dd0fddc563b7392fe6d873cc808f3b03796abf5ea6803f5d814cabf2a233",
+    "r68-six-standalone-native/mixed-671228/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "67c7fe34c63e424ed6e91adfa5af09fd7d989375c7c8b6a46c44d209e8ed4a77",
+    "r68-window-funnel/windows.jsonl": "60571bcd8cdb20ffa0a74118e6e32668c60eb72dbfd35de67824da2c94914219",
+    "r68-window-funnel/mixed-617.json": "fb7ec543fb0a3c02c5a0088c5e877d0a6be2de987f1c1ec6e460ad72ea07a96b",
+    "r68-window-funnel/mixed-122803.json": "f6d40abd0ece94ac891aabe44bbb18a52c99f6388d04b1532b46f68f1419e52b",
+    "r68-window-funnel/matches.jsonl": "6b7644c07028225498a996c24f17b457d97047098ad22d57378779f1102126b0",
+    "r68-window-funnel/report.json": "a1b4a2d07a58750e0b68ff7258e0cd8eefa1fafa3cde0f56f531902f680bc86e",
+    "r68-window-funnel/mixed-671228.json": "c8a125f515e8b75bdbb5759a1b1ab1af2719abc3cfbadc117d68d64bc8145c59",
+    "r68-window-funnel/old-617.json": "ce78586976ccc9dcc3510ebedb9676f25174f6b5ed90155fc6024f915495ec13",
+    "r68-window-funnel/old-671228.json": "fa99ba5dd1250c5d5dcd3f8d97882277101d6822dc545593e794ceea95878b1d",
+    "r68-window-funnel/old-122803.json": "805c6ad21b77ccb282e76a97b64d3a4d0f9e873c1f0c14b5a574c083edea6323",
+    "r68-native-window-manifest.json": "5c4dc09f26a2203a256b49f956085b7319b1a9afe0027ff96ae02875b5ef3c48",
+    "r68-standard-96-manifest.json": "a232c6b6396a2ae83c0d72e656774ff712b676d847e5ba1d9aa9884bd57ecab9",
+    "r68-eleven-observations.json": "3b4a2e5774635658fcebda0ad067865788778766b2fed6a787d305917ebe131a",
+    "r68-twelve-observations.json": "92c2c71bd0ce2923e048ac02a7a96b12dd28404382ca0376a403f1d5f114238d",
+    "r68-final-next.json": "8de0cc818b82803bf773d9df4fc3428b8da86e3be486503c394c8bc5c2b4f82d",
+    "r68-window-next.json": "1d0aecac5d05f8fd1f60bcd06923914553c71dc6d9ee781b8a8a46f37b94c2c5",
+    "r68-research-index.json": "97b0777cb9963aea41cd619315983ce066df1a70d124f8cc9ae2a15b20f8e9f6",
+    "r68-window-index.json": "22d7aeda546c7d4bc4ad2a6b35c07dc759ff716476bff17e45b78057bcda50ea",
+    "r68-next.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-window-next.log": "1d0aecac5d05f8fd1f60bcd06923914553c71dc6d9ee781b8a8a46f37b94c2c5",
+    "r68-window-funnel.log": "b6adc93502d01ae9e0efb2a431f342aba6f706f6bb2d796a448cd981003c93aa",
+    "r68-six-local-actors.log": "c22fb493297c825b19f7e91cf33e46a65c35234501731c41c3883a2f5d57e395",
+    "r68-six-local-frozen.log": "3c594bb117a42511e60c73b730fc6e994f68affd6f44624aa22259473a3af75e",
+    "r68-six-local-verified.log": "1b6ed42f88ada8804b68762d3e1ca3378a9c805b6ceee04d939f2ae0baeaa213",
+    "r68-merged-tests.log": "f7a2b21c2c2889814c1abc699bdf9e06a04a1e3916b099eb935b435dfa76c66a",
+    "r68-ordinary-result.log": "25a8f0c063c8966eef87bcaa32509c5fac4762c38f5fbb623371869a0d92121e",
+    "r68-ordinary-register.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-ordinary-lane-0.log": "793a7f4d87a5f976b0353c125777458e2adf87837bca769b94de418f6f637f1a",
+    "r68-ordinary-lane-1.log": "a8277fff28ed255b7152bcb13a6f9a81d71c4f782979cc5dbdf9dc0dd5a60e46",
+    "r68-standalone-register.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r68-standalone-lane-0.log": "0b12612c04671c6c0735312e374034a8be7edf5ca7090cc1988e7ab2bb771504",
+    "r68-standalone-lane-1.log": "f09b797f2425050aa9fe25e2db46f6b8e46e9b3468e69ba3a1e1ffe30775545b",
+    "r68-standalone-summary.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r67-all-final-hashes.json": "d39d6a9c3ccc7fc12162af94508199788ac41ce296f34878fbf6fcf43c8dd2dd",
+    "github-r67-final.json": "2f9992e27e539208008ed98fe6b295ab9c018c73bdbdef8529c1c7157a615527",
+    "round-queue/receipt-S7Q4.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "own-course-review-1.json": "1a790692150e0aec6dc82947277a40e19268df7ced17ce2e2ff3d725f317ff65",
+    "research-observations/receipt-OwnDynamicSequence1.json": "3090b6adf4b929a695baf6dbf6d3fca27b9d2f70766614564c6cd4ec7443d6b1",
+    "own-mass-review-1.json": "4bb2ab44ee5d4f214118727a877f4b026f87d070383c68f55fe16643fa3a2d56",
+    "research-observations/receipt-OwnDynamicFireMass1.json": "9ed46a42c8655a43b46af2457a90d5ae3689499f626f20e70f84a97bb4439e0b",
+    "own-processed-review-1.json": "98a0d5bd64e546e361bb66462e55bde3fefe6c95a8f39127e73e1d1906115e75",
+    "research-observations/receipt-OriginalPolicyTargets1.json": "9cb36e9452386f0444c24f65ff64036857e16592b3a5359019d5b48e6650e93b",
+    "r63-projection-match-observation.json": "d6d31ce39db07e915fb3b69cc30e18df738fabbd08563b4511267f9cbba1b8f0",
+    "research-observations/receipt-r63-projection-native-v2.json": "656da321b6e04817bc755e490df6d58797b49c162986296ed694a021167792b2",
+    "r64-learning-method-manifest.json": "b365ea51c35686b3ca178232cdf62b8ea687db16880d1e63b46dd8b418e70132",
+    "research-observations/receipt-OriginalMethodAndDynamics1.json": "f9a39de9bf4d30e993ce015cdb3c21ccf451e4488b1bf63fbfed73a22ef51966",
+    "r65-ordinary-generation-observation.json": "98d0fc93b33a1864ba82320cc926ee546211e292ebfc287eb2cd5631cf9874dc",
+    "research-observations/receipt-OriginalNativeGeneration1.json": "5fd0077510643941ad869daa49cee36785b23cfcc1a299b2125655d058ed5b67",
+    "r65-multistep-transfer-manifest.json": "72a5f3a186ff518d8c4c9d07090f0c1c0f01c8aef5d79f9ef0258f80c8af147a",
+    "research-observations/receipt-MultistepBeamTransfer1.json": "5aa010ce0b84a07be4e6756d5eb983de36bba55c35411ea7db684c5e71dca823",
+    "r66-optimizer-head-manifest.json": "a54dc59543b56f176c9296cd219ff8a4b04925a049e497282d2d10c9867c32aa",
+    "research-observations/receipt-OriginalScheduleAndActionHead1.json": "4a21527a94cea1848bd5be7fcd8fb425cf9d21c0e3348eeef41e98525e7dca75",
+    "r67-head-reset-manifest.json": "971cefffdc64057ab4699bca52e66dffe6f3a0d7037d75a3e6f31ca7e0091165",
+    "research-observations/receipt-MatchedOriginalHeadReset1.json": "94f1b18c8728416f6152676173b1c41c9a0740c41a6a9924c0ded07cdfe0e330",
+    "r67-learning-history-manifest.json": "1eb6f4c03cf31d293992beed89bad5cf27e71678e290864bda9db5dbd00cbf7a",
+    "research-observations/receipt-OriginalHistoryMultiSeed1.json": "e788df1ec3c4da5fb4788f5caec02dddc280028a1b446fa5a865e37097d699fb",
+    "research-observations/receipt-SixModelOriginalStarts1.json": "b1e5eff07043868eb5e52619122db80f5924226fde845a667ceb968e6f4e7809",
+    "research-observations/receipt-OriginalWindowFunnel96.json": "a4fe21f477d6a5a66a367b42c9ece682abcf48437a091072adf5cb816c09f6ed"
+  },
+  "multiseed": {
+    "steps": 1152,
+    "holdout_opened": false,
+    "action_changes": [
+      {
+        "seed": 617,
+        "changed_argmax_by_common_split": {
+          "old_train": 14,
+          "old_inner": 7,
+          "new_train": 21,
+          "new_inner": 35
+        }
+      },
+      {
+        "seed": 122803,
+        "changed_argmax_by_common_split": {
+          "old_train": 0,
+          "old_inner": 0,
+          "new_train": 0,
+          "new_inner": 0
+        }
+      },
+      {
+        "seed": 671228,
+        "changed_argmax_by_common_split": {
+          "old_train": 60,
+          "old_inner": 44,
+          "new_train": 39,
+          "new_inner": 77
+        }
+      }
+    ]
+  },
+  "course_game_controls": {
+    "old": {
+      "total": 24,
+      "valid": 23,
+      "WDL": {
+        "invalid": 1,
+        "win": 6,
+        "loss": 17
+      },
+      "shots": 8,
+      "hits": 8,
+      "self_hits": 0,
+      "enemy_hits": 65,
+      "active_wins": 2,
+      "enemy_self_wins": 4,
+      "enemy_first": 20,
+      "own_first": 0,
+      "invalid": [
+        {
+          "seed": 617,
+          "seat": 0,
+          "map": "345408612459946e4e50e9448f20f2410031c0731d2a7955908ce66bc0200f3d",
+          "reason": {
+            "seat": 0,
+            "tick": 60,
+            "ms": 1375.2766060006252,
+            "reason": "deadline"
+          }
+        }
+      ]
+    },
+    "mixed": {
+      "total": 24,
+      "valid": 23,
+      "WDL": {
+        "win": 5,
+        "loss": 18,
+        "invalid": 1
+      },
+      "shots": 8,
+      "hits": 8,
+      "self_hits": 0,
+      "enemy_hits": 60,
+      "active_wins": 2,
+      "enemy_self_wins": 3,
+      "enemy_first": 18,
+      "own_first": 2,
+      "invalid": [
+        {
+          "seed": 617,
+          "seat": 0,
+          "map": "8f1c5bdbcec1c1e1e0a6f5abbc6404cbeff8c58dad0bfa9a5aa65703a91c5bf0",
+          "reason": {
+            "seat": 0,
+            "tick": 300,
+            "ms": 111.6123259998858,
+            "reason": "deadline"
+          }
+        }
+      ]
+    },
+    "old_gate_remains_failed": true,
+    "holdout_opened": false,
+    "promote": false
+  },
+  "standard96": {
+    "arms": {
+      "mixed-122803": {
+        "outcomes": {
+          "invalid": 1,
+          "loss": 15
+        },
+        "valid": 15,
+        "metrics": {
+          "requests": 0,
+          "shots": 0,
+          "hits": 0,
+          "self_hits": 0
+        },
+        "own_timeouts": 1,
+        "other_timeouts": 0,
+        "peak_valid_hero_ms": 81.97108300009859
+      },
+      "mixed-617": {
+        "outcomes": {
+          "invalid": 11,
+          "loss": 5
+        },
+        "valid": 5,
+        "metrics": {
+          "requests": 0,
+          "shots": 0,
+          "hits": 0,
+          "self_hits": 0
+        },
+        "own_timeouts": 9,
+        "other_timeouts": 2,
+        "peak_valid_hero_ms": 95.20706100011012
+      },
+      "mixed-671228": {
+        "outcomes": {
+          "invalid": 1,
+          "loss": 15
+        },
+        "valid": 15,
+        "metrics": {
+          "requests": 0,
+          "shots": 0,
+          "hits": 0,
+          "self_hits": 0
+        },
+        "own_timeouts": 1,
+        "other_timeouts": 0,
+        "peak_valid_hero_ms": 99.00823099997069
+      },
+      "old-122803": {
+        "outcomes": {
+          "invalid": 1,
+          "loss": 15
+        },
+        "valid": 15,
+        "metrics": {
+          "requests": 0,
+          "shots": 0,
+          "hits": 0,
+          "self_hits": 0
+        },
+        "own_timeouts": 1,
+        "other_timeouts": 0,
+        "peak_valid_hero_ms": 94.49829400000453
+      },
+      "old-617": {
+        "outcomes": {
+          "invalid": 9,
+          "loss": 7
+        },
+        "valid": 7,
+        "metrics": {
+          "requests": 0,
+          "shots": 0,
+          "hits": 0,
+          "self_hits": 0
+        },
+        "own_timeouts": 9,
+        "other_timeouts": 0,
+        "peak_valid_hero_ms": 94.19803200034949
+      },
+      "old-671228": {
+        "outcomes": {
+          "invalid": 2,
+          "loss": 14
+        },
+        "valid": 14,
+        "metrics": {
+          "requests": 1,
+          "shots": 1,
+          "hits": 1,
+          "self_hits": 0
+        },
+        "own_timeouts": 2,
+        "other_timeouts": 0,
+        "peak_valid_hero_ms": 92.02389900019625
+      }
+    },
+    "paired_valid": {
+      "617": {
+        "loss/loss": 2
+      },
+      "122803": {
+        "loss/loss": 15
+      },
+      "671228": {
+        "loss/loss": 14
+      }
+    },
+    "total": 96
+  },
+  "effective_fire": {
+    "valid": 71,
+    "invalid": 25,
+    "battle_decisions": 13966,
+    "pre_first_damage_decisions": 13639,
+    "pre_first_damage_windows": 0,
+    "certified_windows": 5,
+    "never_window_games": 69,
+    "declined": 4,
+    "requests": 1,
+    "true_shots": 1,
+    "hits": 1,
+    "self_hits": 0
+  },
+  "generation_standard32": {
+    "arms": {
+      "parent": {
+        "win": 0,
+        "draw": 0,
+        "loss": 15,
+        "invalid": 1
+      },
+      "offspring": {
+        "win": 0,
+        "draw": 0,
+        "loss": 15,
+        "invalid": 1
+      }
+    },
+    "detail": {
+      "parent": {
+        "valid": 15,
+        "peak_valid_ms": 89.90785899914044,
+        "all_invalid": [
+          {
+            "map": "22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca",
+            "hero_seat": 0,
+            "seat": 0,
+            "reason": "deadline",
+            "ms": 575.1773470001353,
+            "tick": 60
+          }
+        ],
+        "own_timeouts": 1,
+        "other_timeouts": 0,
+        "native_fallback_frames_valid": 0,
+        "guard_evidence": {
+          "own_shots": 0,
+          "hits_on_opponent": 0,
+          "self_hits": 0,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 1,
+          "safety_gate": "failed"
+        },
+        "candidate_sha256": "d51017619704236a5b78a80ece8188a45e739625f1c0178852c9309317398b6a"
+      },
+      "offspring": {
+        "valid": 15,
+        "peak_valid_ms": 75.61750900094921,
+        "all_invalid": [
+          {
+            "map": "22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca",
+            "hero_seat": 0,
+            "seat": 0,
+            "reason": "deadline",
+            "ms": 956.5651249995426,
+            "tick": 60
+          }
+        ],
+        "own_timeouts": 1,
+        "other_timeouts": 0,
+        "native_fallback_frames_valid": 0,
+        "guard_evidence": {
+          "own_shots": 0,
+          "hits_on_opponent": 0,
+          "self_hits": 0,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 2,
+          "safety_gate": "failed"
+        },
+        "candidate_sha256": "c1eb29196072534dd328bf6486cbbd599168cc189e702f64e92759334f122fc9"
+      }
+    },
+    "shared_valid": 15,
+    "paired": {
+      "loss/loss": 15
+    }
+  },
+  "cold_executable": {
+    "source": {
+      "fire_profile": "locked-flight-2p-v3",
+      "commit": "d710e19dd6ce68cd2002bd94da54d8e255d9ac51",
+      "tree": "7502e148242266bce157393c1b1b3643350fa181",
+      "dirty": false,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "referee_archive": "3559de0ed936e3ff94bc11a3e3789a4fbd6447ce37cb6c4758c1b32b4cbeaa22",
+      "referee_c": "8aec1f3d28cf2a123e7eed224cb9555178bba1250bb5078435d832e46341f891"
+    },
+    "total": 96,
+    "results": {
+      "mixed-122803": {
+        "outcomes": {
+          "loss": 13,
+          "invalid": 3
+        },
+        "valid": 13,
+        "tape_dir": "mixed-122803/ordinary.jsonl.tapes",
+        "eval_sha": "109e3813bf7cf98caa8b2e65499a8508ebdf77aab49887e9e1ce28dda7b26c47",
+        "arm_registration_sha": "640741316f63e01b0f595dcfa0c4a08fd83f8667dbb29b79cb449be46e470e9f",
+        "invalid": [
+          {
+            "reason": "deadline",
+            "seat": 1,
+            "ms": 105.16080900015368,
+            "tick": 84
+          },
+          {
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 115.07530199924076,
+            "tick": 264
+          },
+          {
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 104.49947799861548,
+            "tick": 296
+          }
+        ],
+        "max_valid_ms": 97.12643000057142
+      },
+      "mixed-617": {
+        "outcomes": {
+          "loss": 14,
+          "invalid": 2
+        },
+        "valid": 14,
+        "tape_dir": "mixed-617/ordinary.jsonl.tapes",
+        "eval_sha": "9475e86212188f3452210718a9a1c153222dc5ecc7d298c1b257c91885f5bc55",
+        "arm_registration_sha": "12f03e2e331cfb1e816720d33889c4ea578d35df0a67bd832b79fa3b14e1d0c7",
+        "invalid": [
+          {
+            "reason": "deadline",
+            "seat": 1,
+            "ms": 108.61626499900012,
+            "tick": 516
+          },
+          {
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 103.09366200090153,
+            "tick": 28
+          }
+        ],
+        "max_valid_ms": 85.55258299929847
+      },
+      "mixed-671228": {
+        "outcomes": {
+          "loss": 15,
+          "invalid": 1
+        },
+        "valid": 15,
+        "tape_dir": "mixed-671228/ordinary.jsonl.tapes",
+        "eval_sha": "3e057c73867da467ab0fff9401c970151a912db6eab0411a1f3b49f1534ed7fb",
+        "arm_registration_sha": "dcf3c42ed41798ed8d103350bbaa98141de5c25c5208fa7cd2bd146509f58216",
+        "invalid": [
+          {
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 118.5636339996563,
+            "tick": 340
+          }
+        ],
+        "max_valid_ms": 84.90438800072297
+      },
+      "old-122803": {
+        "outcomes": {
+          "loss": 11,
+          "invalid": 5
+        },
+        "valid": 11,
+        "tape_dir": "old-122803/ordinary.jsonl.tapes",
+        "eval_sha": "3f7741ad31aae03cce509b02fb1fb900929d28c7e247ef6111dbb3761c819d1c",
+        "arm_registration_sha": "734a44d11b3bd05b727e9ed6f06055c7105f26d798b33b34a75b98f5b664906a",
+        "invalid": [
+          {
+            "reason": "deadline",
+            "seat": 1,
+            "ms": 105.7230949991208,
+            "tick": 404
+          },
+          {
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 106.79465899920615,
+            "tick": 228
+          },
+          {
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 161.9780630007881,
+            "tick": 360
+          },
+          {
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 122.89103799957957,
+            "tick": 564
+          },
+          {
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 107.46713200023805,
+            "tick": 696
+          }
+        ],
+        "max_valid_ms": 90.52729500035639
+      },
+      "old-617": {
+        "outcomes": {
+          "loss": 12,
+          "invalid": 4
+        },
+        "valid": 12,
+        "tape_dir": "old-617/ordinary.jsonl.tapes",
+        "eval_sha": "4a10aa2794174e84e09bc073ac49585f2ed6be89e3bc179e6cf3e1076e35f0ae",
+        "arm_registration_sha": "ca0576fffd16544e1ffe1ae640c257a6e9d989c162a8cb3eb545fb2ee78667b4",
+        "invalid": [
+          {
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 120.57780699979048,
+            "tick": 244
+          },
+          {
+            "reason": "deadline",
+            "seat": 1,
+            "ms": 128.83751099980145,
+            "tick": 408
+          },
+          {
+            "reason": "deadline",
+            "seat": 1,
+            "ms": 109.13609900126175,
+            "tick": 316
+          },
+          {
+            "reason": "deadline",
+            "seat": 1,
+            "ms": 102.27936299997964,
+            "tick": 764
+          }
+        ],
+        "max_valid_ms": 81.63789500031271
+      },
+      "old-671228": {
+        "outcomes": {
+          "loss": 16
+        },
+        "valid": 16,
+        "tape_dir": "old-671228/ordinary.jsonl.tapes",
+        "eval_sha": "56c740e0ddcd649b3fdf387b4fe35fc98051bd55a85c16bf480bfee10b2859a6",
+        "arm_registration_sha": "6fc2624c03714f1f00d549c8906cb0e070959d671e182fa669449b1b781190ff",
+        "invalid": [],
+        "max_valid_ms": 92.92579499924614
+      }
+    },
+    "replayed_cold_events": {
+      "mixed-122803": {
+        "valid": 13,
+        "WDL": {
+          "loss": 13
+        },
+        "own_shots": 0,
+        "hits_on_opponent": 0,
+        "self_hits": 0,
+        "selfshot_deaths": 0,
+        "own_invalid": 2,
+        "other_invalid": 1,
+        "total": 16,
+        "max_valid_ms": 97.12643000057142
+      },
+      "mixed-617": {
+        "valid": 14,
+        "WDL": {
+          "loss": 14
+        },
+        "own_shots": 0,
+        "hits_on_opponent": 0,
+        "self_hits": 0,
+        "selfshot_deaths": 0,
+        "own_invalid": 2,
+        "other_invalid": 0,
+        "total": 16,
+        "max_valid_ms": 85.55258299929847
+      },
+      "mixed-671228": {
+        "valid": 15,
+        "WDL": {
+          "loss": 15
+        },
+        "own_shots": 0,
+        "hits_on_opponent": 0,
+        "self_hits": 0,
+        "selfshot_deaths": 0,
+        "own_invalid": 1,
+        "other_invalid": 0,
+        "total": 16,
+        "max_valid_ms": 84.90438800072297
+      },
+      "old-122803": {
+        "valid": 11,
+        "WDL": {
+          "loss": 11
+        },
+        "own_shots": 0,
+        "hits_on_opponent": 0,
+        "self_hits": 0,
+        "selfshot_deaths": 0,
+        "own_invalid": 5,
+        "other_invalid": 0,
+        "total": 16,
+        "max_valid_ms": 90.52729500035639
+      },
+      "old-617": {
+        "valid": 12,
+        "WDL": {
+          "loss": 12
+        },
+        "own_shots": 1,
+        "hits_on_opponent": 1,
+        "self_hits": 0,
+        "selfshot_deaths": 0,
+        "own_invalid": 4,
+        "other_invalid": 0,
+        "total": 16,
+        "max_valid_ms": 81.63789500031271
+      },
+      "old-671228": {
+        "valid": 16,
+        "WDL": {
+          "loss": 16
+        },
+        "own_shots": 3,
+        "hits_on_opponent": 3,
+        "self_hits": 0,
+        "selfshot_deaths": 0,
+        "own_invalid": 0,
+        "other_invalid": 0,
+        "total": 16,
+        "max_valid_ms": 92.92579499924614
+      }
+    },
+    "actor_bytes": {
+      "mixed-122803": {
+        "file_sha": "760c1e1c70464a9fa2870845f54d5c8aff62a102b192e70593b8eef4a2aa9dba",
+        "size": 157694,
+        "model_sha": "b3467b4ef8c4c4ecd170b01e773ebfc3fcedfacd94e3daa39b78d90388590b19",
+        "cases": 9
+      },
+      "mixed-617": {
+        "file_sha": "6a12bbfb68dc93356a42d1cd6d5d2ebe56a3d7e5ad75724b1aa398217447038b",
+        "size": 160558,
+        "model_sha": "f4a15709065af92402fda9543eab2743ea0c31c1d632fb3ea5eebb5a13714a14",
+        "cases": 9
+      },
+      "mixed-671228": {
+        "file_sha": "c87ac7b8f8249658be96e6e81027453ae04424cacbda30a047b27f507d6190cf",
+        "size": 162389,
+        "model_sha": "de65ea775ceab24179123111b5816c7944cb687b27c48abf6b04d98b599ea0b3",
+        "cases": 9
+      },
+      "old-122803": {
+        "file_sha": "51c931c14396619168492bd5a3f28cf729a1c63c4e5f4d72ae03827be01e0597",
+        "size": 157839,
+        "model_sha": "0e44e5416466740e454507111852a61c9cb57880da88314a797fbd72ab7e41c4",
+        "cases": 9
+      },
+      "old-617": {
+        "file_sha": "a32517fe182d54df4730149bc5f43a960d5bdf9c5b7f0daab72c928b0ce9efba",
+        "size": 160613,
+        "model_sha": "25c568323f74e3087f1664c920f41e12848c70ece5e7abf33cc3417ff6bccbd7",
+        "cases": 9
+      },
+      "old-671228": {
+        "file_sha": "c482a37aaa762874cc4fe2d55bf63910d1826cbb1ce9991a15716827344f0a4c",
+        "size": 162185,
+        "model_sha": "89beeb5e802ca99ff037c4e4ea1b9f4a685cbdbf618a8de42248d762a571cfd6",
+        "cases": 9
+      }
+    },
+    "scope": "Do not replace original 96 Torch results. A separate equal 96 cold both-isolated executable tests; no new scope, no sealed sites or reruns."
+  },
+  "private_queue": {
+    "revision": 5,
+    "parent": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "side_observations": 12,
+    "auto_deploy": false
+  },
+  "ci": {
+    "last_completed_sha": "3fdd1c635ef73bafd41559f3504ed6c410ea9477",
+    "run": 52262689450,
+    "pinned": 0,
+    "live": 1,
+    "independent_approval": false
+  },
+  "next": [
+    {
+      "status": "open",
+      "id": "SEQUENCE_TRANSFER",
+      "diagnosis": "The teacher can obtain second hits; network imitation did not match autonomous heldout outcomes.",
+      "acceptance": "Require multiple independent generated maps and both seats with multiple distinct owned game hits on complete, valid pure-network games; teacher logits or its victories cannot count."
+    },
+    {
+      "status": "open",
+      "id": "ELIGIBLE_POLICY_FIRE",
+      "diagnosis": "PVT creates eligible actions but never requests them.",
+      "acceptance": "Compare fire mass on actual allowed action sets, with dynamic positive and wait controls. Preserve policy outside certified states. Require actual emissions and opponent damage; attempts alone do not count."
+    },
+    {
+      "status": "open",
+      "id": "MOTION_REGRESSION",
+      "diagnosis": "The sequence-trained network created fewer legal opportunities than its matched PVT control.",
+      "acceptance": "Keep the matched baseline. Check movement-only behavior in states that have no certified firing action before increasing imitation weight."
+    },
+    {
+      "status": "open",
+      "id": "PREPARATION_NOT_SUFFICIENT",
+      "diagnosis": "Changing only the initial chassis increased opportunities but did not produce a hit.",
+      "acceptance": "Separate actual autonomous chassis decisions, movement and conditional firing. Do not count forced-choice games as autonomous wins."
+    },
+    {
+      "status": "open",
+      "id": "LEARN_FIRE_MASS",
+      "diagnosis": "Even summed over legal fire actions the frozen policy assigns less than half its mass to that group on all measured windows.",
+      "acceptance": "Use genuine new training maps to learn a calibrated conditional firing preference; grouped argmax alone cannot repair these measurements."
+    },
+    {
+      "status": "open",
+      "id": "JOINT_MOVEMENT_FIRE",
+      "diagnosis": "Flipping just the fire bit would yield an uncertified action in every measured opportunity.",
+      "acceptance": "Train or compare entire allowed movement/turn/fire actions, and preserve the old baseline actions on no-window states. Do not weaken the public certificate."
+    },
+    {
+      "status": "open",
+      "id": "MATCHED_PROJECTION_EVAL",
+      "diagnosis": "Compare only common valid keys; independent invalids and recorded native results preserved.",
+      "acceptance": "Repeat both arms on registered ordinary maps with complete valid traces, no native fallback or deadline misses; do not substitute retries for failures."
+    },
+    {
+      "status": "open",
+      "id": "ACTIVE_ORIGINAL_METHOD",
+      "diagnosis": "Off-policy processed no-LCB profile is proven in this dataset. Raw visits/behavior still differ by design from original Go.",
+      "acceptance": "Isolate each optional root prior/LCB/behavior choice, quantify both-seat results, and retain the unsupported Go-specific features, auxiliaries, and original distributed training as explicit gaps."
+    },
+    {
+      "status": "open",
+      "id": "NATIVE_WINS",
+      "diagnosis": "Finite development evidence does not establish all-win or official strength.",
+      "acceptance": "Actual pure-network wins on multiple fresh maps both seats, zero self damage, no timeout."
+    },
+    {
+      "status": "open",
+      "id": "PERFORMANCE",
+      "diagnosis": "Keep invalid timed rows as failures of the required ordinary test, not disqualified cases to rerun and erase.",
+      "acceptance": "Retain first/combat maxima, compare actual compiled vs model runtime with identical observed features and require all registered original games valid at the true limit; local CPU is not server proof."
+    },
+    {
+      "status": "open",
+      "id": "NN_ONLY_FIRE",
+      "diagnosis": "Neither autonomous learner requested fire despite observed certified windows.",
+      "acceptance": "Train legal conditional requests and seek real emitted shots and enemy hits under unchanged safety and deadline gates."
+    },
+    {
+      "status": "open",
+      "id": "FIRST_DAMAGE",
+      "diagnosis": "First enemy injury precedes own hits in independently replayed valid games.",
+      "acceptance": "Use actual first-injury windows for public motion evaluation, never hidden referee fields at inference."
+    },
+    {
+      "status": "open",
+      "id": "WARMSTART_TRANSFER",
+      "diagnosis": "True continuation produced distinct weights but identical heldout action sequences and no emission.",
+      "acceptance": "Use independent practices that create pre-first-hit public opportunity without narrowing to selected terminal hits. Keep starting weights/context and in-distribution/off-distribution controls separated."
+    },
+    {
+      "id": "UPSTREAM_CI",
+      "status": "open",
+      "diagnosis": "Prior audit-only commit 93ab913f binds real pinned pass/live fail. Independent behavior controller guard does not allow experimental branch. No honest independent pass.",
+      "acceptance": "Approve original source migration and candidate under exact independent verifier+SHA in a trusted scope; do not change pristine master or accept skipped jobs."
+    },
+    {
+      "status": "open",
+      "id": "ORIGINAL_STACK_TRANSFER",
+      "diagnosis": "An actual bounded combined game-to-checkpoint path now runs, but two deliberately compact simultaneous game layouts measure integrity, not generalization.",
+      "acceptance": "Use the compatible pipeline on independent varied training maps and opponent courses, save model/teacher identity and exact root/behavior controls, then compare full heldout and ordinary native games."
+    },
+    {
+      "status": "open",
+      "id": "REAL_NATIVE_WINS",
+      "diagnosis": "No ordinary Baby match in this method-only observation.",
+      "acceptance": "A frozen deployed policy from a later training generation must face the unchanged native opponent under registered ordinary starts and deadlines."
+    },
+    {
+      "status": "open",
+      "id": "MULTISTEP_CREDIT",
+      "diagnosis": "Single action changes in both new dynamic courses yielded no strictly better qualifying terminal outcome. No training labels or weights were made from them.",
+      "acceptance": "Create independent new training tasks with multi-decision alternatives, hard causal terminal controls and a held-out split; do not mine evaluative Baby trajectories for labels or weaken self-damage/deadline guards."
+    },
+    {
+      "status": "open",
+      "id": "FIRST_COMBAT_DEADLINE",
+      "diagnosis": "2 first-combat calls exceeded the 100 ms hard limit in ordinary native matches; worst 781.16 ms.",
+      "acceptance": "Keep original invalid games. Revalidate exact runtime, cold import separately and live first-turn end-to-end <=100ms on both seats; provenance for setup budget, compilation and resource limits."
+    },
+    {
+      "status": "open",
+      "id": "STEADY_COMBAT_DEADLINE",
+      "diagnosis": "3 later own decisions exceeded 100 ms.",
+      "acceptance": "Recheck actual worst affected public observations, keep all processing and IPC included, preserve load configuration, then actually repeat the full normal roster. Never substitute a serial rerun for an invalid."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_GENERATION_TRANSFER",
+      "diagnosis": "Parent and offspring registered wins 0 and 0; shared valid pairs 13.",
+      "acceptance": "Prospective frozen candidate must create actual active advantage across both seats and multiple normal maps vs the unmodified native opponent, with all starts/timeouts listed. Training and heldout must stay disjoint."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_WINDOW_CREATION",
+      "diagnosis": "Both checked generations rarely reached a certified usable game action window; do not infer a universal abstention or a firing defect from just zero wins.",
+      "acceptance": "Measure certified opportunities, actual emitted/hit projectiles and safety on matched starts; use independent own practice maps and responsive opponents for teacher updates, never train on these evaluation tapes."
+    },
+    {
+      "status": "open",
+      "id": "COURSE_TO_ACTION_MARGIN",
+      "diagnosis": "Actual teacher produced qualifying active wins, but the first learner did not change any training argmax and all 4 heldout action tapes are identical to baseline.",
+      "acceptance": "Preregister training/internal-evaluation whole geometry splits. Measure action margins, rare legal action classes, actual argmax and autonomous full-game emissions before opening entirely new heldout geometries. Keep training caps and failed candidates."
+    },
+    {
+      "status": "open",
+      "id": "FULL_TREE_ADMISSION",
+      "diagnosis": "Strict three-game full replay/learner inlet fixed a concrete coordinated falsification missed by generic validation, but other generic entry points remain unrestricted.",
+      "acceptance": "Bind formally claimed original training to externally fixed provenance plus full replay, or mark excluded fast-mode data explicitly. Do not elevate developer-controlled hashes to third-party sign-off."
+    },
+    {
+      "status": "open",
+      "id": "SOURCE_LR_AND_GRADIENTS",
+      "diagnosis": "Two further arms each made 192 real original-optimizer updates at 3e-6 main/1.5e-6 head; no training action changed, inner correct 0/61 and supervised fire 0/3 for both. The 4-map effective starting configurations are correlated. Fresh holdout remains unopened.",
+      "acceptance": "Check label and mask first; measure per-layer gradient versus real parameter update using matched batches. Compare documented upstream warmup, resume and LR-scale configuration only in predeclared controlled runs; no unsupported claim that low LR is the only cause. Do not use heldout or Baby to choose a training setting."
+    },
+    {
+      "status": "open",
+      "id": "INACTIVE_POLICY_REPRESENTATION",
+      "diagnosis": "The original output readout sees one positive scalar and seven exactly silent features on 61 training observations. The unchanged final representation cannot realize the fixed 5/6 action gate; adjusting the last projection or increasing its learning rate alone cannot fix this.",
+      "acceptance": "Measure where feature channels vanish, compare independent initialization and preserved trunk, then show exact hidden features and a real trained legal decision change on withheld geometry. Distinguish changed weights from changed actions."
+    },
+    {
+      "status": "open",
+      "id": "TRAINING_OPTIMIZER_NOT_ONLY",
+      "diagnosis": "The documented warmup switch produced a roughly 20x real first update at the same gradient, but both matched experiments kept zero correct actions among the six fixed teacher targets.",
+      "acceptance": "Do not increase LR repeatedly without causal evidence; repeat on a single preregistered representation repair, check gradient routing, within-map/cross-map separation and real closed-loop heldout behavior before any native promotion."
+    },
+    {
+      "status": "open",
+      "id": "RESPONSIVE_POLICY_HEAD_TRANSFER",
+      "diagnosis": "Moving beyond the collapsed representation changed legal preferences, but the frozen-trunk, single-seed, six-case fixed gate was not met. Diagnostic state_dicts are not resumable policies.",
+      "acceptance": "Keep all preregistered seeds. Train original full policy/value models with restorable optimizer on whole-map separated actionable and negative examples. Track own-cell channels and action margins; evaluate genuinely new complete games only under the registered gate. Never equate these classroom metrics with ordinary Baby wins."
+    },
+    {
+      "status": "open",
+      "id": "SOURCE_OF_COLLAPSED_HEAD",
+      "diagnosis": "The original 720-step run is reproduced byte-identically. A single own-cell channel on 61 tracked states first occurred at step 575, reverted, then persisted from raw step 708 / SWA step 684 through the recorded end. Time localization alone is not causal or population-wide.",
+      "acceptance": "Use paired runner state at the transition, retain training sampling and actual C course and measure per-source contributions and followup on additional geometry."
+    },
+    {
+      "id": "WHOLE_MAP_MULTISEED_TRANSFER",
+      "status": "open",
+      "diagnosis": "All six models completed 192 true updates; source-paired mixed curriculum improved neither active self-authored wins nor ordinary native wins. The 4+2 withheld practice maps were not accessed.",
+      "acceptance": "Preserve negative controls, propose a genuinely different movement-to-certified-window objective and verify full ordinary source/seat/time comparisons; never simply relax the old holdout gate after seeing results."
+    },
+    {
+      "id": "OFFENSIVE_COURSE_COVERAGE",
+      "status": "open",
+      "diagnosis": "The own rival self-hit in every asymmetric course win. All eight are excluded. No learned offensive label from this geometry family.",
+      "acceptance": "Collect an additional independent family with actually executed legal useful actions and active acquired hits; separate no-window/own-opponent errors. Never use rival-only losses as active shooting labels."
+    },
+    {
+      "id": "ACTIONABLE_SEARCH_TARGET",
+      "status": "open",
+      "diagnosis": "Changing budget 8 to 32 increased exact teacher-action support but not mean label probability; 4/8 actual teacher-fire decisions still have zero label at 32.",
+      "acceptance": "Retain true root seats, verified joint visits and processed loss tensors. Measure held-out complete action or native performance; do not replace genuine visits with teacher labels."
+    },
+    {
+      "id": "STANDARD_MULTISEED_EVALUATION",
+      "status": "open",
+      "diagnosis": "Uniform testing of six frozen known-development actors is separate from the protected-course gate. No blind win or standard promotion here.",
+      "acceptance": "Preserve all registered known original map/seat rows, timeout/fallback, active hits, self-hits; do not select only the winning checkpoint or evade failed heldout initial gate."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_FIRE_TRANSFER",
+      "diagnosis": "Large differences in supervised course actions did not transfer to ordinary Baby matches. Preserve every native loss and distinguish no certified opportunities from certified actions not selected.",
+      "acceptance": "Verify action-mask keys and real shots per complete valid trajectory across each original spawn. A new candidate must demonstrate active damage, zero self-hits and multiple ordinary native development wins without winning by fallback or timeout."
+    },
+    {
+      "status": "open",
+      "id": "REACH_FIRST_SAFE_WINDOW",
+      "diagnosis": "Across the complete standard tapes the current public shield allowed no fire window before taking damage. This diagnoses the reached states and current sufficient certificate jointly; not all possible paths or the engine legal action space.",
+      "acceptance": "Use original pre-damage controls and public-safe action histories to distinguish moving to a certificate from an unnecessarily narrow certificate; validate real causal evidence, then compare all paired native original starts without opponent fallback, self-hits or deadlines."
+    },
+    {
+      "id": "STANDALONE_DEPLOYMENT",
+      "status": "open",
+      "diagnosis": "Six local NumPy actor files preserve the nine registered original observation examples; actual complete fresh process results have separate records. User platform resources and official ABI remain unverified.",
+      "acceptance": "Measured first and all later decisions under true resource envelope. Native self certification and no opponent fallback. No user-site submission without their direction."
+    }
+  ]
+}
