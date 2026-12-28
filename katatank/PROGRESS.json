@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R75.json",
+      "immutable_round": "katatank/rounds/R76.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -466,7 +466,7 @@
     ],
     "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R75.json",
+    "latest_evidence_ledger": "katatank/rounds/R76.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,24 +578,13 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R75.json",
+      "ledger": "katatank/rounds/R76.json",
       "release": "BLOCKED",
       "new_responsive_Baby_matches": 0,
-      "side_receipts": 27,
-      "offline_teacher": {
-        "W": 3,
-        "D": 2,
-        "L": 3,
-        "pure_wins": 2,
-        "rows": 158
-      },
-      "new_student": {
-        "local_wins": 2,
-        "losses": 14,
-        "active_wins": 0,
-        "shots": 0,
-        "source": "actual one-seat conditional PVT"
-      },
+      "side_receipts": 28,
+      "local_complete_losses": 48,
+      "actual_bounded_decisions": 286,
+      "new_TD_rows": 0,
       "live": "BLOCKED"
     },
     "current_actionable_tasks": [
@@ -904,6 +893,12 @@
         "id": "GUIDE_LABEL_DEGENERACY_AND_ORIGINAL_WARMUP",
         "diagnosis": "The two new local student wins arise from enemy self-hit only; the student fired nothing, creates no early window, and retains single-action diagnostic ordering. The guided source has no multi-action support, and all 8160 learner presentations are inside KataGo original initial 250000-sample 1/20 learning-rate warmup.",
         "acceptance": "Use an original explicitly supported no-warmup control on identical true data and update budgets, measuring actual gradients, policy labels and same-scope new complete responsive games without changing the current default. Independently seek true multi-action search supports with weaker prior and matched visit budget. Require offensive local wins and later actual native Baby independent tests before promotion."
+      },
+      {
+        "status": "open",
+        "id": "ORIGINAL_AUGMENTATION_AND_BEHAVIOR_TEMPERATURE",
+        "diagnosis": "Original no-warmup improved a fire-label subset but not actual offense. Weak prior restored alternative visits and policy mass, but fixed behavior temperature suppresses sampled alternatives, and the predeclared full-course gate failed.",
+        "acceptance": "Evaluate original behavior temperature schedule as an explicitly mapped original formula and independently verify full original-C geometric symmetries before applying original symmetry augmentation. Preserve actual controls and failures; do not retrospectively accept censored roots as terminal PVT or conflate alternative mass with real successful control."
       }
     ]
   }

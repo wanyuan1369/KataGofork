@@ -1,7 +1,7 @@
 {
-  "round": "R75",
-  "path": "katatank/rounds/R75.json",
-  "sha256": "5f38d20b7681a87293964977e921e9cbf021f3bf09a48f4c691ff2d03f43914e",
+  "round": "R76",
+  "path": "katatank/rounds/R76.json",
+  "sha256": "e2a3098ae34552127655849ef8318756ff66ac2dad5d59914655d66992ca9f84",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -54,10 +54,11 @@
     "REPRESENTATION_ORDER_AND_RESPONSE_HORIZON",
     "REACHABLE_WINDOW_SEARCH_TARGETS",
     "GUIDED_SEARCH_TO_FAST_STUDENT",
-    "GUIDE_LABEL_DEGENERACY_AND_ORIGINAL_WARMUP"
+    "GUIDE_LABEL_DEGENERACY_AND_ORIGINAL_WARMUP",
+    "ORIGINAL_AUGMENTATION_AND_BEHAVIOR_TEMPERATURE"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "Teacher 3W2D3L offline; student 2 enemy-self-only wins and14 losses, zero shots, no active strength proof. No ordinary Baby matches."
+  "status": "48 timed own local losses; original no-warmup does not transfer. 32 actual bounded prior experiments failed substitute gate; no new terminal data or Baby win."
 }

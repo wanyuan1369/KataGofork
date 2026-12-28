@@ -12,7 +12,7 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "object": {
       "mode": "100644",
-      "oid": "b1fa8818e79be5c0687da372ec84d30b4ee4ce48",
+      "oid": "7c3f6894daf78c2e9fa0d97565c79903d9ee2caf",
       "type": "blob"
     },
     "previous_reviews": [
@@ -123,10 +123,19 @@
         },
         "reason": "Add scoped R74 manifest and hash controls to evidence contract.",
         "reference": "Actual 245 tests including two new negatives."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "b1fa8818e79be5c0687da372ec84d30b4ee4ce48",
+          "type": "blob"
+        },
+        "reason": "Check full terminal one-seat TD proof arithmetic in current evidence contract.",
+        "reference": "248 current regression tests, first float equality failure retained."
       }
     ],
-    "reason": "Check full terminal one-seat TD proof arithmetic in current evidence contract.",
-    "reference": "248 current regression tests, first float equality failure retained.",
+    "reason": "Add new matched original warmup and prior receipt negative controls.",
+    "reference": "250 local tests, new scope and actual bytes gates.",
     "status": "A"
   },
   ".github/workflows/katatank-audit.yml": {
@@ -402,7 +411,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "c8fde2d4016a62c236f4c7640c642bfa13f9f446",
+      "oid": "9831df79463f3d431855198edbe1a7d723866788",
       "type": "blob"
     },
     "previous_reviews": [
@@ -513,10 +522,19 @@
         },
         "reason": "Record complete local losses and bounded reachable windows as distinct scopes.",
         "reference": "R74 receipt and unchanged main revision five."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "c8fde2d4016a62c236f4c7640c642bfa13f9f446",
+          "type": "blob"
+        },
+        "reason": "Register actual offline teacher and measured fast student results without strength promotion.",
+        "reference": "R75 teacher and student, 27 typed side receipts; no Baby."
       }
     ],
-    "reason": "Register actual offline teacher and measured fast student results without strength promotion.",
-    "reference": "R75 teacher and student, 27 typed side receipts; no Baby.",
+    "reason": "Keep original warmup and soft prior failures as separate current diagnostics.",
+    "reference": "28 verified side receipts, raw results not deployment.",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -687,6 +705,16 @@
     },
     "reason": "Separate strong prior teacher, effective HP events, real TD and two enemy-self-only trained student wins.",
     "reference": "R75 raw actual full traces and original matched 48-game local panel.",
+    "status": "A"
+  },
+  "katatank/R76_WARMUP_SOFT.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "c40d398cb123760980877fe78d178dcd500244d1",
+      "type": "blob"
+    },
+    "reason": "Record exactly identical R75 control, actual original LR flag, full local failure and censored prior stats.",
+    "reference": "48 local losses; 32 bounded roots, no terminal TD.",
     "status": "A"
   },
   "katatank/README.md": {
@@ -962,7 +990,7 @@
   "katatank/checkpoint.py": {
     "object": {
       "mode": "100644",
-      "oid": "8135d9d887318ab4baac63eacf52121b8d3f60bf",
+      "oid": "c8fd68436f9371e6093cef3905288e0d15dc1b80",
       "type": "blob"
     },
     "previous_reviews": [
@@ -974,10 +1002,19 @@
         },
         "reason": "Preserve genuine opponent training geometry provenance across loading to prevent split leakage.",
         "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "8135d9d887318ab4baac63eacf52121b8d3f60bf",
+          "type": "blob"
+        },
+        "reason": "Persist and verify opt-in processed-player soft-head flag across exact optimizer continuation.",
+        "reference": "katatank/duel_processed_soft_resume.py"
       }
     ],
-    "reason": "Persist and verify opt-in processed-player soft-head flag across exact optimizer continuation.",
-    "reference": "katatank/duel_processed_soft_resume.py",
+    "reason": "Persist opt-in original warmup-disabled state; reject missing or wrong expected mode, preserve legacy default.",
+    "reference": "4f94b6a4 actual original reproduction and explicit wrong-mode refusals.",
     "status": "A"
   },
   "katatank/checkpoint_smoke.py": {
@@ -2442,6 +2479,66 @@
     "reference": "Two pure-active offline wins, one co-causal same-frame win.",
     "status": "A"
   },
+  "katatank/duel_r76_matched_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "aa40d6427f5c871fde203ab34f9d115dec84df0d",
+      "type": "blob"
+    },
+    "reason": "Recompute explicit actual LR and sample steps, real own outcomes; verify root support/behavior and failed gate.",
+    "reference": "R76WarmupAndSoftPrior typed result.",
+    "status": "A"
+  },
+  "katatank/duel_r76_registered_eval.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "dbf707f504d40202cbab3710050119bea01f0013",
+      "type": "blob"
+    },
+    "reason": "Keep complete fresh local fast learner timing/weight roster separate from teacher matches.",
+    "reference": "Original exact warmup ablation source bundle and 48 raw tapes.",
+    "status": "A"
+  },
+  "katatank/duel_r76_soft.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "1c15271e6cc083c4ae4132ea0b07ba9522a8788a",
+      "type": "blob"
+    },
+    "reason": "Compare four fixed soft/hard root prior mixes at same actual search budget without changing safety.",
+    "reference": "909ef942 exact origin; 32 censored roots failed gate.",
+    "status": "A"
+  },
+  "katatank/duel_r76_soft_diagnostics.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "6184e042f520a67b44f0ecd69a6880542e4d84c9",
+      "type": "blob"
+    },
+    "reason": "Quantify raw, processed and behavior offhint probability with all actual taken alternatives.",
+    "reference": "286 actual rows, soft20 probability mass and real one substitute.",
+    "status": "A"
+  },
+  "katatank/duel_r76_soft_verify.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "738f0672cc043348637fcccb3314bafc5bed57a9",
+      "type": "blob"
+    },
+    "reason": "Native replay actual conditioned branches and root visits, preserve no-TD evidence.",
+    "reference": "1216 offers,3148 edges,32 initial root re-searches.",
+    "status": "A"
+  },
+  "katatank/duel_r76_warmup_ab.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "c0e64bdcce2536b6626c31e2ac5a18db6f70baa1",
+      "type": "blob"
+    },
+    "reason": "Use original official training warmup flag only, same real guide labels and fixed optimizer order.",
+    "reference": "Original source L1228-1247 and 8160 actual presentations.",
+    "status": "A"
+  },
   "katatank/duel_ray_bound.py": {
     "object": {
       "mode": "100644",
@@ -2505,7 +2602,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "8f9fda4b3e26814ebcc36cadb511383908b1136e",
+      "oid": "f29975455edef385b38cd2296c917f9bc0588c24",
       "type": "blob"
     },
     "previous_reviews": [
@@ -2616,10 +2713,19 @@
         },
         "reason": "Add typed matched unit/reach study to immutable nonpromoting continuation.",
         "reference": "25 current independently re-readable receipts."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "8f9fda4b3e26814ebcc36cadb511383908b1136e",
+          "type": "blob"
+        },
+        "reason": "Read two new nonpromoting actual teacher and student receipts on same queue.",
+        "reference": "27 integrated immutable evidence records."
       }
     ],
-    "reason": "Read two new nonpromoting actual teacher and student receipts on same queue.",
-    "reference": "27 integrated immutable evidence records.",
+    "reason": "Include exact R76 comparison in next persistent nonpromotion chain.",
+    "reference": "28 actual typed records based on unchanged S7Q4.",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -3612,7 +3718,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "1b2960949215c838a791b51ff1466396d100b18a",
+      "oid": "cf5a7c4352c50109e60507e4d5593b55e506c810",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3723,10 +3829,19 @@
         },
         "reason": "Advance latest public pointer only, not the verified main training queue.",
         "reference": "R74 evidence chain, no claimed wins."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "1b2960949215c838a791b51ff1466396d100b18a",
+          "type": "blob"
+        },
+        "reason": "Advance immutable public pointer without promoting teacher or student.",
+        "reference": "R75 teacher/learner receipt chain and main revision5."
       }
     ],
-    "reason": "Advance immutable public pointer without promoting teacher or student.",
-    "reference": "R75 teacher/learner receipt chain and main revision5.",
+    "reason": "Advance current public checkpoint without presenting experimental option as promoted.",
+    "reference": "R76 ledger and exact previous immutable anchor.",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -3967,6 +4082,16 @@
     },
     "reason": "Bind all real teacher and student tapes, origin bundles, sampling and failed clocks.",
     "reference": "254 hashed references with explicit verified single-point source.",
+    "status": "A"
+  },
+  "katatank/rounds/R76.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "51849d4030ac0f34db3928b3aff3b2ce4436fe69",
+      "type": "blob"
+    },
+    "reason": "Hash-bind actual warmup and real prior diagnostics, exact source bundles, all results including failure.",
+    "reference": "241 private artifact references.",
     "status": "A"
   },
   "katatank/search_data.py": {
@@ -4478,6 +4603,16 @@
     },
     "reason": "Test original scalar TD mixture including terminal draw and all win.",
     "reference": "3 independent arithmetic checks with floating-point tolerance.",
+    "status": "A"
+  },
+  "katatank/test_duel_r76_matched.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "0f8b48c662bda55e09bbe05e7a6ef599eec8c084",
+      "type": "blob"
+    },
+    "reason": "Reject wrong scope and changed original artifact.",
+    "reference": "Two focused negative controls inside full regression.",
     "status": "A"
   },
   "katatank/test_duel_ray_bound.py": {

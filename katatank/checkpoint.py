@@ -99,6 +99,8 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
                tank_optimizer_digest=optimizer_digest(trainer.optimizer.state_dict()),
                tank_io=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT],tank_feature_schema=FEATURE_SCHEMA,tank_auxiliary=trainer.auxiliary,tank_processed_player_soft=trainer.processed_player_soft,tank_trajectory_auxiliary=trainer.trajectory_auxiliary,tank_optimistic=trainer.optimistic,tank_batch_size=trainer.batch_size,
                tank_lr_scale=trainer.lr_scale,tank_source=OID,tank_model_fingerprint=model_fingerprint(trainer.model))
+    if trainer.env["no_lr_warmup"]:
+        state["tank_no_lr_warmup"]=True
     if trainer.swa_model is not None:
         state.update(tank_swa_period=trainer.swa_period,tank_swa_fingerprint=model_fingerprint(trainer.swa_model))
     if state["global_step_samples"]%(6*trainer.batch_size):raise ValueError("sample count is not synchronized")
@@ -107,7 +109,7 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
         trainer.running,state,{},path=str(path),skip_optimizer=False)
     return path
 
-def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*,allow_v17=False,expected_optimizer=None,expected_processed_player_soft=None):
+def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*,allow_v17=False,expected_optimizer=None,expected_processed_player_soft=None,expected_no_lr_warmup=None):
     import torch
     check_sources()
     from katago.train import load_model
@@ -116,6 +118,9 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     required={"model","optimizer","metrics","running_metrics","train_state","last_val_metrics","config"}
     if not isinstance(ck,dict) or set(ck) not in (required,required|{"swa_model"}):raise ValueError("unexpected checkpoint fields")
     s=ck["train_state"]
+    no_warmup=s.get("tank_no_lr_warmup",False)
+    if type(no_warmup)!=bool or (no_warmup and expected_no_lr_warmup is not True) or (expected_no_lr_warmup is not None and (type(expected_no_lr_warmup)!=bool or expected_no_lr_warmup!=no_warmup)):
+        raise ValueError("explicit checkpoint no-lr-warmup mode mismatch")
     opt=s.get("optimizer_name")
     legacy=s.get("tank_schema")=="katatank-checkpoint-v1" and opt=="SGD" and "tank_optimizer_digest" not in s
     if not (legacy or s.get("tank_schema")==SCHEMA) or s.get("tank_source")!=OID or opt not in OPTIMIZERS or s.get("tank_io")!=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT] or s.get("tank_feature_schema")!=FEATURE_SCHEMA:
@@ -177,5 +182,10 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     if s.get("tank_unknown_history") or (legacy and samples):t.state["tank_unknown_history"]=True
     t.state["global_step_samples"]=samples
     if not t.adaptive:t.running.update(ck["running_metrics"])
+    t.env["no_lr_warmup"]=no_warmup
+    if no_warmup:
+        before=optimizer_digest(t.optimizer.state_dict())
+        t.env["update_and_return_lr_and_wd"]("never")
+        if optimizer_digest(t.optimizer.state_dict())!=before:raise ValueError("resumed no-lr-warmup schedule differs")
     require_sync(t)
     return t

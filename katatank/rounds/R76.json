@@ -1,0 +1,796 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R76",
+  "previous": {
+    "round": "R75",
+    "path": "katatank/rounds/R75.json",
+    "sha256": "5f38d20b7681a87293964977e921e9cbf021f3bf09a48f4c691ff2d03f43914e",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "SEQUENCE_TRANSFER",
+      "ELIGIBLE_POLICY_FIRE",
+      "MOTION_REGRESSION",
+      "PREPARATION_NOT_SUFFICIENT",
+      "LEARN_FIRE_MASS",
+      "JOINT_MOVEMENT_FIRE",
+      "MATCHED_PROJECTION_EVAL",
+      "ACTIVE_ORIGINAL_METHOD",
+      "NATIVE_WINS",
+      "PERFORMANCE",
+      "NN_ONLY_FIRE",
+      "FIRST_DAMAGE",
+      "WARMSTART_TRANSFER",
+      "UPSTREAM_CI",
+      "ORIGINAL_STACK_TRANSFER",
+      "REAL_NATIVE_WINS",
+      "MULTISTEP_CREDIT",
+      "FIRST_COMBAT_DEADLINE",
+      "STEADY_COMBAT_DEADLINE",
+      "ORDINARY_GENERATION_TRANSFER",
+      "ORDINARY_WINDOW_CREATION",
+      "COURSE_TO_ACTION_MARGIN",
+      "FULL_TREE_ADMISSION",
+      "SOURCE_LR_AND_GRADIENTS",
+      "INACTIVE_POLICY_REPRESENTATION",
+      "TRAINING_OPTIMIZER_NOT_ONLY",
+      "RESPONSIVE_POLICY_HEAD_TRANSFER",
+      "SOURCE_OF_COLLAPSED_HEAD",
+      "WHOLE_MAP_MULTISEED_TRANSFER",
+      "OFFENSIVE_COURSE_COVERAGE",
+      "ACTIONABLE_SEARCH_TARGET",
+      "STANDARD_MULTISEED_EVALUATION",
+      "ORDINARY_FIRE_TRANSFER",
+      "REACH_FIRST_SAFE_WINDOW",
+      "STANDALONE_DEPLOYMENT",
+      "FIXED_TRACE_NOT_PERMISSION",
+      "RESPONSIVE_EARLY_WINDOW_TRANSFER",
+      "SAMPLED_ACTION_TRANSFER",
+      "SEARCH_OR_STATE_DEPENDENT_POLICY",
+      "STATE_CONDITIONED_POLICY_FEATURES",
+      "ORDINARY_TRANSFER_AFTER_FORK_SEARCH",
+      "FRESH_SOURCE_LINEAGE",
+      "NEW_LINEAGE_EARLY_SEARCH_MASS",
+      "FRESH_SEARCH_TO_OWN_AGENT",
+      "MULTISTEP_ATTACK_VALUE_AND_TEACHER_STRENGTH",
+      "R72_RAW_EVIDENCE_MISSING",
+      "MOTION_WINDOW_NOT_ENOUGH_TO_WIN",
+      "REPRESENTATION_ORDER_AND_RESPONSE_HORIZON",
+      "REACHABLE_WINDOW_SEARCH_TARGETS",
+      "GUIDED_SEARCH_TO_FAST_STUDENT",
+      "GUIDE_LABEL_DEGENERACY_AND_ORIGINAL_WARMUP"
+    ],
+    "private_verified_queue_seed": "S7Q4",
+    "private_queue_revision": 5,
+    "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "status": "Teacher 3W2D3L offline; student 2 enemy-self-only wins and14 losses, zero shots, no active strength proof. No ordinary Baby matches."
+  },
+  "scope": "Original explicit warmup option with true fixed data and all48 local complete losses. Matched prior strength finite 32 nonterminal experiments, no new TD, strong hint dominance and actual substitute deficit. No Baby.",
+  "release": "BLOCKED",
+  "fidelity_note": "katatank/R76_WARMUP_SOFT.zh.md",
+  "evidence_sha256": {
+    "github-r75-final.json": "ae8d6fac86ffb0b647a15bdcc30b3a92d67f14c98c37d58b1d6d6c462bda3d7b",
+    "r75-all-final-hashes.json": "97cf94a1c9e84189bdbcab6a23b94c6274a28b30f98a3cd22521de02bb48798d",
+    "r75-fit/guide/candidate.ckpt": "877729d0fd165c6d24173a3e65ccb38e33ea1a5da8f9ae2df5591a43bd55f9eb",
+    "r75-fit/guide/fit.json": "5f035407424d96b8eab1628416d72295a00ae31bbd9ecd32e5611bf472ab2df2",
+    "r75-fit/guide/sample-order.json": "81397fe711ecc8784b36e282b8ef195c138a1ec4776c73efa9854f67b93f8d02",
+    "r76-contact-0.log": "133bdbfbb498c19df3e7a585f7d95d5599c55e2e929db5bd704850a9ae490b33",
+    "r76-contact-1.log": "d2150ec6849a21bf724d62fdb6c5286e6d878a8a4e03f8ced76c64daed80f260",
+    "r76-contact-2.log": "a31852eb5eaf97ffcd2527ee67c9690580979224f00e0fe118d2ff5b8ee947c7",
+    "r76-contact-3.log": "25f39175b066102dc83d0e3679afd3599898442b37c17087039cee79c614ef15",
+    "r76-contact-verify.log": "4bf801d05a9b22d9d40b716bddaaf33c0421d3442cbddf999795db97972178bb",
+    "r76-merged-tests.log": "904b6e21bffcbd02405aaf3f864d7ff762c979b63ca5ed89f92170d1c4d1f371",
+    "r76-soft-diagnostics.py": "5bbebff5515c88cb842bf3e48f74f174da65d1874a7cf233515fd112e5c4d983",
+    "r76-soft-verify.py": "d2b958ca9adb27a059d10eb5e96a9477af067bc7443d715f962c6e16e32feeac",
+    "r76-soft.bundle": "19ef3c33627c41b17b9f2fe7fa2a088aa587c40fd95331cf146acb0f0a7ffaa8",
+    "r76-soft.patch": "d60986c7e076608755fbdc53d2c2830b0f287e7b4ae8c56d47bc0ae4ab46f5b3",
+    "r76-soft/contact-0-0-control/actual-search.npz": "c57b5a735eb774500662788b09547dcf9dfdadc02302d3d05e7e36108da15da5",
+    "r76-soft/contact-0-0-control/report.json": "25c64c94c5cd93810ad53de7cced153abe6e13185c7219bd8442421ce311b51c",
+    "r76-soft/contact-0-0-control/trace.json.gz": "dcacdca59ce5c44bf8cbecd79fbcebb4b9e922e5dac25fbeab66f1e37f65943a",
+    "r76-soft/contact-0-0-hard75/actual-search.npz": "7d2ed5cca0a361d03a8f1e7172a16c351d18c3dba305c1143e8e5e66b1bedcdd",
+    "r76-soft/contact-0-0-hard75/report.json": "f1fdb63008a2b8f4628dbbf48b87eaa54f30afd22c2fd4ac8e78e7a9f6ae7194",
+    "r76-soft/contact-0-0-hard75/trace.json.gz": "b45973986cf26acd448621c9ebc3888a63426d8aa3d7265fa6addf0a0ef2799d",
+    "r76-soft/contact-0-0-soft20/actual-search.npz": "61d00f1e88ae81a668bf280af455e3d27b88723753a34a128c615cfd5dcce42f",
+    "r76-soft/contact-0-0-soft20/report.json": "0d1625ce8db415c483f2a068b8939dfb1e916d0f9731c86e9195e36eba50e155",
+    "r76-soft/contact-0-0-soft20/trace.json.gz": "f69e68552d5287ab035e1d50451450507a03ee5fd683b76f03f56ca984043345",
+    "r76-soft/contact-0-0-soft35/actual-search.npz": "9e6e66e47d8af76d29d1cc34c7fecab46be4706c30daf071f871265556feb06d",
+    "r76-soft/contact-0-0-soft35/report.json": "578c150829785907b715f53bbb81c180030d2ceee85021e56eec2216ea6230a2",
+    "r76-soft/contact-0-0-soft35/trace.json.gz": "fd326f0c8f0b002c8270954fd92fba4f0c9165775cbbe26f591ba2e85d03e8a1",
+    "r76-soft/contact-0-1-control/actual-search.npz": "a8ec384a0ba3e8a16722d61a77e1b1e7b35cc6d98b4688e3b33993e78047b590",
+    "r76-soft/contact-0-1-control/report.json": "e417a32f49947330fda12ac0ad86942a5c1223a35757523a1ac50d86773e6af2",
+    "r76-soft/contact-0-1-control/trace.json.gz": "f71008dfa7fb196782e2500f5103df6ba6bfbf56ba81336c04e64544b3f1f811",
+    "r76-soft/contact-0-1-hard75/actual-search.npz": "afd085394c1a655ff2671b6d2299bd892f27179f9a5ce552dfe40f0307472059",
+    "r76-soft/contact-0-1-hard75/report.json": "216e50269e48429b3283662656d63600b4a0e5082274ec0d8afb933a7a5215c0",
+    "r76-soft/contact-0-1-hard75/trace.json.gz": "bde51208974ce9192e5e5d801d0b07dd4600f7512b9274be173c2040b118ff09",
+    "r76-soft/contact-0-1-soft20/actual-search.npz": "73ecf6a9d0d32cdfb64c2921d5315bd94fa4ebe68f86a9d617c9879ad2660bf7",
+    "r76-soft/contact-0-1-soft20/report.json": "f7d56a62a82f172b042813e85f85b3d8a6c860091290852254549677187a1700",
+    "r76-soft/contact-0-1-soft20/trace.json.gz": "ae0f737e684bfc6875da7aa08a1ee7631d2277c4c62cda153d1564f9782bc1ab",
+    "r76-soft/contact-0-1-soft35/actual-search.npz": "ba47c046f85a1ee807fde80e5fae0b4a2aed19aa5ca33c593cfdb52c505f4b0c",
+    "r76-soft/contact-0-1-soft35/report.json": "b59fc9705fde34d2835b24dece826993a0fde18e259b2df6baac3ec8c2d159c9",
+    "r76-soft/contact-0-1-soft35/trace.json.gz": "0722894d48804a15a6a3e50027f6b4c52f8623719a20f54a70511d491414a026",
+    "r76-soft/contact-1-0-control/actual-search.npz": "003fdf2929628c1072af06f192b13952fa192426564ad304ee886701b7839f8e",
+    "r76-soft/contact-1-0-control/report.json": "e22d583d4a21a9eaa972681803e58397a04f9019a4e13e04d75372829bae773c",
+    "r76-soft/contact-1-0-control/trace.json.gz": "7a498f5064fcecae23b5a37ddf760ac254cfc010fbd14441d7f786ea34fe4d71",
+    "r76-soft/contact-1-0-hard75/actual-search.npz": "77afef96aa0ee7d1d057287a24f79a02073d3ae345fc9c5ae693f1ef0296cf3a",
+    "r76-soft/contact-1-0-hard75/report.json": "e3949c4d51228248ec99d2ebc96755d4df972f8e339eaa090c83005e42889807",
+    "r76-soft/contact-1-0-hard75/trace.json.gz": "6173f4ffda6e4d9ae14f835d6bb161957b5a4d198cc6c75105815ca21403d417",
+    "r76-soft/contact-1-0-soft20/actual-search.npz": "7bb333c062b72b085e89c6d91cf73dbab60b368be27f056ebc730eee090ebf12",
+    "r76-soft/contact-1-0-soft20/report.json": "e2e5becb720651f868a00852d5a98da14253a1a012246b470740796ff3b1b2f0",
+    "r76-soft/contact-1-0-soft20/trace.json.gz": "b0451961281e008ea0a873d33fb06e4244870d7b3ee8e01b065f715f770b8970",
+    "r76-soft/contact-1-0-soft35/actual-search.npz": "a533f162e700d98fff2617025be4678138d376c8c50795e7709c7e2c385622bd",
+    "r76-soft/contact-1-0-soft35/report.json": "9c43e0037873ba29806fa0a18dd69bbb739b17f878e5df35325687bd474bec7c",
+    "r76-soft/contact-1-0-soft35/trace.json.gz": "a2ff06ec743db54b0625667a7c2b21a095b9cccce072831b88f912fadc8c522e",
+    "r76-soft/contact-1-1-control/actual-search.npz": "a6d6369ba5b28b794131b622d4ac7b1dcde9578bbe0781e6b34052ec5c90034c",
+    "r76-soft/contact-1-1-control/report.json": "c48539132189a01666c9cf3f4c79ee21fadafb221f9c09f5ee9bc6b1ad12a7df",
+    "r76-soft/contact-1-1-control/trace.json.gz": "35dc3e6b87091f4e115febc7891bf13a139593b00bf4b8e1f38f45925109bf84",
+    "r76-soft/contact-1-1-hard75/actual-search.npz": "748f15e03018eb79e9e5b81e0fbf73e359ba6b91835f4d9e3c617721abd63af3",
+    "r76-soft/contact-1-1-hard75/report.json": "bd920ad24b251ca9434680c6ffdeac01708c5d71fc99c7288b84ad3c2e7094e6",
+    "r76-soft/contact-1-1-hard75/trace.json.gz": "3b6e69ac2130674f76fbc6bb732a22a7f1fa59f62242ac958521193f1f6bf4d9",
+    "r76-soft/contact-1-1-soft20/actual-search.npz": "d544265e9dfebe0e9e5aae658d0a9b6d567fa3231929fa7603997f7aad211c96",
+    "r76-soft/contact-1-1-soft20/report.json": "327374079837028920645ff9974ec6905c2fce972c2c4f1e81ee61b2a61a83b6",
+    "r76-soft/contact-1-1-soft20/trace.json.gz": "fad3785b5a988e9bd314a5e503613af9c80a86708331bcc0503fa2eed5f60508",
+    "r76-soft/contact-1-1-soft35/actual-search.npz": "38116947722f9d158f1afa991b366393680e7341a4c54971b0a3e2e9b4bbfc27",
+    "r76-soft/contact-1-1-soft35/report.json": "eef6e7a73249393238184333c85de5ff0c379eca6c93fca2da00376830d20b15",
+    "r76-soft/contact-1-1-soft35/trace.json.gz": "016627e45d980b612ea5419e82d14c1ca5e79cbc40ee95791fac31ecd85a9720",
+    "r76-soft/contact-2-0-control/actual-search.npz": "1d395168db4a5a9bc9698cfd870a43f82b74d24724d905347a638cab1683e863",
+    "r76-soft/contact-2-0-control/report.json": "1cd2960db503a7c16304c01c1201650b6517a1b8f00fde25b441fd249165b8ee",
+    "r76-soft/contact-2-0-control/trace.json.gz": "f85e4c97125dbf72a7577d353fe5633c4288ec8dafda7cf07f4a6cf189032d0d",
+    "r76-soft/contact-2-0-hard75/actual-search.npz": "dfba65827945e6ef426209398aaa2181b3f242b23137d3f3b1e86ff989e4c959",
+    "r76-soft/contact-2-0-hard75/report.json": "480c70d676e2ff53ba19cab818bbb9d9e05c0803ba783e0eaa7811880724b9a3",
+    "r76-soft/contact-2-0-hard75/trace.json.gz": "f0c5471e41c9600a12c1b3149dc37523807e0cc6c622718605a447ca52d69453",
+    "r76-soft/contact-2-0-soft20/actual-search.npz": "1427a908aca915f5ff98a7b9f96009884845e86a906e6775d4b04c0fe2b2a5ed",
+    "r76-soft/contact-2-0-soft20/report.json": "96cf9707cce4d922fc1431f945270da17c57b8de98d18a36d2595b9f47b310a4",
+    "r76-soft/contact-2-0-soft20/trace.json.gz": "54609bed96666d33aee5abdd0bea724b380c7c3dadded69e9a5b4cf4d1f96d8f",
+    "r76-soft/contact-2-0-soft35/actual-search.npz": "33f83fdb8c7d1ee372a8945e5045829fc75a7b9db80503d7989646e5ede98edc",
+    "r76-soft/contact-2-0-soft35/report.json": "f953c7797709bbe40cb63a552d500e08f3eb5ceb2587851a9f4e7adcd3ff2740",
+    "r76-soft/contact-2-0-soft35/trace.json.gz": "3b0eee1083f512593518d5d30c96a29ffd9960d6e0091d338dc3bc02ab79af36",
+    "r76-soft/contact-2-1-control/actual-search.npz": "c3f407892e69f4085cfa660f40cc7d41101bb98e02b3bccd888e1125525f0c3b",
+    "r76-soft/contact-2-1-control/report.json": "31cfbb02ccbff6d4fbb9f06d8502de36513aca092a211a065aba4a0f2399a04b",
+    "r76-soft/contact-2-1-control/trace.json.gz": "44012e748cc205ac95d2afe439d948d0eef7ee2be744b69cb1b3208fbadfb9f4",
+    "r76-soft/contact-2-1-hard75/actual-search.npz": "adca0a33d909feaaaa4755bff44146c42afcc628bd0e8f146926dedbec87469d",
+    "r76-soft/contact-2-1-hard75/report.json": "51267b03758e253c967aa6dbb46c55b5c92ef677ed0591a6b543e8e79405f61c",
+    "r76-soft/contact-2-1-hard75/trace.json.gz": "245ebfe9062b271f2c9dc3ab54acee28f46730ccb8246e8d0749c45c6621e960",
+    "r76-soft/contact-2-1-soft20/actual-search.npz": "d7b7d9bb3bf2532fe722e6279f5a98bd530599c2aba17c78ea70beb4212da21c",
+    "r76-soft/contact-2-1-soft20/report.json": "833a0422ce2362dc853b15ae4e9acc0a1950dbe72fa073460518d83948eb6b74",
+    "r76-soft/contact-2-1-soft20/trace.json.gz": "c7281ddc2f0af7851afc90cca2901d8a5556a37002c675902b16c75b0dbde3e4",
+    "r76-soft/contact-2-1-soft35/actual-search.npz": "21ef224e1578d769165768758e8c83a5da21e04564eebc0d3b5637f593e20a4e",
+    "r76-soft/contact-2-1-soft35/report.json": "55527de1f34d866c9ea6d8d6e466ecef61cda3b8ed7959d148cabed8a82a78b9",
+    "r76-soft/contact-2-1-soft35/trace.json.gz": "13e089aeb75e171d8ff72642818f940d17cbf79c9c9edf91d67811e6c8460dcb",
+    "r76-soft/contact-3-0-control/actual-search.npz": "845fc7dde4f6b455d99ab95b304fc7f766451b2899489c74449eb34436ea94c2",
+    "r76-soft/contact-3-0-control/report.json": "4be57744bc89a441e4718d3517fa312fdbc35bc0704aa1bdc8d9397327495f76",
+    "r76-soft/contact-3-0-control/trace.json.gz": "88c57dce47c3995716a5c17b59a81994a40b757e2853abd65db2ee440d3c4db2",
+    "r76-soft/contact-3-0-hard75/actual-search.npz": "bf7fd8b6782336e5f724f0c88a8c0a5fd27231388605cccd9eed0b148f5c0b8e",
+    "r76-soft/contact-3-0-hard75/report.json": "c1f79cf35c257c2f2fc0ba248c037629f19640507567acf3cee5ffd977c51274",
+    "r76-soft/contact-3-0-hard75/trace.json.gz": "43c781efa157af0a5ca0759b9bd182318c3b054544a0b3f88aae7371b87b145b",
+    "r76-soft/contact-3-0-soft20/actual-search.npz": "7a0591e3b3d0f5948eafc120d2b2b9d7cbfea9def08240cdbac5b2c4e486b160",
+    "r76-soft/contact-3-0-soft20/report.json": "49fe93209335a2994555555f8ac11bd5b5c11026e9d8bf399211948eb5bd3bac",
+    "r76-soft/contact-3-0-soft20/trace.json.gz": "96328e6f9a5d968dc9690889b656d03216237561bc7209d966b994a28a58f1e8",
+    "r76-soft/contact-3-0-soft35/actual-search.npz": "a66528e79758f0373c70fcdf5820bd76ca0faa28895dae6384453914a766a44e",
+    "r76-soft/contact-3-0-soft35/report.json": "47fa33129ae494df2ae1e7f395fac703b067c0468274b0336bbe9f0a0f7d8560",
+    "r76-soft/contact-3-0-soft35/trace.json.gz": "9d02f3193bd72e780435954aeb25d0df466abc0c15c61c7939168dbc07ba53fb",
+    "r76-soft/contact-3-1-control/actual-search.npz": "2975a357903542dd516a45591c6032802429443699351d30344087dab6acf1fd",
+    "r76-soft/contact-3-1-control/report.json": "18fc53798ee718a2a5e1ff3724c2c4eb55479f6e242e7701ba62f489f3af7897",
+    "r76-soft/contact-3-1-control/trace.json.gz": "ac679919643bb43ecdb0b1932ba237e39458ddb0f90f4f35d60f4888ad7d4791",
+    "r76-soft/contact-3-1-hard75/actual-search.npz": "b71824acf7922cccb48c74725b6442b7e3318930651d78f284098f561082eb8e",
+    "r76-soft/contact-3-1-hard75/report.json": "dbbebe7efc77c374ad9f361ed390968644565f833b053abda0b69dab55d0a1e2",
+    "r76-soft/contact-3-1-hard75/trace.json.gz": "2b41ad4f3249bb19e80235036090a0aa5f6cdea6dc60c981298cbd22a7e7891d",
+    "r76-soft/contact-3-1-soft20/actual-search.npz": "8d7b18d1b9518dd9d321eb0a284887a50fd308184ce8a54e3c0ca84e8a6023e7",
+    "r76-soft/contact-3-1-soft20/report.json": "98c0b041278ea0038d0332877f1db55a9ea7bfd1c63e2060f81316a45274c3b0",
+    "r76-soft/contact-3-1-soft20/trace.json.gz": "069d2fee15e0f72c6f958d1a5b26a6b4f39679dc31ac5d63832617da465eb5e7",
+    "r76-soft/contact-3-1-soft35/actual-search.npz": "ad78ac657d6c2b80ccd4b596014770dc028f7d9c8669c35ee834dc0fae1f7cc8",
+    "r76-soft/contact-3-1-soft35/report.json": "0b0032172b97eef1fa5dfa0a48512fe6ee58cc8c2c68b8985b1a0ead3bf7fb2e",
+    "r76-soft/contact-3-1-soft35/trace.json.gz": "753efdfebc85b0366385df425e974c17448248bd77eb5fc75cc3f34808f30434",
+    "r76-soft/contact-behavior-diagnostics.json": "b62b1b5595daa2395230185fcde60a17049a426c7755e71e489e3f71d9ae1784",
+    "r76-soft/contact-independent.json": "8b847bdd1e58b2386cc9cbced599fd3d98bf8838b5bce50aa6c28232cb463112",
+    "r76-soft/contact-report.json": "5c67fcaacbdc4ce5beb6442d8432540dffe0e62a12ccd7a02edd7ae39fd19dd8",
+    "r76-soft/registration.json": "05083b257548c565008b3433a7d19ce4371576f1bb824cf7aba0f2b2dd8edb14",
+    "r76-study-manifest.json": "9d94b347c8d97677964c066d439092a569d8d22f56c3a96fab32f9ce240f49bd",
+    "r76-twentyeight-index.json": "cf12f8c5211fd92ce380c22278e61a17917e2ca4336b0c526c59ced41b6c7cef",
+    "r76-twentyeight-next.json": "0c7d32ba3b5b93467ad2be53acfc7bce9c6ad3acf1502786201640bd2e3af626",
+    "r76-twentyeight-observations.json": "8a851b76e9978deb4291a6fe4fed1776a8ba4c5cd6391b7cc031fcaa5e90827a",
+    "r76-warmup/SHA256SUMS": "626cded361a11e028ae872cbc46b94c4dfa6b5e3da2ee3b1d051b51c95a13f27",
+    "r76-warmup/corpus.json": "22980f4d6dd3ec25556b95f920f87a4ae48677b21ee37e265a288662bd37491d",
+    "r76-warmup/eval/eval-registration.json": "fcc488c062bc86ed8455d4f944a660952ae1a1e204233255b3bd45db9ab6bd33",
+    "r76-warmup/eval/final-eval-summary.json": "1bc2441fa9bc130a524a8610e8b82570a81739ef2f4a846a680fbeeb5dc7ce80",
+    "r76-warmup/eval/initial/0-0-funnel.json": "5c1cb33db16cf48abf4bf5e41c78ecbee0defd1ef20cceef11651777ed7094f2",
+    "r76-warmup/eval/initial/0-0-tape.json": "d40890589caa3430e269395d9c0e050294e19ea28f9613020c43738c3a37e259",
+    "r76-warmup/eval/initial/0-1-funnel.json": "dce56f3476e76d1ba10d4b741bdb8f48fe234abbcff0328495d496d684d4dff8",
+    "r76-warmup/eval/initial/0-1-tape.json": "e4b084eff3e9b200237d50297619c78790135e8f373f2a28978e9a462aef2a7a",
+    "r76-warmup/eval/initial/1-0-funnel.json": "3144818d7bedff8b73c077b2e4f4cce7eb83e46cd506c8f359d3f7fb137be697",
+    "r76-warmup/eval/initial/1-0-tape.json": "482cb9a6c0afa58a139b850332178012c65f64062395a0fbbf2d205369ccab64",
+    "r76-warmup/eval/initial/1-1-funnel.json": "e9e615803c9b946ea57ee0acbb8303ecf4890bf4b69e6139f518e007cddd7b2c",
+    "r76-warmup/eval/initial/1-1-tape.json": "4cc2b850b6bdcf825eea0dd26ba2a085a7c2d8ebc2b669986fd15b70dd610f00",
+    "r76-warmup/eval/initial/2-0-funnel.json": "0f02cf65d37841c06b8c2a9ff15b0839543081628cec8ebe3d91033822a2bf56",
+    "r76-warmup/eval/initial/2-0-tape.json": "21db91ff5f8fe5a339cd1bb5438721e3cf9d1997945a6466edb91066415b9446",
+    "r76-warmup/eval/initial/2-1-funnel.json": "57788d5cbdcced0532cc07eb0f531c135d93b42d194796b4a21f32ea8a948b45",
+    "r76-warmup/eval/initial/2-1-tape.json": "b00f1bbf60f8ba2a72c9348221cbfb60f787c2c76a4aa4058bc48f401c2f24e8",
+    "r76-warmup/eval/initial/3-0-funnel.json": "d4405b8187a5c5a32cb5c865de5fe86fe78712e0b8ea85db9ce5915ac2a9aad4",
+    "r76-warmup/eval/initial/3-0-tape.json": "901a09c13a16e79b6b16f92596b090a513f2857a2c9576cce6e5620bf69bcfaf",
+    "r76-warmup/eval/initial/3-1-funnel.json": "77a32f45386960ed70aff3d9fad0b3844c20871fc770ea046e3240feeb77e34b",
+    "r76-warmup/eval/initial/3-1-tape.json": "43eb1cb946309b8595e3e0eb6d53f5219f969ae822a19a30855c1368daf6e7c0",
+    "r76-warmup/eval/initial/4-0-funnel.json": "f6d2ee2421102e9973f34e4998c3a7490dc78cd7e323e7e76d31c954c8025dbf",
+    "r76-warmup/eval/initial/4-0-tape.json": "f32a140a4ed5828e8d4ab7c2b451c3baff67798826b9cd51432e5ae2cd8720e2",
+    "r76-warmup/eval/initial/4-1-funnel.json": "927dfa8a812b0000255f4e45cb4d60b1ac02a0706cb731dbe5d564aebc6c0d4b",
+    "r76-warmup/eval/initial/4-1-tape.json": "4647f35c4b1469c4adf77a31649c0c9c0017f0122f4c20a921e07d4c5748d7af",
+    "r76-warmup/eval/initial/5-0-funnel.json": "d4e9fa8947c8a27367c39ae58da03f6baf49b0044f87194a727c3c14c9b3cb1a",
+    "r76-warmup/eval/initial/5-0-tape.json": "4814f86cf89576eea3f7fc12ee775b709e9cff62a4bf3d0316008934ce158851",
+    "r76-warmup/eval/initial/5-1-funnel.json": "ebc2603537ffb50983bd331cfb4bb0cd4b4a92b0703858cdc4c58fdb4710de76",
+    "r76-warmup/eval/initial/5-1-tape.json": "64251a93069624a6456484ba12045d1050f27c710ee91bfa35083d009c006274",
+    "r76-warmup/eval/initial/6-0-funnel.json": "98a91034b434ce1973ebac70fef6c23ca61f38c1cd483b3d84a1fd6283745d7b",
+    "r76-warmup/eval/initial/6-0-tape.json": "a855124eb00592cd662d54137c46112a5d9c077d09d5cd547c1086208bee7246",
+    "r76-warmup/eval/initial/6-1-funnel.json": "9afa1e5c5712dc5b1c6a07536fea59147ab1b0e4539afc95cbc96400ba2a01e3",
+    "r76-warmup/eval/initial/6-1-tape.json": "335ceab380d40e9aaf0aa4138961434bb881c051ebe09f91968ec8d2b972c188",
+    "r76-warmup/eval/initial/7-0-funnel.json": "212c18d5242cbcd7888418e9dca0e678f82ad9a1457659ed3435c6f88ee238f2",
+    "r76-warmup/eval/initial/7-0-tape.json": "f852221f9ef73a2aeace9d006d7e8b5f6719c13589c756013cd0728fe72c84d8",
+    "r76-warmup/eval/initial/7-1-funnel.json": "221f7f5ad5c62baba3b065f2edcd07e765bede171eddf5df0b09d0681a7679d2",
+    "r76-warmup/eval/initial/7-1-tape.json": "2b4d2add76a6ed8c43c71cfe924b02c4e8d6a14e4893edc0a50ca6198e02a4a3",
+    "r76-warmup/eval/initial/partial.json": "e0f47a075468e70cd3066e2fb86b073cb25af070360ba452095788c94d24e726",
+    "r76-warmup/eval/initial/report.json": "aa1d2f826d09f7d2fd919097520fed0c2dde1b776fc387d434e53bbffb94076f",
+    "r76-warmup/eval/no-warmup/0-0-funnel.json": "635fab0967f2176d702b8fe08516e1cf38559b5507eb4f79a3248b91b416050b",
+    "r76-warmup/eval/no-warmup/0-0-tape.json": "c247b71f96e3bafacfbc70c2213fbf0aa2331bf3250833b4f72d63e7bed9237c",
+    "r76-warmup/eval/no-warmup/0-1-funnel.json": "35cd8fa921079b8a2eaa0ea5a753c8370e58951cf7bee16ad5ef260d9b91ec0d",
+    "r76-warmup/eval/no-warmup/0-1-tape.json": "b85843fa45abfc38b2e0cee12be66a8e6a2cea4c882afbf4590ad03304918dbe",
+    "r76-warmup/eval/no-warmup/1-0-funnel.json": "3c6a0e2133b2bd5f9f0b88465a4c67de4a9f4fee4721ed7feb130f8e9c99f8ad",
+    "r76-warmup/eval/no-warmup/1-0-tape.json": "7122f986d2768d5c60117396caa571d5d307596bf3856295241fe3ac5e170762",
+    "r76-warmup/eval/no-warmup/1-1-funnel.json": "23b5a067237bf34a74b55a80e50d77213047c5e2c4fef0c81e5dc424c08613a3",
+    "r76-warmup/eval/no-warmup/1-1-tape.json": "997b726ba963e9ca851f20f1e5220bfe318494f111d4e4016ea1215ffeefd23a",
+    "r76-warmup/eval/no-warmup/2-0-funnel.json": "b1d3ad7f95dc41927b0e40c92c100fa124ea5f150b1b0319db69bdc639cd9806",
+    "r76-warmup/eval/no-warmup/2-0-tape.json": "cc5ff374eacfbca3159b44da15106b1a8a8098ee94a401910dedba454b24bc3c",
+    "r76-warmup/eval/no-warmup/2-1-funnel.json": "4f7a26ec33732df7f961bb204d239bf096f66b689c27bbc9d6cc2b89d627b780",
+    "r76-warmup/eval/no-warmup/2-1-tape.json": "d8d118c5914986c5ddbfc536d8b6c4d2bd14d4b5f093b9f89ef442dbe3bbef2d",
+    "r76-warmup/eval/no-warmup/3-0-funnel.json": "0f70edc49a8d56456e5af9b75e0741acdc583e72a6e702dfd99a5d18205713d0",
+    "r76-warmup/eval/no-warmup/3-0-tape.json": "0576b3d41e8eccbf04b6d6934b858fab39707a07eabe7c155d6789296fa68396",
+    "r76-warmup/eval/no-warmup/3-1-funnel.json": "480a03e9154b0e798cbd2ba9d0cf9906bc73b3fe89d660ede048a113ca398181",
+    "r76-warmup/eval/no-warmup/3-1-tape.json": "8aef49b80f9eaf9914ab68a9d9e6e2a9038f2967b024f1b0115e3c274a79aacb",
+    "r76-warmup/eval/no-warmup/4-0-funnel.json": "002ed64f1ab16afb93b8034ae6f640ec626f9dd92f05de6f543c0f4d5816a163",
+    "r76-warmup/eval/no-warmup/4-0-tape.json": "8c802ccefe1ebba1d279d19562fd1a617cea3b1d22852490da9d36cb489570d2",
+    "r76-warmup/eval/no-warmup/4-1-funnel.json": "714d9dcb7ffb4a1756194679eb65da13021eb90eae9a87eceabc0ccc5548fa68",
+    "r76-warmup/eval/no-warmup/4-1-tape.json": "fd34f7c83fda3f633498e30364723721452fbce54fb59343f988acf12dc47257",
+    "r76-warmup/eval/no-warmup/5-0-funnel.json": "9899d12e265c865cfddd282865e9f20bfbeb6adc20ad803389cbd8397ff5e2f1",
+    "r76-warmup/eval/no-warmup/5-0-tape.json": "3b2b345d867c54887593548152c56048d3450a71ef48d60576079ea98e92f39d",
+    "r76-warmup/eval/no-warmup/5-1-funnel.json": "ab8fd986cb324d7d68824b6b470c8aa79d58c70a3212ad964af40e8458cdf371",
+    "r76-warmup/eval/no-warmup/5-1-tape.json": "36932240c5a76df32d26012bc520b59b7ca63ab39529dbce3e3a7b4fda9daaea",
+    "r76-warmup/eval/no-warmup/6-0-funnel.json": "25fade23428c6dda15c331fbe118ebfdb34f18ff0659316b6a13b3bc6796a428",
+    "r76-warmup/eval/no-warmup/6-0-tape.json": "ae1d024594574ed2fce29efcd94e69af7fbc3125ca24e4ff9d751be8132c7d68",
+    "r76-warmup/eval/no-warmup/6-1-funnel.json": "87d336c223d8366b6d23c4c814a1d492f16e125bfa91af7ef0cd38821c1ca075",
+    "r76-warmup/eval/no-warmup/6-1-tape.json": "b9ffd743eed2bf13b364f981b68f990d91a1e7a0361287d15c3578a788fc5e2d",
+    "r76-warmup/eval/no-warmup/7-0-funnel.json": "654fcab7f3d159fe7e22f1a399437454a4c6477e5b9706b9657591e28122df85",
+    "r76-warmup/eval/no-warmup/7-0-tape.json": "d762ed8f5461db1cae25c1b21bbee7fffde0ef21cb1e956925d8b323f00dd5b4",
+    "r76-warmup/eval/no-warmup/7-1-funnel.json": "efd925c8621d3bb6661c9580b3251fb82d10a4a8ae2816f6e3caca6687bcf12b",
+    "r76-warmup/eval/no-warmup/7-1-tape.json": "a889d93f7ec18f6b7332a77f140d670ad628faea9a2fb48d439542f5f8736b7c",
+    "r76-warmup/eval/no-warmup/partial.json": "be36335cf8c0e0c09c3149592e18d03b81e851f826ced8ebfa79229810ab809f",
+    "r76-warmup/eval/no-warmup/report.json": "e7c3aa9eddb34b248ed29fa7cf2310f78ab885a848151f6f1e99b053c8aacbdc",
+    "r76-warmup/eval/test-maps.json": "ff94bd00dd16322e6271000fa6fff6c892bad3cdc8e93b6fbdcdcec5d087593e",
+    "r76-warmup/eval/warmup/0-0-funnel.json": "bf71e0324feb5f39d373df7067211a5f9804c0e5251116f76ecbf770479fdc85",
+    "r76-warmup/eval/warmup/0-0-tape.json": "e9977de2de7f706b9fc99c22a0f08ddcdeb479aeb482bf82ea0cf244055309bc",
+    "r76-warmup/eval/warmup/0-1-funnel.json": "155da13e8fc6df20d725d4c3cb7144e069f704353a44e32c65bf4373ae650c2a",
+    "r76-warmup/eval/warmup/0-1-tape.json": "e4b084eff3e9b200237d50297619c78790135e8f373f2a28978e9a462aef2a7a",
+    "r76-warmup/eval/warmup/1-0-funnel.json": "0b572157ce47948947221549074b2ba2dff71b5eabb6fb10c9a41b7377df03f4",
+    "r76-warmup/eval/warmup/1-0-tape.json": "482cb9a6c0afa58a139b850332178012c65f64062395a0fbbf2d205369ccab64",
+    "r76-warmup/eval/warmup/1-1-funnel.json": "30511c8bdba584931ae07b3ceecbbef5407cb898e5e7df97a51e92cf7c8e8475",
+    "r76-warmup/eval/warmup/1-1-tape.json": "32a4d488c017cb49f41fcbaa1946f490ac50eb274be6465e2a65b8b78a53f571",
+    "r76-warmup/eval/warmup/2-0-funnel.json": "4d0978a5dc93decde3b124cd831afb07b6759848e700adb3f176bd2dc43957cf",
+    "r76-warmup/eval/warmup/2-0-tape.json": "44dec274e811b377bafb5cf5bc0118d5a0b2008d7549950f34cf762c1befeb42",
+    "r76-warmup/eval/warmup/2-1-funnel.json": "c5710de6d70edd06b115effce08e85b30e65a3499f863c767ab129e6393cb8a6",
+    "r76-warmup/eval/warmup/2-1-tape.json": "b00f1bbf60f8ba2a72c9348221cbfb60f787c2c76a4aa4058bc48f401c2f24e8",
+    "r76-warmup/eval/warmup/3-0-funnel.json": "9d8f8cec5141ea315bb84673293773ed77261114578fd712b1853ea1728b4f95",
+    "r76-warmup/eval/warmup/3-0-tape.json": "901a09c13a16e79b6b16f92596b090a513f2857a2c9576cce6e5620bf69bcfaf",
+    "r76-warmup/eval/warmup/3-1-funnel.json": "334ee749064afb090113ad723ce4ef39eec549daabcbac0fb13951631279c837",
+    "r76-warmup/eval/warmup/3-1-tape.json": "64480f52851a1bb077d50617a5406d32707338a05b5be832e5568fb434c72822",
+    "r76-warmup/eval/warmup/4-0-funnel.json": "a2a6872c15dbf4f916a23a4aeb52d2e66ed08fd0e3f8a80b6615c9cb76931a8a",
+    "r76-warmup/eval/warmup/4-0-tape.json": "7744803570d07bc5d3ad2468c1ee1d48bb1b60cab24cc5371635d4382ed21e92",
+    "r76-warmup/eval/warmup/4-1-funnel.json": "f464a582f250a09d4b46dd1e8015c1f7dceb12f41170cf77162ab0e81f7345e2",
+    "r76-warmup/eval/warmup/4-1-tape.json": "4647f35c4b1469c4adf77a31649c0c9c0017f0122f4c20a921e07d4c5748d7af",
+    "r76-warmup/eval/warmup/5-0-funnel.json": "7e3ae2ad7f765ea22e5842802b38c06aa38e1a919f908eef033008639dfc36cb",
+    "r76-warmup/eval/warmup/5-0-tape.json": "12e89ebcc31ba7b1245465ebb8bac9e5b587d5efd846fd6a6969ec09ccb9bedb",
+    "r76-warmup/eval/warmup/5-1-funnel.json": "4a97a1ccb25e6b806325b41a5ee825ed71069efb33c5bdb468e80c179e4bd0dc",
+    "r76-warmup/eval/warmup/5-1-tape.json": "64251a93069624a6456484ba12045d1050f27c710ee91bfa35083d009c006274",
+    "r76-warmup/eval/warmup/6-0-funnel.json": "b4f16a16bc615dcfa94b0095ed408e877ae25db343de44e17ab565d4c1e0ac7e",
+    "r76-warmup/eval/warmup/6-0-tape.json": "a855124eb00592cd662d54137c46112a5d9c077d09d5cd547c1086208bee7246",
+    "r76-warmup/eval/warmup/6-1-funnel.json": "997feb9289fb63df29ce28acc3d74cdd5ca47cf7d6ce918dfccb68039ac9497a",
+    "r76-warmup/eval/warmup/6-1-tape.json": "1edf7a86c869178b466501ce8a7371798640885c5f510d6799e8fddfb06ad97e",
+    "r76-warmup/eval/warmup/7-0-funnel.json": "aa50d2f6032e50fce8fe54d6b069eb000838045ace1e0e399ea8a7efad547a40",
+    "r76-warmup/eval/warmup/7-0-tape.json": "f852221f9ef73a2aeace9d006d7e8b5f6719c13589c756013cd0728fe72c84d8",
+    "r76-warmup/eval/warmup/7-1-funnel.json": "9abc21586109a73044060efaf0afcc93d8f1e727b45803a93d613a7ec25f78d6",
+    "r76-warmup/eval/warmup/7-1-tape.json": "2b4d2add76a6ed8c43c71cfe924b02c4e8d6a14e4893edc0a50ca6198e02a4a3",
+    "r76-warmup/eval/warmup/partial.json": "aecf166afa1c7d3b62f2a0f76012f2364db950130666f210e5fb277bb4531ee2",
+    "r76-warmup/eval/warmup/report.json": "3a54dc178586c7e8d1fcac1218a53ee462deaee4ee86de9237b46c9f46c86d5f",
+    "r76-warmup/final-summary.json": "b584689ac067c9e8e974908dc5389713429b5e06d4f4a15403ab923ce4ea66f9",
+    "r76-warmup/fit-registration.json": "becf712ec13224dac084d12db0cf98990f1ab68952d078304fd5f85c1afc1a70",
+    "r76-warmup/initial.ckpt": "34bc3ccfd36f61616ea68d323189dc39898df35d40209b869b278b9b60975753",
+    "r76-warmup/negative-target-tests.json": "0aec6435f547594c05d580de70e5fdcef235cc38ab306db9d68448a5ea1ce5b6",
+    "r76-warmup/no-warmup/candidate.ckpt": "88fae101bf14f88779ffe4721315ba32484f6764ec57a9a60aa223f672d5af98",
+    "r76-warmup/no-warmup/fit.json": "9556bcebcbf33d82bbfa6aeb494e57b2fcc0b78f853bc6764d8f9b67aa7bd4f8",
+    "r76-warmup/r76-warmup-source.bundle": "39ac5b92e1bedb47e40b5042c478e581b85926095dbb8a41d5790dd3d9e631a5",
+    "r76-warmup/roster.json": "074cd99fb4f79b6853b03fa59c5ddfacd6109637f4b3801d111a4baa2b142644",
+    "r76-warmup/sample-order.json": "81397fe711ecc8784b36e282b8ef195c138a1ec4776c73efa9854f67b93f8d02",
+    "r76-warmup/source.patch": "6145e8d25eb71a9e46a0f3c4204191d20391a22c44a096c9e131f8e17ce00b46",
+    "r76-warmup/verified-corpus.json": "2a62713887da1315f682ad292a032d7fe0f16b1aa3c2e53aeef5951f0ef62d4d",
+    "r76-warmup/warmup/candidate.ckpt": "877729d0fd165c6d24173a3e65ccb38e33ea1a5da8f9ae2df5591a43bd55f9eb",
+    "r76-warmup/warmup/fit.json": "40047321e4c3070cc50da8d5f7ddcf610824721daffeb5d848d83c0937093cba",
+    "research-observations/receipt-R76WarmupAndSoftPrior.json": "df807aea7371be09e8d3e487a1c0afc424831448ea4c7618e93f2657aed03ebc",
+    "round-queue/receipt-S7Q4.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa"
+  },
+  "matched_warmup_soft": {
+    "id": "R76WarmupAndSoftPrior",
+    "manifest_sha256": "9d94b347c8d97677964c066d439092a569d8d22f56c3a96fab32f9ce240f49bd",
+    "receipt_sha256": "df807aea7371be09e8d3e487a1c0afc424831448ea4c7618e93f2657aed03ebc",
+    "scope": "Matched original option for own fast student; separate actual censored prior exploration, no full terminal TD. Local evaluation only, no external Baby success or deployment.",
+    "open": [
+      {
+        "id": "ORIGINAL_AUGMENTATION_AND_BEHAVIOR_TEMPERATURE",
+        "diagnosis": "Original no-warmup improved a fire-label subset but not actual offense. Weak prior restored alternative visits and policy mass, but fixed behavior temperature suppresses sampled alternatives, and the predeclared full-course gate failed.",
+        "acceptance": "Evaluate original behavior temperature schedule as an explicitly mapped original formula and independently verify full original-C geometric symmetries before applying original symmetry augmentation. Preserve actual controls and failures; do not retrospectively accept censored roots as terminal PVT or conflate alternative mass with real successful control."
+      }
+    ],
+    "facts": {
+      "soft": {
+        "control": {
+          "roots": 8,
+          "strict_pre_hit": 0,
+          "window_roots": 0,
+          "hit_events": 0,
+          "selfhit_events": 0,
+          "decisions": 67,
+          "over100": 67,
+          "multi_visited": 67,
+          "multi_processed": 67,
+          "processed_diff_raw": 62
+        },
+        "soft20": {
+          "roots": 8,
+          "strict_pre_hit": 1,
+          "window_roots": 3,
+          "hit_events": 3,
+          "selfhit_events": 0,
+          "decisions": 73,
+          "over100": 73,
+          "multi_visited": 73,
+          "multi_processed": 69,
+          "processed_diff_raw": 65,
+          "offhint_raw_mass": 32.125,
+          "offhint_target_mass": 29.60504815494551,
+          "offhint_behavior_mass": 0.21416802828410364,
+          "alternative_chosen": 1,
+          "hint_chosen": 72
+        },
+        "soft35": {
+          "roots": 8,
+          "strict_pre_hit": 1,
+          "window_roots": 3,
+          "hit_events": 3,
+          "selfhit_events": 0,
+          "decisions": 73,
+          "over100": 73,
+          "multi_visited": 72,
+          "multi_processed": 68,
+          "processed_diff_raw": 6,
+          "offhint_raw_mass": 12.25,
+          "offhint_target_mass": 11.410714285714285,
+          "offhint_behavior_mass": 0.001750823990931405,
+          "alternative_chosen": 0,
+          "hint_chosen": 73
+        },
+        "hard75": {
+          "roots": 8,
+          "strict_pre_hit": 1,
+          "window_roots": 3,
+          "hit_events": 3,
+          "selfhit_events": 0,
+          "decisions": 73,
+          "over100": 73,
+          "multi_visited": 0,
+          "multi_processed": 0,
+          "processed_diff_raw": 0,
+          "offhint_raw_mass": 0.0,
+          "offhint_target_mass": 0.0,
+          "offhint_behavior_mass": 0.0,
+          "alternative_chosen": 0,
+          "hint_chosen": 73
+        }
+      },
+      "warmup": {
+        "fits": {
+          "warmup": {
+            "init": "11bfa1e3dcc2ded4b0bb7bd556f9d6d0bcb31e079f29dd452d1c5fc6dcebb085",
+            "lr": [
+              3e-06,
+              3e-06,
+              3e-06,
+              3e-06,
+              1.5e-06,
+              1.5e-06
+            ],
+            "fire_exact": 0,
+            "actual_samples": 8160,
+            "fire_samples": 1610,
+            "raw": "6113792311133c2d171007b11d07449df311d2ee928fabf1f1e3560de549af81",
+            "actions": {
+              "33": 239
+            }
+          },
+          "no-warmup": {
+            "init": "11bfa1e3dcc2ded4b0bb7bd556f9d6d0bcb31e079f29dd452d1c5fc6dcebb085",
+            "lr": [
+              6e-05,
+              6e-05,
+              6e-05,
+              6e-05,
+              3e-05,
+              3e-05
+            ],
+            "fire_exact": 10,
+            "actual_samples": 8160,
+            "fire_samples": 1610,
+            "raw": "b62d4b093a44e610bc3f94cda8e58f5d561285130c3a886a140fef06c6adb668",
+            "actions": {
+              "21": 237,
+              "30": 2
+            }
+          }
+        },
+        "local_games": {
+          "initial": {
+            "local_valid": 16,
+            "wins": 0,
+            "losses": 16,
+            "shots": 1,
+            "hits": 1,
+            "selfhits": 0,
+            "pre_damage_windows": 0,
+            "peak_ms": 23.958291
+          },
+          "warmup": {
+            "local_valid": 16,
+            "wins": 0,
+            "losses": 16,
+            "shots": 1,
+            "hits": 1,
+            "selfhits": 0,
+            "pre_damage_windows": 0,
+            "peak_ms": 72.297037
+          },
+          "no-warmup": {
+            "local_valid": 16,
+            "wins": 0,
+            "losses": 16,
+            "shots": 0,
+            "hits": 0,
+            "selfhits": 0,
+            "pre_damage_windows": 0,
+            "peak_ms": 11.922568
+          }
+        }
+      }
+    },
+    "may_promote": false
+  },
+  "private_queue": {
+    "revision": 5,
+    "parent": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "side_observations": 28,
+    "index": "r76-twentyeight-index.json",
+    "plan": "r76-twentyeight-next.json",
+    "auto_deploy": false
+  },
+  "ci": {
+    "last_completed_sha": "50dc60231a36deb31d043de8bc3109763311afdb",
+    "run": 52286659101,
+    "pinned": 0,
+    "live": 1,
+    "independent_approval": false
+  },
+  "next": [
+    {
+      "status": "open",
+      "id": "SEQUENCE_TRANSFER",
+      "diagnosis": "The teacher can obtain second hits; network imitation did not match autonomous heldout outcomes.",
+      "acceptance": "Require multiple independent generated maps and both seats with multiple distinct owned game hits on complete, valid pure-network games; teacher logits or its victories cannot count."
+    },
+    {
+      "status": "open",
+      "id": "ELIGIBLE_POLICY_FIRE",
+      "diagnosis": "PVT creates eligible actions but never requests them.",
+      "acceptance": "Compare fire mass on actual allowed action sets, with dynamic positive and wait controls. Preserve policy outside certified states. Require actual emissions and opponent damage; attempts alone do not count."
+    },
+    {
+      "status": "open",
+      "id": "MOTION_REGRESSION",
+      "diagnosis": "The sequence-trained network created fewer legal opportunities than its matched PVT control.",
+      "acceptance": "Keep the matched baseline. Check movement-only behavior in states that have no certified firing action before increasing imitation weight."
+    },
+    {
+      "status": "open",
+      "id": "PREPARATION_NOT_SUFFICIENT",
+      "diagnosis": "Changing only the initial chassis increased opportunities but did not produce a hit.",
+      "acceptance": "Separate actual autonomous chassis decisions, movement and conditional firing. Do not count forced-choice games as autonomous wins."
+    },
+    {
+      "status": "open",
+      "id": "LEARN_FIRE_MASS",
+      "diagnosis": "Even summed over legal fire actions the frozen policy assigns less than half its mass to that group on all measured windows.",
+      "acceptance": "Use genuine new training maps to learn a calibrated conditional firing preference; grouped argmax alone cannot repair these measurements."
+    },
+    {
+      "status": "open",
+      "id": "JOINT_MOVEMENT_FIRE",
+      "diagnosis": "Flipping just the fire bit would yield an uncertified action in every measured opportunity.",
+      "acceptance": "Train or compare entire allowed movement/turn/fire actions, and preserve the old baseline actions on no-window states. Do not weaken the public certificate."
+    },
+    {
+      "status": "open",
+      "id": "MATCHED_PROJECTION_EVAL",
+      "diagnosis": "Compare only common valid keys; independent invalids and recorded native results preserved.",
+      "acceptance": "Repeat both arms on registered ordinary maps with complete valid traces, no native fallback or deadline misses; do not substitute retries for failures."
+    },
+    {
+      "status": "open",
+      "id": "ACTIVE_ORIGINAL_METHOD",
+      "diagnosis": "Off-policy processed no-LCB profile is proven in this dataset. Raw visits/behavior still differ by design from original Go.",
+      "acceptance": "Isolate each optional root prior/LCB/behavior choice, quantify both-seat results, and retain the unsupported Go-specific features, auxiliaries, and original distributed training as explicit gaps."
+    },
+    {
+      "status": "open",
+      "id": "NATIVE_WINS",
+      "diagnosis": "Finite development evidence does not establish all-win or official strength.",
+      "acceptance": "Actual pure-network wins on multiple fresh maps both seats, zero self damage, no timeout."
+    },
+    {
+      "status": "open",
+      "id": "PERFORMANCE",
+      "diagnosis": "Keep invalid timed rows as failures of the required ordinary test, not disqualified cases to rerun and erase.",
+      "acceptance": "Retain first/combat maxima, compare actual compiled vs model runtime with identical observed features and require all registered original games valid at the true limit; local CPU is not server proof."
+    },
+    {
+      "status": "open",
+      "id": "NN_ONLY_FIRE",
+      "diagnosis": "Neither autonomous learner requested fire despite observed certified windows.",
+      "acceptance": "Train legal conditional requests and seek real emitted shots and enemy hits under unchanged safety and deadline gates."
+    },
+    {
+      "status": "open",
+      "id": "FIRST_DAMAGE",
+      "diagnosis": "First enemy injury precedes own hits in independently replayed valid games.",
+      "acceptance": "Use actual first-injury windows for public motion evaluation, never hidden referee fields at inference."
+    },
+    {
+      "status": "open",
+      "id": "WARMSTART_TRANSFER",
+      "diagnosis": "True continuation produced distinct weights but identical heldout action sequences and no emission.",
+      "acceptance": "Use independent practices that create pre-first-hit public opportunity without narrowing to selected terminal hits. Keep starting weights/context and in-distribution/off-distribution controls separated."
+    },
+    {
+      "id": "UPSTREAM_CI",
+      "status": "open",
+      "diagnosis": "Prior audit-only commit 93ab913f binds real pinned pass/live fail. Independent behavior controller guard does not allow experimental branch. No honest independent pass.",
+      "acceptance": "Approve original source migration and candidate under exact independent verifier+SHA in a trusted scope; do not change pristine master or accept skipped jobs."
+    },
+    {
+      "status": "open",
+      "id": "ORIGINAL_STACK_TRANSFER",
+      "diagnosis": "An actual bounded combined game-to-checkpoint path now runs, but two deliberately compact simultaneous game layouts measure integrity, not generalization.",
+      "acceptance": "Use the compatible pipeline on independent varied training maps and opponent courses, save model/teacher identity and exact root/behavior controls, then compare full heldout and ordinary native games."
+    },
+    {
+      "status": "open",
+      "id": "REAL_NATIVE_WINS",
+      "diagnosis": "No ordinary Baby match in this method-only observation.",
+      "acceptance": "A frozen deployed policy from a later training generation must face the unchanged native opponent under registered ordinary starts and deadlines."
+    },
+    {
+      "status": "open",
+      "id": "MULTISTEP_CREDIT",
+      "diagnosis": "Single action changes in both new dynamic courses yielded no strictly better qualifying terminal outcome. No training labels or weights were made from them.",
+      "acceptance": "Create independent new training tasks with multi-decision alternatives, hard causal terminal controls and a held-out split; do not mine evaluative Baby trajectories for labels or weaken self-damage/deadline guards."
+    },
+    {
+      "status": "open",
+      "id": "FIRST_COMBAT_DEADLINE",
+      "diagnosis": "2 first-combat calls exceeded the 100 ms hard limit in ordinary native matches; worst 781.16 ms.",
+      "acceptance": "Keep original invalid games. Revalidate exact runtime, cold import separately and live first-turn end-to-end <=100ms on both seats; provenance for setup budget, compilation and resource limits."
+    },
+    {
+      "status": "open",
+      "id": "STEADY_COMBAT_DEADLINE",
+      "diagnosis": "3 later own decisions exceeded 100 ms.",
+      "acceptance": "Recheck actual worst affected public observations, keep all processing and IPC included, preserve load configuration, then actually repeat the full normal roster. Never substitute a serial rerun for an invalid."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_GENERATION_TRANSFER",
+      "diagnosis": "Parent and offspring registered wins 0 and 0; shared valid pairs 13.",
+      "acceptance": "Prospective frozen candidate must create actual active advantage across both seats and multiple normal maps vs the unmodified native opponent, with all starts/timeouts listed. Training and heldout must stay disjoint."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_WINDOW_CREATION",
+      "diagnosis": "Both checked generations rarely reached a certified usable game action window; do not infer a universal abstention or a firing defect from just zero wins.",
+      "acceptance": "Measure certified opportunities, actual emitted/hit projectiles and safety on matched starts; use independent own practice maps and responsive opponents for teacher updates, never train on these evaluation tapes."
+    },
+    {
+      "status": "open",
+      "id": "COURSE_TO_ACTION_MARGIN",
+      "diagnosis": "Actual teacher produced qualifying active wins, but the first learner did not change any training argmax and all 4 heldout action tapes are identical to baseline.",
+      "acceptance": "Preregister training/internal-evaluation whole geometry splits. Measure action margins, rare legal action classes, actual argmax and autonomous full-game emissions before opening entirely new heldout geometries. Keep training caps and failed candidates."
+    },
+    {
+      "status": "open",
+      "id": "FULL_TREE_ADMISSION",
+      "diagnosis": "Strict three-game full replay/learner inlet fixed a concrete coordinated falsification missed by generic validation, but other generic entry points remain unrestricted.",
+      "acceptance": "Bind formally claimed original training to externally fixed provenance plus full replay, or mark excluded fast-mode data explicitly. Do not elevate developer-controlled hashes to third-party sign-off."
+    },
+    {
+      "status": "open",
+      "id": "SOURCE_LR_AND_GRADIENTS",
+      "diagnosis": "Two further arms each made 192 real original-optimizer updates at 3e-6 main/1.5e-6 head; no training action changed, inner correct 0/61 and supervised fire 0/3 for both. The 4-map effective starting configurations are correlated. Fresh holdout remains unopened.",
+      "acceptance": "Check label and mask first; measure per-layer gradient versus real parameter update using matched batches. Compare documented upstream warmup, resume and LR-scale configuration only in predeclared controlled runs; no unsupported claim that low LR is the only cause. Do not use heldout or Baby to choose a training setting."
+    },
+    {
+      "status": "open",
+      "id": "INACTIVE_POLICY_REPRESENTATION",
+      "diagnosis": "The original output readout sees one positive scalar and seven exactly silent features on 61 training observations. The unchanged final representation cannot realize the fixed 5/6 action gate; adjusting the last projection or increasing its learning rate alone cannot fix this.",
+      "acceptance": "Measure where feature channels vanish, compare independent initialization and preserved trunk, then show exact hidden features and a real trained legal decision change on withheld geometry. Distinguish changed weights from changed actions."
+    },
+    {
+      "status": "open",
+      "id": "TRAINING_OPTIMIZER_NOT_ONLY",
+      "diagnosis": "The documented warmup switch produced a roughly 20x real first update at the same gradient, but both matched experiments kept zero correct actions among the six fixed teacher targets.",
+      "acceptance": "Do not increase LR repeatedly without causal evidence; repeat on a single preregistered representation repair, check gradient routing, within-map/cross-map separation and real closed-loop heldout behavior before any native promotion."
+    },
+    {
+      "status": "open",
+      "id": "RESPONSIVE_POLICY_HEAD_TRANSFER",
+      "diagnosis": "Moving beyond the collapsed representation changed legal preferences, but the frozen-trunk, single-seed, six-case fixed gate was not met. Diagnostic state_dicts are not resumable policies.",
+      "acceptance": "Keep all preregistered seeds. Train original full policy/value models with restorable optimizer on whole-map separated actionable and negative examples. Track own-cell channels and action margins; evaluate genuinely new complete games only under the registered gate. Never equate these classroom metrics with ordinary Baby wins."
+    },
+    {
+      "status": "open",
+      "id": "SOURCE_OF_COLLAPSED_HEAD",
+      "diagnosis": "The original 720-step run is reproduced byte-identically. A single own-cell channel on 61 tracked states first occurred at step 575, reverted, then persisted from raw step 708 / SWA step 684 through the recorded end. Time localization alone is not causal or population-wide.",
+      "acceptance": "Use paired runner state at the transition, retain training sampling and actual C course and measure per-source contributions and followup on additional geometry."
+    },
+    {
+      "id": "WHOLE_MAP_MULTISEED_TRANSFER",
+      "status": "open",
+      "diagnosis": "All six models completed 192 true updates; source-paired mixed curriculum improved neither active self-authored wins nor ordinary native wins. The 4+2 withheld practice maps were not accessed.",
+      "acceptance": "Preserve negative controls, propose a genuinely different movement-to-certified-window objective and verify full ordinary source/seat/time comparisons; never simply relax the old holdout gate after seeing results."
+    },
+    {
+      "id": "OFFENSIVE_COURSE_COVERAGE",
+      "status": "open",
+      "diagnosis": "The own rival self-hit in every asymmetric course win. All eight are excluded. No learned offensive label from this geometry family.",
+      "acceptance": "Collect an additional independent family with actually executed legal useful actions and active acquired hits; separate no-window/own-opponent errors. Never use rival-only losses as active shooting labels."
+    },
+    {
+      "id": "ACTIONABLE_SEARCH_TARGET",
+      "status": "open",
+      "diagnosis": "Changing budget 8 to 32 increased exact teacher-action support but not mean label probability; 4/8 actual teacher-fire decisions still have zero label at 32.",
+      "acceptance": "Retain true root seats, verified joint visits and processed loss tensors. Measure held-out complete action or native performance; do not replace genuine visits with teacher labels."
+    },
+    {
+      "id": "STANDARD_MULTISEED_EVALUATION",
+      "status": "open",
+      "diagnosis": "Uniform testing of six frozen known-development actors is separate from the protected-course gate. No blind win or standard promotion here.",
+      "acceptance": "Preserve all registered known original map/seat rows, timeout/fallback, active hits, self-hits; do not select only the winning checkpoint or evade failed heldout initial gate."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_FIRE_TRANSFER",
+      "diagnosis": "Large differences in supervised course actions did not transfer to ordinary Baby matches. Preserve every native loss and distinguish no certified opportunities from certified actions not selected.",
+      "acceptance": "Verify action-mask keys and real shots per complete valid trajectory across each original spawn. A new candidate must demonstrate active damage, zero self-hits and multiple ordinary native development wins without winning by fallback or timeout."
+    },
+    {
+      "status": "open",
+      "id": "REACH_FIRST_SAFE_WINDOW",
+      "diagnosis": "On these fixed movelists a single extra shot sometimes registers contact but never wins; 18 cause own damage and 49 are still airborne at the terminal.",
+      "acceptance": "On separately generated course maps learn motion into a certified pre-damage window; compare a standard, responsive original opponent independently. Never feed recorded adversary futures or rollouts of this development roster to the learner."
+    },
+    {
+      "id": "STANDALONE_DEPLOYMENT",
+      "status": "open",
+      "diagnosis": "Six local NumPy actor files preserve the nine registered original observation examples; actual complete fresh process results have separate records. User platform resources and official ABI remain unverified.",
+      "acceptance": "Measured first and all later decisions under true resource envelope. Native self certification and no opponent fallback. No user-site submission without their direction."
+    },
+    {
+      "status": "open",
+      "id": "FIXED_TRACE_NOT_PERMISSION",
+      "diagnosis": "25 conditional game hits do not certify safety against other continuations.",
+      "acceptance": "Require a public-state sufficient proof across admissible responses, true native negative controls and time bounds; never treat a live-at-terminal projectile as resolved."
+    },
+    {
+      "status": "open",
+      "id": "RESPONSIVE_EARLY_WINDOW_TRANSFER",
+      "diagnosis": "The fixed opponent continued its recorded actions even after the hero moved differently; 11/15 near roots found a window, zero of 15 distant roots did. None establishes a real standard win.",
+      "acceptance": "Measure on separately generated course geometry and own responsive players, train from legal executed game actions or actual search targets, freeze student, then evaluate responsive native original opponent and retain every timeout."
+    },
+    {
+      "status": "open",
+      "id": "SAMPLED_ACTION_TRANSFER",
+      "diagnosis": "Only six genuine minibatches were executed. Of 191 verified eligible labels, only 44 distinct indices were sampled and only one example asked for fire. The frozen candidate did not create a new pre-damage opportunity on its own new held-out maps.",
+      "acceptance": "Preregister a different curriculum and actual minimum effective optimizer/label coverage with an assertion before seeing a NEW holdout. Match original optimizer, seed, targets and evaluation budgets. Current two held-out maps are test history, not a fresh gate."
+    },
+    {
+      "status": "open",
+      "id": "SEARCH_OR_STATE_DEPENDENT_POLICY",
+      "diagnosis": "Same initial network, optimizer and 96 steps. Repeating four true fire labels twelve times more did not change any held-out trajectory between trained arms, or turn any of the five old losses into a win.",
+      "acceptance": "Measure genuinely state-dependent movement signals and protected early windows; test original P/V/TD search from source-forked training positions and a separate full-game validation. Keep membership and training facts independent from forceful claims of strength."
+    },
+    {
+      "status": "open",
+      "id": "STATE_CONDITIONED_POLICY_FEATURES",
+      "diagnosis": "Original, fully covered and fire-stratified networks have exactly seven zero channels at all 191 own-action cells. The final linear layer sees a positive multiple of the same vector, so it cannot independently rank actions at different states with the same mask.",
+      "acceptance": "Improve features earlier than the frozen output layer through preregistered noncollapsed original-architecture controls or mixed true search signals; measure recovered feature rank, legal margins, holdout behavior and responsive opponent games. The 66/191 witness is a diagnostic, not a deployment candidate."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_TRANSFER_AFTER_FORK_SEARCH",
+      "diagnosis": "Course MCTS can produce real legal policy/value/TD targets. These two selected training forks are not representative of ordinary start states; their scores alone cannot enter the win ledger.",
+      "acceptance": "Add genuinely diverse pre-contact movement training roots and an initialization that retains state-dependent outputs. Separately re-evaluate complete responsive original games with strict clocks, and never use ordinary-match results as fork labels."
+    },
+    {
+      "status": "open",
+      "id": "FRESH_SOURCE_LINEAGE",
+      "diagnosis": "Increasing coverage in the collapsed parent did not change held-out action tapes; two genuine joint-search suffixes did not produce a standard win.",
+      "acceptance": "Start an isolated original initialization lineage, record independent seeds, channel activity per checkpoint and P/V/TD data lineage. Test across unseen whole maps vs responsive own opponents, then re-evaluate standard opponents without substituting course wins. Retain hard deadlines."
+    },
+    {
+      "status": "open",
+      "id": "NEW_LINEAGE_EARLY_SEARCH_MASS",
+      "diagnosis": "Only eleven of 7180 historical seat rows had any search visits to fire. Three initialized networks received real updates but none won the unseen responsive course; all certified requests occurred after the first opponent hit.",
+      "acceptance": "Collect useful approach and timing actions with the same fresh model in its own new registered search games. Train a separate child on that exact data; compare to the same fresh baseline on whole unseen responsive maps with both seats and strict deadlines. Retain negative courses and no-harm controls. Do not spend the formal blind set yet."
+    },
+    {
+      "status": "open",
+      "id": "FRESH_SEARCH_TO_OWN_AGENT",
+      "diagnosis": "New original initialization produced both attack sequences and failures in genuine own-game search. Only 26 of 3188 seat rows have a fire visit, and none started with an immediate certificate. Selfplay search strength does not deploy itself.",
+      "acceptance": "Use every registered search game and retain losing/no-window rows. Restore same initial checkpoint, optimize policy/value/TD, freeze candidate and independent maps before evaluation, and compare actual movement and pre-damage offense on both seats against a responsive opponent."
+    },
+    {
+      "status": "open",
+      "id": "MULTISTEP_ATTACK_VALUE_AND_TEACHER_STRENGTH",
+      "diagnosis": "The fresh same-seed student truly trained on every row. The new curriculum included many legal no-fire rows, fewer effective positive fire presentations than historical weighting, and produced no early certificate or new wins on eight new maps.",
+      "acceptance": "Compare shallow and deeper or higher-budget original search from the same fresh initialization in new pre-contact states. Pre-register source mix, held-out reactive teacher-vs-student controls and strict budgets. Quantify full support, effective target mass, approach action consequences and terminal wins; never label a teacher-only result as an autonomous student victory."
+    },
+    {
+      "status": "open",
+      "id": "R72_RAW_EVIDENCE_MISSING",
+      "diagnosis": "Original post-R71 R72 response-depth and motion/certificate experiments were not uploaded before cloud restoration. All reported results are historical witness only; no certificate, code or strength promotion.",
+      "acceptance": "Recover exact original source and byte-checked arrays/replays, or publish separate versioned new experiments with new identities and complete raw evidence. Before each subsequent experiment is called finished, upload reproducible artifacts including original inputs, executable source identities and raw outputs. Never reconstruct an old missing record using new numbers."
+    },
+    {
+      "status": "open",
+      "id": "MOTION_WINDOW_NOT_ENOUGH_TO_WIN",
+      "diagnosis": "Only modifying nonfire motion yielded many more legal windows and neural requests, with real hits but no wins on four new matched own-course maps. Original per-step elapsed time was not recorded, so strict deployment scope remains unavailable.",
+      "acceptance": "Use separate newly generated geometry and real response-aware tree search to learn control decisions before contact, hold safety fixed, record every decision time and terminal replay, train from real P/V/TD, and evaluate pure student on fresh complete games. Never equate additional windows or historical offline losses with timed improvement."
+    },
+    {
+      "status": "open",
+      "id": "REPRESENTATION_ORDER_AND_RESPONSE_HORIZON",
+      "diagnosis": "Exact public response replacement restored opponent coverage but not useful short-window behavior; actual search violated 100ms. On distinct full inputs with opposite bearing the original initial and new own-trained networks chose a single legal action. Exact full-input collision was not found in the diagnostic panel. A frozen one-unit scale probe did not resolve their ordering.",
+      "acceptance": "Pre-register original initialization matched input-unit adaptation and true P/V/TD targets, plus separate multi-step reachability probes on fresh public states. Document causal isolation, data and model compatibility, strict clock and new complete games. Change no safety guarantee to improve appearance."
+    },
+    {
+      "status": "open",
+      "id": "REACHABLE_WINDOW_SEARCH_TARGETS",
+      "diagnosis": "A matched one-field unit adaptation restored some rank but not actual policy action diversity or wins. Three new beam paths have real certified windows and paired MCTS did not reach them; beam is not exhaustive, is not timed deployment, and only two earlier-hit paths precede injury strictly.",
+      "acceptance": "In separately registered self-generated courses, compare actual original-reference joint policy visits with versus without a lawful movement proposal or prior initialization. Measure real full terminal policy/value/TD labels, preserve losing/no-window cases. Do not train on beam instructions as if they were search visits or use these diagnostic maps in independent acceptance. Record full independent local timing and true external opposition only after course strength transfers."
+    },
+    {
+      "status": "open",
+      "id": "GUIDED_SEARCH_TO_FAST_STUDENT",
+      "diagnosis": "A heavily mixed (.75) lawful motion hint improved true offline full own-course outcomes over the same conditioned search. The oracle search greatly exceeds the local decision budget. All 158 guided complete root visit rows concentrate all eight visits in the single hint; no alternative was explored and no processed distribution was changed. It is neither an autonomous policy nor meaningful evidence of the tree independently selecting better actions.",
+      "acceptance": "Train a distinctly identified fresh one-seat actual conditional-search P/V/TD student on all complete guide rows including losses and draws. Perform a matched actual control-label training arm, same original seed/optimizer/budget, and independent new-geometry pure NN strict local timing and full original-C outcomes. Separately pre-register a softer prior or adequate matched increased budget with verified multi-action coverage and processed-label changes before claiming useful original tree exploration. Evaluate true Baby independently only after course improvement, never use the guided outcome as student result."
+    },
+    {
+      "status": "open",
+      "id": "GUIDE_LABEL_DEGENERACY_AND_ORIGINAL_WARMUP",
+      "diagnosis": "The two new local student wins arise from enemy self-hit only; the student fired nothing, creates no early window, and retains single-action diagnostic ordering. The guided source has no multi-action support, and all 8160 learner presentations are inside KataGo original initial 250000-sample 1/20 learning-rate warmup.",
+      "acceptance": "Use an original explicitly supported no-warmup control on identical true data and update budgets, measuring actual gradients, policy labels and same-scope new complete responsive games without changing the current default. Independently seek true multi-action search supports with weaker prior and matched visit budget. Require offensive local wins and later actual native Baby independent tests before promotion."
+    },
+    {
+      "status": "open",
+      "id": "ORIGINAL_AUGMENTATION_AND_BEHAVIOR_TEMPERATURE",
+      "diagnosis": "Original no-warmup improved a fire-label subset but not actual offense. Weak prior restored alternative visits and policy mass, but fixed behavior temperature suppresses sampled alternatives, and the predeclared full-course gate failed.",
+      "acceptance": "Evaluate original behavior temperature schedule as an explicitly mapped original formula and independently verify full original-C geometric symmetries before applying original symmetry augmentation. Preserve actual controls and failures; do not retrospectively accept censored roots as terminal PVT or conflate alternative mass with real successful control."
+    }
+  ]
+}
