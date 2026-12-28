@@ -43,7 +43,7 @@ def _linear(x,w,b=None):
  return z if b is None else z+b
 def _sum(x,dims=None,keep=False):return np.sum(x,axis=None if dims is None else tuple(dims),keepdims=keep)
 """
-def export(checkpoint,out):
+def export(checkpoint,out,*,encoder_source=None,header=None):
  import torch,numpy as np
  from katatank.checkpoint import load_checkpoint
  torch.set_num_threads(1)
@@ -94,7 +94,7 @@ def export(checkpoint,out):
   if isinstance(obj,(str,bool,float,int)) or obj is None:return repr(obj)
   raise ValueError(type(obj))
  n=next(n for n in root.graph.nodes if n.op=='output');res=rec(n.args[0][0],root);buf=io.BytesIO();np.savez_compressed(buf,**weights);wb=buf.getvalue()
- code=HEADER+public_encoder()+'\n_B=base64.b85decode('+repr(base64.b85encode(wb))+')\nif hashlib.sha256(_B).hexdigest()!='+repr(sh(wb))+':raise ValueError("weights")\nwith np.load(io.BytesIO(_B),allow_pickle=False) as _z:W={k:_z[k] for k in _z.files}\ndef _forward(s,g):\n'+'\n'.join(lines)+'\n return '+res+'\n'
+ code=(HEADER if header is None else header)+(public_encoder() if encoder_source is None else encoder_source)+'\n_B=base64.b85decode('+repr(base64.b85encode(wb))+')\nif hashlib.sha256(_B).hexdigest()!='+repr(sh(wb))+':raise ValueError("weights")\nwith np.load(io.BytesIO(_B),allow_pickle=False) as _z:W={k:_z[k] for k in _z.files}\ndef _forward(s,g):\n'+'\n'.join(lines)+'\n return '+res+'\n'
  code+='''def policy(o,c):
  if len(o['players'])!=2:raise ValueError('only 2P')
  s,g,l,cell,prep=encode_public(o,c)

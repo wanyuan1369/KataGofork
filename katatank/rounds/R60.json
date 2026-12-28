@@ -1,0 +1,421 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R60",
+  "previous": {
+    "round": "R59",
+    "path": "katatank/rounds/R59.json",
+    "sha256": "a4f2188289f1650132501754a54f5c999fca7c6a5f023da39e0976c4fa1103fa",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "CREATE_BEFORE_DAMAGE_WINDOW",
+      "SECOND_WINDOW",
+      "NATIVE_WINS",
+      "PERFORMANCE",
+      "INDEPENDENT",
+      "NEXT_REVIEWED_TRAINING"
+    ],
+    "private_verified_queue_seed": "S7Q4",
+    "private_queue_revision": 5,
+    "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "status": "Verified genuine improvement in first firing opportunity only on a stage-local geometry; no ordinary-start wins. Fourth vetted feedback task rechecked 32 old games, not new games, and retained all eight blockers."
+  },
+  "release": "BLOCKED",
+  "evidence_sha256": {
+    "coldstart-evidence/pvt-lazy-1.json": "259669d637201b54bf0aadc4e50fcf68f70086ad785b3a8a04c3c966e5bda645",
+    "coldstart-evidence/pvt-prewarm-1.json": "5b2b2cd344a54caf447b849c593bd3cadfb6fc0d6c65bfdd0839cfcadbc46ded",
+    "coldstart-evidence/pvt-prewarm-2.json": "6da870a59b0fd8374936f527a802f3222161d2b9a97cfe4d5557f93a9ba0a7f8",
+    "coldstart-evidence/pvt-lazy-2.json": "1b5ec09ed563cfe0583eae0d16b18f5bcec9274425508927753d11a05ed6b6f6",
+    "coldstart-evidence/choice-lazy-1.json": "0910bd38a33c09178a468647cf89d27f2fbf2bbce8fc4a8f5635ac221594bb31",
+    "coldstart-evidence/choice-prewarm-1.json": "5f91d3300cf8b794ec75147fde34bb5345b2f083a80124d0dbfc73df75fc53d7",
+    "coldstart-evidence/choice-prewarm-2.json": "d3efd13094b046c8726fb68e954d8a751da27d73ccddfa2a3506c0faa7a0aa11",
+    "coldstart-evidence/choice-lazy-2.json": "215b5e040f8049e9f160b7a21796fb8c57fe0dc7fc308d2617d2dedd8becdc7d",
+    "normal-v2-fire-pvt.jsonl": "24b6bd4848ec8d4238434018a75e38a53d774a9fc757c9e7e75810dba5e55e38",
+    "normal-v2-fire-pvt-audit/report.json": "7730796580224480e672191806d055862da9acc8c2c1adfb50b4f014c0e5d0e9",
+    "normal-v2-fire-pvt-audit/decisions.jsonl": "c5f4a3a8002208af3d40eaa7016a031496c882f849d549b2aa25a9ff7103153c",
+    "normal-v2-fire-choice.jsonl": "93171d71af497ad798ab12c303fc416f37867f0c34d49cd03f89902be3b4f7e8",
+    "normal-v2-fire-choice-audit/report.json": "42c13d613a7099e098dd3e6aa94ab90193558a5acb3528630b1eded35e708095",
+    "normal-v2-fire-choice-audit/decisions.jsonl": "af66d7f08df267d6176825adc9cd98e8c2e2356c7b3d3b84bf9ef0a088e557c6",
+    "normal-v2-fire-final-summary.json": "4aebd8ab9d6f870e7607ea7ef483a9075a18eb44ef2b36434d8a47e1d3fb0db6",
+    "normal-v2-fire-prereg.json": "4dcae25f18d870fac53ced9025e68ea7e5b5278fac40d27c9cf96cfdede47403",
+    "normal-v2-fire-spacing.json": "0ba0d273d0ae959bd863344e64e0e8554b829b370108eab474231ad222f6935d",
+    "v2-single-live-final-summary.json": "863fdca35ed67cdcb3335615e7bbfd353aca23aa7e290780940d1a1dfc810a03",
+    "v2-single-live-prereg.json": "402b5fffbbe6527254b987b991eca615f665859d0355e74e51e6b0921d1c7de0",
+    "v2-single-live-near-even/report.json": "37106822811669f6d01cc0c740d83b3277f6330e53eb19c0678785ffbd1766d6",
+    "v2-single-live-odd/report.json": "fd00c3d91c98eb6520a8512706154270e6693bec165c889ad51d408c90d647eb",
+    "v2-single-export.json": "ece0684005296d5e3406d568a711f6965d452f5772c3b0cfb22f45df209d4c8e",
+    "v2-single-parity.json": "befcb97be01b8c78dd839e93bce8ea628cb1aa9cb0abeb4e59c3a939e31ed89e",
+    "v2-single-resource.json": "263b500511d262386590b3cc54302ea0e7d55b5e286504a5f23a900618c90065",
+    "r60-single-live-verify.json": "3cfd642302ad24874021cc4e8c8c7e89ed98e8fa2007e2841ec9f5a4b268e6af",
+    "coldstart-evidence/summary.json": "558d25f7f2a89d7dcc49201e95c42d640176fd4182b2b741cccc82b2d6ea63db",
+    "coldstart-evidence/aggregate.json": "a8280bdfa4e59a417d9bf5ec10c890e75318af12b18eb6dab6f66f2d610afbcb",
+    "approach-task-state.json": "3442859cd10f869929dea7562728dcd2f0e465b1c2098e6a7dbe70577954f4e8",
+    "dynamic-latency-rollout-preregister.json": "c530e71fc39e73bc9e3c6e73bcdbd933d0d1861ec8ee236bc197aee7d82534b1",
+    "r59-scope-next.json": "af8149843ebb9f2299c37d70d4826cd17402ea2f0e4f9626296e11c29d42e4a3",
+    "S7Q4/next.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "round-queue/receipt-S7Q4.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "r60-final-tests.log": "15640dafc3731fb279104618b09ceb0d4401955707a963c11f64c84da3abe620",
+    "github-r59-final.json": "26e4aeeed786a088ad67ee35f1ed24cba8c895085681957eac3cf715046705b1",
+    "dynamic-latency-trained-own-only/report.json": "45db787814933fd58bb128216f640b617285e5a72e93ac6f669057d23cf8f183",
+    "dynamic-latency-rollout-own-only/report.json": "e1233811af4ed4ee83ae47e23a2dd0639dacf755dd2d3689f93a26d19b45f73d",
+    "dynamic-latency-trained-own-plus-latency/report.json": "1c3723b23c92dc41fc44f280567c82d4d4daaa48383208378e974cfbcb78d3fe",
+    "dynamic-latency-rollout-own-plus-latency/report.json": "39d3f3e9891b1a23e91d80ddfd98ecb1b57c52d23ad138187fc05acc2903477c"
+  },
+  "queue": {
+    "round": "S7Q4",
+    "revision": 5,
+    "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "new_private_round": false
+  },
+  "scope": "Offline 2P. Standard original-start 8 disclosed development maps, synthetic near, own moving practice and replay-only profiles are never interchangeable.",
+  "new_research_native": {
+    "games": 32,
+    "source": "57a1b64c5722229625d587ae6521b18e057b4ba2",
+    "autonomous_chassis": true,
+    "arms": {
+      "pvt": {
+        "checkpoint": "bbf355d7aa66edd718ce50e16285321a54e950fc5306f3242d817742ce48bf54",
+        "WDL": {
+          "invalid": 1,
+          "loss": 15
+        },
+        "valid": 15,
+        "games_with_window": 0,
+        "games_with_second_window": 0,
+        "games_with_second_episode": 0,
+        "windows": 0,
+        "first_injury_prior_windows": 0,
+        "strict_tick_prior_windows": 0,
+        "ready_prior_windows": 0,
+        "own_shots": 0,
+        "games_with_fire": 0,
+        "games_with_second_emission": 0,
+        "hits": 0,
+        "self_hits": 0,
+        "max_valid_ms": 84.14581999932125,
+        "first_damage_tick_median": 830,
+        "median_displacement": 0.0
+      },
+      "choice": {
+        "checkpoint": "efb404c9610496ff6cfd044eca9420f4b50a0773957226ced9cb8bbfd9c7d48f",
+        "WDL": {
+          "invalid": 1,
+          "loss": 15
+        },
+        "valid": 15,
+        "games_with_window": 0,
+        "games_with_second_window": 0,
+        "games_with_second_episode": 0,
+        "windows": 0,
+        "first_injury_prior_windows": 0,
+        "strict_tick_prior_windows": 0,
+        "ready_prior_windows": 0,
+        "own_shots": 0,
+        "games_with_fire": 0,
+        "games_with_second_emission": 0,
+        "hits": 0,
+        "self_hits": 0,
+        "max_valid_ms": 81.33363000069949,
+        "first_damage_tick_median": 847,
+        "median_displacement": 45.254833995939045
+      }
+    },
+    "cold_incidents": "Both first game seat0, tick60. PVT 553.771ms and +local-CE 527.789ms; retained invalid. Missing original partial tape means independent mechanism check uses separate authentic reverse-seat input."
+  },
+  "own_moving_nonfiring_training": {
+    "own-only": {
+      "steps": 720,
+      "source": "39f58831b0dd2aeb85cc30d2cc408c9e5fb8ead9",
+      "original_root_rows": 356,
+      "checkpoint": "f517270e3cd58778d4f53878130c0e610d98662b4fa99c60251694a1aba0a5e4",
+      "heldout_latency": {
+        "n": 29,
+        "target_set_top1": 16,
+        "target_set_mass": 0.4360184371471405,
+        "CE": 2.776435136795044
+      },
+      "own_moving_nonfiring_opponent": {
+        "full_games": 8,
+        "valid": 8,
+        "survival_wins": 8,
+        "attacking_wins": 0,
+        "windows": 0,
+        "hits": 0,
+        "actual_requests": 0
+      }
+    },
+    "own-plus-latency": {
+      "steps": 720,
+      "source": "39f58831b0dd2aeb85cc30d2cc408c9e5fb8ead9",
+      "original_root_rows": 356,
+      "checkpoint": "1e812127ef3e1f9f60d5e4a8b5f958da013d958a78569dc63102f7d44e2b2eeb",
+      "heldout_latency": {
+        "n": 29,
+        "target_set_top1": 16,
+        "target_set_mass": 0.4370806813240051,
+        "CE": 2.7523086071014404
+      },
+      "own_moving_nonfiring_opponent": {
+        "full_games": 8,
+        "valid": 8,
+        "survival_wins": 8,
+        "attacking_wins": 0,
+        "windows": 0,
+        "hits": 0,
+        "actual_requests": 0
+      }
+    }
+  },
+  "previous_entry_cold": {
+    "replay_only": true,
+    "all_exact": true,
+    "lazy": {
+      "decisions": 826,
+      "first_battle_ms": [
+        548.8193460000001,
+        540.5647869999999,
+        595.6080820000001,
+        548.1553500000001
+      ],
+      "actual_compile_ms": [
+        531.640136,
+        532.131163,
+        586.70735,
+        539.809739
+      ],
+      "p95_ms": 11.511446,
+      "max_ms": 595.6080820000001,
+      "over100": 4
+    },
+    "prewarm": {
+      "decisions": 826,
+      "first_battle_ms": [
+        9.270999999999999,
+        7.2146490000000005,
+        8.972837,
+        8.175279999999999
+      ],
+      "actual_compile_ms": [
+        530.465879,
+        589.990434,
+        607.252223,
+        603.683256
+      ],
+      "p95_ms": 10.727827,
+      "max_ms": 36.109813,
+      "over100": 0
+    },
+    "limitation": "Compiler cost is shifted to initialization, not eliminated or known to be available on the official host."
+  },
+  "portable_export": {
+    "public_input_schema": "katatank-public-subcell-v2",
+    "weight": "efb404c9610496ff6cfd044eca9420f4b50a0773957226ced9cb8bbfd9c7d48f",
+    "module_sha256": "ba7fd4ae685be2598ceb16ff51688c302d47416abdeb2edfbd51dd47253edacc",
+    "bytes": 112160,
+    "profile": "subcell-v2-locked-short-only-no-build-2p",
+    "changed": "stationary hypothetical native full_flight certificate only",
+    "runtime": "Python stdlib + NumPy only; no compiler, Torch, native library, network, training, external file. V15-run V2 subcell actor.",
+    "mode_comparison": {
+      "normal": {
+        "counts": {
+          "preserved_invalid": 1,
+          "decisions": 3263,
+          "mask_changed": 0,
+          "action_changed": 0,
+          "reference_fire": 0,
+          "standalone_fire": 0,
+          "complete_tapes": 15
+        },
+        "max_abs_probability_error_against_same_short_mask": 2.086162567138672e-07,
+        "standalone_call_ms": {
+          "p50": 4.659863,
+          "p95": 9.997463899999994,
+          "p99": 14.353348600000007,
+          "max": 60.259166
+        },
+        "input_match_log_sha256": "93171d71af497ad798ab12c303fc416f37867f0c34d49cd03f89902be3b4f7e8"
+      },
+      "stage-near": {
+        "counts": {
+          "decisions": 61,
+          "mask_changed": 0,
+          "action_changed": 0,
+          "reference_fire": 2,
+          "standalone_fire": 2,
+          "complete_tapes": 2
+        },
+        "max_abs_probability_error_against_same_short_mask": 2.682209014892578e-07,
+        "standalone_call_ms": {
+          "p50": 10.455942,
+          "p95": 15.075296,
+          "p99": 33.8336472,
+          "max": 34.880397
+        },
+        "input_match_log_sha256": "d9df87f98496d5d2b87f0d423f2fc04be405c2dd5aae9534ddb2280fe5f332d0"
+      }
+    },
+    "counterexample": {
+      "removed_action_ids": [
+        22
+      ],
+      "source": "constructive game-only positive long certificate outside short range; global mask equality falsified"
+    },
+    "fresh_process_probe": {
+      "agent_sha256": "ba7fd4ae685be2598ceb16ff51688c302d47416abdeb2edfbd51dd47253edacc",
+      "fresh_processes": 6,
+      "memory_address_space_limit_mib": 512,
+      "actual_cpu_affinity_count": 1,
+      "cpu_quota_0_5_applied": false,
+      "official_gvisor": false,
+      "cold_max_process_to_ready_ms": 195.668458,
+      "initial_import_max_ms": 116.954754,
+      "first_preparation_max_ipc_ms": 7.68172,
+      "first_battle_max_ipc_ms": 27.193249,
+      "max_rss_kib": 32088,
+      "limitations": "Two pairs of retained real public inputs, not an exact reproduction of a missing timeout tape; request IPC includes inbound JSON encode already completed; not server-equivalent. No new games or compilation."
+    }
+  },
+  "new_single_file_native": {
+    "schema": "katatank-2p-portable-evidence-v1",
+    "agent_sha256": "ba7fd4ae685be2598ceb16ff51688c302d47416abdeb2edfbd51dd47253edacc",
+    "predeclared_sha256": "402b5fffbbe6527254b987b991eca615f665859d0355e74e51e6b0921d1c7de0",
+    "executed": 18,
+    "scopes": {
+      "standard-development": {
+        "invalid": 1,
+        "loss": 15,
+        "windows": 0,
+        "requests": 0,
+        "shots": 0,
+        "hits": 0,
+        "self_hits": 0
+      },
+      "synthetic-near": {
+        "loss": 2,
+        "windows": 2,
+        "requests": 2,
+        "shots": 2,
+        "hits": 2,
+        "self_hits": 0
+      }
+    },
+    "limits": {
+      "own_hard_address_space_MiB": 512,
+      "gvisor": false,
+      "official_half_cpu": false,
+      "ready_wall_max_ms": 248.16890799957037,
+      "first_preparation_wall_max_ms": 37.42511000018567,
+      "first_battle_wall_max_ms": 42.30512799949793,
+      "all_own_wall_max_ms": 94.81624700038083,
+      "own_calls": 3416,
+      "own_calls_over_100ms": 0,
+      "max_rss_KiB": 30920
+    },
+    "invalid": [
+      {
+        "scope": "standard-development",
+        "seat": 0,
+        "offender": 1,
+        "reason": "hard decision deadline",
+        "tick": 376,
+        "ms": 124.1111909994288
+      }
+    ],
+    "next": {
+      "standard_wins": 0,
+      "course_wins": 0,
+      "formal_blind_games": 0,
+      "release": "BLOCKED",
+      "next": [
+        "PERFORMANCE",
+        "CREATE_BEFORE_DAMAGE_WINDOW",
+        "DEPLOYED_GAME_FIRE",
+        "NATIVE_WINS"
+      ],
+      "limits": "Unchanged known development maps; no independent blind or official sandbox, and no universal guarantee."
+    }
+  },
+  "actual_last_ci": {
+    "run_id": 52246607844,
+    "jobs": [
+      {
+        "name": "evidence-contract",
+        "conclusion": "success",
+        "id": 161568008865,
+        "status": "completed"
+      },
+      {
+        "name": "compare",
+        "conclusion": "failure",
+        "id": 161568009128,
+        "status": "completed"
+      },
+      {
+        "name": "separate-controller / semantic-probes",
+        "conclusion": "failure",
+        "id": 161568009225,
+        "status": "completed"
+      },
+      {
+        "name": "separate-controller / independent",
+        "conclusion": "failure",
+        "id": 161568009435,
+        "status": "completed"
+      },
+      {
+        "name": "separate-controller / optimizer-probes",
+        "conclusion": "failure",
+        "id": 161568009441,
+        "status": "completed"
+      },
+      {
+        "name": "separate-controller / controller-staging",
+        "conclusion": "skipped",
+        "id": 161568010869,
+        "status": "completed"
+      },
+      {
+        "name": "required-verdict",
+        "conclusion": "failure",
+        "id": 161568333515,
+        "status": "completed"
+      }
+    ]
+  },
+  "next": [
+    {
+      "id": "CREATE_BEFORE_DAMAGE_WINDOW",
+      "status": "open",
+      "acceptance": "Separate insufficient real legal geometry from an overly conservative mask using blinded-to-policy fixed-tape original-C counterfactuals. Successful diagnostic counterfactuals are not deployable certificates or wins."
+    },
+    {
+      "id": "DEPLOYED_GAME_FIRE",
+      "status": "open",
+      "acceptance": "Keep original public inputs and train the own movement controller to create more than an initial stage-local shot. Need shots and enemy hits on distinct original geometries without self hits, then full native victories."
+    },
+    {
+      "id": "DYNAMIC_TRANSFER",
+      "status": "open",
+      "acceptance": "Static relative heading alone and a small own-action latency loss failed to transfer; use ordered lawful observation histories and disjoint course families; compare against equal original-root training plus fixed examples; do not enlarge on opponent only after gate failure."
+    },
+    {
+      "id": "PERFORMANCE",
+      "status": "open",
+      "acceptance": "Keep all research and portable hard timeouts. Verify cold module+all real steps under deployment-equivalent quota; local 512MiB and IPC are real, not gVisor/half-CPU."
+    },
+    {
+      "id": "NATIVE_WINS",
+      "status": "open",
+      "acceptance": "0 ordinary wins in this 32-game research pair or the 16-game portable normal arm. Native multi-map both-seat wins first, blind later; no website submission."
+    },
+    {
+      "id": "INDEPENDENT",
+      "status": "open",
+      "acceptance": "Actual previous CI did not pass. Preserve protected master and blocked upstream drift and rejected candidate ancestry. No independent external org signed decision."
+    },
+    {
+      "id": "NEXT_REVIEWED_TRAINING",
+      "status": "open",
+      "acceptance": "Attach a genuinely new reviewed executable recipe to archived queue. Private revision5 stayed unchanged in this round. The separate portable-evidence reader emits observed blockers; it is not a universal repair loop."
+    }
+  ]
+}

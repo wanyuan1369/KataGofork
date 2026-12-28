@@ -1,0 +1,234 @@
+diff --git a/katatank/duel_dynamic_latency_train.py b/katatank/duel_dynamic_latency_train.py
+new file mode 100644
+index 00000000..dcada24b
+--- /dev/null
++++ b/katatank/duel_dynamic_latency_train.py
+@@ -0,0 +1,75 @@
++"""Paired fresh original backbone: current true root P/V/TD and dynamic own
++successful actions, with/without separate measured earlier-hit action set.
++Same original root samples, common own labels and equal auxiliary row count.
++"""
++import argparse,json,hashlib,collections
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_2p_train import load_maps,head_digest
++from katatank.duel_provenance import identity
++from katatank.duel_actual_fire_labels import sha
++from katatank.duel_approach_diverse_train import read_root
++from katatank.duel_feature_train import combine,COLS
++from katatank.nn_features import ACTIONS,FEATURE_PROFILE
++from katatank.nn_model import build_model,forward
++from katatank.trainer_step import TrainerStep
++from katatank.checkpoint import save_checkpoint
++FIRE=np.array([bool(a.get('fire')) for a in ACTIONS])
++def load_aux(folder,kind):
++    r=json.load(open(folder/'report.json'))
++    with np.load(folder/'data.npz',allow_pickle=False) as z:d={k:z[k] for k in z.files}
++    if kind=='own':
++        if sha((folder/'data.npz').read_bytes())!=r['data_sha'] or not np.all(d['legal'][np.arange(len(d['actions'])),d['actions']]):raise ValueError('bad own data')
++    else:
++        y=d['soft_target']
++        if np.any(y[~d['legal']]) or not np.allclose(y.sum(1),1) or np.any(y<0):raise ValueError('illegal timing soft labels')
++    return d,r['labels']
++def soft_metric(model,data,idx):
++    model.eval();p=[]
++    with torch.inference_mode():
++      for j in range(0,len(idx),32):
++        q=idx[j:j+32];z,_,_=forward(model,*[torch.from_numpy(data[k][q]) for k in COLS[:5]]);p.extend(torch.softmax(z[:,0],1).cpu().numpy())
++    p=np.array(p);y=data['soft_target'][idx];return dict(n=len(idx),target_set_top1=int((y[np.arange(len(idx)),p.argmax(1)]>0).sum()),target_set_mass=float((p*(y>0)).sum(1).mean()),CE=float(-(y*np.log(np.maximum(p,1e-12))).sum(1).mean()))
++def main():
++ p=argparse.ArgumentParser()
++ for k in ('maps','static-courses','static-root','dynamic-courses','dynamic-root','own','latency-train','latency-heldout','out'):p.add_argument('--'+k,required=True)
++ p.add_argument('--mode',choices=('own-only','own-plus-latency'),required=True);p.add_argument('--steps',type=int,default=720);a=p.parse_args();out=Path(a.out);out.mkdir(exist_ok=False);torch.set_num_threads(1);torch.manual_seed(11042);maps=load_maps(a.maps)
++ if FEATURE_PROFILE!='subcell-v2' or a.steps%6:raise ValueError('profile')
++ groups=[];pools={};offset=0;chosen=[]
++ for typ,course_path,root_paths in [('static',Path(a.static_courses),[Path(a.static_root)/f'approach-search-map{i}' for i in range(4)]),('dynamic',Path(a.dynamic_courses),[Path(a.dynamic_root)])]:
++    cf={x['name']:x for x in json.load(open(course_path/'report.json'))['facts']};w=[];early=[]
++    for root in root_paths:
++      for f in json.load(open(root/'report.json'))['facts']:
++        if f['index']>=4 or cf[f['name']]['geometry']['bin'] not in (0,4):continue
++        d=read_root(maps,course_path,cf[f['name']],root,f)
++        w+=list(np.flatnonzero((~d['prep'])&d['legal'][:,FIRE].any(1))+offset);early+=list(d['own_approach']+offset);offset+=len(d['td']);groups.append(d);chosen.append((typ,f['name']))
++    pools[typ]=(w,early)
++ if len(chosen)!=12:raise ValueError('missing fixed root courses')
++ roots=combine(groups);own,labels=load_aux(Path(a.own),'own');lat,lt=load_aux(Path(a.latency_train),'soft');held,lh=load_aux(Path(a.latency_heldout),'soft');own_groups={k:collections.defaultdict(list) for k in ('approach','hit')}
++ for i,z in enumerate(labels):
++    if z['index']<4:own_groups[z['kind']][z['name']].append(i)
++ if any(z['index']>=4 for z in lt) or any(z['index']<4 for z in lh):raise ValueError('latency split leak')
++ lg=collections.defaultdict(list)
++ for i,z in enumerate(lt):lg[z['name']].append(i)
++ model=build_model('b2c16');h=hashlib.sha256()
++ for k,v in sorted(model.state_dict().items()):h.update(k.encode());h.update(v.detach().cpu().contiguous().numpy().tobytes())
++ init=h.hexdigest();t=TrainerStep(model,8,swa_period=96);t.env['no_lr_warmup']=True;t.env['update_and_return_lr_and_wd']('never');rr=np.random.default_rng(1256);aa=np.random.default_rng(7191);ll=np.random.default_rng(236);loss=[];samples=[];own_samples=[];lat_samples=[];metrics=[]
++ def choose(g,n):
++    names=sorted(g);return [int(aa.choice(g[k])) for k in aa.choice(names,n,replace=False)]
++ def metric(step):
++    z=dict(step=step,train_latency=soft_metric(model,lat,np.arange(len(lt))),heldout_latency=soft_metric(model,held,np.arange(len(lh))));metrics.append(z);print(z,flush=True);(out/'partial.json').write_text(json.dumps(metrics,indent=2))
++ metric(0)
++ for step in range(a.steps):
++    j=np.concatenate([rr.choice(z,2,replace=False) for typ in ('static','dynamic') for z in pools[typ]])
++    common=choose(own_groups['approach'],4)+choose(own_groups['hit'],2)
++    extra=choose(own_groups['approach'],2) # consume same RNG in both arms
++    si=[int(ll.choice(lg[k])) for k in ll.choice(sorted(lg),2,replace=False)]
++    oi=common+extra if a.mode=='own-only' else common
++    ab=[own[k][oi] for k in COLS[:5]]+[own['actions'][oi]]
++    sb=[lat[k][si] for k in COLS[:5]]+[lat['soft_target'][si]] if a.mode=='own-plus-latency' else None
++    loss.append(t.step(roots,roots['td'],j,own_action_batch=ab,own_soft_batch=sb)['loss_sum']);samples.append(j.tolist());own_samples.append(oi);lat_samples.append(si if sb is not None else [])
++    if step+1 in (120,240,480,720):metric(step+1)
++ t.state['tank_train_maps']=sorted(g for g,_ in maps[:4]);t.state['tank_fire_profile']='locked-flight-2p-v3';ck=out/'candidate.ckpt';save_checkpoint(t,ck,'b2c16')
++ doc=dict(source=identity(),mode=a.mode,initial_weights_sha=init,model_sha=sha(ck.read_bytes()),steps=a.steps,root_courses=chosen,actual_root_sample_indices=samples,actual_own_indices=own_samples,actual_latency_indices=lat_samples,aux_budget='6 identical own labels + 2 extra own approach OR 2 separately measured latency targets',root_rows=len(roots['td']),train_own_courses=len({z['name'] for z in labels if z['index']<4}),train_latency_rows=len(lt),heldout_latency_rows=len(lh),loss_sums=loss,metrics=metrics,scope='controlled moving own practice only; old incompatible roots excluded; no official or native opponent win')
++ (out/'report.json').write_text(json.dumps(doc,indent=2))
++if __name__=='__main__':main()
+diff --git a/katatank/duel_dynamic_model_eval.py b/katatank/duel_dynamic_model_eval.py
+new file mode 100644
+index 00000000..1bd71131
+--- /dev/null
++++ b/katatank/duel_dynamic_model_eval.py
+@@ -0,0 +1,53 @@
++"""Complete fixed-scout heldout dynamic practice, no teacher controls for hero."""
++import argparse,json,time,tempfile,collections
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_2p_train import load_maps
++from katatank.native_arena import NativeArena
++from katatank.nn_features import ACTIONS,encode_public
++from katatank.checkpoint import load_checkpoint
++from katatank.trajectory import ModelPrior
++from katatank.duel_event_oracle import Oracle
++from katatank.duel_fire_funnel import physics
++from katatank.duel_flight_oracle import compiler
++from katatank.duel_actual_fire_labels import sha
++from katatank.duel_provenance import identity
++from katatank.duel_dynamic_window_pilot import exercise
++F=np.array([bool(x.get('fire')) for x in ACTIONS])
++def main():
++ p=argparse.ArgumentParser()
++ for k in ('maps','courses','checkpoint','out'):p.add_argument('--'+k,required=True)
++ p.add_argument('--bins',default='0,2,4,6');a=p.parse_args();bins={int(v) for v in a.bins.split(',')};out=Path(a.out);out.mkdir(exist_ok=False);torch.set_num_threads(1);t=time.perf_counter();compiler();initial=time.perf_counter()-t;model=ModelPrior(load_checkpoint(a.checkpoint).model);maps=load_maps(a.maps);r=json.load(open(Path(a.courses,'report.json')));source=identity();facts=[]
++ (out/'preregister.json').write_text(json.dumps(dict(source=source,model_sha=sha(Path(a.checkpoint).read_bytes()),init_seconds=initial,course_names=[f['name'] for f in r['facts'] if int(f['name'].split('-')[1]) in bins],prep='fixed scout both arms',scope='same 16 heldout dynamic moving own opponent starts, pure battle NN'),indent=2))
++ with tempfile.TemporaryDirectory() as tmp:
++  oracle=Oracle(tmp)
++  for f in r['facts']:
++   i=f['index'];g,row=maps[i]
++   if int(f['name'].split('-')[1]) not in bins:continue
++   if i<4 or g!=f['map']:raise ValueError('heldout split')
++   ar=NativeArena(row['map'],f['spawns'],['scout','heavy'],seed=f['seed']);tape=[];events=[];n=collections.Counter();peak=0.;fw=fr=fs=None;invalid=None
++   while not ar.terminal:
++    tick=ar.tick;o,c=ar.observation(0);v,w=ar.observation(1);start=time.perf_counter()
++    if tick<60:act={};enc=None
++    else:enc=encode_public(o,c);act=ACTIONS[int(model([enc])[0].argmax())]
++    elapsed=(time.perf_counter()-start)*1000;peak=max(peak,elapsed)
++    if elapsed>100:invalid=dict(tick=tick,ms=elapsed,reason='deadline');break
++    acts=[act,exercise(v,w)];tape.append([tick,acts])
++    if tick>=60:
++       win=bool(enc[2][F].any());n['battle']+=1;n['windows']+=int(win);n['request']+=int(act.get('fire',False))
++       if win and fw is None:fw=tick
++       if act.get('fire',False) and fr is None:fr=tick
++    if tick>=60 and (act.get('fire',False) or any(b.active for b in ar.match.S.bullets)):
++       sh=ar.clone();_,em=physics(sh,acts,0);events+=oracle.step(ar,acts);assert ar.native_state_bytes()==sh.native_state_bytes();n['emitted']+=em
++       if em and fs is None:fs=tick
++    else:ar.advance(acts)
++   n['hits']=sum(z['owner']==0 and z['victim']==1 for z in events);n['self_hits']=sum(z['owner']==0 and z['victim']==0 for z in events)
++   result=dict(map=g,index=i,name=f['name'],counts=dict(n),first_window=fw,first_request=fr,first_shot=fs,first_hit=min((z['tick'] for z in events if z['owner']==0 and z['victim']==1),default=None),peak_ms=peak,invalid=invalid,events=events)
++   if invalid is None:
++       raw,cc=ar.native_state_bytes();replay=NativeArena(row['map'],f['spawns'],['scout','heavy'],seed=f['seed'])
++       for tick,acts in tape:assert tick==replay.tick;replay.advance(acts)
++       assert replay.terminal and replay.native_state_bytes()==ar.native_state_bytes();points,_=ar.scores();s=ar.match.S
++       result.update(score=float(points[0]),terminal_tick=ar.tick,terminal_sha=sha(raw+bytes(cc)),own_final_hp=int(s.tanks[0].hp),other_hp=int(s.tanks[1].hp),storm_hits=int(s.stormHits[0]),attacking_win=bool(points[0]==100 and s.shooter[1]==1 and n['hits']>=1))
++   b=json.dumps(tape,separators=(',',':')).encode();(out/f"{f['name']}.json").write_bytes(b);result['tape_sha']=sha(b);facts.append(result)
++   (out/'report.json').write_text(json.dumps(dict(source=source,scope='complete heldout own moving no-fire dynamic practice; noncompetitive',facts=facts),indent=2));print(json.dumps({k:v for k,v in result.items() if k!='events'}),flush=True)
++if __name__=='__main__':main()
+diff --git a/katatank/duel_dynamic_own_aux.py b/katatank/duel_dynamic_own_aux.py
+new file mode 100644
+index 00000000..fff39a31
+--- /dev/null
++++ b/katatank/duel_dynamic_own_aux.py
+@@ -0,0 +1,33 @@
++"""Own successful dynamic-course actual actions; no opponent or fake visits."""
++import argparse,json
++from pathlib import Path
++import numpy as np
++from katatank.duel_2p_train import load_maps
++from katatank.native_arena import NativeArena
++from katatank.duel_fire_funnel import physics
++from katatank.nn_features import encode_public,action_id
++from katatank.duel_actual_fire_labels import sha
++from katatank.duel_provenance import identity
++def main():
++ p=argparse.ArgumentParser();p.add_argument('--maps',required=True);p.add_argument('--out',required=True);p.add_argument('--pilots',nargs='+',required=True);a=p.parse_args();out=Path(a.out);out.mkdir(exist_ok=False);maps=load_maps(a.maps);rows=[];labels=[];facts=[]
++ for folder in a.pilots:
++  root=Path(folder);r=json.load(open(root/'report.json'))
++  for f in r['facts']:
++   i=f['index'];g,row=maps[i];assert g==f['map'];ref=f['arms']['lookahead']
++   if not ref['hits'] or ref['selfhits'] or ref['first_request'] is None:
++      facts.append(dict(index=i,name=f['name'],accepted=False,hits=ref['hits'],selfhits=ref['selfhits']));continue
++   ar=NativeArena(row['map'],f['spawns'],['scout','heavy'],seed=f['seed']);p=root/f"{f['name']}-lookahead.json";raw=p.read_bytes();assert sha(raw)==ref['tape_sha'];n={'approach':0,'hit':0}
++   for tick,acts in json.loads(raw):
++      if tick!=ar.tick:raise ValueError('tick')
++      lo=ar.match.S.nextBulletId;probe=ar.clone();_,emitted=physics(probe,acts,0)
++      label='approach' if 60<=tick<ref['first_request'] else 'hit' if emitted and any(z['owner']==0 and z['victim']==1 and lo<=z['projectile_id']<probe.match.S.nextBulletId for z in ref['events']) else None
++      if label:
++        feat=encode_public(*ar.observation(0));ai=action_id(acts[0],False)
++        if not feat[2][ai]:raise ValueError('own label illegal current mask')
++        rows.append((*feat,ai));labels.append(dict(index=i,map=g,name=f['name'],kind=label,tick=tick,action=ai,source_tape_sha=ref['tape_sha']));n[label]+=1
++      ar.advance(acts);assert ar.native_state_bytes()==probe.native_state_bytes()
++   raw,cc=ar.native_state_bytes();assert ar.terminal and sha(raw+bytes(cc))==ref['terminal_sha'];facts.append(dict(index=i,name=f['name'],accepted=True,**n))
++ if rows:
++  np.savez_compressed(out/'data.npz',**dict(zip(('spatial','global_input','legal','cell','prep','actions'),map(np.stack,zip(*rows)))))
++ (out/'report.json').write_text(json.dumps(dict(source=identity(),scope='own successful dynamic complete courses, partial attacking outcomes labeled separately; no fake visits',facts=facts,labels=labels,data_sha=sha((out/'data.npz').read_bytes())),indent=2));print(len(labels),flush=True)
++if __name__=='__main__':main()
+diff --git a/katatank/duel_dynamic_window_pilot.py b/katatank/duel_dynamic_window_pilot.py
+index fa7f5f40..9961d100 100644
+--- a/katatank/duel_dynamic_window_pilot.py
++++ b/katatank/duel_dynamic_window_pilot.py
+@@ -72,15 +72,15 @@ def run(m,sp,seed,oracle,mode):
+ def main():
+  p=argparse.ArgumentParser()
+  for k in ('maps','courses','out'):p.add_argument('--'+k,required=True)
+- p.add_argument('--split',choices=('train','heldout'),required=True);a=p.parse_args();out=Path(a.out);out.mkdir(exist_ok=False);maps=load_maps(a.maps);source=identity();cr=json.load(open(Path(a.courses,'report.json')))
+- selected=[f for f in cr['facts'] if ((f['index']<4)==(a.split=='train')) and f['geometry']['bin'] in (0,4)]
+- prereg=dict(source=source,split=a.split,course_names=[f['name'] for f in selected],intervention='evaluate all 15 nonfire actions in original calibrated game, 4-decision bounded continuation under same declared own exercise schedule; only before shrink and first request',control='same existing public teacher, same prescribed own dynamic opponent',opponent='heavy move .65, alternating ±.5 turn every 40 physics ticks, no firing',enemy_initial_orientation='old spawn angle +pi/2 on bin0, -pi/2 on bin4',scope='controlled custom pilot, not native opponent strength')
++ p.add_argument('--split',choices=('train','heldout'),required=True);p.add_argument('--bins',default='0,4');p.add_argument('--arms',choices=('both','lookahead'),default='both');a=p.parse_args();bins={int(x) for x in a.bins.split(',')};out=Path(a.out);out.mkdir(exist_ok=False);maps=load_maps(a.maps);source=identity();cr=json.load(open(Path(a.courses,'report.json')))
++ selected=[f for f in cr['facts'] if ((f['index']<4)==(a.split=='train')) and f['geometry']['bin'] in bins]
++ prereg=dict(source=source,split=a.split,course_names=[f['name'] for f in selected],intervention='evaluate all 15 nonfire actions in original calibrated game, 4-decision bounded continuation under same declared own exercise schedule; only before shrink and first request',control='same existing public teacher, same prescribed own dynamic opponent',opponent='heavy move .65, alternating ±.5 turn every 40 physics ticks, no firing',enemy_initial_orientation='old spawn angle +pi/2 on bins0..3, -pi/2 on bins4..7',selected_bins=sorted(bins),arms=a.arms,scope='controlled custom pilot, not native opponent strength')
+  (out/'preregister.json').write_text(json.dumps(prereg,indent=2));facts=[]
+  with tempfile.TemporaryDirectory() as tmp:
+   oracle=Oracle(tmp)
+   for f in selected:
+-    i=f['index'];g,row=maps[i];sp=[dict(v) for v in f['spawns']];sp[1]['angle']+=math.pi/2 if f['geometry']['bin']==0 else -math.pi/2;seed=f['seed'];rec=dict(name=f['name'],map=g,index=i,spawns=sp,seed=seed,arms={})
+-    for mode in ('baseline','lookahead'):
++    i=f['index'];g,row=maps[i];sp=[dict(v) for v in f['spawns']];sp[1]['angle']+=math.pi/2 if f['geometry']['bin']<4 else -math.pi/2;seed=f['seed'];rec=dict(name=f['name'],map=g,index=i,spawns=sp,seed=seed,arms={})
++    for mode in (('baseline','lookahead') if a.arms=='both' else ('lookahead',)):
+        z=run(row['map'],sp,seed,oracle,mode);b=json.dumps(z.pop('tape'),separators=(',',':')).encode();(out/f"{f['name']}-{mode}.json").write_bytes(b);z['tape_sha']=sha(b);rec['arms'][mode]=z;print(f['name'],mode,z['first_window'],z['first_hit'],z['hits'],z['selfhits'],z['score'],flush=True)
+     facts.append(rec);(out/'report.json').write_text(json.dumps(dict(source=source,scope=prereg['scope'],facts=facts),indent=2))
+ if __name__=='__main__':main()
+diff --git a/katatank/trainer_step.py b/katatank/trainer_step.py
+index b760af2f..28e3f273 100644
+--- a/katatank/trainer_step.py
++++ b/katatank/trainer_step.py
+@@ -150,7 +150,7 @@ class TrainerStep:
+         exec(compile(init,SOURCE+":939","exec"),self.env)
+         self.swa_model=self.env["swa_model"]
+         self.swa_update=compile(update,SOURCE+":1920","exec")
+-    def step(self,data,td,rows,*,timing_batch=None,own_action_batch=None):
++    def step(self,data,td,rows,*,timing_batch=None,own_action_batch=None,own_soft_batch=None):
+         import torch
+         from katago.train.trainloop_helpers import clip_gradients_and_record
+         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
+@@ -176,6 +176,16 @@ class TrainerStep:
+             from katatank.nn_model import forward
+             logits,_,_=forward(self.model,*inputs)
+             loss=loss+torch.nn.functional.cross_entropy(logits[:,0,:],labels,reduction="sum")
++        if own_soft_batch is not None:
++            # Actual measured controlled-game latency target, independent of
++            # the verified original root visit distribution.
++            a,b,c,d,e,y=own_soft_batch;device=next(self.model.parameters()).device
++            inputs=[torch.as_tensor(z,device=device) for z in (a,b,c,d,e)]
++            target=torch.as_tensor(y,device=device,dtype=torch.float32)
++            if not torch.isfinite(target).all() or (target<0).any() or (target[~inputs[2]]!=0).any() or not torch.allclose(target.sum(1),torch.ones(len(target),device=device),atol=1e-6,rtol=0):raise ValueError("invalid actual latency target")
++            from katatank.nn_model import forward
++            logits,_,_=forward(self.model,*inputs)
++            loss=loss-(target*torch.nn.functional.log_softmax(logits[:,0,:].masked_fill(~inputs[2],-5000.),dim=1)).sum()
+         if not torch.isfinite(loss):raise RuntimeError("nonfinite loss")
+         loss.backward()
+         if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in self.model.parameters()):raise RuntimeError("nonfinite gradient")

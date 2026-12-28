@@ -1,0 +1,162 @@
+diff --git a/katatank/duel_2p_pool.py b/katatank/duel_2p_pool.py
+index a1d7b894..4b7d7000 100644
+--- a/katatank/duel_2p_pool.py
++++ b/katatank/duel_2p_pool.py
+@@ -5,6 +5,7 @@ Timing includes the isolated opponent's IPC. This is not gVisor/server parity.
+ from __future__ import annotations
+ import argparse,hashlib,json,os,select,signal,subprocess,time
+ from pathlib import Path
++_MODULE_START=time.perf_counter_ns()
+ import numpy as np
+ import torch
+ from katatank.nn_features import ACTIONS,encode_public
+@@ -101,7 +102,8 @@ def main():
+     args=p.parse_args()
+     if not 1<=args.threads<=8:raise ValueError("CPU budget")
+     torch.set_num_threads(args.threads)
+-    t=load_checkpoint(args.checkpoint,allow_v17=True);model=t.model.eval();allrows=load_maps(args.maps)
++    at=time.perf_counter_ns();t=load_checkpoint(args.checkpoint,allow_v17=True);model=t.model.eval();model_load_ms=(time.perf_counter_ns()-at)/1e6
++    at=time.perf_counter_ns();allrows=load_maps(args.maps);maps_load_ms=(time.perf_counter_ns()-at)/1e6
+     selected=allrows[args.start:args.start+args.count];used=set(t.state.get('tank_train_maps',[]))|set(t.state.get('tank_opponent_train_maps',[]))
+     if args.start<0 or len(selected)!=args.count or args.count<1 or any(g in used for g,_ in selected):raise ValueError('evaluation map overlap or range')
+     code=identity()
+@@ -113,6 +115,12 @@ def main():
+     if args.learning_arm is not None:
+         if not args.fixed_scout or FEATURE_SCHEMA!=FEATURE or code['fire_profile']!=FIRE or trained_profile!=FIRE or args.profile_ablation or sha(args.checkpoint)!=WEIGHTS[args.learning_arm] or code['dirty'] or args.threads!=1 or args.start!=0 or args.count!=8:raise ValueError('strict learning inference configuration')
+         bind=learning_binding(sha(args.checkpoint),code,args.learning_arm)
++    from katatank.duel_runtime_init import prepare_runtime,toolchain,rss
++    startup=prepare_runtime(code['fire_profile'])
++    at=time.perf_counter_ns();startup['toolchain']=toolchain() if code['fire_profile']=='locked-flight-2p-v3' else None;startup['toolchain_capture_ms']=(time.perf_counter_ns()-at)/1e6
++    startup.update(schema='katatank-local-runtime-init-v1',source=code,model_sha256=sha(args.checkpoint),model_load_ms=model_load_ms,maps_load_ms=maps_load_ms,total_cli_startup_ms=(time.perf_counter_ns()-_MODULE_START)/1e6,scope='Local startup before first match; charged separately, excludes interpreter entry before module marker; not official timing or server compiler availability')
++    startup.update(rss())
++    with Path(str(args.out)+'.init.json').open('x') as f:json.dump(startup,f,indent=2);f.write('\n')
+     folder=Path(str(args.out)+'.tapes');folder.mkdir(exist_ok=False)
+     with open(args.out,'x',buffering=1) as f:
+         for g,row in selected:
+diff --git a/katatank/duel_coldstart_probe.py b/katatank/duel_coldstart_probe.py
+new file mode 100644
+index 00000000..09a06eb8
+--- /dev/null
++++ b/katatank/duel_coldstart_probe.py
+@@ -0,0 +1,67 @@
++"""Fresh-process local timing on actual retained game inputs. Never starts an opponent."""
++import time
++ENTRY=time.perf_counter_ns()
++import argparse,hashlib,json,os
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_2p_train import load_maps,new_arena
++from katatank.duel_provenance import identity,setup_id
++from katatank.checkpoint import load_checkpoint
++from katatank.trajectory import ModelPrior
++from katatank.nn_features import ACTIONS,FEATURE_SCHEMA,encode_public
++from katatank.native_arena import action
++from katatank.duel_runtime_init import prepare_runtime,toolchain,rss
++from katatank import duel_flight_oracle as flight
++IMPORT_END=time.perf_counter_ns()
++def H(b):return hashlib.sha256(b).hexdigest()
++def ms(t):return (time.perf_counter_ns()-t)/1e6
++def main():
++ p=argparse.ArgumentParser()
++ for k in ('maps','log','checkpoint','out','mode'):p.add_argument('--'+k,required=True)
++ a=p.parse_args()
++ if a.mode not in ('lazy','prewarm') or FEATURE_SCHEMA!='katatank-public-subcell-v2':raise ValueError('probe mode/schema')
++ code=identity();torch.set_num_threads(1)
++ # Source files are hash-checked by compiler; metadata is additionally retained.
++ at=time.perf_counter_ns();meta=toolchain();toolchain_ms=ms(at)
++ at=time.perf_counter_ns();t=load_checkpoint(a.checkpoint,allow_v17=True);policy=ModelPrior(t.model.eval());model_ms=ms(at)
++ raw=Path(a.log).read_bytes();rows=list(map(json.loads,raw.splitlines()));mhash=H(Path(a.checkpoint).read_bytes())
++ failed=rows[0];r=next(r for r in rows if r['map_sha256']==failed['map_sha256'] and r['seat']==1 and r['outcome']!='invalid')
++ if failed.get('invalid',{}).get('tick')!=60 or r['model_sha256']!=mhash or failed['model_sha256']!=mhash:raise ValueError('unexpected original failure / model')
++ maps=dict(load_maps(a.maps));row=maps[r['map_sha256']]
++ if setup_id(row)!=r['setup_sha256']:raise ValueError('setup mismatch')
++ path=Path(a.log+'.tapes')/(r['map_sha256']+'-1.json');tape_raw=path.read_bytes()
++ if H(tape_raw)!=r['tape_file_sha256']:raise ValueError('original tape hash')
++ tape=json.loads(tape_raw);events=[];original=flight.compiler
++ def traced():
++  before=original.cache_info()._asdict();start=time.perf_counter_ns()
++  try:return original()
++  finally:events.append(dict(elapsed_ms=ms(start),before=before,after=original.cache_info()._asdict(),rss=rss()))
++ traced.cache_info=original.cache_info;flight.compiler=traced
++ init=prepare_runtime('locked-flight-2p-v3' if a.mode=='prewarm' else 'unrestricted')
++ init_event_count=len(events)
++ at=time.perf_counter_ns();arena=new_arena(row);arena_ms=ms(at)
++ first_decision_ns=time.perf_counter_ns();out=[]
++ trace=hashlib.sha256();mismatches=[]
++ def decide(o,c):
++  at=time.perf_counter_ns();lo=len(events);f=encode_public(o,c);encode_ms=ms(at)
++  at=time.perf_counter_ns();prior=policy([f])[0];network_ms=ms(at)
++  at=time.perf_counter_ns();i=int(np.argmax(prior));act=ACTIONS[i];action(act);validation_ms=ms(at)
++  h=hashlib.sha256()
++  for z in f:h.update(np.asarray(z).tobytes())
++  return dict(action=act,features_sha256=h.hexdigest(),probabilities_sha256=H(np.asarray(prior).tobytes()),encode_ms=encode_ms,network_ms=network_ms,validation_ms=validation_ms,decision_ms=encode_ms+network_ms+validation_ms,compiler_events=events[lo:],legal=bool(f[2][i]))
++ warm=None
++ for tick,acts in tape:
++  if arena.tick!=tick or arena.terminal:raise ValueError('tape sequence')
++  o,c=arena.observation(1);v=decide(o,c)
++  if v['action']!=acts[1] or not v['legal']:mismatches.append(dict(tick=tick,expected=acts[1],actual=v['action'],legal=v['legal']))
++  out.append(dict(tick=tick,**v))
++  if tick==60:
++   warm=decide(o,c)
++   if any(warm[k]!=v[k] for k in ('action','features_sha256','probabilities_sha256')):raise ValueError('warm identical input changed')
++  trace.update(json.dumps(acts,separators=(',',':'),sort_keys=True).encode()+b'\n');arena.advance(acts)
++ terminal,cfg=arena.native_state_bytes()
++ if not arena.terminal or trace.hexdigest()!=r['trace_sha256'] or H(terminal+bytes(cfg))!=r['terminal_state_sha256']:raise ValueError('terminal/trace mismatch')
++ d=dict(schema='katatank-coldstart-local-v1',source=code,mode=a.mode,scope='retained reverse seat1 same map/model; first seat0 timeout had no partial tape, not exact reproduction; no opponent executed, 0 new games',pid=os.getpid(),original_log_sha256=H(raw),original_failed=failed,original_tape_sha256=H(tape_raw),map=r['map_sha256'],seat=1,model_sha256=mhash,feature_schema=FEATURE_SCHEMA,toolchain=meta,toolchain_ms=toolchain_ms,module_import_ms=(IMPORT_END-ENTRY)/1e6,model_load_ms=model_ms,init=init,arena_construction_ms=arena_ms,first_decision_ns=first_decision_ns,entry_ns=ENTRY,startup_entry_ms=(first_decision_ns-ENTRY)/1e6,initial_compiler_events=events[:init_event_count],compiler_events=events,decisions=out,warm_repeat_tick60=warm,mismatches=mismatches,terminal_verified=True,peak=rss())
++ Path(a.out).write_text(json.dumps(d,indent=2)+'\n')
++ if mismatches:raise SystemExit(2)
++if __name__=='__main__':main()
+diff --git a/katatank/duel_runtime_init.py b/katatank/duel_runtime_init.py
+new file mode 100644
+index 00000000..91270050
+--- /dev/null
++++ b/katatank/duel_runtime_init.py
+@@ -0,0 +1,26 @@
++"""Explicit local game-referee initialization, with attributed measured costs.
++
++Uses only existing same-process immutable checked-source compiler and cache.
++No persisted or third-party binary is loaded; a fresh Python process compiles
++again. This is local development scheduling, not an official runtime guarantee.
++"""
++import hashlib,platform,resource,shutil,subprocess,sys,time
++from pathlib import Path
++def rss():
++ return dict(self_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,children_peak_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)
++def prepare_runtime(fire_profile):
++ from katatank.referee_build import load
++ start=time.perf_counter_ns();load();ref=(time.perf_counter_ns()-start)/1e6
++ out=dict(referee_init_ms=ref,certificate_init_ms=0.,certificate_cache_before=None,certificate_cache_after=None)
++ if fire_profile=='locked-flight-2p-v3':
++  from katatank.duel_flight_oracle import compiler
++  out['certificate_cache_before']=compiler.cache_info()._asdict()
++  at=time.perf_counter_ns();compiler();out['certificate_init_ms']=(time.perf_counter_ns()-at)/1e6
++  out['certificate_cache_after']=compiler.cache_info()._asdict()
++ out['total_runtime_init_ms']=(time.perf_counter_ns()-start)/1e6;out.update(rss())
++ return out
++def toolchain():
++ from katatank.referee_build import ARCHIVE_SHA,SOURCE_SHA
++ gcc=Path(shutil.which('gcc') or '').resolve()
++ if not gcc.is_file():raise RuntimeError('local GCC not available')
++ return dict(archive_sha256=ARCHIVE_SHA,referee_c_sha256=SOURCE_SHA['referee.c'],flight_module_sha256=hashlib.sha256(Path(__file__).with_name('duel_flight_oracle.py').read_bytes()).hexdigest(),gcc_sha256=hashlib.sha256(gcc.read_bytes()).hexdigest(),gcc_version=subprocess.check_output([str(gcc),'--version'],text=True).splitlines()[0],gcc_target=subprocess.check_output([str(gcc),'-dumpmachine'],text=True).strip(),platform=platform.system(),machine=platform.machine(),python=sys.version.split()[0],cache_scope='only existing lru_cache in current process; no cross-process binary reuse')
+diff --git a/katatank/test_duel_runtime_init.py b/katatank/test_duel_runtime_init.py
+new file mode 100644
+index 00000000..94d3f693
+--- /dev/null
++++ b/katatank/test_duel_runtime_init.py
+@@ -0,0 +1,16 @@
++"""No opponent, no compiler required; scope/exception negative controls."""
++import unittest
++from collections import namedtuple
++from unittest.mock import Mock,patch
++from katatank.duel_runtime_init import prepare_runtime
++class RuntimeInit(unittest.TestCase):
++ def test_profile_only_and_cache_identity(self):
++  info=namedtuple('Cache','hits misses maxsize currsize')
++  compiler=Mock();compiler.cache_info.side_effect=[info(0,0,1,0),info(0,1,1,1)]
++  with patch('katatank.referee_build.load') as load,patch('katatank.duel_flight_oracle.compiler',compiler):
++   a=prepare_runtime('unrestricted');self.assertEqual(a['certificate_init_ms'],0.);compiler.assert_not_called()
++   b=prepare_runtime('locked-flight-2p-v3');self.assertEqual(b['certificate_cache_after']['misses'],1);compiler.assert_called_once();self.assertEqual(load.call_count,2)
++ def test_failure_propagates(self):
++  with patch('katatank.referee_build.load'),patch('katatank.duel_flight_oracle.compiler') as c:
++   c.cache_info.return_value=Mock();c.side_effect=RuntimeError('compiler failure')
++   with self.assertRaisesRegex(RuntimeError,'compiler failure'):prepare_runtime('locked-flight-2p-v3')

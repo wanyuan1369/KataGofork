@@ -1,0 +1,181 @@
+diff --git a/katatank/duel_single_live.py b/katatank/duel_single_live.py
+new file mode 100644
+index 00000000..ab94fffd
+--- /dev/null
++++ b/katatank/duel_single_live.py
+@@ -0,0 +1,152 @@
++"""External wall-clock, memory-limited, isolated actual single-file games.
++No Torch or native solver in the deployed worker. Original local referee and
++unchanged independently sandboxed Baby only. Local Linux approximation, not
++claimed gVisor/0.5CPU server equivalence.
++"""
++import argparse,time,os,json,signal,select,subprocess,hashlib,tempfile,statistics,math
++from pathlib import Path
++import numpy as np
++from katatank.duel_2p_train import load_maps,new_arena
++from katatank.duel_provenance import identity,setup_id
++from katatank.duel_2p_pool import Baby
++from katatank.duel_event_oracle import Oracle
++from katatank.duel_forward_cert import certifier
++from katatank.native_arena import action
++from katatank.nn_features import ACTIONS
++from katatank.duel_fire_funnel import physics
++DIGEST='ba7fd4ae685be2598ceb16ff51688c302d47416abdeb2edfbd51dd47253edacc'
++def h(b):return hashlib.sha256(b).hexdigest()
++def dump(p,z):p.write_text(json.dumps(z,ensure_ascii=False,indent=2)+'\n')
++def js(p):return json.loads(p.read_bytes())
++def nsha(a):r,c=a.native_state_bytes();return h(r+bytes(c))
++class Single:
++ def __init__(self,path):
++    self.p=None;self.info=None;self.initial_ms=None
++    if h(Path(path).read_bytes())!=DIGEST:raise ValueError('wrong exact agent')
++    import sys,numpy
++    interp=Path(sys.executable).resolve();dist=interp.parent.parent;npdir=Path(numpy.__file__).resolve().parent;nplibs=npdir.parent/'numpy.libs'
++    worker=Path(__file__).with_name('single_live_worker.py').resolve()
++    cmd=['unshare','--user','--map-root-user','--net','bwrap','--unshare-pid','--unshare-ipc','--unshare-uts','--die-with-parent','--new-session','--clearenv']
++    for d in ('/usr','/lib','/lib64',str(dist)):cmd+=['--ro-bind',d,d]
++    cmd+=['--dir','/pkg','--ro-bind',str(npdir),'/pkg/numpy']
++    if nplibs.is_dir():cmd+=['--ro-bind',str(nplibs),'/pkg/numpy.libs']
++    cmd+=['--proc','/proc','--dev','/dev','--tmpfs','/tmp','--ro-bind',str(Path(path).resolve()),'/single.py','--ro-bind',str(worker),'/worker.py','--cap-drop','ALL']
++    for k,v in [('PATH','/usr/bin:/bin'),('OPENBLAS_NUM_THREADS','1'),('OMP_NUM_THREADS','1'),('MKL_NUM_THREADS','1'),('NUMEXPR_NUM_THREADS','1')]:cmd+=['--setenv',k,v]
++    cmd+=['/usr/bin/prlimit','--as=536870912','--cpu=180','--nproc=24','--nofile=32','--fsize=2097152','--',str(interp),'-I','-B','/worker.py']
++    start=time.perf_counter()
++    try:
++        self.p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,start_new_session=True,bufsize=0,env={'PATH':'/usr/bin:/bin'})
++        os.set_blocking(self.p.stdin.fileno(),False);self.info=self.recv(20)
++        self.initial_ms=(time.perf_counter()-start)*1000.
++        if not self.info.get('ready') or self.info['agent_sha256']!=DIGEST or self.info['as_limit']!=[536870912,536870912] or self.initial_ms>20000:raise RuntimeError('load/limit/identity')
++    except BaseException:
++        self.close();raise
++ def recv(self,seconds):
++    end=time.monotonic()+seconds;data=b''
++    while len(data)<=4096:
++        if not select.select([self.p.stdout],[],[],max(0,end-time.monotonic()))[0]:raise TimeoutError('single response')
++        q=os.read(self.p.stdout.fileno(),4096)
++        if not q:raise RuntimeError('single process exited')
++        data+=q
++        if data.endswith(b'\n'):return json.loads(data)
++    raise ValueError('single response overflow')
++ def call(self,o,c):
++    packet=(json.dumps([o,c],separators=(',',':'),allow_nan=False)+'\n').encode()
++    if len(packet)>1024*1024:raise ValueError('oversized observation')
++    data=memoryview(packet);end=time.monotonic()+.5
++    while data:
++        if not select.select([],[self.p.stdin],[],max(0,end-time.monotonic()))[1]:raise TimeoutError('single input')
++        n=os.write(self.p.stdin.fileno(),data)
++        if n<=0:raise RuntimeError('single closed')
++        data=data[n:]
++    q=self.recv(max(0,end-time.monotonic()))
++    return q['action'],q
++ def close(self):
++    if self.p is not None:
++      if self.p.poll() is None:
++        try:os.killpg(self.p.pid,signal.SIGKILL)
++        except ProcessLookupError:pass
++      self.p.wait(timeout=2);self.p.stdin.close();self.p.stdout.close();self.p=None
++
++def run(row,g,item,seat,agent,opponent,source):
++ a=new_arena(row);one=other=None;tape=[];times=[];trace=hashlib.sha256()
++ f=dict(scope=item['scope'],index=item['index'],map_sha256=g,setup_sha256=item['setup'],seed=item['seed'],seat=seat,source=source,agent_sha256=DIGEST,outcome='invalid',invalid=None,timing_scope='Linux local, hard 512MiB virtual address space to deployed worker; no equivalent gVisor/0.5CPU guarantee',initial_state_sha256=nsha(a))
++ try:
++    one=Single(agent);f['single_import']=one.info;f['single_initial_wall_ms']=one.initial_ms
++    at=time.perf_counter();other=Baby(opponent);f['opponent_initial_wall_ms']=(time.perf_counter()-at)*1000;f['opponent']=other.info
++    if f['opponent_initial_wall_ms']>20000:raise TimeoutError('opponent initial')
++    while not a.terminal:
++        acts=[None,None]
++        for s in (0,1):
++            o,c=a.observation(s);at=time.perf_counter();phase=o['phase'];q=None
++            try:
++                if s==seat:acts[s],q=one.call(o,c)
++                else:acts[s]=other.call(o,c)
++                action(acts[s])
++                wall=(time.perf_counter()-at)*1000
++                rec=dict(tick=a.tick,seat=s,phase=phase,wall_ms=wall,action=acts[s],worker_agent_ms=q.get('agent_ms') if q else None,worker_rss_kib=q.get('rss_kib') if q else None)
++                times.append(rec)
++                if wall>100:
++                    f['invalid']=dict(reason='hard decision deadline',tick=a.tick,seat=s,ms=wall)
++                    raise TimeoutError('deadline')
++            except Exception as ex:
++                if f['invalid'] is None:f['invalid']=dict(reason=type(ex).__name__,tick=a.tick,seat=s,ms=(time.perf_counter()-at)*1000)
++                raise
++        tape.append([a.tick,acts]);trace.update(json.dumps(acts,sort_keys=True,separators=(',',':')).encode()+b'\n');a.advance(acts)
++    pts,_=a.scores();f.update(outcome={0:'loss',50:'draw',100:'win'}[pts[seat]],scores=[pts[0],pts[1]],terminal_state_sha256=nsha(a),trace_sha256=trace.hexdigest(),native_fallback_frames=0)
++ except Exception as ex:
++    if f['invalid'] is None:f['invalid']=dict(reason=type(ex).__name__,tick=a.tick)
++ finally:
++    if other:other.close()
++    if one:one.close()
++ f['tick']=a.tick;f['calls']=[sum(x['seat']==i for x in times) for i in (0,1)];f['peak_ms']=[max((x['wall_ms'] for x in times if x['seat']==i),default=None) for i in (0,1)]
++ own=[x for x in times if x['seat']==seat];f['single_max_rss_kib']=max((x['worker_rss_kib'] for x in own),default=f.get('single_import',{}).get('rss_kib',0))
++ f['single_first_preparation_ms']=next((x['wall_ms'] for x in own if x['phase']=='preparation'),None);f['single_first_battle_ms']=next((x['wall_ms'] for x in own if x['phase']=='battle'),None)
++ for key,ls in [('single_preparation_wall', [x['wall_ms'] for x in own if x['phase']=='preparation']),('single_battle_wall',[x['wall_ms'] for x in own if x['phase']=='battle'])]:
++    f[key]=dict(count=len(ls),p50=float(np.percentile(ls,50)),p95=float(np.percentile(ls,95)),p99=float(np.percentile(ls,99)),max=max(ls)) if ls else None
++ return f,tape,times
++
++def audit(row,f,tape):
++ if f['outcome']=='invalid':return dict(seat=f['seat'],outcome='invalid',reason=f['invalid'])
++ s=f['seat'];a=new_arena(row);ev=[];windows=[];shots=0;fire_requests=0;first_open=None;trace=hashlib.sha256()
++ with tempfile.TemporaryDirectory() as tmp:
++    oracle=Oracle(tmp)
++    for tick,acts in tape:
++        assert a.tick==tick
++        if tick>=60:
++            o,c=a.observation(s)
++            if first_open is None:first_open=dict(tick=tick,players=[dict(tank_type=x['tankType'],hp=x['hp'],max_hp=x['maxHp']) for x in o['players']])
++            active=any(b['ownerId']==o['self']['id'] for b in o['bullets'])
++            gate=certifier(o,c);eligible=any(gate(v) for v in ACTIONS[7:] if v['fire'])
++            if eligible and not active:windows.append(tick)
++            if active and (acts[s].get('fire') or acts[s].get('move',0)!=0):raise ValueError('lock abandoned')
++            if acts[s].get('fire'):
++                if not gate(acts[s]):raise ValueError('short certificate missing')
++                fire_requests+=1
++            shadow=a.clone();_,n=physics(shadow,acts,s);shots+=n
++        ev+=oracle.step(a,acts)
++        if tick>=60 and shadow.native_state_bytes()!=a.native_state_bytes():raise ValueError('physics mismatch')
++        trace.update(json.dumps(acts,sort_keys=True,separators=(',',':')).encode()+b'\n')
++ pts,_=a.scores()
++ if not a.terminal or nsha(a)!=f['terminal_state_sha256'] or [pts[0],pts[1]]!=f['scores'] or trace.hexdigest()!=f['trace_sha256']:raise ValueError('terminal mismatch')
++ hits=[z for z in ev if z['owner']==s and z['victim']!=s];selfhits=[z for z in ev if z['owner']==s and z['victim']==s]
++ return dict(seat=s,outcome=f['outcome'],score=f['scores'][s],verified_original_C=True,first_battle=first_open,short_windows=windows,fire_requests=fire_requests,actual_own_shots=shots,hits=hits,self_hits=selfhits,storm_hits=list(a.match.S.stormHits[:2]),terminal_sha=nsha(a))
++def main():
++ p=argparse.ArgumentParser();p.add_argument('--prereg',required=True);p.add_argument('--maps',required=True);p.add_argument('--near',required=True);p.add_argument('--agent',required=True);p.add_argument('--opponent',required=True);p.add_argument('--out',required=True);p.add_argument('--part',choices=('near-even','odd','all'),required=True);z=p.parse_args()
++ torch_dummy=None # no Torch model import or inference in active deployment worker
++ m=js(Path(z.prereg));src=identity();allmap=dict(load_maps(z.maps));near=js(Path(z.near));out=Path(z.out);out.mkdir(exist_ok=False)
++ if m['source']!=src or h(Path(z.agent).read_bytes())!=m['agent_sha256'] or h(Path(z.maps).read_bytes())!=m['normal_maps_sha256'] or h(Path(z.near).read_bytes())!=m['near_file_sha256']:raise ValueError('prereg')
++ planned=[x for x in m['items'] if z.part=='all' or (z.part=='near-even' and (x['scope']=='synthetic-near' or x['index']%2==0)) or (z.part=='odd' and x['scope']=='standard-development' and x['index']%2==1)]
++ summary=[]
++ for item in planned:
++    r=near if item['scope']=='synthetic-near' else allmap[item['map']]
++    if setup_id(r)!=item['setup']:raise ValueError('wrong setup')
++    for seat in (0,1):
++        folder=out/f"{item['scope']}-{item['index']}-{seat}";folder.mkdir()
++        f,tape,timing=run(r,item['map'],item,seat,z.agent,z.opponent,src)
++        tape_file=folder/'tape.json';dump(tape_file,tape);time_file=folder/'timings.json';dump(time_file,timing)
++        f.update(tape_sha256=h(tape_file.read_bytes()),timing_sha256=h(time_file.read_bytes()),prereg_sha256=h(Path(z.prereg).read_bytes()));dump(folder/'result.json',f)
++        au=audit(r,f,tape);dump(folder/'audit.json',au)
++        summary.append(dict(result=f,audit=au,path=folder.name));print(item['scope'],item['index'],seat,f['outcome'],f.get('invalid'),flush=True)
++ dump(out/'report.json',summary)
++if __name__=='__main__':main()
+diff --git a/katatank/single_live_worker.py b/katatank/single_live_worker.py
+new file mode 100644
+index 00000000..1c044a7a
+--- /dev/null
++++ b/katatank/single_live_worker.py
+@@ -0,0 +1,17 @@
++"""Narrow stdlib process protocol for the exact exported virtual-game agent."""
++import sys,time,json,hashlib,resource,importlib.util
++sys.path.insert(0,'/pkg')
++start=time.perf_counter()
++file='/single.py'
++digest=hashlib.sha256(open(file,'rb').read()).hexdigest()
++if digest!='ba7fd4ae685be2598ceb16ff51688c302d47416abdeb2edfbd51dd47253edacc':raise RuntimeError('wrong deployment bytes')
++spec=importlib.util.spec_from_file_location('actual_single',file);model=importlib.util.module_from_spec(spec);spec.loader.exec_module(model)
++def emit(o):
++ sys.stdout.write(json.dumps(o,separators=(',',':'),allow_nan=False)+'\n');sys.stdout.flush()
++emit(dict(ready=True,agent_sha256=digest,load_ms=(time.perf_counter()-start)*1000,as_limit=list(resource.getrlimit(resource.RLIMIT_AS)),rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
++for line in sys.stdin:
++ if len(line)>1024*1024:raise RuntimeError('input too large')
++ o,c=json.loads(line);at=time.perf_counter()
++ a=model.agent(o,c)
++ if not isinstance(a,dict):raise RuntimeError('non-dict action')
++ emit(dict(action=a,agent_ms=(time.perf_counter()-at)*1000,rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))

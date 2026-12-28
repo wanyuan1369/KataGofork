@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R59.json",
+      "immutable_round": "katatank/rounds/R60.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -464,9 +464,9 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "Verified genuine improvement in first firing opportunity only on a stage-local geometry; no ordinary-start wins. Fourth vetted feedback task rechecked 32 old games, not new games, and retained all eight blockers.",
+    "round_end": "Runnable NumPy file without runtime compilation. Real known-normal 15L+1 opponent timeout, zero shots; custom near 2L, 2 shots/2 hits. 3416 local IPC decisions within 100ms. No normal victories, no official sandbox or formal blind.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R59.json",
+    "latest_evidence_ledger": "katatank/rounds/R60.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,41 +578,47 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R59.json",
-      "replay_only_round": "S7Q4",
-      "actual_new_confirmed_development_result": "same-stage custom near 2/2 hit initially, 0/2 wins; not a standard start improvement",
-      "persistent_issue": "no before-injury certified normal window on 372 near decisions matched to actual logs"
+      "ledger": "katatank/rounds/R60.json",
+      "post_training_research_native_games": 32,
+      "actual_standalone_native_games": 18,
+      "portable_policy": "short-only conservative, not globally identical to full teacher",
+      "current_private_queue": "S7Q4/rev5; no new private receipt generated"
     },
     "current_actionable_tasks": [
       {
         "id": "CREATE_BEFORE_DAMAGE_WINDOW",
         "status": "open",
-        "accept": "Train relative movement with a moving independent in-game actor and verify that a physically certified opportunity is created before initial HP loss. Compare full original-start paired games and actual first hit; mere distance or static target hits are not success."
+        "acceptance": "Separate insufficient real legal geometry from an overly conservative mask using blinded-to-policy fixed-tape original-C counterfactuals. Successful diagnostic counterfactuals are not deployable certificates or wins."
       },
       {
-        "id": "SECOND_WINDOW",
+        "id": "DEPLOYED_GAME_FIRE",
         "status": "open",
-        "accept": "Stage-near pure-network first window now works in both seats, but produces one hit then loses. Train response-conditioned subsequent opportunities on own lawful observations; verify second and third hits in complete games, not a better first-state logit."
+        "acceptance": "Keep original public inputs and train the own movement controller to create more than an initial stage-local shot. Need shots and enemy hits on distinct original geometries without self hits, then full native victories."
       },
       {
-        "id": "NATIVE_WINS",
+        "id": "DYNAMIC_TRANSFER",
         "status": "open",
-        "accept": "Stage-local and static/moving practice cannot count. Need repeatable original-start native wins on multiple maps/seats, independent holdout still sealed."
+        "acceptance": "Static relative heading alone and a small own-action latency loss failed to transfer; use ordered lawful observation histories and disjoint course families; compare against equal original-root training plus fixed examples; do not enlarge on opponent only after gate failure."
       },
       {
         "id": "PERFORMANCE",
         "status": "open",
-        "accept": "Root-only preserved actual 107.803ms timeout in normal game; ensure all required source-bound trials valid and no dangerous self damage."
+        "acceptance": "Keep all research and portable hard timeouts. Verify cold module+all real steps under deployment-equivalent quota; local 512MiB and IPC are real, not gVisor/half-CPU."
+      },
+      {
+        "id": "NATIVE_WINS",
+        "status": "open",
+        "acceptance": "0 ordinary wins in this 32-game research pair or the 16-game portable normal arm. Native multi-map both-seat wins first, blind later; no website submission."
       },
       {
         "id": "INDEPENDENT",
         "status": "open",
-        "accept": "Real R58 CI still failed upstream live drift and ancestry guards before independent candidate fixtures. No third-party approval or official server verification."
+        "acceptance": "Actual previous CI did not pass. Preserve protected master and blocked upstream drift and rejected candidate ancestry. No independent external org signed decision."
       },
       {
         "id": "NEXT_REVIEWED_TRAINING",
         "status": "open",
-        "accept": "The selector executed one previously unseen archived transfer review and recognized that there is no unrun approved recipe. Add a distinctly tested training recipe based on these genuine open issues; do not rename or replay old negative batches as new learning."
+        "acceptance": "Attach a genuinely new reviewed executable recipe to archived queue. Private revision5 stayed unchanged in this round. The separate portable-evidence reader emits observed blockers; it is not a universal repair loop."
       }
     ]
   }

@@ -1,18 +1,19 @@
 {
-  "round": "R59",
-  "path": "katatank/rounds/R59.json",
-  "sha256": "a4f2188289f1650132501754a54f5c999fca7c6a5f023da39e0976c4fa1103fa",
+  "round": "R60",
+  "path": "katatank/rounds/R60.json",
+  "sha256": "07c6c785f3ea1b088d9abebcffca7866d3c4427266c7120a7eeb1b0912e4b711",
   "release": "BLOCKED",
   "open_task_ids": [
     "CREATE_BEFORE_DAMAGE_WINDOW",
-    "SECOND_WINDOW",
-    "NATIVE_WINS",
+    "DEPLOYED_GAME_FIRE",
+    "DYNAMIC_TRANSFER",
     "PERFORMANCE",
+    "NATIVE_WINS",
     "INDEPENDENT",
     "NEXT_REVIEWED_TRAINING"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "Verified genuine improvement in first firing opportunity only on a stage-local geometry; no ordinary-start wins. Fourth vetted feedback task rechecked 32 old games, not new games, and retained all eight blockers."
+  "status": "Runnable NumPy file without runtime compilation. Real known-normal 15L+1 opponent timeout, zero shots; custom near 2L, 2 shots/2 hits. 3416 local IPC decisions within 100ms. No normal victories, no official sandbox or formal blind."
 }

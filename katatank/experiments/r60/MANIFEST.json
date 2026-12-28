@@ -1,0 +1,40 @@
+{
+  "live-standalone": {
+    "base_commit": "57a1b64c5722229625d587ae6521b18e057b4ba2",
+    "target_local_commit": "b36f5f286e7cc107485872a8873eb4f0fcc9fce5",
+    "expected_tree": "fd3646696bbe82672a4c6cbba394c6b17eb4efc7",
+    "patch_sha256": "ce086f83b2da1d90758ea0956bd397201a10fac11b1b9956f92e7bab60a12d1b",
+    "changed": [
+      "katatank/duel_single_live.py",
+      "katatank/single_live_worker.py"
+    ],
+    "base_source": "R59 public branch or experiments/r59/MANIFEST.json"
+  },
+  "cold-physics": {
+    "base_commit": "97b3236bcd081ac766995b48a1ccb1ad6d2519a2",
+    "target_local_commit": "1650de8a0337ee4dab8f2bf8b4ec300f0c6c9549",
+    "expected_tree": "e98677fff0d9e0df294e8199b65edc13052c60cc",
+    "patch_sha256": "211abddcf529761d1ea8343a06868498ba37e4976483912bd9ec82aae00c2f32",
+    "changed": [
+      "katatank/duel_2p_pool.py",
+      "katatank/duel_coldstart_probe.py",
+      "katatank/duel_runtime_init.py",
+      "katatank/test_duel_runtime_init.py"
+    ],
+    "base_source": "R59 public branch or experiments/r59/MANIFEST.json"
+  },
+  "dynamic-curriculum": {
+    "base_commit": "536ec71d29445e8cd1c730ecfe41540b8fe93df0",
+    "target_local_commit": "5061dea8b9a8652f1031d0c1d8c0330d7202f440",
+    "expected_tree": "e82bee02526647b19efd64b35304a4b133d807bf",
+    "patch_sha256": "9831ae699ee468f3a12fdf2c19a1c0c6f74f49a4077e19cc698807eb78b48f4d",
+    "changed": [
+      "katatank/duel_dynamic_latency_train.py",
+      "katatank/duel_dynamic_model_eval.py",
+      "katatank/duel_dynamic_own_aux.py",
+      "katatank/duel_dynamic_window_pilot.py",
+      "katatank/trainer_step.py"
+    ],
+    "base_source": "R59 public branch or experiments/r59/MANIFEST.json"
+  }
+}
