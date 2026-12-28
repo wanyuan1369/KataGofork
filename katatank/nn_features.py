@@ -28,7 +28,7 @@ def zone_scale(s):
     if t<s.stormEnd:return s.holdScale+(s.finalScale-s.holdScale)*(t-s.holdE)/(s.stormEnd-s.holdE)
     return s.finalScale
 
-def encode_public(obs,configuration):
+def encode_public(obs,configuration,fire_cache=None):
     """Only documented public state. No native state, inference of hidden
     cooldown, kill/elim history, bullet bounces or opponent pickup progress.
     Retain established projection shapes; unobservable slots are neutral zero.
@@ -113,17 +113,21 @@ def encode_public(obs,configuration):
         guarded=profile()!='unrestricted' and n==2 and not prep
         use_wide=guarded and profile() in ('forward-contact-2p-v2','locked-flight-2p-v3')
         locked=guarded and profile()=='locked-flight-2p-v3';live_own=locked and any(b['ownerId']==me['id'] for b in obs['bullets'])
+        short_ids=None;cached_long=None
         if use_wide:
-            from katatank.duel_forward_cert import certifier
-            gate=certifier(obs,configuration)
+            if fire_cache is not None and not live_own:
+                short_ids,cached_long=fire_cache.bundle(obs,configuration,locked)
+            else:
+                from katatank.duel_forward_cert import certifier
+                gate=certifier(obs,configuration)
         if locked and not live_own:
             from katatank.duel_flight_oracle import full_flight
-            extra=full_flight(obs,configuration)[0]
+            extra=(cached_long if cached_long is not None else full_flight(obs,configuration))[0]
         else:extra=False
         cert=contact(obs,configuration) if guarded and not use_wide else False
         for a in legal_actions(obs):
             if live_own and (a.get('move',0)!=0 or a.get('fire',False)):continue
-            if not guarded or not a.get("fire",False) or (gate(a) if use_wide else allowed(a,cert)) or (extra and not a['move'] and not a['turn']):legal[ACTIONS.index(a)]=True
+            if not guarded or not a.get("fire",False) or ((ACTIONS.index(a) in short_ids if short_ids is not None else gate(a)) if use_wide else allowed(a,cert)) or (extra and not a['move'] and not a['turn']):legal[ACTIONS.index(a)]=True
     iy,ix=valid_cell(me["x"],me["y"])
     if not np.isfinite(glob).all() or not np.isfinite(sp).all():raise ValueError("nonfinite public features")
     return sp,glob,legal,iy*POS_LEN+ix,prep

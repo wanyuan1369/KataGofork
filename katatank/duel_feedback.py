@@ -25,7 +25,7 @@ def empty():return dict(schema='katatank-open-queue-v1',revision=0,last_round=No
 def meta(s):return json.loads((s/'queue.json').read_bytes()) if (s/'queue.json').exists() else empty()
 SPECS={
  'EVIDENCE':(0,'duel_feedback','Supply every required artifact, hash and provenance; re-run checker on a fresh round.',('manifest',)),
- 'PERFORMANCE':(1,'duel_2p_pool','Both arms have exactly the predeclared map/seat keys, correct native hashes, no fallback/errors, no step over 100 ms.',('candidate','baseline')),
+ 'PERFORMANCE':(1,'duel_2p_pool','Both fresh arms have exactly the predeclared map/seat keys, correct native hashes, no fallback/errors, no step over 100 ms. Cache repair also requires exact complete historical action replay and measured timing benefit without erasing older failure.',('candidate','baseline','historical_baseline','replay','baseline_safety','baseline_funnel')),
  'SELF_HIT':(1,'duel_safe_fire/duel_flight_oracle','No source-owned projectile damage or lethal self-shot in valid frozen paired games including at least two opponent hits; synthetic controls also required.',('safety','candidate','controls')),
  'NN_ONLY_FIRE':(2,'duel_timing/duel_curriculum','Same reviewed self-trained neural deployment, without a scripted movement wrapper, must deliver verified enemy hits on two distinct real maps and no self damage. A frozen-weight hybrid cannot close this issue.',('candidate','funnel','training')),
  'NO_FIRE':(2,'duel_fire_funnel/duel_timing','At least two distinct maps with actual emitted shots and enemy hits under the public-only guard; terminal replays show zero self damage.',('safety','funnel')),
@@ -60,7 +60,9 @@ CI_REQUIRED=frozenset(('evidence-contract','compare','separate-controller/indepe
     'required-verdict'))
 CONTROL_REQUIRED=frozenset(('wall-reflection-positive','clear-lane-negative','self-reflection-rejected'))
 from katatank.duel_hybrid_binding import REPAIR,PARAMS,binding
-REPAIR_ISSUES={'timing-physics-v1':'NO_FIRE','evidence-recheck-v1':'EVIDENCE',REPAIR:'NO_WINDOW'}
+from katatank.duel_performance_binding import PERFORMANCE_REPAIR,performance_binding
+from katatank.duel_performance_verify import expected_policy,verify_history_and_replay,verify_baseline_safety
+REPAIR_ISSUES={'timing-physics-v1':'NO_FIRE','evidence-recheck-v1':'EVIDENCE',REPAIR:'NO_WINDOW',PERFORMANCE_REPAIR:'PERFORMANCE'}
 def verify_ci(ci,b):
     commits={z['source'].get('commit') for z in b.values()}
     trees={z['source'].get('tree') for z in b.values()}
@@ -123,17 +125,18 @@ def verified_tapes(manifest,base,proof,a,b,f):
         k=z['map'],z['seat'],z['tick']
         if k in seen or k not in expected or z['requested']!=bool(expected[k].get('fire')):raise ValueError('decision trace not linked to tape')
         seen.add(k)
-        if manifest.get('repair')==REPAIR:
+        if manifest.get('repair') in (REPAIR,PERFORMANCE_REPAIR):
+            if manifest.get('repair')==PERFORMANCE_REPAIR and z.get('decision_cache')!=manifest.get('_cache_arm'):raise ValueError('decision cache arm differs')
             if z.get('action')!=expected[k] or z.get('reconstructed_action')!=expected[k] or z.get('policy_sha256')!=f['policy_binding']['policy_sha256']:raise ValueError('hybrid reconstructed action/binding mismatch')
             if z['requested'] and (not z.get('certified_window') or z.get('selected_certificate') not in ('forward-contact','full-flight')):raise ValueError('hybrid uncertified request')
             if z.get('certified_window'):hybrid_windows.add(z['map'])
             hybrid_emitted+=z['emitted']
         if z['reason']!='preparation':hist[z['reason']]+=1
     if seen!=set(expected) or dict(hist)!=f['attribution']:raise ValueError('decision trace coverage/attribution mismatch')
-    if manifest.get('repair')==REPAIR and hybrid_emitted!=f.get('metrics',{}).get('actual_emitted',0):raise ValueError('hybrid emission trace total mismatch')
+    if manifest.get('repair') in (REPAIR,PERFORMANCE_REPAIR) and hybrid_emitted!=f.get('metrics',{}).get('actual_emitted',0):raise ValueError('hybrid emission trace total mismatch')
     return hybrid_windows
 def check_stages(stagepath,stages,repair):
-    expected=['paired','safety','diagnosis'] if repair==REPAIR else ['training','paired','safety','diagnosis']
+    expected=(['replay','baseline','candidate','baseline_safety','safety','baseline_diagnosis','diagnosis'] if repair==PERFORMANCE_REPAIR else ['paired','safety','diagnosis'] if repair==REPAIR else ['training','paired','safety','diagnosis'])
     if [x['stage'] for x in stages]!=expected:raise ValueError('required stage missing, duplicated or out of sequence')
     failed=[]
     for row in stages:
@@ -144,8 +147,10 @@ def check_stages(stagepath,stages,repair):
     return failed
 def derive(manifest,base):
     req=('baseline','candidate','safety','funnel','ci','training')+ (('controls',) if 'controls' in manifest.get('files',{}) else ())
-    if manifest.get('repair') in ('timing-physics-v1',REPAIR):req+=('stages',)
-    if manifest.get('repair')==REPAIR:req+=('weight_origin',)
+    repair=manifest.get('repair');performance=repair==PERFORMANCE_REPAIR;is_hybrid=repair in (REPAIR,PERFORMANCE_REPAIR)
+    if repair in ('timing-physics-v1',REPAIR,PERFORMANCE_REPAIR):req+=('stages',)
+    if is_hybrid:req+=('weight_origin',)
+    if performance:req+=('historical_baseline','replay','baseline_safety','baseline_funnel')
     proof={};obj={};err=[]
     for k in req:
         try:
@@ -154,7 +159,7 @@ def derive(manifest,base):
             b=p.read_bytes()
             if digest(b)!=rec['sha256']:raise ValueError('hash mismatch')
             proof[k]=dict(file=rec['file'],sha256=digest(b))
-            obj[k]=rows(b) if k in ('baseline','candidate') else json.loads(b)
+            obj[k]=rows(b) if k in ('baseline','candidate','historical_baseline') else json.loads(b)
         except (OSError,KeyError,ValueError) as failure:err.append(k+': '+str(failure))
     scope=manifest.get('scope','2p-development')
     if err:return {'EVIDENCE':dict(issue('EVIDENCE','open','; '.join(err),proof,scope),integrity='unverified',execution='unknown')},proof,False
@@ -166,12 +171,18 @@ def derive(manifest,base):
         if train.get('candidate_sha256',train.get('checkpoint_sha256'))!=manifest['candidate_sha']:raise ValueError('training checkpoint mismatch')
         if f.get('model_sha256')!=manifest['candidate_sha'] or f.get('source_eval_sha256')!=proof['candidate']['sha256'] or not f.get('active_decisions') or sum(f['attribution'].values())!=f['active_decisions']:raise ValueError('per-decision attribution missing, stale, or not exhaustive')
         if manifest.get('schema')=='katatank-batch-manifest-v2' and summ.get('source_eval_sha256')!=proof['candidate']['sha256']:raise ValueError('safety report not linked to candidate eval')
-        if manifest.get('repair')==REPAIR:
-            if manifest['baseline_sha']!=manifest['candidate_sha'] or train.get('schema')!='katatank-inference-only-v1' or train.get('optimizer_steps')!=0 or train.get('repair')!=REPAIR or train.get('weight_origin_file')!=proof['weight_origin']['file'] or train.get('weight_origin_sha256')!=proof['weight_origin']['sha256']:raise ValueError('hybrid is inference-only; frozen weights provenance required')
+        if is_hybrid:
+            if manifest['baseline_sha']!=manifest['candidate_sha'] or train.get('schema')!='katatank-inference-only-v1' or train.get('optimizer_steps')!=0 or train.get('repair')!=repair or train.get('weight_origin_file')!=proof['weight_origin']['file'] or train.get('weight_origin_sha256')!=proof['weight_origin']['sha256']:raise ValueError('hybrid is inference-only; frozen weights provenance required')
             if obj['weight_origin'].get('candidate_sha256',obj['weight_origin'].get('checkpoint_sha256'))!=manifest['candidate_sha']:raise ValueError('hybrid origin checkpoint mismatch')
             if f.get('schema')!='katatank-hybrid-funnel-v1':raise ValueError('dedicated hybrid audit required')
             for z in b.values():
-                if z['source'].get('fire_profile')!=PARAMS['fire_profile'] or z.get('policy_binding')!=binding(manifest['candidate_sha'],z['source']) or z.get('policy_binding')!=f.get('policy_binding'):raise ValueError('hybrid exact policy binding mismatch')
+                expected=(performance_binding(manifest['candidate_sha'],z['source'],'on') if performance else binding(manifest['candidate_sha'],z['source']))
+                if z['source'].get('fire_profile')!=PARAMS['fire_profile'] or z.get('policy_binding')!=expected or z.get('policy_binding')!=f.get('policy_binding') or (performance and not expected_policy(z,manifest['candidate_sha'],'on')):raise ValueError('hybrid exact policy binding mismatch')
+        if performance:
+            fb=obj['baseline_funnel']
+            if f.get('decision_cache')!='on' or fb.get('decision_cache')!='off' or fb.get('schema')!='katatank-hybrid-funnel-v1' or fb.get('model_sha256')!=manifest['baseline_sha'] or fb.get('source_eval_sha256')!=proof['baseline']['sha256'] or sum(fb['attribution'].values())!=fb.get('active_decisions') or not fb.get('active_decisions'):raise ValueError('explicit off/on diagnostic binding required')
+            for z in a.values():
+                if not expected_policy(z,manifest['baseline_sha'],'off') or z.get('policy_binding')!=fb.get('policy_binding') or z['source'].get('fire_profile')!=PARAMS['fire_profile']:raise ValueError('off-arm policy binding mismatch')
         details=summ['details']
         if len(details)!=len(b) or {(r['map'],r['seat']) for r in details}!={(k[0],k[-1]) for k in b}:raise ValueError('safety coverage mismatch')
         rr={(x['map'],x['seat']):x for x in details};valid=sum(x['valid'] for x in details);w=collections.Counter()
@@ -185,8 +196,15 @@ def derive(manifest,base):
         if not ci.get('tree') or not ci.get('run') or (not ci.get('jobs') and not (ci.get('conclusion')=='startup_failure' and ci.get('executed_jobs')==0)):raise ValueError('missing independent CI health')
         if set(z['source']['tree'] for z in b.values())!={ci['tree']}:raise ValueError('CI tree differs from evaluated tree')
         if manifest.get('schema')!='katatank-batch-manifest-v2':raise ValueError('legacy manifest: cannot promote; repeat under v2 evidence contract')
-        hybrid_windows=verified_tapes(manifest,base,proof,a,b,f)
-        if manifest.get('repair')==REPAIR and (f.get('verified_action_decisions')!=sum(z['calls'][z['seat']] for z in b.values() if z['outcome']!='invalid') or f.get('metrics',{}).get('actual_emitted',0)!=shots):raise ValueError('hybrid action or actual spawn coverage mismatch')
+        hybrid_windows=verified_tapes(dict(manifest,_cache_arm='on') if performance else manifest,base,proof,a,b,f)
+        if is_hybrid and (f.get('verified_action_decisions')!=sum(z['calls'][z['seat']] for z in b.values() if z['outcome']!='invalid') or f.get('metrics',{}).get('actual_emitted',0)!=shots):raise ValueError('hybrid action or actual spawn coverage mismatch')
+        performance_speed=True;off_safety_clean=True;historical_failures=[]
+        if performance:
+            swapped=dict(proof,baseline=proof['candidate'],candidate=proof['baseline'],funnel=proof['baseline_funnel'])
+            verified_tapes(dict(manifest,_cache_arm='off'),base,swapped,b,a,fb)
+            off_safety_clean=verify_baseline_safety(obj['baseline_safety'],a,proof['baseline']['sha256'])
+            if fb.get('verified_action_decisions')!=sum(z['calls'][z['seat']] for z in a.values() if z['outcome']!='invalid') or fb.get('metrics',{}).get('actual_emitted',0)!=obj['baseline_safety']['own_shots']:raise ValueError('off-arm action or emission coverage mismatch')
+            performance_speed,historical_failures=verify_history_and_replay(base,proof,obj['historical_baseline'],obj['replay'],a,b,manifest['candidate_sha'])
         ci_ok,ci_why=verify_ci(ci,b);controls_ok=verify_controls(obj.get('controls',{}),b,base)
         timed=aa+bb
         failure_rows=[]
@@ -198,12 +216,17 @@ def derive(manifest,base):
                     failure_rows.append(dict(arm=arm,map_sha256=key[0],setup_sha256=key[1],seed=key[2],candidate_seat=key[-1],tick=z.get('tick'),invalid=z.get('invalid'),peak_ms=peaks,over_deadline=over,deadline_ms=100,native_fallback_frames=z.get('native_fallback_frames'),tape_file_sha256=z.get('tape_file_sha256')))
         strict=len(b)>=16 and not timed and all(z['valid'] and not z.get('unknown_projectiles') for z in details)
         hitmaps={z['map'] for z in details if z['valid'] and z['own_shots'] and z['hit_opponent_events']};windows={z['map'] for z in details if z['valid'] and z['contact_certificate_frames']};wins=[k for k,z in b.items() if z['outcome']=='win']
-        if manifest.get('repair')==REPAIR:windows=hybrid_windows
+        if is_hybrid:windows=hybrid_windows
         clean=strict and self_n==0 and death==0;off=clean and len(hitmaps)>=2
-        states={'EVIDENCE':(True,'Required artifact digests, model, pair and scope matched.'),'PERFORMANCE':(strict,f'{timed} invalid/fallback/timeout across both arms.'),'SELF_HIT':(off and controls_ok,f'independent controls={controls_ok}; {self_n} own hits; {death} selfshot deaths; {len(hitmaps)} maps with enemy hits.'),'NO_FIRE':(off,f'{shots} actual shots, {hits} hits, {len(hitmaps)} distinct maps with verified hits.'),'NO_WINDOW':(off and len(windows)>=2,f'{len(windows)} maps with a certified opportunity; causes: '+json.dumps(f['attribution'],sort_keys=True)),'NATIVE_WINS':(off and len({k[0] for k in wins})>=2 and len({k[-1] for k in wins})==2,f'{dict(w)}; need wins on >=2 different maps across both seats.'),'UPSTREAM':(ci_ok,ci_why)}
-        is_hybrid=manifest.get('repair')==REPAIR
+        states={'EVIDENCE':(True,'Required artifact digests, model, pair and scope matched.'),'PERFORMANCE':(strict and (not performance or performance_speed and off_safety_clean and self_n==0 and death==0),f'{timed} invalid/fallback/timeout across fresh arms.'+(f' Exact historical action replay speed benefit={performance_speed}; off-arm safety={off_safety_clean}; historical failure retained.' if performance else '')),'SELF_HIT':(off and controls_ok,f'independent controls={controls_ok}; {self_n} own hits; {death} selfshot deaths; {len(hitmaps)} maps with enemy hits.'),'NO_FIRE':(off,f'{shots} actual shots, {hits} hits, {len(hitmaps)} distinct maps with verified hits.'),'NO_WINDOW':(off and len(windows)>=2,f'{len(windows)} maps with a certified opportunity; causes: '+json.dumps(f['attribution'],sort_keys=True)),'NATIVE_WINS':(off and len({k[0] for k in wins})>=2 and len({k[-1] for k in wins})==2,f'{dict(w)}; need wins on >=2 different maps across both seats.'),'UPSTREAM':(ci_ok,ci_why)}
         if is_hybrid or manifest.get('repair')=='timing-physics-v1':states['NN_ONLY_FIRE']=(not is_hybrid and off,'Frozen-weight movement wrapper cannot prove pure-network progress.' if is_hybrid else f'Pure trained deployment: {hits} enemy hits across {len(hitmaps)} maps.')
         out={k:issue(k,'verified' if passed else 'open',why,proof,scope) for k,(passed,why) in states.items()}
+        if performance:
+            for name,z in out.items():
+                if name not in ('EVIDENCE','PERFORMANCE') and z['state']=='verified':
+                    z['state']='unknown';z['diagnosis']+=' Performance-only ablation cannot promote this independent issue.'
+            out['PERFORMANCE']['historical_failures']=historical_failures
+            out['PERFORMANCE']['replay_speed_improvement']=performance_speed
         if failed_stages:
             # Stage logs have verified hashes, but nonzero execution is not a
             # complete pass. All computed positives are withheld; actual
@@ -216,7 +239,7 @@ def derive(manifest,base):
         out['PERFORMANCE']['observed_failures']=failure_rows
         if failure_rows:
             out['PERFORMANCE']['diagnosis']+=' Recorded failure locations: '+json.dumps(failure_rows,sort_keys=True)
-            out['PERFORMANCE']['next_repair_intent']='Not implemented: profile exact candidate and opponent decisions separately around recorded map/setup/seed/seat/tick; if original partial tape exists replay only that prefix with same frozen source and parameters. Without tape, label any new serial same-map rerun as a diagnostic, not reproduction. Preserve original failure and 100 ms gate; do not substitute retry for official result.'
+            out['PERFORMANCE']['next_repair_intent']='Profile the retained exact candidate and opponent decisions separately around recorded map/setup/seed/seat/tick; if original partial tape exists replay only that prefix with same frozen source and parameters. Without tape, label any new serial same-map rerun as a diagnostic, not reproduction. Preserve original failure and 100 ms gate; do not substitute retry for official result.'
         observed=dict(valid=valid,expected_games=manifest['expected_games'],WDL=dict(w),own_shots=shots,hits_on_opponent=hits,self_hits=self_n,selfshot_deaths=death,failed_stages=failed_stages)
         for z in out.values():z['observed']=observed
         for z in out.values():z['assessment_subject']=dict(kind='frozen-own-hybrid' if is_hybrid else 'tested-network',weight=manifest['candidate_sha'],code=next(iter(b.values()))['source'].get('commit'),policy_sha256=f.get('policy_binding',{}).get('policy_sha256'))

@@ -6,11 +6,14 @@ import argparse,hashlib,json,os,subprocess,sys
 from pathlib import Path
 from katatank.duel_feedback import atomic,claim,finalize,meta
 from katatank.duel_hybrid_binding import REPAIR,binding
+from katatank.duel_performance_binding import PERFORMANCE_REPAIR,HISTORICAL_SHA
 def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def execute(recipe,store):
     rp=Path(recipe).resolve();r=json.loads(rp.read_bytes());root=rp.parent
     hybrid=r['repair']==REPAIR and r['issue']=='NO_WINDOW'
-    if not hybrid and (r['repair']!='timing-physics-v1' or r['issue']!='NO_FIRE'):raise ValueError('unreviewed repair; implement and test explicitly')
+    performance=r['repair']==PERFORMANCE_REPAIR and r['issue']=='PERFORMANCE'
+    inference=hybrid or performance
+    if not inference and (r['repair']!='timing-physics-v1' or r['issue']!='NO_FIRE'):raise ValueError('unreviewed repair; implement and test explicitly')
     if not r['round_id'].replace('-','').isalnum() or not 1<=r['map_count']<=8:raise ValueError('limits')
     out=root/r['round_id']
     if out.exists():raise ValueError('round already has artifacts; archive failed round rather than overwrite')
@@ -20,8 +23,9 @@ def execute(recipe,store):
         if not p.exists():raise ValueError('missing recipe input: '+name)
         return p
     base,baseline,devmaps,opp,ci=(f(k) for k in ('baseline_checkpoint','baseline_log','dev_maps','opponent','ci'))
-    if hybrid:
+    if inference:
         if r['map_count']!=8:raise ValueError('hybrid requires eight paired maps')
+        if performance and (r['map_start']!=0 or h(baseline)!=HISTORICAL_SHA):raise ValueError('performance requires preserved exact S5Q2 and predeclared eight-map start')
         weight_origin=f('weight_origin')
         origin=json.loads(weight_origin.read_bytes())
         if origin.get('candidate_sha256',origin.get('checkpoint_sha256'))!=h(base):raise ValueError('weight origin mismatch')
@@ -33,7 +37,7 @@ def execute(recipe,store):
     out.mkdir(exist_ok=False)
     v=claim(store,r['issue'],scope=scope,repair=r['repair'],round_id=r['round_id'],recipe_sha256=recipe_sha256)
     atomic(out/'claim.json',v)
-    env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',KATATANK_FIRE_PROFILE='locked-flight-2p-v3' if hybrid else 'instant-contact-2p-v1',KATATANK_REQUIRE_CLEAN='1')
+    env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',KATATANK_FIRE_PROFILE='locked-flight-2p-v3' if inference else 'instant-contact-2p-v1',KATATANK_REQUIRE_CLEAN='1')
     events=[]
     def run(tag,mod,*args):
         cmd=[sys.executable,'-m','katatank.'+mod,*map(str,args)]
@@ -46,10 +50,23 @@ def execute(recipe,store):
             except OSError as exc:
                 code=125;reason='launch_failure';log.write((str(exc)+'\n').encode())
         events.append(dict(stage=tag,exit=code,reason=reason,log_sha256=h(out/(tag+'.log'))));atomic(out/'steps.json',events);return code
-    candidate=base if hybrid else out/'model'/'candidate.ckpt';evaluation=out/'matches.jsonl'
-    trainreport=out/'frozen-weight-origin.json' if hybrid else out/'model'/'report.json'
+    candidate=base if inference else out/'model'/'candidate.ckpt';evaluation=out/'matches.jsonl'
+    historical=baseline if performance else None
+    if performance:baseline=out/'baseline-fresh.jsonl'
+    trainreport=out/'frozen-weight-origin.json' if inference else out/'model'/'report.json'
     try:
-        if hybrid:
+        if performance:
+            atomic(trainreport,dict(schema='katatank-inference-only-v1',candidate_sha256=h(base),weight_origin_file=str(weight_origin.relative_to(root)),weight_origin_sha256=h(weight_origin),optimizer_steps=0,repair=PERFORMANCE_REPAIR))
+            if run('replay','duel_cache_replay','--maps',devmaps,'--log',historical,'--checkpoint',base,'--out',out/'replay','--require-speed')==0:
+                # Fresh paired arms are independent complete games against the
+                # original executable opponent. Neither may replace S5Q2.
+                run('baseline','duel_public_guide','--maps',devmaps,'--opponent',opp,'--checkpoint',base,'--out',baseline,'--start',0,'--count',8,'--style','sniper','--decision-cache','off')
+                run('candidate','duel_public_guide','--maps',devmaps,'--opponent',opp,'--checkpoint',base,'--out',evaluation,'--start',0,'--count',8,'--style','sniper','--decision-cache','on')
+                run('baseline_safety','duel_safety_gate','--log',baseline,'--maps',devmaps,'--out',out/'baseline-safety.json','--require-guard')
+                run('safety','duel_safety_gate','--log',evaluation,'--maps',devmaps,'--out',out/'safety.json','--require-guard')
+                run('baseline_diagnosis','duel_hybrid_funnel','--maps',devmaps,'--eval',baseline,'--checkpoint',base,'--out',out/'baseline-funnel','--decision-cache','off')
+                run('diagnosis','duel_hybrid_funnel','--maps',devmaps,'--eval',evaluation,'--checkpoint',base,'--out',out/'funnel','--decision-cache','on')
+        elif hybrid:
             atomic(trainreport,dict(schema='katatank-inference-only-v1',candidate_sha256=h(base),weight_origin_file=str(weight_origin.relative_to(root)),weight_origin_sha256=h(weight_origin),optimizer_steps=0,repair=REPAIR))
             if run('paired','duel_public_guide','--maps',devmaps,'--opponent',opp,'--checkpoint',candidate,'--out',evaluation,'--start',r['map_start'],'--count',r['map_count'],'--style','sniper')==0:
                 run('safety','duel_safety_gate','--log',evaluation,'--maps',devmaps,'--out',out/'safety.json','--require-guard')
@@ -61,7 +78,8 @@ def execute(recipe,store):
     finally:
         candidates={'stages':out/'steps.json','baseline':baseline,'candidate':evaluation,'safety':out/'safety.json','funnel':out/'funnel'/'report.json','ci':ci,'training':trainreport}
         if controls:candidates['controls']=controls
-        if hybrid:candidates['weight_origin']=weight_origin
+        if inference:candidates['weight_origin']=weight_origin
+        if performance:candidates.update(historical_baseline=historical,replay=out/'replay'/'report.json',baseline_safety=out/'baseline-safety.json',baseline_funnel=out/'baseline-funnel'/'report.json')
         m=dict(schema='katatank-batch-manifest-v2',round_id=r['round_id'],parent=v['parent'],claim_id=v['claim_id'],scope=scope,issue=r['issue'],repair=r['repair'],recipe_sha256=recipe_sha256,expected_games=2*r['map_count'],baseline_sha=h(base) if base.exists() else None,candidate_sha=h(candidate) if candidate.exists() else None,files={k:{'file':str(p.relative_to(root)),'sha256':h(p) if p.is_file() else None} for k,p in candidates.items()})
         mp=root/(r['round_id']+'-manifest.json');atomic(mp,m);receipt=finalize(store,mp);atomic(out/'next.json',receipt)
     return receipt
