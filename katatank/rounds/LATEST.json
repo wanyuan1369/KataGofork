@@ -1,7 +1,7 @@
 {
-  "round": "R74",
-  "path": "katatank/rounds/R74.json",
-  "sha256": "f691874b34a14dc4c5c5e5d9cf70cadcd20a0d54621ed75b92ac3cf49138e32d",
+  "round": "R75",
+  "path": "katatank/rounds/R75.json",
+  "sha256": "5f38d20b7681a87293964977e921e9cbf021f3bf09a48f4c691ff2d03f43914e",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -52,10 +52,12 @@
     "R72_RAW_EVIDENCE_MISSING",
     "MOTION_WINDOW_NOT_ENOUGH_TO_WIN",
     "REPRESENTATION_ORDER_AND_RESPONSE_HORIZON",
-    "REACHABLE_WINDOW_SEARCH_TARGETS"
+    "REACHABLE_WINDOW_SEARCH_TARGETS",
+    "GUIDED_SEARCH_TO_FAST_STUDENT",
+    "GUIDE_LABEL_DEGENERACY_AND_ORIGINAL_WARMUP"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "All 64 local timed own tests lost; bounded movement 3 hits/0 self-hit including 2 strictly before injury, no complete bounded win."
+  "status": "Teacher 3W2D3L offline; student 2 enemy-self-only wins and14 losses, zero shots, no active strength proof. No ordinary Baby matches."
 }

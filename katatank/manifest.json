@@ -12,7 +12,7 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "object": {
       "mode": "100644",
-      "oid": "63d9c1720971982aa7e15fc154d642f463cc6229",
+      "oid": "b1fa8818e79be5c0687da372ec84d30b4ee4ce48",
       "type": "blob"
     },
     "previous_reviews": [
@@ -114,10 +114,19 @@
         },
         "reason": "Add receipt controls to pinned independent evidence contract.",
         "reference": "Actual 243 stdlib tests, separate five NumPy root tests."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "63d9c1720971982aa7e15fc154d642f463cc6229",
+          "type": "blob"
+        },
+        "reason": "Add scoped R74 manifest and hash controls to evidence contract.",
+        "reference": "Actual 245 tests including two new negatives."
       }
     ],
-    "reason": "Add scoped R74 manifest and hash controls to evidence contract.",
-    "reference": "Actual 245 tests including two new negatives.",
+    "reason": "Check full terminal one-seat TD proof arithmetic in current evidence contract.",
+    "reference": "248 current regression tests, first float equality failure retained.",
     "status": "A"
   },
   ".github/workflows/katatank-audit.yml": {
@@ -393,7 +402,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "a2b2ca505e3a51baa58e11d1709ccc382fbc8b0f",
+      "oid": "c8fde2d4016a62c236f4c7640c642bfa13f9f446",
       "type": "blob"
     },
     "previous_reviews": [
@@ -495,10 +504,19 @@
         },
         "reason": "Keep latest complete findings with offline clocks separate from actual release.",
         "reference": "Current R73 and 24 nonpromoting observations."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a2b2ca505e3a51baa58e11d1709ccc382fbc8b0f",
+          "type": "blob"
+        },
+        "reason": "Record complete local losses and bounded reachable windows as distinct scopes.",
+        "reference": "R74 receipt and unchanged main revision five."
       }
     ],
-    "reason": "Record complete local losses and bounded reachable windows as distinct scopes.",
-    "reference": "R74 receipt and unchanged main revision five.",
+    "reason": "Register actual offline teacher and measured fast student results without strength promotion.",
+    "reference": "R75 teacher and student, 27 typed side receipts; no Baby.",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -659,6 +677,16 @@
     },
     "reason": "Explain true matched scalar units, timing boundaries and finite beam pruning.",
     "reference": "64 complete local attempts plus 36 bounded arms from 12 true roots.",
+    "status": "A"
+  },
+  "katatank/R75_GUIDED_NATURAL_PVT.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "b96a000ed2d70a8583bb09b27302e0bae7578cff",
+      "type": "blob"
+    },
+    "reason": "Separate strong prior teacher, effective HP events, real TD and two enemy-self-only trained student wins.",
+    "reference": "R75 raw actual full traces and original matched 48-game local panel.",
     "status": "A"
   },
   "katatank/README.md": {
@@ -2344,6 +2372,76 @@
     "reference": "Exact ec9a6c20… original branch and all64 local own games.",
     "status": "A"
   },
+  "katatank/duel_r75_conditional_fit.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "158f11f9fd45e3e3de88c5053316e6bf9eaedaa3",
+      "type": "blob"
+    },
+    "reason": "Use exclusively exact replay-verified one-seat conditional data and original SGD/SWA with identical fresh seed.",
+    "reference": "72fccc20 original experiment, all16 natural termini and loss-inclusive corpora.",
+    "status": "A"
+  },
+  "katatank/duel_r75_guide.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "4c8f2b14b75daeb61110309d87eec2eeb8e7e247",
+      "type": "blob"
+    },
+    "reason": "Actual search root prior-only legal motion delta for controlled offline conditional teacher.",
+    "reference": "50d0eeca original experiment source; 0.75 delta, no alternative visit evidence.",
+    "status": "A"
+  },
+  "katatank/duel_r75_guide_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "b978898a1223fe89efbc8d9d433c8afd0b2bba97",
+      "type": "blob"
+    },
+    "reason": "Recompute real one-seat visits and processed distributions, no opponent labels, original terminal TD, prior and clocks.",
+    "reference": "R75ActualGuidePVT, full and censored separation, 158 versus80.",
+    "status": "A"
+  },
+  "katatank/duel_r75_guide_verify.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "ed5b83352a3a8ea23411b5c159638a76813306dc",
+      "type": "blob"
+    },
+    "reason": "Replay actual root priors, chosen path, conditional offers and original C terminal/TD.",
+    "reference": "Independent 238 actual full rows and 16 initial searches rerun.",
+    "status": "A"
+  },
+  "katatank/duel_r75_registered_eval.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "b3eedc6d42d2bee10f21d4a52d30eac910fa878a",
+      "type": "blob"
+    },
+    "reason": "Preregister independent whole new maps and strict local latency, never teacher gain as a student win.",
+    "reference": "Explicit corpus gate, 48 local student attempts.",
+    "status": "A"
+  },
+  "katatank/duel_r75_student_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "5e84028ba6ff2ec97b01ce6c6573f0c1e1dc149e",
+      "type": "blob"
+    },
+    "reason": "Bind complete corpus and sample orders to actual optimizer metrics and raw timed student match tapes.",
+    "reference": "R75ConditionalMatchedStudents, 2 enemy-self-only wins, zero student shots.",
+    "status": "A"
+  },
+  "katatank/duel_r75_win_owner_replay.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "4e40d32486eb9591c0b2bd8181ba5f0b507406ba",
+      "type": "blob"
+    },
+    "reason": "Reconstruct actual native events and count only positive-before-HP enemy damage.",
+    "reference": "Two pure-active offline wins, one co-causal same-frame win.",
+    "status": "A"
+  },
   "katatank/duel_ray_bound.py": {
     "object": {
       "mode": "100644",
@@ -2407,7 +2505,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "01bb54f3e1a0367fcec12189ba51dffe998f58fa",
+      "oid": "8f9fda4b3e26814ebcc36cadb511383908b1136e",
       "type": "blob"
     },
     "previous_reviews": [
@@ -2509,10 +2607,19 @@
         },
         "reason": "Make new complete motion and bounded representation findings persistent nonpromoting next-plan requirements.",
         "reference": "24 typed receipts with unchanged main basis."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "01bb54f3e1a0367fcec12189ba51dffe998f58fa",
+          "type": "blob"
+        },
+        "reason": "Add typed matched unit/reach study to immutable nonpromoting continuation.",
+        "reference": "25 current independently re-readable receipts."
       }
     ],
-    "reason": "Add typed matched unit/reach study to immutable nonpromoting continuation.",
-    "reference": "25 current independently re-readable receipts.",
+    "reason": "Read two new nonpromoting actual teacher and student receipts on same queue.",
+    "reference": "27 integrated immutable evidence records.",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -3375,7 +3482,7 @@
   "katatank/policy_target_schema.py": {
     "object": {
       "mode": "100644",
-      "oid": "49e8f63cea703b3806301a5ac0fdcfcd044804e5",
+      "oid": "3d2fee14ea98504ad62143384dc0cb77caf609d3",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3387,10 +3494,19 @@
         },
         "reason": "Tank-specific adapter/research boundary: Opt-in independent seat policy-target projection, not a joint distribution. Original explore/inverse use compiled pinned KataGo functions. Python orchestration maps searchresults.cpp:82-195,299-327,432-442 and play.cpp:917-953. Only deterministic already sampled root edges, opt-in win/loss LCB; no noise/human/pass/Go.",
         "reference": "R63 committed source 500cee7f82563021e7dd60859e00b804405f118e; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "49e8f63cea703b3806301a5ac0fdcfcd044804e5",
+          "type": "blob"
+        },
+        "reason": "Distinguish true integrated-search NPZ from earlier projected-label data and keep Q/raw visits disjoint.",
+        "reference": "cpp/program/play.cpp and katatank/duel_integrated_verify.py"
       }
     ],
-    "reason": "Distinguish true integrated-search NPZ from earlier projected-label data and keep Q/raw visits disjoint.",
-    "reference": "cpp/program/play.cpp and katatank/duel_integrated_verify.py",
+    "reason": "Isolate exact reviewed one-seat conditional source and require the genuine R75 corpus digest instead of format only.",
+    "reference": "Actual 238 rows pass; counterfeit hex digest and mixed seat fail.",
     "status": "A"
   },
   "katatank/preflight.sh": {
@@ -3496,7 +3612,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "4e15456712434d5f7a82c7200e0ed9faca8ed80f",
+      "oid": "1b2960949215c838a791b51ff1466396d100b18a",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3598,10 +3714,19 @@
         },
         "reason": "Advance the pointer to new complete offline diagnostic findings without strict result claims.",
         "reference": "R73 ledger and matching private revision5."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "4e15456712434d5f7a82c7200e0ed9faca8ed80f",
+          "type": "blob"
+        },
+        "reason": "Advance latest public pointer only, not the verified main training queue.",
+        "reference": "R74 evidence chain, no claimed wins."
       }
     ],
-    "reason": "Advance latest public pointer only, not the verified main training queue.",
-    "reference": "R74 evidence chain, no claimed wins.",
+    "reason": "Advance immutable public pointer without promoting teacher or student.",
+    "reference": "R75 teacher/learner receipt chain and main revision5.",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -3832,6 +3957,16 @@
     },
     "reason": "Bind exact source Git bundles and private full raw evidence; persist actionable next experiment.",
     "reference": "292 path references validated.",
+    "status": "A"
+  },
+  "katatank/rounds/R75.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "01b02a6800cd2d3555ba74641f28913f1cdfe7b1",
+      "type": "blob"
+    },
+    "reason": "Bind all real teacher and student tapes, origin bundles, sampling and failed clocks.",
+    "reference": "254 hashed references with explicit verified single-point source.",
     "status": "A"
   },
   "katatank/search_data.py": {
@@ -4335,6 +4470,16 @@
     "reference": "New typed manifest negative controls.",
     "status": "A"
   },
+  "katatank/test_duel_r75_guide_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "a80ba5a2688cae976a61bbab565f54323812333c",
+      "type": "blob"
+    },
+    "reason": "Test original scalar TD mixture including terminal draw and all win.",
+    "reference": "3 independent arithmetic checks with floating-point tolerance.",
+    "status": "A"
+  },
   "katatank/test_duel_ray_bound.py": {
     "object": {
       "mode": "100644",
@@ -4515,6 +4660,16 @@
     "reference": "cpp/search/searchexplorehelpers.cpp e650110f411ff325e064ab428953e32578e3f016; controller 021e3d8c086968c4301242856fb5de03e2f63c81; CI 51894834281",
     "status": "A"
   },
+  "katatank/test_r75_corpus_admission.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "f599501d940186446d58922e6754832d3d39ded9",
+      "type": "blob"
+    },
+    "reason": "Reject a syntactically valid counterfeit receipt digest and a different seat.",
+    "reference": "2 true NumPy source admission negative tests.",
+    "status": "A"
+  },
   "katatank/test_recompute_bridge.py": {
     "object": {
       "mode": "100644",
@@ -4619,7 +4774,7 @@
   "katatank/trainer_step.py": {
     "object": {
       "mode": "100644",
-      "oid": "d145431b1828a23369bc2b041afe834005180cad",
+      "oid": "a54366d856e9876f064a6351744bd9fc0f07a601",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4631,10 +4786,19 @@
         },
         "reason": "Explicit separate 2P replayed opponent-trajectory reanalysis schema; original policy, value and TD loss remain unchanged.",
         "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.; R64 inventory refresh of committed R63 object 47b34b6d27289ba55c2fd2e99a532263287b8483"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "d145431b1828a23369bc2b041afe834005180cad",
+          "type": "blob"
+        },
+        "reason": "Select validated player soft target only for supported processed schema and keep true integrated raw/target semantics.",
+        "reference": "python/katago/train/metrics_pytorch.py and katatank/policy_target_schema.py"
       }
     ],
-    "reason": "Select validated player soft target only for supported processed schema and keep true integrated raw/target semantics.",
-    "reference": "python/katago/train/metrics_pytorch.py and katatank/policy_target_schema.py",
+    "reason": "Permit only explicit one-seat policy schema through actual original P/V/TD path and log separate true loss sums.",
+    "reference": "Same original training source pinned; no Go auxiliary head or fake opponent visit support.",
     "status": "A"
   },
   "katatank/training_window.py": {

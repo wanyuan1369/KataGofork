@@ -54,11 +54,11 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     import torch
     from katago.train.metrics_pytorch import Metrics
     source=(data["schema"],data["source"])
-    from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,INTEGRATED_SCHEMA,validate_targets
-    processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE),(INTEGRATED_SCHEMA,"simultaneous_marginal_search"))
+    from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE,validate_targets
+    processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE),(INTEGRATED_SCHEMA,"simultaneous_marginal_search"),(CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE))
     # Soft-head evidence is scoped to the previous verified v2 profile; the
     # unified root collector may use it only after a separately tracked test.
-    if type(processed_player_soft)!=bool or (processed_player_soft and (source[0]==INTEGRATED_SCHEMA or not processed or auxiliary or trajectory_auxiliary or optimistic)):
+    if type(processed_player_soft)!=bool or (processed_player_soft and (source[0] in (INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA) or not processed or auxiliary or trajectory_auxiliary or optimistic)):
         raise ValueError("processed player-soft requires exclusive verified v2 profile")
     if processed:
         validate_targets(data)
@@ -200,4 +200,7 @@ class TrainerStep:
         exec(self.env["schedule_update"],self.env)
         exec(self.lookahead,self.env)
         if self.swa_model is not None:exec(self.swa_update,self.env)
-        return {"loss_sum":float(loss.detach()),"samples":self.state["global_step_samples"],"lookahead_counter":self.env["lookahead_counter"]}
+        result={"loss_sum":float(loss.detach()),"samples":self.state["global_step_samples"],"lookahead_counter":self.env["lookahead_counter"]}
+        if data.get("schema")=="katatank-r75-conditional-pvt-v1":
+            result.update(policy_loss_sum=float(parts[0].detach()),value_loss_sum=float(parts[1].detach()),td_loss_sum=float(parts[2].detach()))
+        return result

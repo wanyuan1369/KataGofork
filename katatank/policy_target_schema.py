@@ -11,6 +11,10 @@ SCHEMA="katatank-search-policy-target-v2"
 RAW_SCHEMA="katatank-search-visits-v1"
 OFF_POLICY_SCHEMA="katatank-reanalysis-policy-target-v2"
 INTEGRATED_SCHEMA="katatank-integrated-selfplay-v1"
+CONDITIONAL_SCHEMA="katatank-r75-conditional-pvt-v1"
+CONDITIONAL_SOURCE="conditional_responsive_marginal_search"
+# Scope this experimental target type to the exact independently replayed R75 corpus.
+CONDITIONAL_CORPUS_SHA="22980f4d6dd3ec25556b95f920f87a4ae48677b21ee37e265a288662bd37491d"
 OFF_RAW_SCHEMA="katatank-reanalysis-raw-v1"
 OFF_SOURCE="own_teacher_native_reanalysis"
 PROFILE="independent-seat-no-lcb-v1"
@@ -118,8 +122,18 @@ def raw_view(data):
     if data["schema"] not in (SCHEMA,INTEGRATED_SCHEMA):raise ValueError("target schema")
     return {**{k:v for k,v in data.items() if k not in EXTRA|LCB_EXTRA},"schema":RAW_SCHEMA}
 def validate_targets(data):
-    if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA,INTEGRATED_SCHEMA) or data["target_profile"] not in (PROFILE,LCB_PROFILE) or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
+    if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA) or data["target_profile"] not in (PROFILE,LCB_PROFILE) or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
     v=data["search_visits"];n=len(v)
+    if data["schema"]==CONDITIONAL_SCHEMA:
+        hero=data.get("hero_seat");mode=data.get("conditional_mode");receipt=data.get("corpus_receipt_sha")
+        if (data.get("source")!=CONDITIONAL_SOURCE or hero not in (0,1) or mode not in ("control","guide")
+            or receipt!=CONDITIONAL_CORPUS_SHA
+            or data["seat"].shape!=(n,) or not np.all(data["seat"]==hero)
+            or data["terminal_points"].shape!=(2,) or not np.isfinite(data["terminal_points"]).all()
+            or not np.isin(data["terminal_points"],[0.,50.,100.]).all() or data["terminal_points"].sum()!=100.
+            or data["target_profile"]!=LCB_PROFILE or data["target_cpuct"]!=1.1
+            or (v<0).any() or (v[~data["legal"]]!=0).any() or not np.all(v.sum(1)==8)):
+            raise ValueError("conditional one-seat processed PVT contract")
     for name in ("target_weights","target_utilities","target_priors","target_normalized","target_int16"):
         x=data[name]
         if x.shape!=v.shape or not np.isfinite(x).all() or x.dtype!=(np.int16 if name=="target_int16" else np.float64):raise ValueError("target field "+name)
