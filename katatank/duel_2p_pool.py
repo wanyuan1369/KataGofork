@@ -55,7 +55,7 @@ class Baby:
             except ProcessLookupError:pass
         self.p.wait(timeout=2)
         self.p.stdin.close();self.p.stdout.close()
-def play(model,row,hero,path,seed,stochastic=False,collect=False):
+def play(model,row,hero,path,seed,stochastic=False,collect=False,fixed_scout=False):
     a=new_arena(row);policy=ModelPrior(model);rng=np.random.default_rng(seed)
     metrics={'outcome':'invalid','seat':hero,'peak_ms':[0.,0.],'calls':[0,0],'invalid':None,'tick':0}
     path_rows=[];trace=hashlib.sha256()
@@ -70,9 +70,11 @@ def play(model,row,hero,path,seed,stochastic=False,collect=False):
                 o,c=a.observation(seat);t=time.perf_counter()
                 try:
                     if seat==hero:
-                        state=encode_public(o,c);p=policy([state])[0]
-                        choice=int(rng.choice(len(p),p=p/p.sum())) if stochastic else int(np.argmax(p))
-                        moves[seat]=ACTIONS[choice]
+                        if fixed_scout and o["phase"]=="preparation":moves[seat]={}
+                        else:
+                            state=encode_public(o,c);p=policy([state])[0]
+                            choice=int(rng.choice(len(p),p=p/p.sum())) if stochastic else int(np.argmax(p))
+                            moves[seat]=ACTIONS[choice]
                     else:moves[seat]=b.call(o,c)
                     action(moves[seat])
                 except Exception as e:
@@ -94,6 +96,8 @@ def main():
     p.add_argument('--start',type=int,required=True);p.add_argument('--count',type=int,required=True)
     p.add_argument('--threads',type=int,default=1)
     p.add_argument('--profile-ablation',action='store_true',help='Explicitly evaluate a checkpoint under a different public action mask; never an unchanged-policy result.')
+    p.add_argument('--fixed-scout',action='store_true')
+    p.add_argument('--learning-arm',choices=['root-only','root-plus-own'])
     args=p.parse_args()
     if not 1<=args.threads<=8:raise ValueError("CPU budget")
     torch.set_num_threads(args.threads)
@@ -103,15 +107,23 @@ def main():
     code=identity()
     trained_profile=t.state.get('tank_fire_profile','unrestricted')
     if trained_profile!=code['fire_profile'] and not args.profile_ablation:raise ValueError('profile mismatch; abstain or explicitly label ablation')
+    from katatank.nn_features import FEATURE_SCHEMA
+    from katatank.duel_learning_binding import binding as learning_binding,tape_binding,FEATURE,FIRE,WEIGHTS
+    bind=None
+    if args.learning_arm is not None:
+        if not args.fixed_scout or FEATURE_SCHEMA!=FEATURE or code['fire_profile']!=FIRE or trained_profile!=FIRE or args.profile_ablation or sha(args.checkpoint)!=WEIGHTS[args.learning_arm] or code['dirty'] or args.threads!=1 or args.start!=0 or args.count!=8:raise ValueError('strict learning inference configuration')
+        bind=learning_binding(sha(args.checkpoint),code,args.learning_arm)
     folder=Path(str(args.out)+'.tapes');folder.mkdir(exist_ok=False)
     with open(args.out,'x',buffering=1) as f:
         for g,row in selected:
             for seat in (0,1):
-                result,tape=play(model,row,seat,args.opponent,0,collect=True)
+                result,tape=play(model,row,seat,args.opponent,0,collect=True,fixed_scout=args.fixed_scout)
                 result.update(map_sha256=g,model_sha256=sha(args.checkpoint),seed=row['seed'])
                 result.update(source=code,training_profile=trained_profile,profile_ablation=trained_profile!=code['fire_profile'],setup_sha256=setup_id(row),trained_geometry=sorted(used))
+                if bind is not None:result.update(policy_binding=bind,feature_schema=FEATURE_SCHEMA,prep_profile='fixed-scout',learning_arm=args.learning_arm)
                 if result['outcome']!='invalid':
                     tfile=folder/(g+'-'+str(seat)+'.json')
                     tfile.write_text(json.dumps(tape,separators=(',',':')));result['tape_file_sha256']=sha(tfile)
+                    if bind is not None:result['tape_policy_sha256']=tape_binding(bind,result['tape_file_sha256'],result['trace_sha256'])
                 print(json.dumps(result,allow_nan=False),file=f,flush=True)
 if __name__=='__main__':main()

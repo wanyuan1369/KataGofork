@@ -33,7 +33,7 @@ def plan(store,catalog):
   data=rp.read_bytes();d=H(data)
   if d!=entry['sha256'] or not re.fullmatch('[0-9a-f]{64}',d) or d in seen:raise ValueError('duplicate or unverified recipe bytes')
   seen.add(d);r=json.loads(data);rid=r.get('round_id');issue=r.get('issue');repair=r.get('repair')
-  if not isinstance(rid,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',rid) or repair not in ('timing-physics-v1','public-forward-physics-v3','per-decision-public-cert-cache-v2') or REPAIR_ISSUES.get(repair)!=issue:raise ValueError('unreviewed issue-to-repair mapping')
+  if not isinstance(rid,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',rid) or repair not in ('timing-physics-v1','public-forward-physics-v3','per-decision-public-cert-cache-v2','subcell-root-own-transfer-v1') or REPAIR_ISSUES.get(repair)!=issue:raise ValueError('unreviewed issue-to-repair mapping')
   def skip(why):skipped.append(dict(round=rid,issue=issue,reason=why))
   if any(x.get('round_id')==rid or x.get('recipe_sha256')==d for x in q['claims']) or (root/rid).exists():skip('previously claimed or output already exists');continue
   if issue not in open_ids:skip('issue not open');continue
