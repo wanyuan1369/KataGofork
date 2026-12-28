@@ -50,12 +50,16 @@ def upstream_functions(env):
         raise RuntimeError("lookahead boundary")
     return compile(body,SOURCE+":1905","exec")
 
-def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,optimistic=False):
+def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,optimistic=False,processed_player_soft=False):
     import torch
     from katago.train.metrics_pytorch import Metrics
     source=(data["schema"],data["source"])
-    from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,validate_targets
-    processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE))
+    from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,INTEGRATED_SCHEMA,validate_targets
+    processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE),(INTEGRATED_SCHEMA,"simultaneous_marginal_search"))
+    # Soft-head evidence is scoped to the previous verified v2 profile; the
+    # unified root collector may use it only after a separately tracked test.
+    if type(processed_player_soft)!=bool or (processed_player_soft and (source[0]==INTEGRATED_SCHEMA or not processed or auxiliary or trajectory_auxiliary or optimistic)):
+        raise ValueError("processed player-soft requires exclusive verified v2 profile")
     if processed:
         validate_targets(data)
         if auxiliary or trajectory_auxiliary or optimistic:raise ValueError("v2 auxiliary/optimistic targets not yet adapted")
@@ -87,6 +91,9 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
         q=torch.from_numpy(data["search_q_wl"][rows]).to(device)
         q_loss=winloss_loss(m,policy,q,visits,l,w).sum()
         parts+=(q_loss,)
+    if processed_player_soft:
+        from katatank.processed_player_soft import loss as soft_loss
+        parts+=(8.*soft_loss(m,policy,l,torch.from_numpy(data["target_int16"][rows]).to(device),w),)
     if auxiliary:
         from katatank.auxiliary_targets import auxiliary_losses
         soft,error=auxiliary_losses(m,policy,l,visits,model.postprocess_output(raw)[0],t,w)
@@ -101,7 +108,7 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     return parts
 
 class TrainerStep:
-    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False,trajectory_auxiliary=False,optimistic=False,optimizer_name="SGD"):
+    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False,trajectory_auxiliary=False,optimistic=False,optimizer_name="SGD",processed_player_soft=False):
         import torch
         verify()
         from katago.train.metrics_pytorch import Metrics
@@ -117,6 +124,8 @@ class TrainerStep:
         if type(auxiliary)!=bool:raise ValueError("auxiliary profile must be boolean")
         if type(trajectory_auxiliary)!=bool:raise ValueError("trajectory auxiliary profile must be boolean")
         if type(optimistic)!=bool or (optimistic and not auxiliary):raise ValueError("optimistic requires error-head auxiliary training")
+        if type(processed_player_soft)!=bool or (processed_player_soft and (auxiliary or trajectory_auxiliary or optimistic)):raise ValueError("exclusive processed player-soft profile")
+        self.processed_player_soft=processed_player_soft
         self.optimistic=optimistic
         self.trajectory_auxiliary=trajectory_auxiliary
         self.auxiliary=auxiliary
@@ -162,7 +171,7 @@ class TrainerStep:
         from katago.train.trainloop_helpers import clip_gradients_and_record
         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
         self.model.train();self.optimizer.zero_grad(set_to_none=True)
-        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary,optimistic=self.optimistic)
+        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary,optimistic=self.optimistic,processed_player_soft=self.processed_player_soft)
         if self.adaptive:
             from katago.train.metrics_pytorch import Metrics
             from katago.train.metrics_logging import accumulate_metrics

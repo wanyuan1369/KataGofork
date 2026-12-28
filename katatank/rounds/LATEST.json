@@ -1,7 +1,7 @@
 {
-  "round": "R63",
-  "path": "katatank/rounds/R63.json",
-  "sha256": "71bc0895409453530f4c203503ca402c001aed9b02726b150368de455cb5c4bb",
+  "round": "R64",
+  "path": "katatank/rounds/R64.json",
+  "sha256": "9a9a726a61c60fedabea3e678fc7c5b2ab8c3d461e2feacebabd6505b109675b",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -17,10 +17,13 @@
     "NN_ONLY_FIRE",
     "FIRST_DAMAGE",
     "WARMSTART_TRANSFER",
-    "UPSTREAM_CI"
+    "UPSTREAM_CI",
+    "ORIGINAL_STACK_TRANSFER",
+    "REAL_NATIVE_WINS",
+    "MULTISTEP_CREDIT"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "Original-style processed training policy targets verified separately from visits, Q, and actual behavior. Raw 0/16 wins, processed 0/10 valid wins + 6 invalid on ordinary 2P, no shots fired. Full prior V2 warmstart also failed matched generated holdout; no promotion."
+  "status": "True original-style search/targets plus continued weights/optimizer/SWA generate next-game priors. R64 ordinary native paired outcomes (W/D/L/invalid): {'parent': {'win': 0, 'draw': 0, 'loss': 13, 'invalid': 3}, 'offspring': {'win': 0, 'draw': 0, 'loss': 14, 'invalid': 2}}. No promotion, no 5000."
 }

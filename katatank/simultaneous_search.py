@@ -222,6 +222,7 @@ def search_decision(arena,make_search,playouts,rng,root_values=None,root_trace=N
         if expected_evaluator is not None and search.evaluator is not expected_evaluator:
             raise ValueError('search evaluator does not match collection model')
         visits=search.run(arena,playouts)
+        if getattr(search,"root_prior_trace",None) is not None:raise ValueError("noised factory requires integrated provenance envelope")
         if target_trace is not None:
             from katatank.policy_target_schema import snapshot
             target_trace.append(snapshot(search,visits))

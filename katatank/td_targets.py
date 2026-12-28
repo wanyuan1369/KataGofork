@@ -60,7 +60,7 @@ def mixture(dll,values,index,factor):
 def targets(dll,data,area):
     from katatank.policy_target_schema import OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE
     off=(data["schema"],data["source"]) in ((OFF_POLICY_SCHEMA,OFF_SOURCE),(OFF_RAW_SCHEMA,OFF_SOURCE))
-    if not off and (data["schema"] not in ("katatank-search-visits-v1","katatank-search-policy-target-v2") or data["source"]!="simultaneous_marginal_search"):raise ValueError("search provenance")
+    if not off and (data["schema"] not in ("katatank-search-visits-v1","katatank-search-policy-target-v2","katatank-integrated-selfplay-v1") or data["source"]!="simultaneous_marginal_search"):raise ValueError("search provenance")
     values=np.asarray(data["root_values"],np.float64)
     points=np.asarray(data["terminal_points"],np.float64)/100
     seat=np.asarray(data["seat"]);tick=np.asarray(data["tick"]);joint=np.where(data["behavior_active"],0,-1) if off else np.asarray(data["joint_replay"]) # internal row-availability only, not action indices for off-policy

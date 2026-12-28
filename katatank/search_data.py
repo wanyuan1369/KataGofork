@@ -13,7 +13,7 @@ ARRAYS=set("tick seat spatial global_input legal cell prep search_visits search_
 def digest(arena):
     raw,changes=arena.native_state_bytes()
     return hashlib.sha256(raw+bytes(changes)).hexdigest()
-def validate(data,initial,expected_fingerprint):
+def validate(data,initial,expected_fingerprint,*,_behavior=None):
     from katatank.policy_target_schema import SCHEMA as V2,extra_fields,raw_view,validate_targets
     if data.get("schema")==V2:
         if set(data)!=SCALARS|ARRAYS|extra_fields(data["target_profile"]):raise ValueError("v2 archive fields")
@@ -77,7 +77,7 @@ def validate(data,initial,expected_fingerprint):
             for k,v in zip(("spatial","global_input","legal","cell","prep"),legal[i]):
                 if not np.array_equal(data[k][row],v):raise ValueError("replayed feature mismatch: "+k)
             if not np.array_equal(data["search_visits"][row],marg[i]):raise ValueError("root marginal mismatch")
-            chosen=int(rng.choice(ACTION_COUNT,p=marg[i].astype(np.float64)/budget))
+            chosen=int(rng.choice(ACTION_COUNT,p=marg[i].astype(np.float64)/budget)) if _behavior is None else int(_behavior[row])
             if chosen!=joint[i] or chosen!=data["chosen"][row]:raise ValueError("sampled action mismatch")
             wl,nr=data["root_values"][step,i]
             if abs(wl)>1+1e-6 or abs(nr)>1e-7:raise ValueError("unsupported root value")

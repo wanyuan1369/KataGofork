@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with: {persist-credentials: false}
       - name: Negative controls for invalid and overlap cases
-        run: python -m unittest -v katatank.test_duel_ledger katatank.test_duel_feedback katatank.test_duel_ci_snapshot katatank.test_duel_round katatank.test_duel_decision_cache katatank.test_duel_performance_cycle katatank.test_duel_policy_admission katatank.test_duel_next_plan katatank.test_duel_learning_cycle katatank.test_duel_development_roster katatank.test_duel_portable_evidence katatank.test_duel_counterfire_continuation katatank.test_duel_research_observations katatank.test_duel_course_targets katatank.test_duel_joint_support katatank.test_duel_processed_review katatank.test_behavior_temperature katatank.test_play_selection_lcb katatank.test_duel_projection_match_review
+        run: python -m unittest -v katatank.test_duel_ledger katatank.test_duel_feedback katatank.test_duel_ci_snapshot katatank.test_duel_round katatank.test_duel_decision_cache katatank.test_duel_performance_cycle katatank.test_duel_policy_admission katatank.test_duel_next_plan katatank.test_duel_learning_cycle katatank.test_duel_development_roster katatank.test_duel_portable_evidence katatank.test_duel_counterfire_continuation katatank.test_duel_research_observations katatank.test_duel_course_targets katatank.test_duel_joint_support katatank.test_duel_processed_review katatank.test_behavior_temperature katatank.test_play_selection_lcb katatank.test_duel_projection_match_review katatank.test_staged_manifest_review katatank.test_duel_learning_method_review
       - name: Continuation and limitations must remain machine-readable
         run: |
           python - <<'PY'

@@ -10,6 +10,7 @@ import numpy as np
 SCHEMA="katatank-search-policy-target-v2"
 RAW_SCHEMA="katatank-search-visits-v1"
 OFF_POLICY_SCHEMA="katatank-reanalysis-policy-target-v2"
+INTEGRATED_SCHEMA="katatank-integrated-selfplay-v1"
 OFF_RAW_SCHEMA="katatank-reanalysis-raw-v1"
 OFF_SOURCE="own_teacher_native_reanalysis"
 PROFILE="independent-seat-no-lcb-v1"
@@ -36,7 +37,7 @@ def verify_source():
         ("cpp/configs/training/selfplay1.cfg","100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb")):
         got=subprocess.check_output(["git","-C",str(ROOT),"hash-object",str(ROOT/path)],text=True).strip()
         if got!=oid:raise RuntimeError("policy source drift "+path)
-def policy_target(visits,weights,prior,utility,legal,scale,*,is_root=True,lcb=False,noise=False,go=False,subtract=0.,prune=1.,dll=None,lcb_children=None,seat=None,lcb_diagnostics=None):
+def policy_target(visits,weights,prior,utility,legal,scale,*,is_root=True,lcb=False,noise=False,go=False,subtract=0.,prune=1.,dll=None,lcb_children=None,seat=None,lcb_diagnostics=None,behavior_weights=False):
     """Scale and quantize exactly the bounded no-LCB subset.
     Each arm's backed weight is supplied, not an invented joint successor.
     Unsupported options throw; an all-zero/illegal root cannot enter learner.
@@ -74,6 +75,9 @@ def policy_target(visits,weights,prior,utility,legal,scale,*,is_root=True,lcb=Fa
     out=np.where(out<cut,0,np.maximum(0,out-sub))
     maximum=out.max()
     if maximum<=0:raise ValueError("empty after prune")
+    if behavior_weights:
+        if lcb:raise ValueError("LCB forbidden in behavior weights")
+        return out
     if maximum<10:out*=10/maximum
     if out.max()>30000:out*=30000/out.max()
     q=np.floor(out+.5).astype(np.int16) # C++ round, nonnegative
@@ -111,10 +115,10 @@ def snapshot(search,visits,*,profile=None,diagnostics=None):
     if enabled:out.update(target_weight_sq=w2,target_utility_sq=u2)
     return out
 def raw_view(data):
-    if data["schema"]!=SCHEMA:raise ValueError("target schema")
+    if data["schema"] not in (SCHEMA,INTEGRATED_SCHEMA):raise ValueError("target schema")
     return {**{k:v for k,v in data.items() if k not in EXTRA|LCB_EXTRA},"schema":RAW_SCHEMA}
 def validate_targets(data):
-    if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA) or data["target_profile"] not in (PROFILE,LCB_PROFILE) or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
+    if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA,INTEGRATED_SCHEMA) or data["target_profile"] not in (PROFILE,LCB_PROFILE) or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
     v=data["search_visits"];n=len(v)
     for name in ("target_weights","target_utilities","target_priors","target_normalized","target_int16"):
         x=data[name]

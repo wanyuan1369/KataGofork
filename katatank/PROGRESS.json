@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R63.json",
+      "immutable_round": "katatank/rounds/R64.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -464,9 +464,9 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "Original-style processed training policy targets verified separately from visits, Q, and actual behavior. Raw 0/16 wins, processed 0/10 valid wins + 6 invalid on ordinary 2P, no shots fired. Full prior V2 warmstart also failed matched generated holdout; no promotion.",
+    "round_end": "True original-style search/targets plus continued weights/optimizer/SWA generate next-game priors. R64 ordinary native paired outcomes (W/D/L/invalid): {'parent': {'win': 0, 'draw': 0, 'loss': 13, 'invalid': 3}, 'offspring': {'win': 0, 'draw': 0, 'loss': 14, 'invalid': 2}}. No promotion, no 5000.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R63.json",
+    "latest_evidence_ledger": "katatank/rounds/R64.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,14 +578,25 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R63.json",
+      "ledger": "katatank/rounds/R64.json",
       "tested_native_starts": 32,
       "qualified": 0,
       "release": "BLOCKED",
-      "current_projected_training": "12 updates each from fresh init, 2 independent full own teacher courses; warm continuation separately",
-      "side_receipts": 4,
-      "wrong_schema_excluded": 7,
-      "original_default_policy_unchanged": true
+      "side_receipts": 5,
+      "actual_pre_post_native": {
+        "parent": {
+          "win": 0,
+          "draw": 0,
+          "loss": 13,
+          "invalid": 3
+        },
+        "offspring": {
+          "win": 0,
+          "draw": 0,
+          "loss": 14,
+          "invalid": 2
+        }
+      }
     },
     "current_actionable_tasks": [
       {
@@ -627,8 +638,8 @@
       {
         "status": "open",
         "id": "MATCHED_PROJECTION_EVAL",
-        "diagnosis": "The stored policy target and independent raw target generated different learners; training is not a match.",
-        "acceptance": "Compare both unchanged models in the same complete, registered ordinary native matches; preserve invalids, traces, and no-fallback enforcement. No promotion based on offline loss."
+        "diagnosis": "Compare only common valid keys; independent invalids and recorded native results preserved.",
+        "acceptance": "Repeat both arms on registered ordinary maps with complete valid traces, no native fallback or deadline misses; do not substitute retries for failures."
       },
       {
         "status": "open",
@@ -637,10 +648,10 @@
         "acceptance": "Isolate each optional root prior/LCB/behavior choice, quantify both-seat results, and retain the unsupported Go-specific features, auxiliaries, and original distributed training as explicit gaps."
       },
       {
-        "status": "open",
         "id": "NATIVE_WINS",
-        "diagnosis": "Ordinary registered genuine 2P remains winless.",
-        "acceptance": "Keep both seats, native clock, no fallback, no self-damage and real deadlines. Test behavioral progress before unsealing anything."
+        "status": "open",
+        "diagnosis": "Controlled close spawn and dynamic toy wins are not ordinary wins. See exact parent/offspring native results in this ledger.",
+        "acceptance": "Require repeated complete registered normal-spawn two-seat native wins on multiple maps, both seats and provenance, 100ms, no fallback/unknown damage/self-harm, and separate independent holdouts before promotion."
       },
       {
         "status": "open",
@@ -667,10 +678,28 @@
         "acceptance": "Use independent practices that create pre-first-hit public opportunity without narrowing to selected terminal hits. Keep starting weights/context and in-distribution/off-distribution controls separated."
       },
       {
-        "status": "open",
         "id": "UPSTREAM_CI",
-        "diagnosis": "Original 2-file validation drift, separate controller still disallows this branch; earlier candidate Actions not an independent pass.",
-        "acceptance": "Require trusted independent authority to audit the exact candidate and upstream drift; leave fork master unchanged."
+        "status": "open",
+        "diagnosis": "Prior audit-only commit 93ab913f binds real pinned pass/live fail. Independent behavior controller guard does not allow experimental branch. No honest independent pass.",
+        "acceptance": "Approve original source migration and candidate under exact independent verifier+SHA in a trusted scope; do not change pristine master or accept skipped jobs."
+      },
+      {
+        "status": "open",
+        "id": "ORIGINAL_STACK_TRANSFER",
+        "diagnosis": "An actual bounded combined game-to-checkpoint path now runs, but two deliberately compact simultaneous game layouts measure integrity, not generalization.",
+        "acceptance": "Use the compatible pipeline on independent varied training maps and opponent courses, save model/teacher identity and exact root/behavior controls, then compare full heldout and ordinary native games."
+      },
+      {
+        "status": "open",
+        "id": "REAL_NATIVE_WINS",
+        "diagnosis": "No ordinary Baby match in this method-only observation.",
+        "acceptance": "A frozen deployed policy from a later training generation must face the unchanged native opponent under registered ordinary starts and deadlines."
+      },
+      {
+        "id": "MULTISTEP_CREDIT",
+        "status": "open",
+        "diagnosis": "Zero eligible labels on 180 dynamic, full own games. Earlier fixed-future single-action counterfactuals are not usable teacher labels.",
+        "acceptance": "Use previously unseen own training maps with preregistered horizon and opponent, compare multi-decision legal continuations including unchanged controls. Reproduce beneficial outcomes before any fit. Keep all Baby evaluation maps and four curriculum holdouts out of the learner."
       }
     ]
   }

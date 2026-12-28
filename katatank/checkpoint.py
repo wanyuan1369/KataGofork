@@ -97,7 +97,7 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
     if not path.parent.is_dir():raise ValueError("checkpoint parent missing")
     state=dict(trainer.state,optimizer_name=trainer.optimizer_name,tank_schema=SCHEMA,tank_config_name=config_name,
                tank_optimizer_digest=optimizer_digest(trainer.optimizer.state_dict()),
-               tank_io=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT],tank_feature_schema=FEATURE_SCHEMA,tank_auxiliary=trainer.auxiliary,tank_trajectory_auxiliary=trainer.trajectory_auxiliary,tank_optimistic=trainer.optimistic,tank_batch_size=trainer.batch_size,
+               tank_io=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT],tank_feature_schema=FEATURE_SCHEMA,tank_auxiliary=trainer.auxiliary,tank_processed_player_soft=trainer.processed_player_soft,tank_trajectory_auxiliary=trainer.trajectory_auxiliary,tank_optimistic=trainer.optimistic,tank_batch_size=trainer.batch_size,
                tank_lr_scale=trainer.lr_scale,tank_source=OID,tank_model_fingerprint=model_fingerprint(trainer.model))
     if trainer.swa_model is not None:
         state.update(tank_swa_period=trainer.swa_period,tank_swa_fingerprint=model_fingerprint(trainer.swa_model))
@@ -107,7 +107,7 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
         trainer.running,state,{},path=str(path),skip_optimizer=False)
     return path
 
-def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*,allow_v17=False,expected_optimizer=None):
+def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*,allow_v17=False,expected_optimizer=None,expected_processed_player_soft=None):
     import torch
     check_sources()
     from katago.train import load_model
@@ -142,7 +142,10 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     if type(trajectory_auxiliary)!=bool:raise ValueError("invalid trajectory auxiliary profile")
     optimistic=s.get("tank_optimistic",False)
     if type(optimistic)!=bool or (optimistic and not auxiliary):raise ValueError("invalid optimistic profile")
-    t=TrainerStep(model,batch,lr,swa_period=period,auxiliary=auxiliary,trajectory_auxiliary=trajectory_auxiliary,optimistic=optimistic,optimizer_name=opt)
+    processed_player_soft=s.get("tank_processed_player_soft",False)
+    if type(processed_player_soft)!=bool:raise ValueError("invalid processed player-soft profile")
+    if expected_processed_player_soft is not None and (type(expected_processed_player_soft)!=bool or processed_player_soft!=expected_processed_player_soft):raise ValueError("requested processed player-soft profile mismatch")
+    t=TrainerStep(model,batch,lr,swa_period=period,auxiliary=auxiliary,trajectory_auxiliary=trajectory_auxiliary,optimistic=optimistic,optimizer_name=opt,processed_player_soft=processed_player_soft)
     if t.adaptive:
         for k in ("modelnorm_normal_baseline","modelnorm_input_baseline"):
             if k not in s or not math.isfinite(s[k]) or s[k]<=0:raise ValueError("invalid adaptive norm baseline")
