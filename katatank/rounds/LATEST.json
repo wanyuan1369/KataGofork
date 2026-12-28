@@ -1,7 +1,7 @@
 {
-  "round": "R68",
-  "path": "katatank/rounds/R68.json",
-  "sha256": "3143f50a9939f876b007220a81e1f764223953ede332cc97c96846b2beef64b2",
+  "round": "R69",
+  "path": "katatank/rounds/R69.json",
+  "sha256": "f80f540b700ad87fdfba2354c3ccea472c8aad4b148b224f06e7558f90d558ce",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -38,10 +38,13 @@
     "STANDARD_MULTISEED_EVALUATION",
     "ORDINARY_FIRE_TRANSFER",
     "REACH_FIRST_SAFE_WINDOW",
-    "STANDALONE_DEPLOYMENT"
+    "STANDALONE_DEPLOYMENT",
+    "FIXED_TRACE_NOT_PERMISSION",
+    "RESPONSIVE_EARLY_WINDOW_TRANSFER",
+    "SAMPLED_ACTION_TRANSFER"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "R68: complete six trained checkpoints, actual local exports and native original-spawn development controls. No ordinary standard victory, no blind opening or official release."
+  "status": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation."
 }
