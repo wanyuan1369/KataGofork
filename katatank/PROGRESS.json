@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R79.json",
+      "immutable_round": "katatank/rounds/R80.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -466,7 +466,7 @@
     ],
     "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R79.json",
+    "latest_evidence_ledger": "katatank/rounds/R80.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,17 +578,18 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R79.json",
+      "ledger": "katatank/rounds/R80.json",
       "release": "BLOCKED",
       "new_responsive_Baby_matches": 0,
-      "side_receipts": 31,
-      "own_course_natural_games": 48,
-      "active_wins_teacher": 14,
-      "actual_pvt_rows": 971,
-      "guide_rows": 580,
-      "guide_over100": 578,
-      "control_over100": 385,
-      "student_trained": false,
+      "side_receipts": 33,
+      "matched_optimizer_steps": 4080,
+      "actual_pvt_rows": 580,
+      "local_attempts": 64,
+      "local_valid": 62,
+      "trained_losses": 32,
+      "trained_active_wins": 0,
+      "independent_local_semantic_pass": 8,
+      "remote_controller_approved": false,
       "live": "BLOCKED"
     },
     "current_actionable_tasks": [
@@ -921,6 +922,18 @@
         "id": "GUIDED_MULTIACTION_FULL_TRAINING",
         "diagnosis": "New softened prior permits real multiple-root action exploration and true active wins across original-C complete own-course games. Teacher is too slow to deploy, student improvement remains unverified. Fresh original V15 B4C32 passed limited local actor probing, B6C96 did not.",
         "acceptance": "On all 580 registered guide rows including win/draw/loss, train independent original V15 B2C16 and B4C32 with same seed, sample order and budget, actual original policy/value/TD loss and original warmup. Bind all three independent receipts and complete natural tapes. Compare initial and trained pure NN on new maps both seats under true local deadlines; test exact native Baby only after transferable evidence."
+      },
+      {
+        "status": "open",
+        "id": "ORIGINAL_WARMUP_DATA_DOSE",
+        "diagnosis": "Both independently fresh original V15 capacities trained on all 580 actual new multi-action labels with 16,320 samples, but both pure students lost every 16 valid holdout game. B4 feature/action ranking diversified and training fire-top match increased to 10/66; no actual holdout shot. Both remain in original initial <250k sample 1/20 warmup band.",
+        "acceptance": "Matched single-factor original no-lr-warmup switch, same B4 initialization, true corpus sample order, optimizer/loss and fixed dose. Preserve R80 warmup comparator and all invalid attempts; same previous heldout maps now development paired, independent new geometry only after genuine improvement. No selection of intermediate training epoch by test."
+      },
+      {
+        "status": "open",
+        "id": "INDEPENDENT_CONTROLLER_SCOPE",
+        "diagnosis": "Fixed controller rejects this experimental branch before three independent suites execute. Original locally executed 8 semantic tamper probes, 2/4/6-seat joint controls and 900-value TD references pass; local dependency versions differ and no third-party branch approval exists.",
+        "acceptance": "Independent controlling owner explicitly authorizes exact reviewed experimental ref/SHA in their fixed validation scope, keeps all mandatory probes and live upstream gate; no candidate-side workflow approval or fork pristine master change. Preserve real local source-probe diagnostics but require actual successful independent candidate/optimizer/persistent workflow outcomes before release."
       }
     ]
   }

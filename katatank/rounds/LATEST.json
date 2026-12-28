@@ -1,7 +1,7 @@
 {
-  "round": "R79",
-  "path": "katatank/rounds/R79.json",
-  "sha256": "1aceddfba6019b4f084ac3c3bd936d085256235995704ecd0c60d944910900a1",
+  "round": "R80",
+  "path": "katatank/rounds/R80.json",
+  "sha256": "c2de237dfb3d7eef87c0f62203e3027ade5456be9e19d54d7b0d0db8c2ea9ec7",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -58,10 +58,12 @@
     "ORIGINAL_AUGMENTATION_AND_BEHAVIOR_TEMPERATURE",
     "ORIGINAL_STORED_TARGET_TRANSFORM_NOT_RESEARCH",
     "STORED_REFLECTION_AND_DATA_DIVERSITY",
-    "GUIDED_MULTIACTION_FULL_TRAINING"
+    "GUIDED_MULTIACTION_FULL_TRAINING",
+    "ORIGINAL_WARMUP_DATA_DOSE",
+    "INDEPENDENT_CONTROLLER_SCOPE"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "Soft teacher generates 14 active wins and genuine multi-action targets in full local courses, excessive decision time. New student and standard Baby unverified."
+  "status": "Both matched NN candidates lost all 16 own heldout valid games; no capability to promote. Original external probes developer-local green only, real independent branch gate remains blocked."
 }
