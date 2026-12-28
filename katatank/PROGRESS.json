@@ -463,7 +463,7 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "S4Q1 actually consumed S3 NO_FIRE, 96 training updates and 16 valid clean real Baby losses, zero emissions across 3236 battle decisions (all outside contact range). Separate clean public motion/certification hybrid: 16 valid real losses, 11 shots and 11 hits across 6 maps, 0 own damage, at most 2 hits/game. Do not mix models, call either a win or count zero shots as strength.",
+    "round_end": "R53: real S5Q2 review migrated 8 persistent problems; actual firing-time training rejected. Pure cache improved latency on an unchanged policy without a win or a closed gate. See hash-bound R53 evidence and acceptance criteria.",
     "current_evidence": {
       "weight_updates": 0,
       "code": "c17d9e06061fadad44c4c77c8af822a5142405cd",
@@ -487,6 +487,35 @@
       },
       "cause": "One 119.64ms candidate timeout at tick 224, invalid retained. Scope-specific safety step nonzero blocks promotion despite zero own-damage in valid games; evidence output is not success."
     },
-    "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support."
+    "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
+    "latest_evidence_ledger": "katatank/rounds/R53.json",
+    "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
+    "new_unresolved_evidence": [
+      {
+        "id": "OBSERVABLE_PRECISION",
+        "status": "working",
+        "accept": "Distinguish publicly different subcell projectile states, keep hidden twins indistinguishable and measure full actual training-mask support. Fresh explicitly versioned compatible net or retrain; compare heldout groups then genuine games."
+      },
+      {
+        "id": "PERFORMANCE",
+        "status": "working",
+        "accept": "Integrate third predeclared exact-action cache repair only after its generator and negative controls are reviewed; this checkpoint did not execute a third repair. Both arms must run all 16 without errors."
+      },
+      {
+        "id": "NN_ONLY_FIRE",
+        "status": "open",
+        "accept": "A learned policy by itself must reach genuine firing opportunities and hit on multiple real maps. 110 harmless misses are not automatically negative policy labels."
+      },
+      {
+        "id": "NATIVE_WINS",
+        "status": "open",
+        "accept": "Zero demonstrated native wins; first obtain valid genuine wins on multiple untrained maps and both seats using verified-model execution before formal blind testing."
+      },
+      {
+        "id": "INDEPENDENT",
+        "status": "open",
+        "accept": "Trusted independent controller must accept an explicitly bound experimental ref and execute semantic probes; upstream drift review and outside owner approval remain pending."
+      }
+    ]
   }
 }

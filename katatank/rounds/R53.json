@@ -1,0 +1,156 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R53",
+  "release": "BLOCKED",
+  "previous": {
+    "round": "R51",
+    "sha256": "f8549361b6ab02dbbe0a7f4866c8a43c269baf538faab841f4502e48f3a0ea44",
+    "queue_review_commit": "19cbcfb7d930c381026f4e6d011ecfdc2f2846c0"
+  },
+  "scope": "offline 2P only; unchanged native opponent supplied privately; eight development geometries are not a blind holdout. No release or official online win.",
+  "evidence_sha256": {
+    "feature-audit.json": "fa23dda8cd1fc115ac12ff01ad0d78810c24c6b890305eda4e62135b414f36c0",
+    "perf-performance-evidence.json": "1e1119ff8a8c0e86806c21a8382bb748ff97ae225d86cd9cdba5ab88629cbe94",
+    "perf-v2-replay/report.json": "d9cf0aca449fb9c1a5d044d4c6d5b284fa097421cacf3a2bd9cb1121fe49d55c",
+    "perf-live-verdict.json": "261fc6bbd4282dd432a88398a24c4d27085e5f9c33dd74885e1e3432d7a6577f",
+    "firelabels-train2/report.json": "52baf1c9520b27b06eeeab0a057c09d9f5e80a41128855e65ce6465e313c88e5",
+    "firelabels-census/report.json": "f206feb288626957098bf1c8aac96f0b729181d4d7d803d4810ed9f6b109e61a",
+    "firelabels-custom/report.json": "ef78f62d3eeb4c6a3fcd1899a51da1a6bb253a43ca58a84538927ce1d7733d31",
+    "firelabels-warm-base-verdict.json": "15474edd7643fc4e663845744eb92b1f57a2e84859843bc36216c510416487b0",
+    "firelabels-warm-candidate-verdict.json": "15474edd7643fc4e663845744eb92b1f57a2e84859843bc36216c510416487b0",
+    "firelabels-eval-base-verdict.json": "d4856026a37ab91425042caa009bba0589c8fcb22ba08c7e24fa96f285c22314",
+    "firelabels-eval-candidate-verdict.json": "d4856026a37ab91425042caa009bba0589c8fcb22ba08c7e24fa96f285c22314",
+    "round-queue/receipt-S5Q2.json": "18ab43413ec54ba3fb54d7c53bc287b9605038dc4d536877eddfe1ba7a45a8ab",
+    "r52-private-review.json": "a612d2be18a1e0cee7579c4faf7009e5d879e1d330dce69d5886e985029e3e0c",
+    "github-r51-final.json": "09ab874688b0db2ec48bd1840852b31a3ab8f8051eb00d4f969d52624144e3c8",
+    "github-r52-final.json": "41ade3d47307cc4ed702bfca6d57aae312b16c9f781924739dc0fa503bb3e752",
+    "r53-upstream-validation.json": "af486055ab7052311992e81302c878f869c54d65f396c5e7663962236b65eb91"
+  },
+  "facts": {
+    "observed_training_games": {
+      "games": 12,
+      "active_rows": 6697,
+      "certified_requests": 119,
+      "actual_emitted": 116,
+      "actual_hits": 6,
+      "own_hits": 0
+    },
+    "matched_custom_physics_curriculum": {
+      "paired_initials": 36,
+      "full_native_matches": 72,
+      "proven_safe_hit": 18,
+      "proven_self_damage": 18,
+      "counts_as_native_opponent_wins": false
+    },
+    "trained_model_rejected": {
+      "model_sha256": "15dd9f2b59babed8cfcbaf1ef2c1d804ba3c2151a5251cf3f46655d4ff4213d0",
+      "optimizer_updates": 48,
+      "actual_search_rows": 384,
+      "separate_auxiliary_examples": 384,
+      "held_out_Brier_before_after": [
+        0.30949,
+        0.316
+      ],
+      "held_out_groups": {
+        "natural_hit": 4,
+        "natural_miss_causality_unknown": 110,
+        "custom_hit": 6,
+        "custom_rebound_self_damage": 6
+      },
+      "warmed_real_outcomes_per_arm": {
+        "games": 4,
+        "losses": 4,
+        "shots": 0
+      },
+      "cold_faults_per_arm": 1,
+      "startup_excluded_from_warm_timing": true
+    },
+    "feature_diagnosis": {
+      "measured_true_native_training_fixture_rows": 8,
+      "legal_fire_count": 0,
+      "fire_visits": 0,
+      "policy_fire_output_gradient_abs_sum": 0,
+      "independent_positive_timing_fire_output_gradient_abs_sum": 13.2052,
+      "caution": "8 cases are a causal fixture; do not extrapolate the frequency.",
+      "visible_bullet_alias": {
+        "synthetic_two_public_states": true,
+        "same_old_encoding": true,
+        "C_next_step_hp_damage": [
+          1,
+          2
+        ],
+        "offset": 20,
+        "same_historical_reachability_claim": false
+      },
+      "nonfire_output_gradient_abs_sum": 99.07748,
+      "trunk_gradient_abs_sum": 104.97466
+    },
+    "performance": {
+      "same_full_game_decisions_replayed": 3915,
+      "all_action_probability_and_encoding_identical": true,
+      "mean_ms_pair": [
+        7.528,
+        6.783
+      ],
+      "p95_ms_pair": [
+        13.704,
+        11.092
+      ],
+      "fresh_single_arm": {
+        "valid": 16,
+        "losses": 16,
+        "shots": 10,
+        "hits": 10,
+        "own_hits": 0,
+        "peak_ms": 78.231
+      },
+      "formal_promotion": false,
+      "original_timeout_ms": 119.642,
+      "prior_baseline_invalid_preserved": true
+    },
+    "upstream_validation": {
+      "independent_software_origin": true,
+      "external_reviewer_attestation": false,
+      "tested_fork": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
+      "tested_upstream": "74ba865fe380a9b5805749a2feae04c693c4bda5",
+      "Go_schema_manufactured_rows": 128,
+      "batches_per_call": 16,
+      "both_symmetry_and_history_seeds_verified": true,
+      "no_silent_sync": true
+    },
+    "current_ci": {
+      "run": 52240065314,
+      "actual": "failure",
+      "original_fork_pristine": true,
+      "run_independent_semantics": false,
+      "external_organizational_attestation": false
+    }
+  },
+  "next": [
+    {
+      "id": "OBSERVABLE_PRECISION",
+      "status": "working",
+      "accept": "Distinguish publicly different subcell projectile states, keep hidden twins indistinguishable and measure full actual training-mask support. Fresh explicitly versioned compatible net or retrain; compare heldout groups then genuine games."
+    },
+    {
+      "id": "PERFORMANCE",
+      "status": "working",
+      "accept": "Integrate third predeclared exact-action cache repair only after its generator and negative controls are reviewed; this checkpoint did not execute a third repair. Both arms must run all 16 without errors."
+    },
+    {
+      "id": "NN_ONLY_FIRE",
+      "status": "open",
+      "accept": "A learned policy by itself must reach genuine firing opportunities and hit on multiple real maps. 110 harmless misses are not automatically negative policy labels."
+    },
+    {
+      "id": "NATIVE_WINS",
+      "status": "open",
+      "accept": "Zero demonstrated native wins; first obtain valid genuine wins on multiple untrained maps and both seats using verified-model execution before formal blind testing."
+    },
+    {
+      "id": "INDEPENDENT",
+      "status": "open",
+      "accept": "Trusted independent controller must accept an explicitly bound experimental ref and execute semantic probes; upstream drift review and outside owner approval remain pending."
+    }
+  ]
+}

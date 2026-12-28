@@ -1,17 +1,18 @@
 {
-  "round": "R51",
-  "path": "katatank/rounds/R51.json",
-  "sha256": "f8549361b6ab02dbbe0a7f4866c8a43c269baf538faab841f4502e48f3a0ea44",
+  "round": "R53",
+  "path": "katatank/rounds/R53.json",
+  "sha256": "bc47e7b5264da5162922dcd6270405c8e274a34fb56d355e2a08ce368465a6be",
   "release": "BLOCKED",
   "open_task_ids": [
-    "FIRE_LABELS",
+    "OBSERVABLE_PRECISION",
     "PERFORMANCE",
+    "NN_ONLY_FIRE",
     "NATIVE_WINS",
-    "INDEPENDENT",
-    "NN_ONLY_FIRE"
+    "INDEPENDENT"
   ],
   "private_verified_queue_seed": "S5Q2",
   "private_queue_revision": 3,
   "private_receipt_sha256": "18ab43413ec54ba3fb54d7c53bc287b9605038dc4d536877eddfe1ba7a45a8ab",
-  "status": "Two bounded repairs were executed; second rejected at hard runtime gate. No wins."
+  "status": "Immutable S5Q2 review applied; third repair not yet accepted. No native win.",
+  "private_queue_review_sha256": "a612d2be18a1e0cee7579c4faf7009e5d879e1d330dce69d5886e985029e3e0c"
 }
