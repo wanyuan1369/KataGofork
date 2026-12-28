@@ -1,0 +1,34 @@
+{
+  "fixed-future-diagnostic": {
+    "base_commit": "97b3236bcd081ac766995b48a1ccb1ad6d2519a2",
+    "target_local_commit": "52900a79bdaf0c9532ab0762087b270751f40ac4",
+    "expected_tree": "525938cd4bef8df2b4fd0fec902c266235ff38f2",
+    "patch_sha256": "9f485b2db6a2aa11cbecf7472fa19d47ab0e5fd44d6a757598b83d71e35d1c29",
+    "changed": [
+      "katatank/duel_counterfire_probe.py"
+    ],
+    "base_source": "Published R59/R60 or experiment first-window-verified-training from R59"
+  },
+  "public-only-four-profile-audit": {
+    "base_commit": "defeda28cd6fea460df15c970252b836227ce875",
+    "target_local_commit": "200a2720811fb77974152624717f4b26d516bf64",
+    "expected_tree": "88ce2eef797ecff4c34a20ad9ed5af5b0ef540cc",
+    "patch_sha256": "ecea14e13628e2416f82e9e9ee3f25c5704318efc245a0183472028a8f51f51d",
+    "changed": [
+      "katatank/duel_counterfire_accept.py",
+      "katatank/duel_counterfire_cert_audit.py",
+      "katatank/duel_counterfire_next.py"
+    ],
+    "base_source": "Published R59/R60 or experiment first-window-verified-training from R59"
+  },
+  "active-own-two-step-course": {
+    "base_commit": "57a1b64c5722229625d587ae6521b18e057b4ba2",
+    "target_local_commit": "08977e36c6fb66a8b85b0fbc43f7f0567846b3ea",
+    "expected_tree": "83507833e3f045e31269fc4362b697bef8bc3de5",
+    "patch_sha256": "7a9d37ca0322dbb5eaf09039321801d9dd2663d34c72f041c27dc80cd8a6d349",
+    "changed": [
+      "katatank/duel_dynamic_course.py"
+    ],
+    "base_source": "Published R59/R60 or experiment first-window-verified-training from R59"
+  }
+}

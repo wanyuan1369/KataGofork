@@ -1,0 +1,244 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R61",
+  "previous": {
+    "round": "R60",
+    "path": "katatank/rounds/R60.json",
+    "sha256": "07c6c785f3ea1b088d9abebcffca7866d3c4427266c7120a7eeb1b0912e4b711",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "CREATE_BEFORE_DAMAGE_WINDOW",
+      "DEPLOYED_GAME_FIRE",
+      "DYNAMIC_TRANSFER",
+      "PERFORMANCE",
+      "NATIVE_WINS",
+      "INDEPENDENT",
+      "NEXT_REVIEWED_TRAINING"
+    ],
+    "private_verified_queue_seed": "S7Q4",
+    "private_queue_revision": 5,
+    "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "status": "Runnable NumPy file without runtime compilation. Real known-normal 15L+1 opponent timeout, zero shots; custom near 2L, 2 shots/2 hits. 3416 local IPC decisions within 100ms. No normal victories, no official sandbox or formal blind."
+  },
+  "release": "BLOCKED",
+  "evidence_sha256": {
+    "counterfire-root-own/report.json": "9d00cc289f3cb1cdba81160bfcfe09bede05d5eccdf9520c3f0e2e1b4e70536f",
+    "counterfire-root-own/next-training-guidance.json": "eb172c80a7723c68f6e65b450cbb6b0ccb1d324b2b968281f41ddbf5ed192819",
+    "counterfire-accepted/accepted.json": "d6292635c4c0b18f18c65ca6fd1d6fdaa2023e62e1e441c2d99c7250bb6b0dbc",
+    "counterfire-accepted/public-state-rows.jsonl": "7bb6808e0daa82c63df2683dcd4e75f0e66cb9c480510de5e6fce86ab746b270",
+    "counterfire-public-cert-audit.json": "c552f86c87cd712bffcb16a21bc28b6e296f6e5aad6bf021f92d4dbdbe97b590",
+    "counterfire-next-actions-v2.json": "fe07ac8582e947344d3385ef597bb232970574c2fa2ab9b68013ba00e67b8c27",
+    "r61-fact-based-final.json": "4ac6cfa3129f8f4b5904bed0a11d49c764242e169dc13801049f446a580ae4db",
+    "r61-full-validation.log": "784aa066bc7f9bc25367901aa25a1e58a9c871d1fd459aa2d4d2ab9c5c6b2801",
+    "dynamic-course-plan/prereg.json": "918f565149328e00076972f7291a5d2c4f8eb08689d7290f50a35520d529af43",
+    "dynamic-course-separation.json": "f957d368978c3dc2b4fca148bd827be38173f33ef71888cc9d71cf926f807d63",
+    "dynamic-course-train-0/report.json": "1ab6dcb5467cf5c476fa0a96f82584dd38c4c6c260f28863687b1dd7b077bd97",
+    "dynamic-course-train-1/report.json": "6087b7f56bb34bcc56a8e94983521154c16d44782f64229a985917e6ba4d9b08",
+    "S7Q4/next.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "round-queue/receipt-S7Q4.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "github-r60-final.json": "2f02f021cfa1d5fb9227716a41bf87e4e7ae542aefc5f5ca7a87cadbeca3ebd1",
+    "counterfire-root-own/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "2dddcc8452df0aafa9a21807cb0f7695d28225e73d3e3d72f306590eaec6b89a",
+    "counterfire-root-own/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "ec4e412d615ac6e6cf354547b56d58a7a60e6cb0e4f218ee7c7ea5b1f7eae820",
+    "counterfire-root-own/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-0.json": "76ecd93e407e87727f9d2d395ea492011c8d14df11e477bb41862213f7b2b590",
+    "counterfire-root-own/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "e8a4d3f05e9952560f2dc9df62650bb209f05fcc4c7a087d092596fb73480f97",
+    "counterfire-root-own/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "31d4647b291274f168f68cc0f519ce3f25a79f4c60f1ab6b779ee5f51a7e1ff3",
+    "counterfire-root-own/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "4f68cf7dbfbaeb0fa8c5307716c659f50b0c0216d0decc34fdbdcbd10ec78c42",
+    "counterfire-root-own/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "70a7042208420266bfd6c60ce121b3578c80a22f4f28fa9a7b4c1e3e9b106df5",
+    "counterfire-root-own/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "bfae3f29b0fda5c89342e501ddf3ed3f197931f63d0c8e3b9321e2e4cbdca66c",
+    "counterfire-root-own/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "e785adccc67cb5db402d790b5de0169c37e3e63d4d71500a4098539f5eee1c81",
+    "counterfire-root-own/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "f3aa4b9f310d3e2a328116b48a5a4758bbfb3661221937b8bdb2e1837b6ea18b",
+    "counterfire-root-own/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "6fecdc8909068fa160d8c74bfc520675bb56a96ac5bd67be2986a4b29bf7da2c",
+    "counterfire-root-own/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "94108357773af8835bb7f78e5975f36b9e6804b222eb68160be6564a0560aec4",
+    "counterfire-root-own/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "abb93fb9c8c8ceda0341e43480509b93d176b62d0c30a41e8537694e020e61e5",
+    "counterfire-root-own/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "30413d57175f93def880a9c5e10b76e24c2c0748cec86c16a66fd549a3680880",
+    "counterfire-root-own/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "40e84cae32039bbe6a263998d30ffb84c1fea3de93408c0056f9cfe4b47b9ecd",
+    "counterfire-root-own/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "d6ad536b0fae9796314ca2d0edad06e9e011782f4150cb006b2a9a8e57d2b14f",
+    "dynamic-course-train-0/0-0.json": "fca5517aeb5f1f32221ba42042e33d16df20f74ef9d43836e45b5908823134dc",
+    "dynamic-course-train-0/0-1.json": "147a8a068b448e1721dcfd6f80d4049c5c985b2a1de0fde784d4608c29b3a614",
+    "dynamic-course-train-0/2-0.json": "9cbd43298364b2357d66645c980014b01174deee99e0ed1c9a9dc0ebb9d38f26",
+    "dynamic-course-train-0/2-1.json": "70d680d820c521ac410101434ab3bcc5f7e433052661f5d9e49cd7325804319d",
+    "dynamic-course-train-0/4-0.json": "b39a877dd9a13fbfe693b738f6576e14bd5314ee3cee4fc57736d309df1cd50e",
+    "dynamic-course-train-0/4-1.json": "347908dc9347595b1477950cda89cee8069afed3d9f3ce78d2bec96519f00059",
+    "dynamic-course-train-1/1-0.json": "7c7797c62ad959f2ad7c88f58adc4de1279412068df8ee1988995d8e34a03e1e",
+    "dynamic-course-train-1/1-1.json": "7b34a265ac8f4a959bfb354f3e83779c03c4cddb2756d55b5dd4912a0cd6799f",
+    "dynamic-course-train-1/3-0.json": "6bc33883e751bf5f6f1382b4bd8ee5df863e8f173521f489fdf223f155b60d25",
+    "dynamic-course-train-1/3-1.json": "555bf96539e677e9b4d997e815df3f5aa4fbd2c93f2851cbe121bee468042be3",
+    "dynamic-course-train-1/5-0.json": "05c6f96a353b02c558605bfedfec29a0ee814d61f10056085e73963d3311789c",
+    "dynamic-course-train-1/5-1.json": "36cf0269857a19eaf2f66e8248366e989d0bd4b829f28b74a2d9e04ffa79c951"
+  },
+  "counterfactual": {
+    "schema": "katatank-verified-ordinary-counterfactual-continuation-v1",
+    "source": "52900a79bdaf0c9532ab0762087b270751f40ac4",
+    "raw_report_sha256": "9d00cc289f3cb1cdba81160bfcfe09bede05d5eccdf9520c3f0e2e1b4e70536f",
+    "raw_log_sha256": "9375ca6183444970a2faedcf6e08831bccc72eb76fdde50a18c666b6c09a46a8",
+    "ordinary_games_replayed": 16,
+    "new_games": 0,
+    "new_optimizer_steps": 0,
+    "rows": 36,
+    "counts": {
+      "self_hit": 8,
+      "unresolved": 14,
+      "resolved_miss": 12,
+      "conditional_hit": 2
+    },
+    "existing_public_profiles": {
+      "chosen": {
+        "instant-contact-2p-v1": 0,
+        "forward-contact-2p-v2": 0,
+        "locked-flight-2p-v3": 0,
+        "locked-box-2p-v4": 0
+      },
+      "any_fire": {
+        "instant-contact-2p-v1": 0,
+        "forward-contact-2p-v2": 0,
+        "locked-flight-2p-v3": 0,
+        "locked-box-2p-v4": 0
+      },
+      "conditional_hit_rejections": {
+        "release lacks universal short-flight witness": 2
+      },
+      "diagnostic_only": true
+    },
+    "initial": {
+      "self_hit": 4,
+      "resolved_miss": 12
+    },
+    "noninitial": {
+      "unresolved": 14,
+      "self_hit": 4,
+      "conditional_hit": 2
+    },
+    "median_noninitial_heading_error_rad": 1.0212108707274083,
+    "noninitial_with_abs_bearing_at_most_half_rad": 5,
+    "next": [
+      {
+        "id": "PUBLIC_PROOF_GAP",
+        "module": "public-only game safety certificate",
+        "accept": "Compare existing admissible profiles against the observed missed opportunities, keep strict proofs under all legal replies, and validate novel controls on disjoint geometry; fixed-tape hits alone must not authorize fire."
+      },
+      {
+        "id": "PRESERVE_REJECTION",
+        "module": "toy-referee self-hit regression controls",
+        "accept": "Do not blindly relax the mask. Reproduce witnessed unsafe events and keep them disallowed unless future motion is explicitly constrained by an independently verified public proof."
+      },
+      {
+        "id": "UNRESOLVED_IS_UNKNOWN",
+        "module": "teacher data provenance",
+        "accept": "Do not label live-at-terminal pieces as safe/unsafe without full evidence. Do not train from this known development set or fixed opponent futures."
+      }
+    ],
+    "status": "diagnostic only; never policy inputs, win proof, independent heldout results, or new training labels"
+  },
+  "scope": "16 fixed ordinary development games already played/replayed; no additional BabyModel-7 matches, no hidden input to our policy, no adjudication of every possible enemy response or steering.",
+  "private_queue": {
+    "parent": "S7Q4",
+    "revision": 5,
+    "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "current_state": "needs_new_reviewed_repair",
+    "new_private_round": false,
+    "actual_tasks_enriched": [
+      "SELF_HIT",
+      "NN_ONLY_FIRE",
+      "NO_FIRE",
+      "NO_WINDOW"
+    ]
+  },
+  "original_training_course": {
+    "stage": "teacher gate only, not a standalone NN result or Baby victory",
+    "original_own_rival": "independently scripted mobile shooting rival, not replayed or imitated from Baby",
+    "train_layouts": 6,
+    "heldout_layouts": 2,
+    "heldout_assessed_at_this_stage": false,
+    "complete_games": 12,
+    "outcomes": {
+      "loss": 10,
+      "win": 2
+    },
+    "emitted": 48,
+    "actual_distinct_projectile_hits": 48,
+    "self_hits": 0,
+    "every_game_reached_2_real_distinct_hits": true,
+    "public_teacher_computed": "two-decision virtual motion planning on current legal observation, actual strict short certificates at action",
+    "source": "08977e36c6fb66a8b85b0fbc43f7f0567846b3ea",
+    "training_learner_result": "NOT REPORTED HERE; teacher positive evidence does not imply network strength."
+  },
+  "actual_previous_ci": {
+    "id": 52248350769,
+    "conclusion": "failure",
+    "status": "completed",
+    "jobs": [
+      {
+        "id": 161573551616,
+        "name": "compare",
+        "conclusion": "failure"
+      },
+      {
+        "id": 161573552105,
+        "name": "evidence-contract",
+        "conclusion": "success"
+      },
+      {
+        "id": 161573552195,
+        "name": "separate-controller / semantic-probes",
+        "conclusion": "failure"
+      },
+      {
+        "id": 161573552316,
+        "name": "separate-controller / independent",
+        "conclusion": "failure"
+      },
+      {
+        "id": 161573552376,
+        "name": "separate-controller / optimizer-probes",
+        "conclusion": "failure"
+      },
+      {
+        "id": 161573555080,
+        "name": "separate-controller / controller-staging",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 161573868868,
+        "name": "required-verdict",
+        "conclusion": "failure"
+      }
+    ]
+  },
+  "next": [
+    {
+      "id": "PUBLIC_PROOF_GAP",
+      "status": "open",
+      "acceptance": "Compare existing admissible profiles against the observed missed opportunities, keep strict proofs under all legal replies, and validate novel controls on disjoint geometry; fixed-tape hits alone must not authorize fire."
+    },
+    {
+      "id": "PRESERVE_REJECTION",
+      "status": "open",
+      "acceptance": "Do not blindly relax the mask. Reproduce witnessed unsafe events and keep them disallowed unless future motion is explicitly constrained by an independently verified public proof."
+    },
+    {
+      "id": "UNRESOLVED_IS_UNKNOWN",
+      "status": "open",
+      "acceptance": "Do not label live-at-terminal pieces as safe/unsafe without full evidence. Do not train from this known development set or fixed opponent futures."
+    },
+    {
+      "id": "OWN_SEQUENCE_TO_PURE_POLICY",
+      "status": "open",
+      "acceptance": "Compare the same frozen adapted original KataGo policy/value/TD base against a supervised prefix to the second witnessed hit on new self-authored train maps only. Judge autonomous fresh heldout activity/second hits, not teacher accuracy, then a separate real native test only if the gate is met."
+    },
+    {
+      "id": "NATIVE_WINS",
+      "status": "open",
+      "acceptance": "No normal wins from counterfactuals or the 12 self-authored matches. Genuine multi-map full game victories with unmodified opponent, both seats, then new holdout."
+    },
+    {
+      "id": "INDEPENDENT",
+      "status": "open",
+      "acceptance": "Candidate-controlled local tests are not external review. Actual R60 GitHub verification remained red; preserve distinct upstream drift and fixed independent branch guard."
+    },
+    {
+      "id": "NEXT_REVIEWED_TRAINING",
+      "status": "open",
+      "acceptance": "The exact previous receipt now derives 3 extra concrete constraints from all 36 archived interventions and 4 real public-profile tests. Do not call this a new private queue revision or automatic model promotion."
+    }
+  ]
+}

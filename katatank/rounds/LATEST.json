@@ -1,13 +1,13 @@
 {
-  "round": "R60",
-  "path": "katatank/rounds/R60.json",
-  "sha256": "07c6c785f3ea1b088d9abebcffca7866d3c4427266c7120a7eeb1b0912e4b711",
+  "round": "R61",
+  "path": "katatank/rounds/R61.json",
+  "sha256": "80aab68be85e671907198d2b93349ab73e4d918c96c7217e94da02bb4360c602",
   "release": "BLOCKED",
   "open_task_ids": [
-    "CREATE_BEFORE_DAMAGE_WINDOW",
-    "DEPLOYED_GAME_FIRE",
-    "DYNAMIC_TRANSFER",
-    "PERFORMANCE",
+    "PUBLIC_PROOF_GAP",
+    "PRESERVE_REJECTION",
+    "UNRESOLVED_IS_UNKNOWN",
+    "OWN_SEQUENCE_TO_PURE_POLICY",
     "NATIVE_WINS",
     "INDEPENDENT",
     "NEXT_REVIEWED_TRAINING"
@@ -15,5 +15,5 @@
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "Runnable NumPy file without runtime compilation. Real known-normal 15L+1 opponent timeout, zero shots; custom near 2L, 2 shots/2 hits. 3416 local IPC decisions within 100ms. No normal victories, no official sandbox or formal blind."
+  "status": "36 actual single-bit offline game interventions: 2 conditional enemy hits, 8 actual self hits, 12 misses, 14 unresolved. No existing public safety profiles cover the 36 states. Fresh independent scripted curriculum produced 48 hits in 12 teacher games, not against Baby."
 }

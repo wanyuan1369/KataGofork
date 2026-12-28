@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R60.json",
+      "immutable_round": "katatank/rounds/R61.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -464,9 +464,9 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "Runnable NumPy file without runtime compilation. Real known-normal 15L+1 opponent timeout, zero shots; custom near 2L, 2 shots/2 hits. 3416 local IPC decisions within 100ms. No normal victories, no official sandbox or formal blind.",
+    "round_end": "36 actual single-bit offline game interventions: 2 conditional enemy hits, 8 actual self hits, 12 misses, 14 unresolved. No existing public safety profiles cover the 36 states. Fresh independent scripted curriculum produced 48 hits in 12 teacher games, not against Baby.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R60.json",
+    "latest_evidence_ledger": "katatank/rounds/R61.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,47 +578,47 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R60.json",
-      "post_training_research_native_games": 32,
-      "actual_standalone_native_games": 18,
-      "portable_policy": "short-only conservative, not globally identical to full teacher",
-      "current_private_queue": "S7Q4/rev5; no new private receipt generated"
+      "ledger": "katatank/rounds/R61.json",
+      "original_counterfactual_inputs": 36,
+      "new_native_games": 0,
+      "independent_local_course_teacher_games": 12,
+      "current_private_queue": "S7Q4/rev5, pre-existing only; additional fail-closed verified input required under this source"
     },
     "current_actionable_tasks": [
       {
-        "id": "CREATE_BEFORE_DAMAGE_WINDOW",
+        "id": "PUBLIC_PROOF_GAP",
         "status": "open",
-        "acceptance": "Separate insufficient real legal geometry from an overly conservative mask using blinded-to-policy fixed-tape original-C counterfactuals. Successful diagnostic counterfactuals are not deployable certificates or wins."
+        "acceptance": "Compare existing admissible profiles against the observed missed opportunities, keep strict proofs under all legal replies, and validate novel controls on disjoint geometry; fixed-tape hits alone must not authorize fire."
       },
       {
-        "id": "DEPLOYED_GAME_FIRE",
+        "id": "PRESERVE_REJECTION",
         "status": "open",
-        "acceptance": "Keep original public inputs and train the own movement controller to create more than an initial stage-local shot. Need shots and enemy hits on distinct original geometries without self hits, then full native victories."
+        "acceptance": "Do not blindly relax the mask. Reproduce witnessed unsafe events and keep them disallowed unless future motion is explicitly constrained by an independently verified public proof."
       },
       {
-        "id": "DYNAMIC_TRANSFER",
+        "id": "UNRESOLVED_IS_UNKNOWN",
         "status": "open",
-        "acceptance": "Static relative heading alone and a small own-action latency loss failed to transfer; use ordered lawful observation histories and disjoint course families; compare against equal original-root training plus fixed examples; do not enlarge on opponent only after gate failure."
+        "acceptance": "Do not label live-at-terminal pieces as safe/unsafe without full evidence. Do not train from this known development set or fixed opponent futures."
       },
       {
-        "id": "PERFORMANCE",
+        "id": "OWN_SEQUENCE_TO_PURE_POLICY",
         "status": "open",
-        "acceptance": "Keep all research and portable hard timeouts. Verify cold module+all real steps under deployment-equivalent quota; local 512MiB and IPC are real, not gVisor/half-CPU."
+        "acceptance": "Compare the same frozen adapted original KataGo policy/value/TD base against a supervised prefix to the second witnessed hit on new self-authored train maps only. Judge autonomous fresh heldout activity/second hits, not teacher accuracy, then a separate real native test only if the gate is met."
       },
       {
         "id": "NATIVE_WINS",
         "status": "open",
-        "acceptance": "0 ordinary wins in this 32-game research pair or the 16-game portable normal arm. Native multi-map both-seat wins first, blind later; no website submission."
+        "acceptance": "No normal wins from counterfactuals or the 12 self-authored matches. Genuine multi-map full game victories with unmodified opponent, both seats, then new holdout."
       },
       {
         "id": "INDEPENDENT",
         "status": "open",
-        "acceptance": "Actual previous CI did not pass. Preserve protected master and blocked upstream drift and rejected candidate ancestry. No independent external org signed decision."
+        "acceptance": "Candidate-controlled local tests are not external review. Actual R60 GitHub verification remained red; preserve distinct upstream drift and fixed independent branch guard."
       },
       {
         "id": "NEXT_REVIEWED_TRAINING",
         "status": "open",
-        "acceptance": "Attach a genuinely new reviewed executable recipe to archived queue. Private revision5 stayed unchanged in this round. The separate portable-evidence reader emits observed blockers; it is not a universal repair loop."
+        "acceptance": "The exact previous receipt now derives 3 extra concrete constraints from all 36 archived interventions and 4 real public-profile tests. Do not call this a new private queue revision or automatic model promotion."
       }
     ]
   }

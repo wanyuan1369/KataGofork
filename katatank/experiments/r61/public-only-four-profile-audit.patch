@@ -1,0 +1,254 @@
+diff --git a/katatank/duel_counterfire_accept.py b/katatank/duel_counterfire_accept.py
+new file mode 100644
+index 00000000..6be49e6c
+--- /dev/null
++++ b/katatank/duel_counterfire_accept.py
+@@ -0,0 +1,62 @@
++"""Derived integrity acceptance for the fixed 36-state retrospective diagnostic.
++
++Only reconstructs public inputs from pinned normal-development tapes. No
++opponent process, new match, blind geometry or future action in exported rows.
++"""
++import argparse,collections,hashlib,json
++from pathlib import Path
++from katatank.duel_2p_train import load_maps,new_arena
++from katatank.duel_provenance import identity,setup_id
++from katatank.duel_development_roster import require
++from katatank.baby7_worker import FILE_SHA,ELF_SHA
++RAW='9375ca6183444970a2faedcf6e08831bccc72eb76fdde50a18c666b6c09a46a8'
++MAPS='707c71e590fac502dae5d45837f9b615f90d01c82f5fe36eb3101cf6b481e1dd'
++REPORT='9d00cc289f3cb1cdba81160bfcfe09bede05d5eccdf9520c3f0e2e1b4e70536f'
++ORIGINAL='ed123545b4025f6b7c135a933e80d896c031462d'
++PROBE='52900a79bdaf0c9532ab0762087b270751f40ac4'
++def H(b):return hashlib.sha256(b).hexdigest()
++def canon(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
++def cls(x,s):
++ ids=x['actual_new_projectile_ids'];hits=x['added_enemy_hit_events'];own=x['added_self_hit_events'];live=x['active_new_projectile_at_end']
++ if len(ids)!=len(set(ids)) or any(e['projectile_id'] not in ids or e['owner']!=s or e['victim']==s for e in hits) or any(e['projectile_id'] not in ids or e['owner']!=s or e['victim']!=s for e in own) or {e['projectile_id'] for e in hits}&{e['projectile_id'] for e in own}:raise ValueError('projectile attribution')
++ if not ids:return 'rejected-request-no-spawn'
++ if own:return 'rejected-observed-self-hit-counterexample'
++ if live:return 'rejected-new-projectile-unresolved'
++ return 'rejected-resolved-fixed-trace-hit-no-self' if hits else 'rejected-resolved-fixed-trace-no-hit-no-self'
++def run(args):
++ source=identity()
++ maps_raw=Path(args.maps).read_bytes();raw=Path(args.log).read_bytes();rpath=Path(args.report);rep=rpath.read_bytes()
++ if (H(maps_raw),H(raw),H(rep))!=(MAPS,RAW,REPORT):raise ValueError('only pinned normal roster and original evidence accepted; no blind input')
++ report=json.loads(rep);games=list(map(json.loads,raw.splitlines()));maps=dict(load_maps(args.maps));roster=require('Baby-native-development',[(g['map_sha256'],g['setup_sha256'],g['seed'],g['seat']) for g in games])
++ if report['source']['commit']!=PROBE or report['source']['dirty'] is not False or report['original_log_sha256']!=RAW or len(games)!=16 or report['samples']!=36:raise ValueError('original source/scope')
++ details={(q['map'],q['seat']):q for q in report['details']}
++ if len(details)!=16 or set(details)!={(g,s) for g in maps for s in (0,1)}:raise ValueError('roster coverage')
++ out=Path(args.out);out.mkdir(exist_ok=False);rows=[];counts=collections.Counter();manifest={}
++ for game in games:
++  g,s=game['map_sha256'],game['seat'];q=details[g,s];orig=rpath.parent/(g+'-'+str(s)+'.json');b=orig.read_bytes()
++  if H(b)!=report['files'][orig.name] or json.loads(b)!=q:raise ValueError('original state evidence file mismatch')
++  manifest[orig.name]=H(b)
++  op=game['opponent']
++  if game['source']['commit']!=ORIGINAL or game['source']['dirty'] is not False or game['outcome']!='loss' or q['actual_outcome']!='loss' or q['actual_own_projectiles']!=0 or q['baseline_tape_sha256']!=game['tape_file_sha256'] or any(op[k]!=v for k,v in [('file',FILE_SHA),('library',ELF_SHA),('native',True),('clock',True)]) or game['native_fallback_frames']!=0 or max(game['peak_ms'])>100:raise ValueError('original opponent/source')
++  tp=Path(args.log+'.tapes')/orig.name;t=tp.read_bytes()
++  if H(t)!=game['tape_file_sha256'] or setup_id(maps[g])!=game['setup_sha256']:raise ValueError('original tape/setup')
++  a=new_arena(maps[g]);trace=hashlib.sha256();chosen={z['tick']:z for z in q['samples']}
++  if len(chosen)!=len(q['samples']) or len(chosen)>3:raise ValueError('duplicate or expanded anchors')
++  seen=set()
++  for tick,acts in json.loads(t):
++   if a.tick!=tick or a.terminal:raise ValueError('original replay sequence')
++   if tick in chosen:
++    x=chosen[tick];o,c=a.observation(s)
++    if H(canon([o,c]))!=x['public_obs_sha256'] or acts[s]!=x['original_action'] or dict(acts[s],fire=True)!=x['one_bit_counterfactual'] or x['certified_before'] is not False or cls(x,s)!=x['class']:raise ValueError('actual public state, fire flip or class mismatch')
++    z=dict(map=g,setup_sha256=game['setup_sha256'],seed=game['seed'],seat=s,tick=tick,anchors=x['anchors'],class_name=x['class'],state_sha256=x['public_obs_sha256'],original_action=x['original_action'],candidate_action=x['one_bit_counterfactual'],public_observation=o,configuration=c,original_game_source=game['source'],original_terminal_state_sha256=game['terminal_state_sha256'],original_trace_sha256=game['trace_sha256'],original_tape_sha256=H(t),original_game_evidence_sha256=H(b),original_sample_sha256=H(canon(x)))
++    z['row_sha256']=H(canon(z));rows.append(z);counts[x['class']]+=1;seen.add(tick)
++   trace.update(json.dumps(acts,separators=(',',':'),sort_keys=True).encode()+b'\n');a.advance(acts)
++  data,changes=a.native_state_bytes()
++  if not a.terminal or H(data+bytes(changes))!=game['terminal_state_sha256'] or trace.hexdigest()!=game['trace_sha256'] or seen!=set(chosen):raise ValueError('original terminal/coverage')
++ if len(rows)!=36 or dict(counts)!=report['classes']:raise ValueError('mutually exclusive summary mismatch')
++ path=out/'public-state-rows.jsonl';path.write_bytes(b'\n'.join(canon(x) for x in rows)+b'\n')
++ (out/'accepted.json').write_text(json.dumps(dict(schema='katatank-counterfire-derived-acceptance-v1',source=source,scope='Integrity validation and public observation reconstruction only; no historical future actions exported to certificate audit, no games, no training, no promotion',original_log_sha256=RAW,original_map_file_sha256=MAPS,original_report_sha256=REPORT,original_source=report['source'],roster=roster,original_evidence_files=manifest,states=len(rows),classes=dict(counts),state_rows_sha256=H(path.read_bytes()),row_sha256=[z['row_sha256'] for z in rows],new_games=0),indent=2)+'\n')
++if __name__=='__main__':
++ p=argparse.ArgumentParser()
++ for k in ('maps','log','report','out'):p.add_argument('--'+k,required=True)
++ run(p.parse_args())
+diff --git a/katatank/duel_counterfire_cert_audit.py b/katatank/duel_counterfire_cert_audit.py
+new file mode 100644
+index 00000000..e5b17fe9
+--- /dev/null
++++ b/katatank/duel_counterfire_cert_audit.py
+@@ -0,0 +1,142 @@
++"""Public-only explanation of unchanged V1/V2/V3/V4 virtual-game certificates.
++
++Run against the exact frozen V4 source, which retains the unchanged V3 branch
++and identical short-flight source. No real trajectories, opponent policy,
++private match state or future actions are passed to certifiers.
++"""
++import argparse,collections,ctypes as C,hashlib,json,math,os
++from pathlib import Path
++from katatank.duel_forward_cert import certifier,zone_scale,clipdist,EPS
++from katatank.duel_safe_fire import contact,allowed,point_segment
++from katatank.duel_flight_oracle import full_flight,compiler,template
++from katatank.duel_provenance import identity
++from katatank.referee_build import load
++from katatank.nn_features import ACTIONS,encode_public
++V4='d8f59258b8eb9c057571da926f4449e59768ebff'
++PROFILES=('instant-contact-2p-v1','forward-contact-2p-v2','locked-flight-2p-v3','locked-box-2p-v4')
++def H(b):return hashlib.sha256(b).hexdigest()
++def canon(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
++def short_explain(o,c,a):
++ me=o['self'];e=next(p for p in o['players'] if p['id']!=me['id']);x,y,ang=me['x'],me['y'],me['angle'];ex,ey=e['x'],e['y']
++ s,ev,bv,av=me['moveSpeed'],e['moveSpeed'],me['bulletSpeed'],me['turnSpeed'];dist=math.hypot(ex-x,ey-y)
++ z=o['zone'];t=o['tick']/60.;rad=6.5 if me['tankType']=='heavy' else 5.
++ if o['phase']!='battle' or len(o['players'])!=2 or c['physicsHz']!=60 or c['decisionHz']!=15 or o['rules']['version']!='tank-library-v1' or not(me['alive'] and e['alive']) or c['playerId']!=me['id'] or any(b['ownerId']==me['id'] for b in o['bullets']):return dict(passed=False,reason='public precondition')
++ if not all(math.isfinite(w) for w in (x,y,ang,ex,ey,s,ev,bv,av)) or not(0<s<=165 and 0<=ev<=165 and 0<bv<=225 and 0<av<=4.125):return dict(passed=False,reason='unsupported parameters')
++ if not 32+EPS<dist<=112:return dict(passed=False,reason='range restriction',center_distance=dist,lower=32+EPS,upper=112)
++ if abs(zone_scale(z,t)-z['scale'])>1e-8:return dict(passed=False,reason='zone scale mismatch')
++ mp=o['map'];outline=mp['outline'];walls=[(w['x1'],w['y1'],w['x2'],w['y2']) for w in mp['walls']];rows=[];ccx,ccy=z['cx'],z['cy']
++ if len(outline)<3:return dict(passed=False,reason='outline')
++ for i,p in enumerate(outline):
++  q=outline[(i+1)%len(outline)];xx,yy=p['x'],p['y'];u,v=q['x'],q['y'];dx,dy=u-xx,v-yy;l=math.hypot(dx,dy)
++  if l<1e-9:return dict(passed=False,reason='degenerate outline')
++  nx,ny=-dy/l,dx/l
++  if (ccx-xx)*nx+(ccy-yy)*ny<0:nx,ny=-nx,-ny
++  rows.append((xx,yy,nx,ny));walls.append((xx,yy,u,v))
++ if not all(math.isfinite(z) for w in walls for z in w):return dict(passed=False,reason='nonfinite wall')
++ near=lambda a,b:min(point_segment(a,b,*w) for w in walls);ec=near(ex,ey)
++ def iz(a,b,sc):return min((a-(ccx+(u-ccx)*sc))*nx+(b-(ccy+(v-ccy)*sc))*ny for u,v,nx,ny in rows)
++ pos=[(x,y,ang)]
++ for j in range(4):
++  px,py,theta=pos[-1];theta+=a.get('turn',0)*av/60
++  pos.append((px+math.cos(theta)*s*a.get('move',0)/60,py+math.sin(theta)*s*a.get('move',0)/60,theta))
++ clear=[near(px,py) for px,py,_ in pos];bound=0;bound_failure=None
++ for f in range(1,17):
++  ci=min(f,4);px,py,_=pos[ci];own=s*max(0,f-4)/60;op=ev*f/60
++  values=dict(own_wall_margin=clear[ci]-(16+own+EPS),enemy_wall_margin=ec-(16+op+EPS),no_push_margin=math.hypot(px-ex,py-ey)-(32+op+own+EPS))
++  why=[k for k,val in values.items() if val<=0]
++  if why:bound_failure=dict(frame=f,reasons=why,**values);break
++  bound=f
++ result=dict(passed=False,center_distance=dist,own_wall_clearance=clear[0],enemy_wall_clearance=ec,max_proven_mobility_frames=bound,mobility_horizon_failure=bound_failure,release_proofs=[])
++ if bound<4:result['reason']='mobility horizon below four held frames';return result
++ # These diagnostics evaluate the exact same inequalities in the unchanged
++ # short certifier. A positive discrepancy aborts rather than adding a proof.
++ for release in range(1,5):
++  px,py,theta=pos[release];ux,uy=math.cos(theta),math.sin(theta);muzzle=(px+38*ux,py+38*uy);rr=dict(release_frame=release,candidates=[],proved=False)
++  for f in range(release,min(bound,release+11)+1):
++   age=f-release+1;end=(muzzle[0]+ux*bv*age/60,muzzle[1]+uy*bv*age/60);hm=min(math.dist(muzzle,(ex,ey)) if age==1 else float('inf'),math.dist(end,(ex,ey)))+ev*f/60-(16+rad-EPS)
++   q=dict(frame=f,hit_disk_excess=hm)
++   if hm>=0:q['reason']='enemy entire reachable disk not contained in guaranteed hit radius'
++   else:
++    sc=zone_scale(z,t+f/60);zm=min(iz(*end,sc),iz(px,py,sc))-rad-EPS;em=iz(ex,ey,sc)-ev*f/60-EPS
++    q.update(own_zone_margin=zm,enemy_zone_margin=em)
++    if zm<=0 or em<=0:q['reason']='zone safety margin'
++    else:
++     wm=min(clipdist((px,py),end,*w) for w in walls)-rad-EPS;q['barrel_path_wall_margin']=wm
++     if wm<=0:q['reason']='wall swept clearance'
++     else:q['reason']='proved';rr['proved']=True
++   rr['candidates'].append(q)
++   if rr['proved']:break
++  result['release_proofs'].append(rr)
++  if not rr['proved']:result['reason']='release lacks universal short-flight witness';result['first_failed_release']=release;return result
++ result['passed']=True;result['reason']='all four releases proved';return result
++def disk_bound(gap,dd,speed,tick,max_tick):
++ reach=0.;bound=0
++ while bound<610 and bound<max_tick-tick:
++  reach+=speed/60.+1e-8
++  for _ in range(4):
++   changed=False
++   for d in dd:
++    inc=max(0.,16.0000001-max(0.,d-reach))
++    if inc>0:reach+=inc;changed=True
++    if reach+32.05>=gap:return bound
++   if not changed:break
++  if reach+32.05>=gap:break
++  bound+=1
++ return bound
++def flight_explain(o,c,v3,v4):
++ me=o['self'];e=next(v for v in o['players'] if v['id']!=me['id']);x,y,ex,ey=me['x'],me['y'],e['x'],e['y'];mp=o['map'];walls=[(w['x1'],w['y1'],w['x2'],w['y2']) for w in mp['walls']]
++ clr=min((point_segment(x,y,*w) for w in walls),default=float('inf'))
++ if clr<=16.05:return dict(precondition='stationary own wall clearance <=16.05',clearance=clr)
++ if o['phase']!='battle' or not me['alive'] or not e['alive'] or any(b['ownerId']==me['id'] for b in o['bullets']) or c['playerId']!=me['id']:return dict(precondition='public state rejected')
++ R=load();state=R.CMatchState.from_buffer_copy(template(json.dumps(mp,sort_keys=True,separators=(',',':')),me['tankType']))
++ state.nTanks=1;state.tick=o['tick'];t=state.tanks[0];t.x,t.y,t.angle=x,y,me['angle'];t.mv=0;t.tn=0;t.cooldown=0;t.hp=10000
++ dd=[point_segment(ex,ey,*w) for w in walls];b3=disk_bound(math.hypot(ex-x,ey-y),dd,e['moveSpeed'],state.tick,state.maxTick);b4=int(compiler().kt_box_bound(C.byref(state),ex,ey,e['moveSpeed']))
++ R._LIB.step_one_frame.argtypes=[C.POINTER(R.CMatchState)]
++ def test(bound):
++  if bound<4:return dict(passed=False,reason='no-push horizon below four held frames')
++  maxd=0;trace=[]
++  for delay in range(4):
++   s=R.CMatchState.from_buffer_copy(bytes(state));s.tick+=delay;ended=False;reason=None;f=None
++   if s.tick>=s.maxTick:continue
++   for f in range(delay+1,bound+1):
++    s.tanks[0].fire=(f==delay+1);hp=s.tanks[0].hp;R._LIB.step_one_frame(C.byref(s))
++    if s.tanks[0].hp!=hp:reason='synthetic stationary self damage';break
++    if s.tanks[0].x!=state.tanks[0].x or s.tanks[0].y!=state.tanks[0].y:reason='position changed';break
++    if s.nextBulletId!=1:reason='expected exactly one projectile';break
++    if s.tanks[0].inFlight==0 or s.tick>=s.maxTick:ended=True;maxd=max(maxd,f);reason='resolved';break
++   trace.append(dict(delay=delay,last_frame=f,reason=reason or 'projectile active at conservative horizon',in_flight=int(s.tanks[0].inFlight)))
++   if not ended:return dict(passed=False,releases=trace)
++  return dict(passed=True,duration=maxd,releases=trace)
++ r3=test(b3);r4=test(b4)
++ if r3['passed']!=v3[0] or (r3['passed'] or r4['passed'])!=v4[0]:raise ValueError('stationary witness explanation differs from actual certifier')
++ return dict(precondition='stationary only',own_wall_clearance=clr,old_disk_no_push_frames=b3,new_box_no_push_frames=b4,v3_witness=r3,v4_box_witness=r4)
++def run(a):
++ code=identity()
++ if code['commit']!=V4 or code['dirty']:raise ValueError('exact V4 frozen worktree required')
++ src=Path(a.states);raw=src.read_bytes();acc=json.loads(Path(a.accepted).read_bytes())
++ if H(raw)!=acc['state_rows_sha256'] or acc['states']!=36:raise ValueError('accepted states hash')
++ results=[];seen=[];compiler()
++ for r in map(json.loads,raw.splitlines()):
++  digest=r.pop('row_sha256')
++  if H(canon(r))!=digest:raise ValueError('state row hash')
++  seen.append(digest);o,c=r['public_observation'],r['configuration'];a0=r['candidate_action']
++  if H(canon([o,c]))!=r['state_sha256']:raise ValueError('public state hash')
++  short=certifier(o,c);v3=full_flight(o,c,mode=PROFILES[2]);v4=full_flight(o,c,mode=PROFILES[3]);v1=contact(o,c)
++  fire_ids={};chosen={}
++  for profile in PROFILES:
++   os.environ['KATATANK_FIRE_PROFILE']=profile
++   mask=encode_public(o,c)[2]
++   ids=[i for i,x in enumerate(ACTIONS) if x.get('fire') and mask[i]]
++   fire_ids[profile]=ids;chosen[profile]=ACTIONS.index(a0) in ids
++  explanation=short_explain(o,c,a0)
++  if explanation['passed']!=short(a0):raise ValueError('short explanation differs from actual')
++  stationary=(not a0.get('move') and not a0.get('turn'))
++  full=flight_explain(o,c,v3,v4)
++  for profile,expected in zip(PROFILES,(allowed(a0,v1),short(a0),short(a0) or stationary and v3[0],short(a0) or stationary and v4[0])):
++   if chosen[profile]!=expected:raise ValueError('profile actual mask/explanation mismatch')
++  results.append(dict(row_sha256=digest,map=r['map'],seat=r['seat'],tick=r['tick'],class_name=r['class_name'],candidate_action=a0,chosen_action_certified=chosen,all_existing_certified_fire_ids=fire_ids,stationary_alternative_v3=list(v3),stationary_alternative_v4=list(v4),actual_action_stationary=stationary,short_explanation=explanation,stationary_witness_explanation=full))
++ if seen!=acc['row_sha256']:raise ValueError('missing or reordered states')
++ doc=dict(schema='katatank-counterfire-public-cert-audit-v1',source=code,accepted_sha256=H(Path(a.accepted).read_bytes()),states_sha256=H(raw),short_source_sha256=H(Path(__import__('katatank.duel_forward_cert',fromlist=['x']).__file__).read_bytes()),scope='Existing V1-V4 sufficient certificates only, all input rows public normal-roster snapshots. No future trajectory passed, no proof widened, no games or opponent, no promotion.',details=results,counts={k:sum(r['chosen_action_certified'][k] for r in results) for k in PROFILES},any_fire_counts={k:sum(bool(r['all_existing_certified_fire_ids'][k]) for r in results) for k in PROFILES})
++ Path(a.out).write_text(json.dumps(doc,indent=2)+'\n')
++if __name__=='__main__':
++ p=argparse.ArgumentParser();p.add_argument('--states',required=True);p.add_argument('--accepted',required=True);p.add_argument('--out',required=True);run(p.parse_args())
+diff --git a/katatank/duel_counterfire_next.py b/katatank/duel_counterfire_next.py
+new file mode 100644
+index 00000000..2524e3ba
+--- /dev/null
++++ b/katatank/duel_counterfire_next.py
+@@ -0,0 +1,32 @@
++"""Read-only derived next-task list; never creates training/action labels."""
++import argparse,collections,hashlib,json
++from pathlib import Path
++def H(b):return hashlib.sha256(b).hexdigest()
++def canon(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
++def run(a):
++ accp,cp,rp,sp=map(Path,(a.accepted,a.certificate,a.original,a.states));acc=json.loads(accp.read_bytes());cert=json.loads(cp.read_bytes());orig=json.loads(rp.read_bytes());states=list(map(json.loads,sp.read_bytes().splitlines()))
++ if H(rp.read_bytes())!=acc['original_report_sha256'] or H(accp.read_bytes())!=cert['accepted_sha256'] or H(sp.read_bytes())!=acc['state_rows_sha256'] or H(sp.read_bytes())!=cert['states_sha256'] or acc['roster']['registered_original_starts'] is not True or acc['new_games']!=0 or len(states)!=36:raise ValueError('derived evidence binding')
++ expected={}
++ for row in states:
++  d=row.pop('row_sha256')
++  if H(canon(row))!=d:raise ValueError('row hash')
++  expected[d]=row
++ if len(expected)!=36 or set(expected)!=set(acc['row_sha256']) or {r['row_sha256'] for r in cert['details']}!=set(expected):raise ValueError('state coverage')
++ if any(cert['counts'].values()) or any(cert['any_fire_counts'].values()):raise ValueError('not the observed all-rejected diagnostic; re-review')
++ records=[]
++ for x in cert['details']:
++  row=expected[x['row_sha256']]
++  if (x['map'],x['seat'],x['tick'],x['class_name'],x['candidate_action'])!=(row['map'],row['seat'],row['tick'],row['class_name'],row['candidate_action']):raise ValueError('certificate row mismatch')
++  if row['class_name'] in ('rejected-observed-self-hit-counterexample','rejected-resolved-fixed-trace-hit-no-self'):
++   records.append(dict(row_sha256=x['row_sha256'],map=row['map'],seat=row['seat'],tick=row['tick'],class_name=row['class_name'],candidate_action=row['candidate_action'],source=row['original_game_source'],terminal_state_sha256=row['original_terminal_state_sha256'],short=x['short_explanation'],stationary=x['stationary_witness_explanation'],chosen_action_certified=x['chosen_action_certified']))
++ if collections.Counter(x['class_name'] for x in records)!=collections.Counter({'rejected-observed-self-hit-counterexample':8,'rejected-resolved-fixed-trace-hit-no-self':2}):raise ValueError('diagnostic classes')
++ doc=dict(schema='katatank-counterfire-next-actions-v2',scope='Only offline original-roster public-certificate research; no future opponent action, privileged state or direct counterfactual labels as deployed inputs; no new games, no strength promotion, stop existing profiles because none accepts.',original_report_sha256=H(rp.read_bytes()),accepted_sha256=H(accp.read_bytes()),certificate_sha256=H(cp.read_bytes()),public_rows_sha256=H(sp.read_bytes()),classes=acc['classes'],existing_profile_certified_counts=cert['counts'],existing_profile_any_fire_counts=cert['any_fire_counts'],diagnostic_records=records,next_actions=[
++  dict(id='PUBLIC_APPROACH_ALIGNMENT',state='open',evidence='20 near anchors, actual no-fire network had no existing certified fire action; two fixed-trace hits cannot establish robust safety',allowed_inputs='Legal public observation and current rule certificate only; own self-training data and original complete game outcomes; no future opponent action or hidden referee feature',acceptance='Fresh original-map double-seat sample: increase certified fire opportunities before first incoming hit, genuinely emitted and opposing hits, zero self-damage; retain all failures and separate heldout assessment.'),
++  dict(id='PUBLIC_CERTIFICATE_PROOF',state='blocked-on-new-reviewed-proof',evidence='V1/V2/V3/V4 all zero accepted on all 36 states; both moving direct-hit examples fail current universal disk + horizon, eight actual fixed-trace self-hit counterexamples',allowed_inputs='Only public observation and exact original rule parameters; a new proof must quantify all relevant uncertainty, not use actual enemy future commands from archive',acceptance='Derive sufficient motion/no-push/wall/zone/projectile lifetime certificate first; demonstrate all eight historical self-hit cases remain rejected and positive public fixtures verified independently. No new permissive action before proof and real mirrored validation.'),
++  dict(id='UNRESOLVED_LIFETIME',state='open',evidence='14 added projectiles still active at counterfactual terminal; classification is censored',allowed_inputs='No supervised safe label from censored records',acceptance='Keep unresolved distinct. Never claim no-self-hit outside observed lifetime.'),
++  dict(id='STOP_EXISTING_PROFILE_ABLATION',state='verified-scope-only',evidence='All four unchanged sufficient profiles returned no fire actions for all 36 states',acceptance='Do not rerun these profiles as if new solution. Pursue public approach learning or reviewed proof, then evaluate fresh batch through existing queue.')])
++ Path(a.out).write_text(json.dumps(doc,indent=2)+'\n')
++if __name__=='__main__':
++ p=argparse.ArgumentParser()
++ for k in ('accepted','certificate','original','states','out'):p.add_argument('--'+k,required=True)
++ run(p.parse_args())

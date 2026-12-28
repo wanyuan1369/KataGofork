@@ -1,0 +1,134 @@
+diff --git a/katatank/duel_counterfire_probe.py b/katatank/duel_counterfire_probe.py
+new file mode 100644
+index 00000000..c00d09b0
+--- /dev/null
++++ b/katatank/duel_counterfire_probe.py
+@@ -0,0 +1,128 @@
++"""Retrospective one-fire-bit counterfactual on exact frozen game trajectories.
++
++Privileged OFFLINE diagnostic only. The unmodified actual future joint commands
++are replayed, not predicted and not responsive to the changed game state.
++Candidate policy never consumes this module, state, or future actions.
++"""
++import argparse,collections,ctypes as C,hashlib,json,math,tempfile
++from pathlib import Path
++from katatank.duel_2p_train import load_maps,new_arena
++from katatank.duel_event_oracle import Oracle
++from katatank.duel_provenance import identity,setup_id
++from katatank.duel_safe_fire import profile
++from katatank.native_arena import action
++from katatank.referee_build import load
++from katatank.nn_features import encode_public,ACTIONS
++from katatank.contract import legal_actions
++from katatank.baby7_worker import FILE_SHA,ELF_SHA
++def H(b):return hashlib.sha256(b).hexdigest()
++def active_ids(a):
++ return {b.id:int(b.owner) for b in a.match.S.bullets if b.active}
++def step(a,acts,oracle):
++ """Referee one-frame shadow plus trace-only Oracle; exact canonical after each action."""
++ t=a.tick
++ if t<60:
++  ev=oracle.step(a,acts);return [],ev,[]
++ shadow=a.clone();s=shadow.match.S;spawn=[];drops=[]
++ for i,raw in enumerate(acts):
++  q=action(raw);tk=s.tanks[i];tk.mv,tk.tn,tk.fire=q['move'],q['turn'],int(q['fire'])
++ for _ in range(4):
++  if shadow.terminal:break
++  tick=s.tick;lo=s.nextBulletId;before=[int(s.tanks[i].hp) for i in range(2)];storm=[int(s.stormHits[i]) for i in range(2)]
++  load()._LIB.step_n_frames(C.byref(s),1)
++  fresh={b.id:int(b.owner) for b in s.bullets if lo<=b.id<s.nextBulletId and (b.active or b.age>0 or b.r>0)}
++  if set(fresh)!=set(range(lo,s.nextBulletId)):raise ValueError('unattributed new projectile')
++  spawn.extend(dict(tick=tick,id=k,owner=v) for k,v in fresh.items())
++  for i in range(2):
++   if before[i]>s.tanks[i].hp or s.stormHits[i]>storm[i]:drops.append(dict(tick=tick,seat=i,hp_before=before[i],hp_after=int(s.tanks[i].hp),storm_delta=int(s.stormHits[i])-storm[i]))
++ ev=oracle.step(a,acts)
++ if a.native_state_bytes()!=shadow.native_state_bytes():raise ValueError('shadow/referee mismatch')
++ return spawn,ev,drops
++def state_summary(a,s):
++ o,c=a.observation(s);m=o['self'];e=next(x for x in o['players'] if x['id']!=m['id']);angle=math.atan2(e['y']-m['y'],e['x']-m['x'])
++ legal=encode_public(o,c)[2];battle=o['phase']=='battle'
++ return dict(tick=a.tick,distance=math.hypot(e['x']-m['x'],e['y']-m['y']),heading_error=abs(math.remainder(angle-m['angle'],math.tau)),own_hp=m['hp'],enemy_hp=e['hp'],own_bullets=sum(x['ownerId']==m['id'] for x in o['bullets']),certified_fire_actions=sum(bool(legal[i]) for i,act in enumerate(ACTIONS) if act.get('fire')) if battle else 0,public_obs_sha256=H(json.dumps([o,c],sort_keys=True,separators=(',',':'),allow_nan=False).encode()))
++def hs(a):
++ s=a.match.S;return dict(tick=a.tick,hp=[int(s.tanks[j].hp) for j in range(2)],alive=[bool(s.tanks[j].alive) for j in range(2)],terminal=a.terminal,storm=[int(s.stormHits[j]) for j in range(2)])
++def one(r,game,tape,oracle):
++ s=game['seat'];a=new_arena(r);h=hashlib.sha256();selected={};closest=None;last=None;first=None;timeline={};baseline_events=[];orig_shots=0;prefix=[]
++ for idx,(tick,acts) in enumerate(tape):
++  if tick!=a.tick or a.terminal:raise ValueError('baseline tape sequence')
++  timeline[tick]=hs(a)
++  if tick>=60 and first is None:
++   z=state_summary(a,s);snap=(idx,a.clone(),z)
++   if 'initial' not in selected:selected['initial']=snap
++   if closest is None or z['distance']<closest[2]['distance']:closest=snap
++   last=snap
++  h.update(json.dumps(acts,separators=(',',':'),sort_keys=True).encode()+b'\n')
++  birth,ev,drop=step(a,acts,oracle);baseline_events.extend(ev);orig_shots+=sum(b['owner']==s for b in birth)
++  injury=[(e['tick'],'projectile',e) for e in ev if e['victim']==s]+[(e['tick'],'storm',e) for e in drop if e['seat']==s and e['storm_delta']]
++  if injury and first is None:first=min(injury,key=lambda q:q[0])
++ timeline[a.tick]=hs(a);raw,c=a.native_state_bytes()
++ if not a.terminal or h.hexdigest()!=game['trace_sha256'] or H(raw+bytes(c))!=game['terminal_state_sha256']:raise ValueError('baseline terminal/trace mismatch')
++ if closest is not None:selected['closest-before-first-damage']=closest
++ if last is not None:selected['last-before-first-damage']=last
++ # Dedupe fixed anchors by original decision index; no selection by outcome.
++ anchors={}
++ for tag,(idx,state,z) in selected.items():
++  if idx not in anchors:anchors[idx]=[state,z,[]]
++  anchors[idx][2].append(tag)
++ probes=[]
++ for idx,(state,z,tags) in sorted(anchors.items()):
++  tick,acts=tape[idx];o,c=state.observation(s);old=dict(acts[s])
++  test=dict(old,fire=True);canon=action(test);cand=dict(move=canon['move'],turn=canon['turn'],fire=True)
++  report=dict(anchors=tags,**z,original_action=old,one_bit_counterfactual=test,matched_motion=True,certified_before=None)
++  if old.get('fire'):report['class']='original-already-requested';probes.append(report);continue
++  if cand not in legal_actions(o) or cand not in ACTIONS:report['class']='not-discrete-legal-action';probes.append(report);continue
++  mask=encode_public(o,c)[2];report['certified_before']=bool(mask[ACTIONS.index(cand)])
++  if report['certified_before']:report['class']='already-certified-not-requested';probes.append(report);continue
++  cf=state.clone();added=[];hits=[];selfhits=[];all_events=[];first_spawn_tick=None;ended_reason=None;end_tick=None
++  for j in range(idx,len(tape)):
++   tt,joint=tape[j]
++   if cf.terminal:ended_reason='counterfactual-terminal';break
++   if cf.tick!=tt:raise ValueError('counterfactual time drift')
++   if j==idx:
++    joint=list(joint);joint[s]=test
++   birth,events,_=step(cf,joint,oracle);all_events.extend(events)
++   if j==idx:
++    added=[b['id'] for b in birth if b['owner']==s]
++    if added:first_spawn_tick=next(b['tick'] for b in birth if b['id'] in added)
++   hits.extend(e for e in events if e['projectile_id'] in added and e['owner']==s and e['victim']!=s)
++   selfhits.extend(e for e in events if e['projectile_id'] in added and e['owner']==s and e['victim']==s)
++   end_tick=cf.tick
++   if not added:ended_reason='request-no-spawn';break
++   if not set(added)&set(active_ids(cf)):ended_reason='tracked-projectile-resolved';break
++   if cf.terminal:ended_reason='counterfactual-terminal';break
++  if ended_reason is None:ended_reason='original-tape-ended-unresolved'
++  unresolved=bool(set(added)&set(active_ids(cf)))
++  report.update(actual_new_projectile_ids=added,first_spawn_tick=first_spawn_tick,added_enemy_hit_events=hits,added_self_hit_events=selfhits,active_new_projectile_at_end=unresolved,end_reason=ended_reason,counterfactual_end=hs(cf),actual_control_at_same_tick=timeline.get(end_tick),actual_control_terminal=timeline[tape[-1][0]] if tape[-1][0] not in timeline else timeline[max(timeline)],counterfactual_enemy_damage=[e for e in all_events if e['victim']==s and e['owner']!=s],scope='fixed actual future commands, not a universal safe-action proof')
++  if not added:kind='rejected-request-no-spawn'
++  elif selfhits:kind='rejected-observed-self-hit-counterexample'
++  elif unresolved:kind='rejected-new-projectile-unresolved'
++  elif hits:kind='rejected-resolved-fixed-trace-hit-no-self'
++  else:kind='rejected-resolved-fixed-trace-no-hit-no-self'
++  report['class']=kind;probes.append(report)
++ return dict(map=game['map_sha256'],seat=s,actual_outcome=game['outcome'],actual_own_projectiles=orig_shots,baseline_first_damage=dict(tick=first[0],kind=first[1],event=first[2]) if first else None,baseline_tape_sha256=game['tape_file_sha256'],samples=probes)
++def main():
++ p=argparse.ArgumentParser()
++ for k in ('maps','log','out'):p.add_argument('--'+k,required=True)
++ args=p.parse_args();code=identity()
++ if code['dirty'] or profile()!='locked-flight-2p-v3':raise ValueError('clean same-profile diagnostic')
++ log=Path(args.log);raw=log.read_bytes();games=list(map(json.loads,raw.splitlines()));maps=dict(load_maps(args.maps))
++ if len(games)!=16 or {(g['map_sha256'],g['seat']) for g in games}!={(k,s) for k in maps for s in (0,1)}:raise ValueError('fixed all eight maps and both seats required')
++ from katatank.duel_flight_oracle import compiler
++ compiler()
++ out=Path(args.out);out.mkdir(exist_ok=False);results=[]
++ with tempfile.TemporaryDirectory() as tmp:
++  oracle=Oracle(tmp)
++  for f in games:
++   g,s=f['map_sha256'],f['seat'];r=maps[g];op=f['opponent']
++   if f['source']['dirty'] or f['source']['fire_profile']!=profile() or f['setup_sha256']!=setup_id(r) or any(op.get(k)!=v for k,v in [('file',FILE_SHA),('library',ELF_SHA),('native',True),('clock',True)]) or f['native_fallback_frames']!=0 or max(f['peak_ms'])>100 or f['outcome']=='invalid':raise ValueError('invalid original historical row')
++   p=Path(str(log)+'.tapes')/(g+'-'+str(s)+'.json');b=p.read_bytes()
++   if H(b)!=f['tape_file_sha256']:raise ValueError('original tape hash')
++   q=one(r,f,json.loads(b),oracle);results.append(q)
++   (out/(g+'-'+str(s)+'.json')).write_text(json.dumps(q,indent=2)+'\n')
++ classes=collections.Counter(x['class'] for q in results for x in q['samples'])
++ doc=dict(schema='katatank-counterfire-diagnostic-v1',scope='retrospective fixed actual command trajectories only; privileged native C counterfactual, not actor input, not universal safety, no opponent response, no new games',source=code,original_log_sha256=H(raw),planned='All 8 original maps, both seats. Initial battle tick60, closest center-distance before first own projectile/zone damage, last decision leading into first damage; dedup. Only toggle fire on same recorded move/turn, never test other movement.',games=16,samples=sum(len(q['samples']) for q in results),classes=dict(classes),details=results,files={p.name:H(p.read_bytes()) for p in out.glob('*.json')})
++ (out/'report.json').write_text(json.dumps(doc,indent=2)+'\n')
++if __name__=='__main__':main()

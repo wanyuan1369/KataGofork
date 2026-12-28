@@ -56,6 +56,13 @@ def plan(store,catalog):
    result['verified_scope_diagnosis']=diag=derive(root,json.loads(raw))
    for task in result['tasks']:
     if task['id'] in diag['addresses']:task['experiment_to_run_next']=diag['next_action']
+   from katatank.duel_counterfire_continuation import derive as read_counterfactual,PARENT
+   if context['receipt_sha256']==PARENT:
+    extra=read_counterfactual(root,PARENT);result['counterfactual_diagnosis']=extra
+    for task in result['tasks']:
+     if task['id'] in ('SELF_HIT','NO_FIRE','NO_WINDOW','NN_ONLY_FIRE'):
+      task['additional_verified_repair_requirements']=extra['next']
+
   except (OSError,KeyError,ValueError,TypeError) as error:
    result.update(state='needs_verified_diagnosis',first=None,diagnostic_blocker=str(error))
  return result
