@@ -1,7 +1,7 @@
 {
-  "round": "R95",
-  "path": "katatank/rounds/R95.json",
-  "sha256": "845a7e7f9cd48bfb7f79f56c32c267137c0197274ba518d45445fb743cd26555",
+  "round": "R100",
+  "path": "katatank/rounds/R100.json",
+  "sha256": "06f4913493824f96864b41b39e958e2fc7ff2c5c11ae0cc12684af5edcf52f18",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -72,10 +72,11 @@
     "MIXED_FAILURE_STATE_PVT_COURSE",
     "ORIGINAL_STUDENT_WINDOW_AND_ACTIVE_STRENGTH",
     "NATIVE_NO_FIRE_WINDOW_FUNDAMENTAL",
-    "WALL_ROUTE_BEFORE_FIRST_WINDOW"
+    "WALL_ROUTE_BEFORE_FIRST_WINDOW",
+    "PUBLIC_WALL_SUBCELL_MOVEMENT_INPUT"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "R92 two-source original new maps student passive win only, no shots; R93 strict near-wall candidate rejected no new windows; R94 actual optimizer environment controls; R95 dual original standard tapes reveal long wall projection delays, open route causal test."
+  "status": "R96 actual route short-cover failure, R97 exact original soft head implemented but no strength, R99 exact public observation alias resolved with new inactive schema; real wall-rich source needed. Release blocked."
 }

@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R95.json",
+      "immutable_round": "katatank/rounds/R100.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -466,7 +466,7 @@
     ],
     "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R95.json",
+    "latest_evidence_ledger": "katatank/rounds/R100.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,25 +578,27 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R95.json",
+      "ledger": "katatank/rounds/R100.json",
       "release": "BLOCKED",
       "new_responsive_Baby_matches": 0,
-      "side_receipts": 46,
-      "actual_mixed_pvt_rows": 857,
-      "R92_new_attempts": 32,
-      "R92_strict_losses": 30,
-      "R92_passive_win_enemy_selfhit": 1,
-      "R92_invalid": 1,
-      "R92_active_wins": 0,
-      "R93_new_safe_windows": 0,
-      "R94_actual_registered_negative_controls": 37,
-      "original_recorded_gradient_norm_parity_steps": 6,
-      "R95_original_frames": 1450,
-      "R95_wall_run_frames": [
-        192,
-        199
-      ],
-      "baby_role_latest": "historical-evaluation-only",
+      "side_receipts": 50,
+      "R96_offline_attempts": 16,
+      "R96_actual_pvt_rows": 925,
+      "R96_policy_only_censored_rows": 180,
+      "R97_actual_fit_exposures": 16320,
+      "R97_actual_loss_controls": 36,
+      "R97_dev_valid": 16,
+      "R97_dev_losses": 16,
+      "R97_dev_hits": 0,
+      "R99_old_aliases": 23,
+      "R99_C_motion_probes": 1110,
+      "R99_hidden_twins": 74,
+      "R99_real_source_rows": 857,
+      "R99_wall_affected_source_rows": 31,
+      "R99_wall_choice_old_rows": 18,
+      "R98_pressure_pairs": 0,
+      "R98_finite_paths": 8,
+      "baby_role_latest": "not_present",
       "remote_controller_approved": false,
       "live": "BLOCKED"
     },
@@ -1000,8 +1002,8 @@
       {
         "status": "open",
         "id": "ORIGINAL_STUDENT_WINDOW_AND_ACTIVE_STRENGTH",
-        "diagnosis": "More true pre-damage recovery data did not deliver active wins. New 8 geometry sixteen valid games 1 opponent self-damage-only victory, 15 losses, no shots or preinjury legal fire. Previous 15 valid losses and timeout. Need original physical legal window and motion cause, not another unsupported NN score claim.",
-        "acceptance": "Use real standard Baby evaluation-only diagnosis and source-derived worst-case safety/motion evidence to identify legal active windows. Change only independently reviewed physically valid source and preserve registered real target provenance. Re-evaluate actual full independent active games, strict timeouts and real external Baby before promotion."
+        "diagnosis": "Actual original processed player-soft learner now verified with all fixed real R92 rows, 36 real negative gates, full dose and 170 SWA. Actual 16/16 losses vs own rival, no shots/active improvement; previous passive win lost. Do not repeat dose as sole fix.",
+        "acceptance": "Keep optional isolated engineering profile, not candidate weight. Prioritize physically valid new wall/window teacher evidence and verify complete ordinary matches; other original auxiliary/head semantics still separate, no invented targets."
       },
       {
         "status": "open",
@@ -1012,8 +1014,14 @@
       {
         "status": "open",
         "id": "WALL_ROUTE_BEFORE_FIRST_WINDOW",
-        "diagnosis": "Two actual standard historical seats had 258/263 wall projection frames and 192/199 consecutive wall runs; equal tank parameters and no pushes. Own previous hint tracks wall delays. Candidate short path improvement exists only finite sample. R95 cannot promote.",
-        "acceptance": "Matched budget and actual new independent own opponent maps, complete original C wall motion and early certified-window/actual hit/health/self-injury/terminal data; only own legal public states and original search targets, no recorded Baby actions as training. Require empirical multi-map benefit before wider standard native trial."
+        "diagnosis": "R98 long-wall independent hint-only pressure screen did not meet preset old long wall trigger; new improves sampled graph route remaining distance but more walls and no actual shot opportunity. All eight finite paths without terminal TD. Not proof against long historical stall nor strength.",
+        "acceptance": "Use separately preregistered historical old original C stalled roots only for geometry diagnostic against own response; no Baby future actions or labels. Then independent new actual wall-rich original search complete-game course if causal improvement passes."
+      },
+      {
+        "status": "open",
+        "id": "PUBLIC_WALL_SUBCELL_MOVEMENT_INPUT",
+        "diagnosis": "23 original encode aliases produce different actual wall displacement; new 24 otherwise zero 2P raster planes separate them. 1110 original action cases equality, 74 actual hidden twins, old weight rejects. 31/857 old real rows contain wall-impeded alternatives and 18 chose wall-impeded move, only five maps. No evidence new network strength.",
+        "acceptance": "Use new own wall-rich corrected legal search targets before fitting this explicitly new schema; actual same-dose source/labels/optimizer, no old checkpoint bypass, independent geometry and genuine original full opponent performance."
       }
     ]
   }

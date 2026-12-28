@@ -54,18 +54,20 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     import torch
     from katago.train.metrics_pytorch import Metrics
     source=(data["schema"],data["source"])
-    from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE,REFLECTED_SCHEMA,REFLECTED_SOURCE,COURSE80_SCHEMA,COURSE80_SOURCE,COURSE87_SCHEMA,COURSE87_SOURCE,COURSE92_SCHEMA,COURSE92_SOURCE,validate_targets
-    processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE),(INTEGRATED_SCHEMA,"simultaneous_marginal_search"),(CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE),(REFLECTED_SCHEMA,REFLECTED_SOURCE),(COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE))
+    from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE,REFLECTED_SCHEMA,REFLECTED_SOURCE,COURSE80_SCHEMA,COURSE80_SOURCE,COURSE87_SCHEMA,COURSE87_SOURCE,COURSE92_SCHEMA,COURSE92_SOURCE,COURSE97_SCHEMA,COURSE97_SOURCE,validate_targets
+    processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE),(INTEGRATED_SCHEMA,"simultaneous_marginal_search"),(CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE),(REFLECTED_SCHEMA,REFLECTED_SOURCE),(COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE),(COURSE97_SCHEMA,COURSE97_SOURCE))
     # Soft-head evidence is scoped to the previous verified v2 profile; the
     # unified root collector may use it only after a separately tracked test.
     if type(processed_player_soft)!=bool or (processed_player_soft and (source[0] in (INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,REFLECTED_SCHEMA,COURSE80_SCHEMA,COURSE87_SCHEMA,COURSE92_SCHEMA) or not processed or auxiliary or trajectory_auxiliary or optimistic)):
         raise ValueError("processed player-soft requires exclusive verified v2 profile")
+    if source[0]==COURSE97_SCHEMA and processed_player_soft is not True:
+        raise ValueError("R97 requires explicit processed player-soft objective")
     from katatank.registered_course import source_metadata as course_payload,binding
-    if course_payload(data) and source not in ((COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE)):raise ValueError("course80 source relabeling")
+    if course_payload(data) and source not in ((COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE),(COURSE97_SCHEMA,COURSE97_SOURCE)):raise ValueError("course80 source relabeling")
     if processed:
         validate_targets(data)
         if auxiliary or trajectory_auxiliary or optimistic:raise ValueError("v2 auxiliary/optimistic targets not yet adapted")
-    if source in ((COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE)):
+    if source in ((COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE),(COURSE97_SCHEMA,COURSE97_SOURCE)):
         module,_=binding(source[0])
         module.validate_bound_rows(data,td,rows)
     if not processed and source not in ((OFF_RAW_SCHEMA,OFF_SOURCE),("katatank-search-visits-v1","simultaneous_marginal_search"),("katatank-shuffled-rows-v1","verified_search_window"),("katatank-sparring-reanalysis-v1","replayed_native_opponent_hero_search"),("katatank-curriculum-v1","verified_mixed_reanalysis")):
@@ -199,7 +201,7 @@ class TrainerStep:
         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
         from katatank.registered_course import binding,profile,source_metadata,exact_source
         course_schema="katatank-r80-conditional-course16-pvt-v1"
-        course=data.get("schema") in (course_schema,"katatank-r87-verified-egocentric-course16-pvt-v1","katatank-r92-two-source-conditional-course16-pvt-v1") or source_metadata(data)
+        course=data.get("schema") in (course_schema,"katatank-r87-verified-egocentric-course16-pvt-v1","katatank-r92-two-source-conditional-course16-pvt-v1","katatank-r97-r92-processed-player-soft-pvt-v1") or source_metadata(data)
         recorded=self.state.get("tank_registered_binding")
         if course and self.registered_course is None:
             raise ValueError("registered course requires explicit zero-sample or bound restored optimizer")
@@ -262,4 +264,7 @@ class TrainerStep:
         result={"loss_sum":float(loss.detach()),"samples":self.state["global_step_samples"],"lookahead_counter":self.env["lookahead_counter"]}
         if self.registered_course is not None or data.get("schema") in ("katatank-r75-conditional-pvt-v1","katatank-r78-stored-policy-reflection-v1","katatank-r80-conditional-course16-pvt-v1"):
             result.update(policy_loss_sum=float(parts[0].detach()),value_loss_sum=float(parts[1].detach()),td_loss_sum=float(parts[2].detach()))
+        if self.registered_course=="katatank-r97-r92-processed-player-soft-pvt-v1":
+            if len(parts)!=4:raise RuntimeError("R97 exact four objective parts")
+            result.update(player_soft_weighted_loss_sum=float(parts[3].detach()),player_soft_loss_sum=float(parts[3].detach()/8.))
         return result

@@ -12,7 +12,7 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "object": {
       "mode": "100644",
-      "oid": "3117866aa92940eceed27096c4402973fd139a1d",
+      "oid": "7003943186b7e24429f89b06ff0ef918edb9eea4",
       "type": "blob"
     },
     "previous_reviews": [
@@ -195,10 +195,19 @@
         },
         "reason": "Add actual parameter group identity focused regressions.",
         "reference": "278 local stdlib tests; fixed independent remote scope unchanged."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "3117866aa92940eceed27096c4402973fd139a1d",
+          "type": "blob"
+        },
+        "reason": "Add three focused registry and scalar environment tests to existing candidate evidence suite.",
+        "reference": "Actual 281 stdlib checks passed; fixed external controller untouched."
       }
     ],
-    "reason": "Add three focused registry and scalar environment tests to existing candidate evidence suite.",
-    "reference": "Actual 281 stdlib checks passed; fixed external controller untouched.",
+    "reason": "Add standard-library original soft binding and wall geometry checks.",
+    "reference": "284 actual local stdlib checks pass; no external control changes.",
     "status": "A"
   },
   ".github/workflows/katatank-audit.yml": {
@@ -474,7 +483,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "d603afebf21b90ee537ab05665fb2a2d4678fa46",
+      "oid": "2770990e54014a7195f6ae872f153b940383ae67",
       "type": "blob"
     },
     "previous_reviews": [
@@ -657,10 +666,19 @@
         },
         "reason": "Keep 41 actual nonpromoting observations and new decision-distribution task.",
         "reference": "R87 true failed complete developer games, no new standard win."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "d603afebf21b90ee537ab05665fb2a2d4678fa46",
+          "type": "blob"
+        },
+        "reason": "Record 46 verified nonpromoting receipts and prioritized wall-motion failure.",
+        "reference": "Actual R95 machine planner remains needs_new_reviewed_repair."
       }
     ],
-    "reason": "Record 46 verified nonpromoting receipts and prioritized wall-motion failure.",
-    "reference": "Actual R95 machine planner remains needs_new_reviewed_repair.",
+    "reason": "Record 50 checked non-promoting observations and actual R97 failed strength.",
+    "reference": "Real R100 planner remains needs_new_reviewed_repair.",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -691,6 +709,16 @@
     },
     "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
     "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b",
+    "status": "A"
+  },
+  "katatank/R100_ROUTE_SOFT_OBSERVATION.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "2e38e93747cb54c54a3c1152cddec121e927988d",
+      "type": "blob"
+    },
+    "reason": "Document actual matched route failure, original soft loss scope and exact wall alias.",
+    "reference": "R96/R97/R98/R99 real evidence and no standard opponent win.",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -1186,7 +1214,7 @@
   "katatank/checkpoint.py": {
     "object": {
       "mode": "100644",
-      "oid": "710ff26e74ce34b4aefc770a2100b95df553975b",
+      "oid": "e3807b53d9d9d5c727b21cccd7026638fb4bc278",
       "type": "blob"
     },
     "previous_reviews": [
@@ -1234,10 +1262,19 @@
         },
         "reason": "Require actual registered named group spec and live state when saving/loading externally exact checkpoint.",
         "reference": "Original 6-step metrics and 57 gradient norms parity, actual restore."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "710ff26e74ce34b4aefc770a2100b95df553975b",
+          "type": "blob"
+        },
+        "reason": "Recognize third registered state marker as requiring outer checkpoint proof.",
+        "reference": "R94 actual third-marker negative; prior clean historical checkpoint equal."
       }
     ],
-    "reason": "Recognize third registered state marker as requiring outer checkpoint proof.",
-    "reference": "R94 actual third-marker negative; prior clean historical checkpoint equal.",
+    "reason": "Require explicit processed-player-soft authorization for only R97 registered checkpoint.",
+    "reference": "Actual R97 36 negative gates and checkpoint restore; old schema unchanged.",
     "status": "A"
   },
   "katatank/checkpoint_smoke.py": {
@@ -1328,6 +1365,16 @@
     },
     "reason": "Register observed 857 unique original target rows and prescribed 2040 batches.",
     "reference": "Independent original row/data fingerprint recomputation full 857 rows.",
+    "status": "A"
+  },
+  "katatank/course97_row_commitment.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "b926f2a55cc29a676a21c23d3be17e5c7d19c438",
+      "type": "blob"
+    },
+    "reason": "Bind separate loss recipe digest to the exact existing R92 corpus rows.",
+    "reference": "Actual 857 rows, 2040 steps, exact labels unchanged.",
     "status": "A"
   },
   "katatank/cpp/graph_bridge.cpp": {
@@ -3408,6 +3455,116 @@
     "reference": "R95 1450 frames, finite response samples, no action teacher labels.",
     "status": "A"
   },
+  "katatank/duel_r96_route_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "ca5b9e1b184e79ea69da6e5107c80dbdb17effe7",
+      "type": "blob"
+    },
+    "reason": "Validate actual paired route experiment tapes and separate nonterminal rows from TD.",
+    "reference": "Actual 1105 roots, 925 terminal TD and 180 nonterminal, zero promotion.",
+    "status": "A"
+  },
+  "katatank/duel_r97_soft_eval.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "66fee7b483ea76d907b9c3b793fec661f6eb48f2",
+      "type": "blob"
+    },
+    "reason": "Keep fixed previously used developer geometry and explicit optional model load.",
+    "reference": "Actual 16 valid losses zero active wins; no unopened test map.",
+    "status": "A"
+  },
+  "katatank/duel_r97_soft_fit.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "c68ddc7c62b4d72b621ab368e41d75b6b7101191",
+      "type": "blob"
+    },
+    "reason": "Preserve actual matched original head2 PVT plus verified processed soft-only fit.",
+    "reference": "Actual 2040 steps, 16320 exposures and full checkpoint restore.",
+    "status": "A"
+  },
+  "katatank/duel_r97_soft_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "a1d5348003f418c57e04cddec607f4ac34e4300a",
+      "type": "blob"
+    },
+    "reason": "Recompute actual original formula, every sampled step and matched physical outcome record.",
+    "reference": "857 mathematical labels and 36 controls, 16 losses, not performance gain.",
+    "status": "A"
+  },
+  "katatank/duel_r98_longwall_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "fd27242c82b31e59f905077e19e7e165d80c499d",
+      "type": "blob"
+    },
+    "reason": "Preserve actual capped long-wall pressure screen and failed preset old pressure condition.",
+    "reference": "8 finite trajectories, 576 hints, no TD or complete wins.",
+    "status": "A"
+  },
+  "katatank/duel_r99_boundary.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "95cb5fef5db8d5ca4dcdb35cea4b01a221feb1fb",
+      "type": "blob"
+    },
+    "reason": "Verify explicit new wall schema hidden-state twins and old true registered checkpoint rejection.",
+    "reference": "74 synthetic original C hidden twin pairs plus 296 incremental timing samples.",
+    "status": "A"
+  },
+  "katatank/duel_r99_corpus_wall_coverage.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "e052fbf64b8eb20ad3851000ff1f48836fd73155",
+      "type": "blob"
+    },
+    "reason": "Replay old actual own search source and measure sparse wall-target coverage.",
+    "reference": "40 true trajectories 857 rows, labels untouched, wall exposure scarce.",
+    "status": "A"
+  },
+  "katatank/duel_r99_coverage_review.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "4df51ac1b6d7c86bd560d6c6cb279f356f3ca522",
+      "type": "blob"
+    },
+    "reason": "Recompute actual original 2040 sample schedule coverage and comparison counts.",
+    "reference": "Old 31/857 wall-related, 18 chosen wall actions; standard-library identical hash helper.",
+    "status": "A"
+  },
+  "katatank/duel_r99_motion_features_probe.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "740a132c8564079956e8aa15164fcef8f4b44d91",
+      "type": "blob"
+    },
+    "reason": "Preserve true original C independent synthetic probe of optional wall representation.",
+    "reference": "74 views and 1110 discrete actual cases exact position and angle.",
+    "status": "A"
+  },
+  "katatank/duel_r99_wall_alias.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "4325148ce3052c84da84166cb1b84191b7cd8d1d",
+      "type": "blob"
+    },
+    "reason": "Preserve counterexample to old public world raster resolution.",
+    "reference": "23 actual aliases with different original-C forward displacement.",
+    "status": "A"
+  },
+  "katatank/duel_r99_wall_observation_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "040283cc4009f1264718eb544629c7948015ee44",
+      "type": "blob"
+    },
+    "reason": "Verify exact alias and optional feature boundary plus registered source coverage.",
+    "reference": "Real proof of public input fidelity only, no trained model or general safety.",
+    "status": "A"
+  },
   "katatank/duel_ray_bound.py": {
     "object": {
       "mode": "100644",
@@ -3471,7 +3628,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "eb483e70fbda097238f1cfc06587fc49e770ff00",
+      "oid": "0ef3ee94f38294696b47ce31f32526d8a3c1f60f",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3654,10 +3811,19 @@
         },
         "reason": "Add three typed actual verified observations and preserve persistent no-promotion plan.",
         "reference": "41 side observations and all original open tasks."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "eb483e70fbda097238f1cfc06587fc49e770ff00",
+          "type": "blob"
+        },
+        "reason": "Dispatch five new typed private receipt schemas, maintaining nonpromotion and immutable parent.",
+        "reference": "46 actual recomputed observations; no generic arbitrary recipe execution."
       }
     ],
-    "reason": "Dispatch five new typed private receipt schemas, maintaining nonpromotion and immutable parent.",
-    "reference": "46 actual recomputed observations; no generic arbitrary recipe execution.",
+    "reason": "Dispatch four further independent typed receipts and keep existing automatic nonpromotion.",
+    "reference": "Actual recomputation includes 50 reviewed observations.",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -3829,6 +3995,16 @@
     },
     "reason": "Tank-specific adapter/research boundary: Read-only behavioral audit of two pinned KataGo data readers. CPU-only. Uses a manufactured Go-schema validation shard: this is a verification of upstream behavior, not a training example or a tank game. Nothing is synced.",
     "reference": "R63 committed source 380874b660c835755e55772a13c3ca15df76fc45; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "status": "A"
+  },
+  "katatank/duel_wall_motion_features.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "7c99ca55655765407ca89c68314bf142b1f27637",
+      "type": "blob"
+    },
+    "reason": "Add optional exact original wall-only public movement feature in unused 2P planes.",
+    "reference": "1110 true original-C cases 0 error; imports lazy for stdlib checks. No push/safety claim.",
     "status": "A"
   },
   "katatank/duel_window_continuation.py": {
@@ -4429,7 +4605,7 @@
   "katatank/nn_features.py": {
     "object": {
       "mode": "100644",
-      "oid": "7bd9237e59edb37cee0d816d55fac744d3462b73",
+      "oid": "e02b915e9c7a547cad9c5484653d733f5435b7fd",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4450,10 +4626,19 @@
         },
         "reason": "Expose isolated experimental one-field unit schema behind explicit opt-in; default and legacy unchanged.",
         "reference": "Original referee world distance lines 467–468; no new-schema promotion; same true old corpus."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "7bd9237e59edb37cee0d816d55fac744d3462b73",
+          "type": "blob"
+        },
+        "reason": "Merge optional root-scoped public cache and distinct new egocentric public spatial projection, default old unchanged.",
+        "reference": "Original cache bf706f74, geometry fbe7eba9, old source retained."
       }
     ],
-    "reason": "Merge optional root-scoped public cache and distinct new egocentric public spatial projection, default old unchanged.",
-    "reference": "Original cache bf706f74, geometry fbe7eba9, old source retained.",
+    "reason": "Expose explicit opt-in new 2P observation schema, preserve previous/default paths.",
+    "reference": "Original V3 legal mask unchanged; old registered checkpoint rejects new schema.",
     "status": "A"
   },
   "katatank/nn_model.py": {
@@ -4529,7 +4714,7 @@
   "katatank/policy_target_schema.py": {
     "object": {
       "mode": "100644",
-      "oid": "dd5239dfb99cae1671b5c30cfd8e76af51e238e4",
+      "oid": "6d8405a21a9f604f3ce1f0f921ccc9181665e1f2",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4586,10 +4771,19 @@
         },
         "reason": "New separate course87 source with exact converted registration and legal real original 16 visits.",
         "reference": "Original R87 verified 580 rows and 18 actual source gate controls."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "dd5239dfb99cae1671b5c30cfd8e76af51e238e4",
+          "type": "blob"
+        },
+        "reason": "Bind exact R92 source with original integrated conditional PVT targets and strict registry.",
+        "reference": "R92 actual labels independently recomputed, no auxiliary/optimistic claim."
       }
     ],
-    "reason": "Bind exact R92 source with original integrated conditional PVT targets and strict registry.",
-    "reference": "R92 actual labels independently recomputed, no auxiliary/optimistic claim.",
+    "reason": "Admit exact R97 registered source separate from old processed target recipes.",
+    "reference": "Original int16 target and fixed corpus preserved, no arbitrary extra objectives.",
     "status": "A"
   },
   "katatank/preflight.sh": {
@@ -4675,7 +4869,7 @@
   "katatank/registered_course.py": {
     "object": {
       "mode": "100644",
-      "oid": "00bc02824f149bcc17baa454d1c4c12d396646bf",
+      "oid": "d47434b3f60861298060b48390d17eac38b5ee91",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4696,10 +4890,19 @@
         },
         "reason": "Explicit known egocentric schema and same original fresh B4 fingerprint under new feature profile.",
         "reference": "New source registry hard bound and no old weight cross-load."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "00bc02824f149bcc17baa454d1c4c12d396646bf",
+          "type": "blob"
+        },
+        "reason": "Admit only exact registered mixed source, fixed B4 architecture warmup and source metadata.",
+        "reference": "R92 actual original profile and row metadata negative controls."
       }
     ],
-    "reason": "Admit only exact registered mixed source, fixed B4 architecture warmup and source metadata.",
-    "reference": "R92 actual original profile and row metadata negative controls.",
+    "reason": "Keep old explicit profile and register new head2-only bool and loss recipe.",
+    "reference": "Old R92 rejects extra soft; new requires explicit true and original architecture.",
     "status": "A"
   },
   "katatank/registered_mechanics.py": {
@@ -4746,7 +4949,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "a43e52dcb4ec7e51678f6b725db01a19cf1687a4",
+      "oid": "ca9669005918f1c3f0bbe793dc2d1d9483283490",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4929,10 +5132,29 @@
         },
         "reason": "Attach immutable R91 ledger and maintain all unresolved release gates.",
         "reference": "41 typed evidence observations."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a43e52dcb4ec7e51678f6b725db01a19cf1687a4",
+          "type": "blob"
+        },
+        "reason": "Advance immutable checkpoint pointer with release still blocked.",
+        "reference": "R95 actual evidence only, no new standard native win."
       }
     ],
-    "reason": "Advance immutable checkpoint pointer with release still blocked.",
-    "reference": "R95 actual evidence only, no new standard native win.",
+    "reason": "Bind latest actual nonpromoting evidence ledger, release blocked.",
+    "reference": "R100 50 verified observations, source default unchanged.",
+    "status": "A"
+  },
+  "katatank/rounds/R100.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "254d56121d5b8faeb815684fa54adac7c96ce919",
+      "type": "blob"
+    },
+    "reason": "Record every failure, source, actual evidence SHA and next task.",
+    "reference": "213 raw artifact references; no official performance admission.",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -5856,6 +6078,16 @@
     "reference": "Three focused plus full 281 actual local tests.",
     "status": "A"
   },
+  "katatank/test_duel_r97_r99_optional.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "a4b3ea8142c7549e46f0c8636945941846149b0b",
+      "type": "blob"
+    },
+    "reason": "Test distinct original recipe and physically observed near-wall geometry.",
+    "reference": "Three new real tests plus 281 earlier actual checks.",
+    "status": "A"
+  },
   "katatank/test_duel_ray_bound.py": {
     "object": {
       "mode": "100644",
@@ -6150,7 +6382,7 @@
   "katatank/trainer_step.py": {
     "object": {
       "mode": "100644",
-      "oid": "f189888c58fffb5b8fb94bb3858a52d98b2acb7d",
+      "oid": "7d759bab0ba32d247ea945ee7d44cdb56f79261d",
       "type": "blob"
     },
     "previous_reviews": [
@@ -6216,10 +6448,19 @@
         },
         "reason": "Restore old processed auxiliary restriction and honor new explicit registered ego source, live optimizer checks and PVT components.",
         "reference": "R91 29 actual negatives and original six loss/norm parity, actual ego one-step components."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "f189888c58fffb5b8fb94bb3858a52d98b2acb7d",
+          "type": "blob"
+        },
+        "reason": "Bind R92 actual registered row schema and retain all processed extra-target restrictions.",
+        "reference": "Original V15 2040 SGD steps, external checker required; actual strength failed."
       }
     ],
-    "reason": "Bind R92 actual registered row schema and retain all processed extra-target restrictions.",
-    "reference": "Original V15 2040 SGD steps, external checker required; actual strength failed.",
+    "reason": "Enable only separately registered exact original processed player-soft loss and telemetry.",
+    "reference": "Same original PVT plus head2 coefficient8, actual training completed but 16 losses.",
     "status": "A"
   },
   "katatank/training_window.py": {

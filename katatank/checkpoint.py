@@ -141,6 +141,9 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
             raise ValueError("checkpoint expected registered registry mismatch")
         registered_course=binding_meta["schema"]
     else:registered_course=None
+    if registered_course=="katatank-r97-r92-processed-player-soft-pvt-v1":
+        if expected_processed_player_soft is not True or s.get("tank_processed_player_soft") is not True or binding_meta.get("processed_player_soft") is not True:
+            raise ValueError("R97 explicit processed player-soft checkpoint authorization required")
     no_warmup=s.get("tank_no_lr_warmup",False)
     if type(no_warmup)!=bool or (no_warmup and expected_no_lr_warmup is not True) or (expected_no_lr_warmup is not None and (type(expected_no_lr_warmup)!=bool or expected_no_lr_warmup!=no_warmup)):
         raise ValueError("explicit checkpoint no-lr-warmup mode mismatch")

@@ -157,7 +157,13 @@ COURSE87_SCHEMA="katatank-r87-verified-egocentric-course16-pvt-v1"
 COURSE87_SOURCE="r79_verified_label_preserving_ego_reencoding"
 COURSE92_SCHEMA="katatank-r92-two-source-conditional-course16-pvt-v1"
 COURSE92_SOURCE="r79_r90_verified_own_conditional_marginal_search"
+from katatank.course97_row_commitment import SCHEMA as COURSE97_SCHEMA,SOURCE as COURSE97_SOURCE
 def validate_targets(data):
+    if data.get("schema")==COURSE97_SCHEMA:
+        from katatank.course97_row_commitment import check_source
+        check_source(data)
+        # Identical immutable R92 labels, not synthesized soft target labels.
+        return validate_targets(dict(data,schema=COURSE92_SCHEMA,source=COURSE92_SOURCE))
     if data.get("schema")==COURSE87_SCHEMA:
         from katatank.course87_row_commitment import registry
         g=next((x for x in registry()['games'] if x['label']==data.get('course_label_sha')),None)
