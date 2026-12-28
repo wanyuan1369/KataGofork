@@ -1,0 +1,1004 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R67",
+  "previous": {
+    "round": "R66",
+    "path": "katatank/rounds/R66.json",
+    "sha256": "38877397e00406438cfdfc3169f9d4ad658c7efcf416ab9f8eaef2308ea9029b",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "SEQUENCE_TRANSFER",
+      "ELIGIBLE_POLICY_FIRE",
+      "MOTION_REGRESSION",
+      "PREPARATION_NOT_SUFFICIENT",
+      "LEARN_FIRE_MASS",
+      "JOINT_MOVEMENT_FIRE",
+      "MATCHED_PROJECTION_EVAL",
+      "ACTIVE_ORIGINAL_METHOD",
+      "NATIVE_WINS",
+      "PERFORMANCE",
+      "NN_ONLY_FIRE",
+      "FIRST_DAMAGE",
+      "WARMSTART_TRANSFER",
+      "UPSTREAM_CI",
+      "ORIGINAL_STACK_TRANSFER",
+      "REAL_NATIVE_WINS",
+      "MULTISTEP_CREDIT",
+      "FIRST_COMBAT_DEADLINE",
+      "STEADY_COMBAT_DEADLINE",
+      "ORDINARY_GENERATION_TRANSFER",
+      "ORDINARY_WINDOW_CREATION",
+      "COURSE_TO_ACTION_MARGIN",
+      "FULL_TREE_ADMISSION",
+      "SOURCE_LR_AND_GRADIENTS",
+      "INACTIVE_POLICY_REPRESENTATION",
+      "TRAINING_OPTIMIZER_NOT_ONLY",
+      "RESPONSIVE_POLICY_HEAD_TRANSFER"
+    ],
+    "private_verified_queue_seed": "S7Q4",
+    "private_queue_revision": 5,
+    "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "status": "Matched documented warmup switch produces 20x step; no fixed target becomes top. Real final policy readout only one active positive channel out of eight; strict frozen max 2/6 or 16/61 with actual in-memory witnesses. No native win/qualification. Matched original-head reinitialization restored multiple channels and four of six fixed preferred actions; five required, no new holdout accessed."
+  },
+  "release": "BLOCKED",
+  "scope": "KataGo methods for virtual 2P only; training, known development, ordinary opponent and sealed evaluation remain separate.",
+  "fidelity_note": "katatank/R67_ACTIONABLE_TRAINING.zh.md",
+  "evidence_sha256": {
+    "r67-head-reset-manifest.json": "971cefffdc64057ab4699bca52e66dffe6f3a0d7037d75a3e6f31ca7e0091165",
+    "r67-learning-history-manifest.json": "1eb6f4c03cf31d293992beed89bad5cf27e71678e290864bda9db5dbd00cbf7a",
+    "r67-original-head-recheck.json": "969bf40c367f226ff6e0aaf4cac8da158bcfeb8b56843b2581032163f5f11cf9",
+    "r67-nine-observations.json": "bce36297f4c1fff1c165f65968dbf35c96d69561328f7066b77bc80bd458683f",
+    "r67-ten-observations.json": "c66a7740bd7dd95542bc15df5ee72f44aaf8dc8fecab2603fd18939404494d11",
+    "r67-final-next.json": "263cdcb41d83d4193c3f77c55c50e5eae867cb8c5b2a281375ba38c902ab1c15",
+    "r67-research-index.json": "f7c6b53a7b10449cda903f5213199d9180eb4e0bf292dbcd6220ebf4d514d9fc",
+    "r67-historical-version-recovery.json": "357e5d722f2be01f4764c1de9609d8399f2181e749d65dcb9797a2b51afb6491",
+    "r67-r48-r66-all-hashes.json": "829537d46bfbd42d813dfd0df3c7ef90153fbf1cf00f2f1aba07572d88ac07b5",
+    "r67-merged-tests.log": "0fb278a123444b1586aef42404368575194f5977a9fd247c014a5cfd9449b0d0",
+    "github-r66-final.json": "7594ea4333f68c33ca044ce2a1ff6735c20afaec525039ad695dc359b5f31431",
+    "round-queue/receipt-S7Q4.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "r67-actionable-roots.log": "9f68e946358f7efe2ef1eb6e75edfe9e6a1a9e1cc31850b6284e22379ac46b7b",
+    "r67-multiseed.log": "0c8cadf6794c9cbc687a64c9ce263035af744fb89a93e5698a0f9222fb1ca08f",
+    "r67-multiseed-fixed.log": "10c130fa779e8d8d342bc15772c5a13858b68a6499389894e5d2dca7bb3fe4fc",
+    "r67-multiseed-fixed/continued-122803/before.json": "2967a48f995bb507f273d1445d65c2350a45f6dbe7e5fc40bef846755c51dfbb",
+    "r67-multiseed-fixed/continued-122803/candidate.ckpt": "1031bd4bcd803effe97f3d0de6b54c691fd1abd578559e9077ef8588e6273bd3",
+    "r67-multiseed-fixed/continued-122803/periodic.json": "611e168c7e741e723b5213fc1b06a5fcb3303bb46ea21642f5fc2f225c0a1770",
+    "r67-multiseed-fixed/continued-122803/report.json": "b1c24004d3f3ba84949b12ceb2b320b7673a1807c0172d1abb134be34ae87076",
+    "r67-multiseed-fixed/continued-122803/steps.jsonl": "d6267bc0d9b3b54540b1bd131f9e757824fa0b3322529321e1e3fe5d1f0e3c7a",
+    "r67-multiseed-fixed/continued-617/before.json": "2967a48f995bb507f273d1445d65c2350a45f6dbe7e5fc40bef846755c51dfbb",
+    "r67-multiseed-fixed/continued-617/candidate.ckpt": "1144d2fac9c48268e5ea61ebf77f03169010bb2866b20f7eee5dcd112ce8b39f",
+    "r67-multiseed-fixed/continued-617/periodic.json": "aa4f4369dcda3ca78c0d4b0193446a1060aeb87fdb1a6cf459e77d847183cf27",
+    "r67-multiseed-fixed/continued-617/report.json": "e7874b894e7d42988f7dabe45117c072cb742252d948125a5490dfc45b40f3c9",
+    "r67-multiseed-fixed/continued-617/steps.jsonl": "814e2798af04d877e5371154df9eceb6297dc8c2ce443d3c23eb0ce83bb6f52b",
+    "r67-multiseed-fixed/continued-671228/before.json": "2967a48f995bb507f273d1445d65c2350a45f6dbe7e5fc40bef846755c51dfbb",
+    "r67-multiseed-fixed/continued-671228/candidate.ckpt": "1053da589739d4e34701d1baa6bfba7b6314473c55f7bd97d1e1aa1788c49da1",
+    "r67-multiseed-fixed/continued-671228/periodic.json": "c12b93a3f58d87b371c4db230f63fbfe6e0668bb8f855b86ff7064143da49b73",
+    "r67-multiseed-fixed/continued-671228/report.json": "ce61cc34a9bf7dcd30ba7435e8b775cf40ebe997dd5fccaf11998c6f85d54be9",
+    "r67-multiseed-fixed/continued-671228/steps.jsonl": "e1f08a32646eac471b309d59f4ea7774f69038148d36c1bcd67b607d5f887498",
+    "r67-multiseed-fixed/final-summary.json": "76a3d2e9e59aecc73f000adfaccd3034a2319467a115fad3c881d23dec1dee5d",
+    "r67-multiseed-fixed/fresh-122803/before.json": "7aaa19a417a3bd8ad8c7a0bec2d9d151ba5401d5681d394c587bd73371713950",
+    "r67-multiseed-fixed/fresh-122803/candidate.ckpt": "e6c0bf891bbc1810ba81ac97f70bd673ad59d0e7304501f7b7cf083eecf866c5",
+    "r67-multiseed-fixed/fresh-122803/periodic.json": "e1426ba9965729e2704f9025c0435f62b6f23dafc7dbb869fa64cf800f4e8625",
+    "r67-multiseed-fixed/fresh-122803/report.json": "b089629f3aa48a7da53a0744995badcafc7812e847fba138b9c5da87cc9255cd",
+    "r67-multiseed-fixed/fresh-122803/steps.jsonl": "8ad79783c34c262e365d7806e17e1cbb9dce9d3d4993c838d9d2ea2073bb5d31",
+    "r67-multiseed-fixed/fresh-617/before.json": "96b43e5ff33bfb1b2a8498666951ba3677466bd2a336920c38410b99f1659c53",
+    "r67-multiseed-fixed/fresh-617/candidate.ckpt": "fbf3d31556b7ed3e7c6bcc7aa54f68c63f4c872b437e9cb2998dd1f48c1cc566",
+    "r67-multiseed-fixed/fresh-617/periodic.json": "1f52f68ae3f9f2de958efd64d84fa211cd55afbc49ffcc8bb87b2ca3b3f86370",
+    "r67-multiseed-fixed/fresh-617/report.json": "3ac7a657c6b22e8aa2c28e0d60bb4364620061af2ef33eaa4f37e86b2908ec9a",
+    "r67-multiseed-fixed/fresh-617/steps.jsonl": "37a50e9bd79264b150ceaa42a6bf562f5405daa6a93ded0da5b77dc0837a46ab",
+    "r67-multiseed-fixed/fresh-671228/before.json": "bfe29aff7cc8141c943b1451d8b659674d397b8d3e2d409a752722127ea672e0",
+    "r67-multiseed-fixed/fresh-671228/candidate.ckpt": "f475dab7ca78e3bee2f2f6e0ca350a97a48e71764f226ec5a1e6f8a1cff789cc",
+    "r67-multiseed-fixed/fresh-671228/periodic.json": "3bc37287a97b8e5cdf4f9ea124e1a4eddaa171f21e25a5fec132c513f8e78ae7",
+    "r67-multiseed-fixed/fresh-671228/report.json": "0a157fe3785b61890a0eb1422d1734167006e41eb3d080c4d254c042115af95f",
+    "r67-multiseed-fixed/fresh-671228/steps.jsonl": "8deaa29d4e15cee7592ebd97117e0d170635e877e724487a1b2e1f7ef66aea18",
+    "r67-multiseed-fixed/new-holdout.json": "f261544ae8f3153e4c84ddb53fa22b7035052bd1a41473da67638db851e4e9b0",
+    "r67-multiseed-fixed/partial.json": "077c10e8616de09afbcfa4031ca8fb6f964023f52feff87a0fc1714858d0d1f0",
+    "r67-multiseed-fixed/registration.json": "c64dcf8604e4f6397cbe0094aa4c77380a5d5276c5ed2e5ba5ed332aa976aaf7",
+    "r67-multiseed-fixed/report.json": "28a20d98505076ebbe567d54ace9be372ef7d802aa4bfe463edf53286d73e162",
+    "r67-multicourse/0-0/baseline-funnel.json": "cd2291a2c3dc82a5244c3d3ae19e3dd1649db8f5d8fc4be7be9390f3c0ef28cd",
+    "r67-multicourse/0-0/baseline.json": "86e5b467508ab7b169930a2b877484e75c2ae42105befb29fa5c26870c2cba01",
+    "r67-multicourse/0-0/course.npz": "a4dac5144e1169ae2680a27f6da2e56cfaf365b3fbe017805c4452b6117dfaa3",
+    "r67-multicourse/0-0/report.json": "21b3522daff719c018f26daff48c71f63af9b1acbb38fe8c26af9fe8fcb61801",
+    "r67-multicourse/0-0/teacher-funnel.json": "2c7b16996b491751c61f3d271bb305d3d44fa644378eb2d89a2c6016d2678927",
+    "r67-multicourse/0-0/teacher.json": "204dd4e314d20298d38ca488337d7bc79adbaa70016c892a03e8391eebca146a",
+    "r67-multicourse/0-0/tree.json": "a644ec84a1b93d6caa3a97bfd99de9b3379e8a56061e329aa74ac5c36fb7d485",
+    "r67-multicourse/0-1/baseline-funnel.json": "6ad882e6413e2517f7793ed58c22983b3261c01baae898ef53219d83276c0a2d",
+    "r67-multicourse/0-1/baseline.json": "c9f582356526929b1895c88e96e79c89738aa67f209a694eb0d27ac989bf3dbf",
+    "r67-multicourse/0-1/course.npz": "343998a38147fd701f7db8aa458fd37eb46d5a22480ba020c4c7758fe8399d02",
+    "r67-multicourse/0-1/report.json": "b080a6343f9ca8bd011e233fab1ffd9de326e93569e699eaca9de90d978b4f2f",
+    "r67-multicourse/0-1/teacher-funnel.json": "610d737718b3f86553805eeb58c54708b7c8b62cbdce912e65966f5e71207b2b",
+    "r67-multicourse/0-1/teacher.json": "a78a401bdf39bd761cb630a3ab2166c9541cc36993cfd3092a1a0440fe255ff0",
+    "r67-multicourse/0-1/tree.json": "72e5b26586556095e75ded1483a53da9725610cf359c6aa0c6016b98688f448d",
+    "r67-multicourse/1-0/baseline-funnel.json": "a5ce4c796a42d72f080ddc6ab3b5d100a96aeb52943bb91d46c48a3fb094be8b",
+    "r67-multicourse/1-0/baseline.json": "26053a24dd76658ba4f52d3ccb7808f4150bfc5a7bac3018309afc2f334d5968",
+    "r67-multicourse/1-0/course.npz": "2cae186de70908411e5837072914ed5d1bc74544707e5f0773458b29ac91a273",
+    "r67-multicourse/1-0/report.json": "d7dc1cc64c31e63861d3d01d4733857ed6f23c009927e9e99d0d36187e3905a7",
+    "r67-multicourse/1-0/teacher-funnel.json": "e57f045be529d350e3331946603e1460ca6751157002439a10d93b3653f13dd1",
+    "r67-multicourse/1-0/teacher.json": "a799d157461463e442a007af7eb9e9e740d82182730d6246c664d76b64828ece",
+    "r67-multicourse/1-0/tree.json": "204cbd129275df8109fad160811ed3c4ac685fb68835035743d83a81820055b0",
+    "r67-multicourse/1-1/baseline-funnel.json": "f2221e75e59ce774b2be338ad5e32b308b39bb075e283cbc0faa694aed8a52f8",
+    "r67-multicourse/1-1/baseline.json": "99b6f85d38b44c49213539b88bc456310825a93970cb85dc4173b34c2c1b401e",
+    "r67-multicourse/1-1/report.json": "4b1f883bd280565a05e9056e84e762708308196e2494abd6f88e686cfeb932e9",
+    "r67-multicourse/1-1/teacher-funnel.json": "691e01363a618f9cf6fbf12e88d718b6ca29954c963f154faf4d9a6a2f375200",
+    "r67-multicourse/1-1/teacher.json": "b66b9d69fe0147919b75489f894e613a28b8064aeb0081ca4b3b220a212ef33e",
+    "r67-multicourse/1-1/tree.json": "3eaa663ceeaa30bf4d1785059c0f357bf11a64d903515738d58d81c7fe64c57c",
+    "r67-multicourse/2-0/baseline-funnel.json": "4f256c2f3eea926eb34bd1142646dc7de2f41df8ae4dde2de6ca4e56cc8b0775",
+    "r67-multicourse/2-0/baseline.json": "fa86438152b96c9738d53859ce16363d24a80f52d11151ce34086404952e5c73",
+    "r67-multicourse/2-0/report.json": "82a66d7e9075b112bbf694803aedad412941c9b054074bb87679e029dd7e87e1",
+    "r67-multicourse/2-0/teacher-funnel.json": "7df1d2cd93de0f2a194c889db314c85bb463cf173bd700a1ecdea306b2320de4",
+    "r67-multicourse/2-0/teacher.json": "7d5f27204e50e6a494cfee9ff3b55022a5f3d5b8fded539c697af48affc26c2c",
+    "r67-multicourse/2-0/tree.json": "9fd1ba86101663dce6ccdf697850e890588785599e40c6384d774c37576c9abd",
+    "r67-multicourse/2-1/baseline-funnel.json": "83e06e9fe4c3850258f34070a9957ab238d18f72cc069d0879ddc93a2f04029e",
+    "r67-multicourse/2-1/baseline.json": "5293cadf58445611b1b283973635524eeb0815e921d911efd3d85ff7ffdb7fd5",
+    "r67-multicourse/2-1/report.json": "4a3655e8dc378a1aa392620dc91d65771210be7d2016b0fa67349ce2f7ddd124",
+    "r67-multicourse/2-1/teacher-funnel.json": "fe3b49d343991cab0bedf7c1d57929d195f412693d2b36012973885bf02631de",
+    "r67-multicourse/2-1/teacher.json": "a3d2eb5e67c1f1e381ef595c93050cf49db6c1e2002983f3cbdb56bc8e8f3b24",
+    "r67-multicourse/2-1/tree.json": "1dae8c57f8833c2886a5db17a2eb120c4b413bca44c5972980e2b732a021f51c",
+    "r67-multicourse/3-0/baseline-funnel.json": "f6d756fe2c0e256489f5e69a483e313f582d9e6705095410764b53b9170c8da1",
+    "r67-multicourse/3-0/baseline.json": "dbab6d886d5d57337cd09b5c1b63f48bd6a5a215c321c8afd55c333dda1b24b4",
+    "r67-multicourse/3-0/report.json": "e206e91108972702142e9be04be1d1c969d82b0d228ee0f4f07ded469ffe8898",
+    "r67-multicourse/3-0/teacher-funnel.json": "6b481181360665579009479c5e1263cadd047a49d5c5765a1f152089d388ce23",
+    "r67-multicourse/3-0/teacher.json": "070660e3c8ec4a5ab6413d2621c8eecb231c56431fab8b72a43e9133d667e164",
+    "r67-multicourse/3-0/tree.json": "3e04504d33028d39fc624d73bc4bbedec6af14dfd137b6e4a902bcfd92e79910",
+    "r67-multicourse/3-1/baseline-funnel.json": "0bed29155bfffbeb79199c76494910688f68e62b346480850bd5139c1248a05e",
+    "r67-multicourse/3-1/baseline.json": "ec747b24f243a088bf799acde274d42821874026470a4fe3718e0905a480ffd6",
+    "r67-multicourse/3-1/report.json": "e45af78d09fc4b4fc347daf2621bdcdf5111c0ecb8df0bc175fcfd6c72d7eedb",
+    "r67-multicourse/3-1/teacher-funnel.json": "9f134f9c07998eb6b0ef4b43e4e1a3ff4869b7bc4dea39e532dc684e93aa1510",
+    "r67-multicourse/3-1/teacher.json": "d7978f732075cd2cb375b665aa7821b99bee04b5f407639942df6274af583112",
+    "r67-multicourse/3-1/tree.json": "a55197fb4eef6ad8bdfe1812d8c646abd2a401ccb165b44aa2ac1558db762510",
+    "r67-multicourse/4-0/baseline-funnel.json": "25a43882fa30229e333f6fdfb9983de9b58d341420fd7d626439ef8ad345dc95",
+    "r67-multicourse/4-0/baseline.json": "ef3e23a4d5c03f13c7b8aa3c6d348d9bcc0f33cd1d80acf167b1a389338fa2f8",
+    "r67-multicourse/4-0/course.npz": "293428f124b0be44a8763a2c191ccbb495335890a9766bc3a92049495eb826fa",
+    "r67-multicourse/4-0/report.json": "9d50ff1a91f816f7bf1dbfa47745c0c9ae5a942f280186f3074ba7f139127ae3",
+    "r67-multicourse/4-0/teacher-funnel.json": "8f8e7b63aa4d857c75710dfeca8159457d9d75cf98d5ec1070c31c3ae58d1b51",
+    "r67-multicourse/4-0/teacher.json": "d1a9cf203e982f58be7aa48063be9e8c6708a8e02d42a0a89d9727cd8d4fc630",
+    "r67-multicourse/4-0/tree.json": "7b75b5617256c809ccad8e652db2ef3b653cfda27acb92b832f2b0cb82876352",
+    "r67-multicourse/4-1/baseline-funnel.json": "3131ef7ebb2a63f954c0101763bd57669251a2ccf4019242c9dba02d7eabdb84",
+    "r67-multicourse/4-1/baseline.json": "b020814deddda7585ec5d170a313206346e4862dc747d713d3e3c2246b2a4801",
+    "r67-multicourse/4-1/course.npz": "c04cddfcb3eed19ccfdb0e7b4e2ec99ff48eb29a3d8c28a8a9f1ce6566ad6491",
+    "r67-multicourse/4-1/report.json": "5ae5144e7f8d5478829ec15145cb948fe0d60e55d10c0716605dcd8776d06d3d",
+    "r67-multicourse/4-1/teacher-funnel.json": "2c73443465ca662867690ad913a4d4b294db591281363bf3fd0cdc0b2f72ca33",
+    "r67-multicourse/4-1/teacher.json": "7eb1cb0ed015ef348fa9b18b9bc3c1a9b1cacfd2689e5b96a18604b350630a4b",
+    "r67-multicourse/4-1/tree.json": "4629475928ee8cbe9bdb30f524df153e95e736d89f91752ed5a561b0528540af",
+    "r67-multicourse/5-0/baseline-funnel.json": "ab31e8450d13615a129c26d8a20c347295e83946126ab224d6f0af72cb163365",
+    "r67-multicourse/5-0/baseline.json": "b8ffcab5e9aded5ce025ce90d32a01025d1dffa3198f491cde837f138485c5fd",
+    "r67-multicourse/5-0/course.npz": "9d2a7afe6a08f118495315b57e66e234afed6cf99c991f3be6a1814659ae187d",
+    "r67-multicourse/5-0/report.json": "9e31d1c77310769901ccf5a0ab608db7c76b96eab8788956e74063d973de6a75",
+    "r67-multicourse/5-0/teacher-funnel.json": "d8a739cbc154045dfde608a8842f662dd9d9867ddd49febb273a1d21f1526a87",
+    "r67-multicourse/5-0/teacher.json": "98d5db1e2539c6e60c77831b38edffbcd16cc328b66419b508ec807032ace09d",
+    "r67-multicourse/5-0/tree.json": "65d82627f273c7b5cd3d8ac7af722cd254aeb81c6a815e0ca957e4e04b41e837",
+    "r67-multicourse/5-1/baseline-funnel.json": "f529237286feab75e5ac0f7a97d5c5b1b9b7a20ea8165b14cb730066bf70fc3c",
+    "r67-multicourse/5-1/baseline.json": "d68b55bda2a2f2832c6c5ca74381c1e2a63e485566999b4f26430d3a3c26c1b8",
+    "r67-multicourse/5-1/course.npz": "8a8b6cc65f11123889e66dcb0ce9c2b654b0cc3cecf8c39b5db3127497f40640",
+    "r67-multicourse/5-1/report.json": "743760ccd0885fb80621b9d7613bc3c12954653ee7aa83812f7aca2d4fa64e24",
+    "r67-multicourse/5-1/teacher-funnel.json": "71d87c2fa62de2ca61bf599ad47e37d69dbe392a4342bb0bb6dbb89319798bd3",
+    "r67-multicourse/5-1/teacher.json": "e44a58327fe10530c54bf5093ae17d54f1f6fe6810121717d597b55762adb05b",
+    "r67-multicourse/5-1/tree.json": "ef416657fdccf66338c00ff422743355507ae1d02512cfb4d91c99b45275d46b",
+    "r67-multicourse/6-0/baseline-funnel.json": "0d420edffe763b88acffae22d486386a4ef547299eaa282145162b6c14a28569",
+    "r67-multicourse/6-0/baseline.json": "4dc2e2473360c9bb8529437159d14d355bf2a6a08d635320489a9d06cc93f4d7",
+    "r67-multicourse/6-0/report.json": "8efe7369f8dd9f4dfa79f2b5b7ea547a1ef74e2e71bb14e61858b0b6b1825570",
+    "r67-multicourse/6-0/teacher-funnel.json": "76f88680278a27ed0c282b0e2f60d736969c264f86a6cb408e2372c3f5d6916b",
+    "r67-multicourse/6-0/teacher.json": "79f6b4f19903b2f23842dc3d7dc5de35f4357cf896fb149cd091201fb8085bb3",
+    "r67-multicourse/6-0/tree.json": "ef0f36289ba69fb9f5a992164cacf005f01e07025960c90cdb2d117cbd0f8dd6",
+    "r67-multicourse/6-1/baseline-funnel.json": "e92e15e80484770d4af8020d8dfaecbde6656ff060fd461010574b53fc6de68f",
+    "r67-multicourse/6-1/baseline.json": "89f4091ee046d611543932aa765c4667f6ad1c7e4a2cb166367247c281449c73",
+    "r67-multicourse/6-1/report.json": "0eeb2523f2eb297c177f8e19a30b8e535692fa12a479bdc63a85f264952432d0",
+    "r67-multicourse/6-1/teacher-funnel.json": "066da6c9d02b50386a5eb013e11d1552ac7be6fe925764deb92deda50fca21ca",
+    "r67-multicourse/6-1/teacher.json": "e2dd51d39c7d3e55986170074010e737d0cea1f81151eaabd89c58ef71dd586b",
+    "r67-multicourse/6-1/tree.json": "3d4a758d15c43cc11927607b80c4e8e97fc8c65daaa3dadb13329fa00da7b37e",
+    "r67-multicourse/7-0/baseline-funnel.json": "610e503e8fc976105db40d7990ffb5f1c3bfdf327e18912e7bf503aaad41c4b1",
+    "r67-multicourse/7-0/baseline.json": "bbb037862fe210415e6c8e2b9eba23207ceb1f43426a73e0bd72c59a3006b609",
+    "r67-multicourse/7-0/report.json": "fc6ab0eb4f8db0d4e970634b3e117a00706fd8649a894db06aa1a85317b1894c",
+    "r67-multicourse/7-0/teacher-funnel.json": "483dcb829c6faf3ee038c70d4712f93bc0aff3b59cabc8e81d7811c8b4fbd8bd",
+    "r67-multicourse/7-0/teacher.json": "fdebdf7b24a2dd4bc8e04c7a7f3027632be9c6be2251e0783018d5b3f44d8000",
+    "r67-multicourse/7-0/tree.json": "f70848184360f7183bb269e61252e094e2d89d1038a35392ddd02f9f43e93211",
+    "r67-multicourse/7-1/baseline-funnel.json": "f05e57d41b918315d9df33d05f656b658dfe35072abcffc077f9c1e066685e8b",
+    "r67-multicourse/7-1/baseline.json": "c5b731fb1789a1ef56e6eca327eafd2725e3e869ddcdffc4d3b742ca5baa98c9",
+    "r67-multicourse/7-1/report.json": "60b562ca3b9c73305a14d122cde80b484e56fdc6e60dfb85fd57fb9ef827c887",
+    "r67-multicourse/7-1/teacher-funnel.json": "65494d46f017ed6d099b3b97472a31af6f204abdbdad7f3f3a86ece40284d536",
+    "r67-multicourse/7-1/teacher.json": "9a8c3538f2b99caef4fff6fc845d2293d74da228a461215c2546740f29acfa89",
+    "r67-multicourse/7-1/tree.json": "ef9ff7ff73f0d0a36ebc3d29542078b095c2a0c59c0382009bcd99d17cd926eb",
+    "r67-multicourse/prefix-2/course.npz": "9a5a146630dd65b762a48ff315c06cba0dd3faf2e5044c847d7967ef61ab7ff1",
+    "r67-multicourse/prefix-2/report.json": "578b2be2b20e651c1e26e182c6040fc4f69ffde4dfc6b90baec9cecb50fcc306",
+    "r67-multicourse/prefix-4/course.npz": "9a5a146630dd65b762a48ff315c06cba0dd3faf2e5044c847d7967ef61ab7ff1",
+    "r67-multicourse/prefix-4/report.json": "41c5b08dc922be61019e119fde092fc1ae6282e42f9e6203d52bf96b165c42de",
+    "r67-multicourse/prefix-6/course.npz": "1cda85f09ad4089c70d6369e945ee8463407811d60a08807d39215ed5a100725",
+    "r67-multicourse/prefix-6/report.json": "cf303ae68589d97d1a0eff22bf7cef422314968c62282c0fcf2de5e314c69681",
+    "r67-multicourse/prefix-8/course.npz": "1cda85f09ad4089c70d6369e945ee8463407811d60a08807d39215ed5a100725",
+    "r67-multicourse/prefix-8/report.json": "79021c08d48d878c3f1c8aa5311e8f06ab969557d65b87df3121f2690d5aa1d8",
+    "r67-multicourse/registered-holdout-maps.json": "17a27f6595ed5f2ae0f58a54f93df9950d392cd71cd79887d384357805b78d4c",
+    "r67-multicourse/registration.json": "30540aa24cc8d45a44c40d4a774cedb01b62c024ebf5fcb748098d1cc3544370",
+    "r67-multicourse/train-maps.json": "74a0e4e53e6c805849a914e7dc1d623627070c741c2c37d1f5ab74b2d232717c",
+    "r67-actionable-roots/partial.json": "7507145fbd422cccf9c73aaa1dd387cf55db3277589cc67619bed2dccb886eb3",
+    "r67-actionable-roots/registration.json": "1126f7487f1682196086932c12cd125023c49b145e097dec258e2c8693992ce8",
+    "r67-actionable-roots/report.json": "9faa70f057a03b322a32a8a1540e3ab9fa5740751db520c6bfac3d69c21c0b11",
+    "r67-actionable-roots/roots.json": "9fa70f865baba255f2988c8c9a35fcf1b814bb883923b32aafde0b46043e1e49",
+    "r67-lineage/initial-digests.json": "970d462dcd8e8f345f752b100c67508fa6030fb12077a88772c6689b56bd9ee5",
+    "r67-lineage/registration.json": "f1cdb799e5a0b11db8f4c32b13b02ee2a46ed1a6f47fddc907e0775f2e7c9c91",
+    "r67-lineage/report.json": "b8dffac2a147b58a8ce72727e5014a0e940a4e1a27266d5a6816846f62acf2ee",
+    "r67-historical-replay/activation.json": "e37b11b66b0daacd9b2460f8163261dbdb6653e91a8d429284580fd893b66d2e",
+    "r67-historical-replay/candidate.ckpt": "1e812127ef3e1f9f60d5e4a8b5f958da013d958a78569dc63102f7d44e2b2eeb",
+    "r67-historical-replay/partial.json": "2998d67afacaac5312d3311e8578be33642b79a0218a4b0a18e8696c68c52ecf",
+    "r67-historical-replay/report.json": "64b3bdde5293a771670fae78d1b5584f8de7bbfe011ec89d3c0117f1f2e79656",
+    "r67-historical-replay/verdict.json": "3b3ca328ad2e19bd579952e0e4482d51ebcbd3805fa959406b1adcf3597d31fb",
+    "r67-crosszero/activation.json": "e37b11b66b0daacd9b2460f8163261dbdb6653e91a8d429284580fd893b66d2e",
+    "r67-crosszero/batch708.json": "080178321c9f13e2803d0362d5fd69d954e387a20b645c888b2c06bc4db44cf3",
+    "r67-crosszero/batch708.npz": "3ac6c2340c09f432c7b070636f284effb23df6c04b7a70d343e5a8373b74be38",
+    "r67-crosszero/candidate.ckpt": "1e812127ef3e1f9f60d5e4a8b5f958da013d958a78569dc63102f7d44e2b2eeb",
+    "r67-crosszero/crosszero-summary.json": "77fb902c82f28ce1476bece6676f895ff07bb598ebab88778cc6ce2d2f45f1e9",
+    "r67-crosszero/partial.json": "2998d67afacaac5312d3311e8578be33642b79a0218a4b0a18e8696c68c52ecf",
+    "r67-crosszero/post708.pt": "83744cbb599b495df1b53f104a3806c832ce97f5a46da89449eaa16b83c56d21",
+    "r67-crosszero/pre707.pt": "13298a4f85286c83e87719ee3eb5a3bca90285184c13738cf65f63ddc0149c22",
+    "r67-crosszero/report.json": "5dc48d2340aaef7000e8afbf9aab89d3d5b8b598a997b57f2f598599cd1d3898",
+    "r67-crosszero/shadow.json": "8de9eaadab600657a65b92b319832cb211e182364106cd8261be90423d804ca4",
+    "r67-crosszero/verdict.json": "3b3ca328ad2e19bd579952e0e4482d51ebcbd3805fa959406b1adcf3597d31fb",
+    "r67-diverse-selfplay/continued.ckpt": "c1eb29196072534dd328bf6486cbbd599168cc189e702f64e92759334f122fc9",
+    "r67-diverse-selfplay/game-0/original/learner-view.npz": "70bd2de416f4351cd4349fb071091b849d6cff0c41713d2c1b445443330be104",
+    "r67-diverse-selfplay/game-0/original/trace.json": "d05a2a033d7fb0c83461706ede6f9351705da08f313e19b0deb2b7544b48594f",
+    "r67-diverse-selfplay/game-0/repeat/learner-view.npz": "70bd2de416f4351cd4349fb071091b849d6cff0c41713d2c1b445443330be104",
+    "r67-diverse-selfplay/game-0/repeat/trace.json": "d05a2a033d7fb0c83461706ede6f9351705da08f313e19b0deb2b7544b48594f",
+    "r67-diverse-selfplay/game-0/result.json": "0f9b8515d6f0ef5974a5c55ac55caf1a3047f88c74ec58c91ed9df13101676d0",
+    "r67-diverse-selfplay/game-0/verified.npz": "962b9b734461eaadb30040a3cf8b32e4513ed4728484b5f2a9c09aef4fed9c4f",
+    "r67-diverse-selfplay/game-1/original/learner-view.npz": "e0d3ecff4716ff90a2715e0c92e7b33aa28669b924bee072627075bdf3a218f8",
+    "r67-diverse-selfplay/game-1/original/trace.json": "b150063382699adbd48377f9a40ca0692bcdaf84de36a5d9eafeab8d3c28a7c6",
+    "r67-diverse-selfplay/game-1/repeat/learner-view.npz": "e0d3ecff4716ff90a2715e0c92e7b33aa28669b924bee072627075bdf3a218f8",
+    "r67-diverse-selfplay/game-1/repeat/trace.json": "b150063382699adbd48377f9a40ca0692bcdaf84de36a5d9eafeab8d3c28a7c6",
+    "r67-diverse-selfplay/game-1/result.json": "7e0796aa45c10385ebcca1b7b7ef8b864d30a4a0bba19fd9f0b447dc0ca80bf3",
+    "r67-diverse-selfplay/game-1/verified.npz": "8690dcc06cb8b72bf7b79043de70269794b2f2473f51f4aa3d5866099e039b83",
+    "r67-diverse-selfplay/registration.json": "4c96a1dc31f7a6a08b9763df656e0fb79125f783e4ab9f3d303b0d8a3ec87c8d",
+    "r67-diverse-selfplay/report.json": "af1700d29918c77fa558c5d1cc30a316fec762197192c15d91e3c1490ade4040",
+    "own-course-review-1.json": "1a790692150e0aec6dc82947277a40e19268df7ced17ce2e2ff3d725f317ff65",
+    "research-observations/receipt-OwnDynamicSequence1.json": "3090b6adf4b929a695baf6dbf6d3fca27b9d2f70766614564c6cd4ec7443d6b1",
+    "own-mass-review-1.json": "4bb2ab44ee5d4f214118727a877f4b026f87d070383c68f55fe16643fa3a2d56",
+    "research-observations/receipt-OwnDynamicFireMass1.json": "9ed46a42c8655a43b46af2457a90d5ae3689499f626f20e70f84a97bb4439e0b",
+    "own-processed-review-1.json": "98a0d5bd64e546e361bb66462e55bde3fefe6c95a8f39127e73e1d1906115e75",
+    "research-observations/receipt-OriginalPolicyTargets1.json": "9cb36e9452386f0444c24f65ff64036857e16592b3a5359019d5b48e6650e93b",
+    "r63-projection-match-observation.json": "d6d31ce39db07e915fb3b69cc30e18df738fabbd08563b4511267f9cbba1b8f0",
+    "research-observations/receipt-r63-projection-native-v2.json": "656da321b6e04817bc755e490df6d58797b49c162986296ed694a021167792b2",
+    "r64-learning-method-manifest.json": "b365ea51c35686b3ca178232cdf62b8ea687db16880d1e63b46dd8b418e70132",
+    "research-observations/receipt-OriginalMethodAndDynamics1.json": "f9a39de9bf4d30e993ce015cdb3c21ccf451e4488b1bf63fbfed73a22ef51966",
+    "r65-ordinary-generation-observation.json": "98d0fc93b33a1864ba82320cc926ee546211e292ebfc287eb2cd5631cf9874dc",
+    "research-observations/receipt-OriginalNativeGeneration1.json": "5fd0077510643941ad869daa49cee36785b23cfcc1a299b2125655d058ed5b67",
+    "r65-multistep-transfer-manifest.json": "72a5f3a186ff518d8c4c9d07090f0c1c0f01c8aef5d79f9ef0258f80c8af147a",
+    "research-observations/receipt-MultistepBeamTransfer1.json": "5aa010ce0b84a07be4e6756d5eb983de36bba55c35411ea7db684c5e71dca823",
+    "r66-optimizer-head-manifest.json": "a54dc59543b56f176c9296cd219ff8a4b04925a049e497282d2d10c9867c32aa",
+    "research-observations/receipt-OriginalScheduleAndActionHead1.json": "4a21527a94cea1848bd5be7fcd8fb425cf9d21c0e3348eeef41e98525e7dca75",
+    "research-observations/receipt-MatchedOriginalHeadReset1.json": "94f1b18c8728416f6152676173b1c41c9a0740c41a6a9924c0ded07cdfe0e330",
+    "r65-beam-fit/candidate.ckpt": "1646518b349bedcbd8d56680ae352455e473a23e97307f51c2b05abb32ba1084",
+    "r65-beam-child-course/course.npz": "d0b96a2b34f330c82fe6722ed28cdc6bb4202061fbd94fd47a0cf21cfc704842",
+    "r65-beam-fit/report.json": "4242d4b5a796eedc2df5d6d421af930baf4d9e31e56c4bb0ee22d01b51c24e40",
+    "r66-head-reset/registration.json": "9b226a214f4695d0470f738e92a2230cc9a530a4eab33c85ae0b9e3e01b98f1f",
+    "r66-head-reset/report.json": "632631c23b792506d5ad1ceda772b92506b3a68d6279c7962ecb86596d10b730",
+    "r66-head-reset/preserve/diagnostic-weights.pt": "abeef7b084b159e22db02ca7013a0767a2d5a525ec8def893323691fdadf834b",
+    "r66-head-reset/preserve/steps.jsonl": "8636483700863061c12a413c12c501dc4218bead63a1d3084cc7970fe75fa35b",
+    "r66-head-reset/preserve/report.json": "df1da153158dd5b4edb2e2e8b4fd897c58344329533611a1df4c9ae620f14230",
+    "r66-head-reset/reset/diagnostic-weights.pt": "8c78850cf3a7fda9db69e424775ccc1efd618fb141fdace02145e18f54231afa",
+    "r66-head-reset/reset/steps.jsonl": "a17bdf584f06a4399d690c2fa950c2b13768a17bcf9f04b622d0858fff3f56f6",
+    "r66-head-reset/reset/report.json": "3c0f56ffeaf08145666bda65681f5067b443f66c7df8b1ba23da4f5c2cdafa72",
+    "research-observations/receipt-OriginalHistoryMultiSeed1.json": "e788df1ec3c4da5fb4788f5caec02dddc280028a1b446fa5a865e37097d699fb",
+    "dynamic-latency-trained-own-plus-latency/candidate.ckpt": "1e812127ef3e1f9f60d5e4a8b5f958da013d958a78569dc63102f7d44e2b2eeb",
+    "dynamic-latency-trained-own-plus-latency/report.json": "1c3723b23c92dc41fc44f280567c82d4d4daaa48383208378e974cfbcb78d3fe",
+    "history-blobs/bde082742f65f431f98e22945668d491931e475510246d21254c7e4bea4e64bd": "bde082742f65f431f98e22945668d491931e475510246d21254c7e4bea4e64bd",
+    "history-blobs/d13d2f5842a7b11f773db7f3ef2ab7923b23406081098ef580e3fa949b96f1c8": "d13d2f5842a7b11f773db7f3ef2ab7923b23406081098ef580e3fa949b96f1c8",
+    "history-blobs/0d5282e54f9a2684e3fb72a332bd60996723b883b5180750e83e9119bd13e822": "0d5282e54f9a2684e3fb72a332bd60996723b883b5180750e83e9119bd13e822",
+    "history-blobs/36a9691d0507964d2a8001e21c8feeb35b90b4e25d1481b13bd339d0cbf1246e": "36a9691d0507964d2a8001e21c8feeb35b90b4e25d1481b13bd339d0cbf1246e",
+    "history-blobs/100d1b73551f74dde6dc7b532e1b961dc88a513ad4330af7867d1a0267e7d677": "100d1b73551f74dde6dc7b532e1b961dc88a513ad4330af7867d1a0267e7d677"
+  },
+  "method_facts": {
+    "reproduced_sha": "1e812127ef3e1f9f60d5e4a8b5f958da013d958a78569dc63102f7d44e2b2eeb",
+    "training_steps": 720,
+    "raw": {
+      "first": 575,
+      "sustained_through_final": 708
+    },
+    "swa": {
+      "first": 684,
+      "sustained_through_final": 684
+    },
+    "multiseed_steps": 864,
+    "models": {
+      "continued-617": {
+        "correct": 7,
+        "total": 61,
+        "correct_fire": 0,
+        "target_fire": 3,
+        "inner_rank": 0,
+        "positive": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_coverage": true,
+        "passed": false
+      },
+      "continued-122803": {
+        "correct": 7,
+        "total": 61,
+        "correct_fire": 0,
+        "target_fire": 3,
+        "inner_rank": 0,
+        "positive": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_coverage": true,
+        "passed": false
+      },
+      "continued-671228": {
+        "correct": 7,
+        "total": 61,
+        "correct_fire": 0,
+        "target_fire": 3,
+        "inner_rank": 0,
+        "positive": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_coverage": true,
+        "passed": false
+      },
+      "fresh-617": {
+        "correct": 10,
+        "total": 61,
+        "correct_fire": 2,
+        "target_fire": 3,
+        "inner_rank": 7,
+        "positive": [
+          61,
+          0,
+          61,
+          3,
+          61,
+          61,
+          61,
+          61
+        ],
+        "matched_coverage": true,
+        "passed": false
+      },
+      "fresh-122803": {
+        "correct": 14,
+        "total": 61,
+        "correct_fire": 0,
+        "target_fire": 3,
+        "inner_rank": 4,
+        "positive": [
+          0,
+          0,
+          0,
+          61,
+          61,
+          61,
+          61,
+          0
+        ],
+        "matched_coverage": true,
+        "passed": false
+      },
+      "fresh-671228": {
+        "correct": 6,
+        "total": 61,
+        "correct_fire": 2,
+        "target_fire": 3,
+        "inner_rank": 5,
+        "positive": [
+          35,
+          11,
+          61,
+          0,
+          0,
+          0,
+          45,
+          61
+        ],
+        "matched_coverage": true,
+        "passed": false
+      }
+    }
+  },
+  "single_update_causality": {
+    "root_row_sources": [
+      {
+        "combined_row": 199,
+        "kind": "static",
+        "course": "3-0-0",
+        "local_row": 21,
+        "source_npz_sha": "a18c33476e29967ed661b0ce72526da831a9ba2ef6912d8c1488e3118ba6b5c0",
+        "source_report_sha": "cd25bb665a992173ff3fa7d81dbe7d99be0101bccf7c52e91d37e796cd79aac1"
+      },
+      {
+        "combined_row": 77,
+        "kind": "static",
+        "course": "1-0-0",
+        "local_row": 19,
+        "source_npz_sha": "54d798deba0c2d765b3ef83ca68d6af91080aa65a04f50dc80fb75f41a6f600b",
+        "source_report_sha": "6a1e6cc74d2cd39bd44e7215edd116101a302260c2b1502cb630834aca0623e8"
+      },
+      {
+        "combined_row": 227,
+        "kind": "static",
+        "course": "3-4-0",
+        "local_row": 19,
+        "source_npz_sha": "d6ac6a6b58de7b4f3e0079fa7c33ac5b5b3a3639a54609920101ab184ca82659",
+        "source_report_sha": "cd25bb665a992173ff3fa7d81dbe7d99be0101bccf7c52e91d37e796cd79aac1"
+      },
+      {
+        "combined_row": 164,
+        "kind": "static",
+        "course": "2-4-0",
+        "local_row": 17,
+        "source_npz_sha": "26301d2cd4bd0429659ff3627ee4214e0802e75a339d5cda6ae31b4edbb6d1c3",
+        "source_report_sha": "c3b0bec33ba1158488c43fde38bf5c65a7a1089b9fcd0fd1bf88ac7697b9fbde"
+      },
+      {
+        "combined_row": 260,
+        "kind": "dynamic",
+        "course": "0-4-0",
+        "local_row": 21,
+        "source_npz_sha": "c84cb1c1d919431b0f8bb5f794db1c8f47dca234493b9bb55b3a0d7141a8c190",
+        "source_report_sha": "bce3aa9630f98d2aff6fd7bbf56a07b00cd8a417bffd19b69213d7763d3f69fc"
+      },
+      {
+        "combined_row": 345,
+        "kind": "dynamic",
+        "course": "3-4-0",
+        "local_row": 19,
+        "source_npz_sha": "fa51a1ab012fe530b058aeba255159edd5c3eb886913278c150cf1374914b713",
+        "source_report_sha": "bce3aa9630f98d2aff6fd7bbf56a07b00cd8a417bffd19b69213d7763d3f69fc"
+      },
+      {
+        "combined_row": 254,
+        "kind": "dynamic",
+        "course": "0-4-0",
+        "local_row": 15,
+        "source_npz_sha": "c84cb1c1d919431b0f8bb5f794db1c8f47dca234493b9bb55b3a0d7141a8c190",
+        "source_report_sha": "bce3aa9630f98d2aff6fd7bbf56a07b00cd8a417bffd19b69213d7763d3f69fc"
+      },
+      {
+        "combined_row": 342,
+        "kind": "dynamic",
+        "course": "3-4-0",
+        "local_row": 16,
+        "source_npz_sha": "fa51a1ab012fe530b058aeba255159edd5c3eb886913278c150cf1374914b713",
+        "source_report_sha": "bce3aa9630f98d2aff6fd7bbf56a07b00cd8a417bffd19b69213d7763d3f69fc"
+      }
+    ],
+    "shadow": {
+      "no_update": {
+        "ch1_positive": 1,
+        "ch1_max": 0.003071861108765006
+      },
+      "full": {
+        "post_sgd": {
+          "ch1_positive": 2,
+          "ch1_max": 0.011654691770672798,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_lookahead": {
+          "ch1_positive": 0,
+          "ch1_max": -0.012767238542437553,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_swa": {
+          "ch1_positive": 0,
+          "ch1_max": -0.012767238542437553,
+          "swa_ch1_max": -0.010608561336994171
+        }
+      },
+      "policy": {
+        "post_sgd": {
+          "ch1_positive": 2,
+          "ch1_max": 0.009371833875775337,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_lookahead": {
+          "ch1_positive": 0,
+          "ch1_max": -0.013891143724322319,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_swa": {
+          "ch1_positive": 0,
+          "ch1_max": -0.013891143724322319,
+          "swa_ch1_max": -0.010745175182819366
+        }
+      },
+      "value": {
+        "post_sgd": {
+          "ch1_positive": 2,
+          "ch1_max": 0.011660413816571236,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_lookahead": {
+          "ch1_positive": 0,
+          "ch1_max": -0.01276366226375103,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_swa": {
+          "ch1_positive": 0,
+          "ch1_max": -0.01276366226375103,
+          "swa_ch1_max": -0.010607369244098663
+        }
+      },
+      "td": {
+        "post_sgd": {
+          "ch1_positive": 2,
+          "ch1_max": 0.010108785703778267,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_lookahead": {
+          "ch1_positive": 0,
+          "ch1_max": -0.013534707948565483,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_swa": {
+          "ch1_positive": 0,
+          "ch1_max": -0.013534707948565483,
+          "swa_ch1_max": -0.010702021420001984
+        }
+      },
+      "own": {
+        "post_sgd": {
+          "ch1_positive": 1,
+          "ch1_max": 0.0063906479626894,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_lookahead": {
+          "ch1_positive": 0,
+          "ch1_max": -0.01536075584590435,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_swa": {
+          "ch1_positive": 0,
+          "ch1_max": -0.01536075584590435,
+          "swa_ch1_max": -0.010923750698566437
+        }
+      },
+      "latency": {
+        "post_sgd": {
+          "ch1_positive": 2,
+          "ch1_max": 0.014690713956952095,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_lookahead": {
+          "ch1_positive": 0,
+          "ch1_max": -0.011273307725787163,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_swa": {
+          "ch1_positive": 0,
+          "ch1_max": -0.011273307725787163,
+          "swa_ch1_max": -0.010427363216876984
+        }
+      },
+      "decay": {
+        "post_sgd": {
+          "ch1_positive": 2,
+          "ch1_max": 0.011654691770672798,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_lookahead": {
+          "ch1_positive": 0,
+          "ch1_max": -0.012767238542437553,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_swa": {
+          "ch1_positive": 0,
+          "ch1_max": -0.012767238542437553,
+          "swa_ch1_max": -0.010608561336994171
+        }
+      },
+      "lookahead": {
+        "post_sgd": {
+          "ch1_positive": 2,
+          "ch1_max": 0.011654691770672798,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_lookahead": {
+          "ch1_positive": 2,
+          "ch1_max": 0.011654691770672798,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_swa": {
+          "ch1_positive": 2,
+          "ch1_max": 0.011654691770672798,
+          "swa_ch1_max": -0.010196874849498272
+        }
+      },
+      "swa": {
+        "post_sgd": {
+          "ch1_positive": 2,
+          "ch1_max": 0.011654691770672798,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_lookahead": {
+          "ch1_positive": 0,
+          "ch1_max": -0.012767238542437553,
+          "swa_ch1_max": -0.010196874849498272
+        },
+        "post_swa": {
+          "ch1_positive": 0,
+          "ch1_max": -0.012767238542437553,
+          "swa_ch1_max": -0.010196874849498272
+        }
+      }
+    },
+    "source_sha": "8de9eaadab600657a65b92b319832cb211e182364106cd8261be90423d804ca4",
+    "verdict_sha": "3b3ca328ad2e19bd579952e0e4482d51ebcbd3805fa959406b1adcf3597d31fb",
+    "batch_sha": "3ac6c2340c09f432c7b070636f284effb23df6c04b7a70d343e5a8373b74be38",
+    "pre_sha": "13298a4f85286c83e87719ee3eb5a3bca90285184c13738cf65f63ddc0149c22",
+    "post_sha": "83744cbb599b495df1b53f104a3806c832ce97f5a46da89449eaa16b83c56d21",
+    "interpretation": "At this single historical step original SGD actually increases channel 1 max, Lookahead sync causes the cross-zero. Removing Lookahead retains positives; removing any one loss/decay does not. SWA already negative before, and never updates raw weights. Does not establish general long-run cause; all shadows retain historical optimizer and momentum; skip Lookahead also withholds SWA under original sync rule."
+  },
+  "curriculum": {
+    "actual_source": "full native own training teacher versus own responsive rivalry; no opponent copying",
+    "planned_games": 32,
+    "baseline_wins": 7,
+    "teacher_wins": 16,
+    "teacher_active_wins": 8,
+    "excluded_enemy_self_only_wins": 8,
+    "support": {
+      "rows": 146,
+      "maps": [
+        "1899860b7f61da5f1b4ac283abb19cc7c4e4d79f7296b546e932380c44b2e961",
+        "1cf599362b7f086397ca1e35cdde97f896c0699c3063adcf290e0dacebedab2d",
+        "345408612459946e4e50e9448f20f2410031c0731d2a7955908ce66bc0200f3d",
+        "824769deffc0c46b6f00b86839669b7c7d5f2b21740e8e75a94d554207b98340"
+      ],
+      "seats": [
+        0,
+        1
+      ]
+    },
+    "qualified_games": 7,
+    "course_sha": "1cda85f09ad4089c70d6369e945ee8463407811d60a08807d39215ed5a100725"
+  },
+  "actionable_roots": {
+    "all": {
+      "rows": 31,
+      "by_budget": {
+        "8": {
+          "target_visited": 15,
+          "target_positive": 15,
+          "mean_target_prob": 0.18787985039738195,
+          "mean_fire_target": 0.18158796945613215
+        },
+        "32": {
+          "target_visited": 26,
+          "target_positive": 26,
+          "mean_target_prob": 0.15445798197221347,
+          "mean_fire_target": 0.1378573443326764
+        }
+      }
+    },
+    "requested": {
+      "rows": 8,
+      "by_budget": {
+        "8": {
+          "target_visited": 3,
+          "target_positive": 3,
+          "mean_target_prob": 0.12726449275362317,
+          "mean_fire_target": 0.7036533816425121
+        },
+        "32": {
+          "target_visited": 4,
+          "target_positive": 4,
+          "mean_target_prob": 0.09523336361571656,
+          "mean_fire_target": 0.5341972092891211
+        }
+      }
+    },
+    "asymmetric": {
+      "rows": 11,
+      "by_budget": {
+        "8": {
+          "target_visited": 5,
+          "target_positive": 5,
+          "mean_target_prob": 0.18264163372859024,
+          "mean_fire_target": 0.0
+        },
+        "32": {
+          "target_visited": 11,
+          "target_positive": 11,
+          "mean_target_prob": 0.1633539366159687,
+          "mean_fire_target": 0.0
+        }
+      }
+    },
+    "symmetric": {
+      "rows": 20,
+      "by_budget": {
+        "8": {
+          "target_visited": 10,
+          "target_positive": 10,
+          "mean_target_prob": 0.19076086956521737,
+          "mean_fire_target": 0.28146135265700484
+        },
+        "32": {
+          "target_visited": 15,
+          "target_positive": 15,
+          "mean_target_prob": 0.1495652069181481,
+          "mean_fire_target": 0.21367888371564842
+        }
+      }
+    }
+  },
+  "full_selfplay": {
+    "plans": 2,
+    "inputs": [
+      {
+        "index": 0,
+        "roots": 1581,
+        "rows": 3162,
+        "terminal_tick": 6322,
+        "terminal_points": [
+          0.0,
+          100.0
+        ],
+        "terminal_sha": "7a327d8abee5922aeaf07572eaed09c26349ad503a69bc3131432df889db4fc9",
+        "data_sha": "962b9b734461eaadb30040a3cf8b32e4513ed4728484b5f2a9c09aef4fed9c4f"
+      },
+      {
+        "index": 1,
+        "roots": 1389,
+        "rows": 2778,
+        "terminal_tick": 5556,
+        "terminal_points": [
+          0.0,
+          100.0
+        ],
+        "terminal_sha": "b53429e163d1fb9e4910d2e69bceebf4a2b333cffb45bd00134778268d2b6ae5",
+        "data_sha": "8690dcc06cb8b72bf7b79043de70269794b2f2473f51f4aa3d5866099e039b83"
+      }
+    ],
+    "before": {
+      "samples": 5856,
+      "raw": "11e69a5006b0953d2e8a4611185aab5c2dcc6a7d0cb720181430079cef452912",
+      "optimizer": "60c542ffd0d38aea8cae08d1e72d77f4bc1f80b4460cd41fcf041d901a6e8d00",
+      "swa": "fb525453f535b813774f0d8d831d7209c516db354b1a2ba7923d92cb4f28071f",
+      "swa_count": 61,
+      "accum": 0
+    },
+    "after": {
+      "samples": 6048,
+      "raw": "7585e4f1dca7c2e6ec0b3ee7ee66ca02efd98aecae7b1fde23370441584bf69b",
+      "optimizer": "6b769a6d0677860e237686af4dbcc6640bebcab807ca385ac87057d85a35f587",
+      "swa": "bb047cab1fe4380b42870cb4b6b041dd2198a3386bf8df1280989e6f3003d61d",
+      "swa_count": 63,
+      "accum": 0
+    },
+    "new_checkpoint_sha": "c1eb29196072534dd328bf6486cbbd599168cc189e702f64e92759334f122fc9",
+    "steps": 24,
+    "scope": "actual two original-style simultaneous NN search/behavior selfplay courses and a resumed update; no external wins or heldout game, no claim to complete KataGo migration"
+  },
+  "history_integrity": {
+    "through": "R66",
+    "public_ledgers": 15,
+    "raw_references": 1050,
+    "distinct_sha256": 881,
+    "older_versions": 5,
+    "method": "SHA identity only, not semantic correctness"
+  },
+  "private_queue": {
+    "revision": 5,
+    "parent": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "side_observations": 10,
+    "auto_deploy": false
+  },
+  "ci": {
+    "previous_completed_sha": "df97435b0b36695543c44e8ed4d0e881d2e91351",
+    "run": 52259934197,
+    "pinned": 0,
+    "live": 1,
+    "independent_approval": false
+  },
+  "next": [
+    {
+      "status": "open",
+      "id": "SEQUENCE_TRANSFER",
+      "diagnosis": "The teacher can obtain second hits; network imitation did not match autonomous heldout outcomes.",
+      "acceptance": "Require multiple independent generated maps and both seats with multiple distinct owned game hits on complete, valid pure-network games; teacher logits or its victories cannot count."
+    },
+    {
+      "status": "open",
+      "id": "ELIGIBLE_POLICY_FIRE",
+      "diagnosis": "PVT creates eligible actions but never requests them.",
+      "acceptance": "Compare fire mass on actual allowed action sets, with dynamic positive and wait controls. Preserve policy outside certified states. Require actual emissions and opponent damage; attempts alone do not count."
+    },
+    {
+      "status": "open",
+      "id": "MOTION_REGRESSION",
+      "diagnosis": "The sequence-trained network created fewer legal opportunities than its matched PVT control.",
+      "acceptance": "Keep the matched baseline. Check movement-only behavior in states that have no certified firing action before increasing imitation weight."
+    },
+    {
+      "status": "open",
+      "id": "PREPARATION_NOT_SUFFICIENT",
+      "diagnosis": "Changing only the initial chassis increased opportunities but did not produce a hit.",
+      "acceptance": "Separate actual autonomous chassis decisions, movement and conditional firing. Do not count forced-choice games as autonomous wins."
+    },
+    {
+      "status": "open",
+      "id": "LEARN_FIRE_MASS",
+      "diagnosis": "Even summed over legal fire actions the frozen policy assigns less than half its mass to that group on all measured windows.",
+      "acceptance": "Use genuine new training maps to learn a calibrated conditional firing preference; grouped argmax alone cannot repair these measurements."
+    },
+    {
+      "status": "open",
+      "id": "JOINT_MOVEMENT_FIRE",
+      "diagnosis": "Flipping just the fire bit would yield an uncertified action in every measured opportunity.",
+      "acceptance": "Train or compare entire allowed movement/turn/fire actions, and preserve the old baseline actions on no-window states. Do not weaken the public certificate."
+    },
+    {
+      "status": "open",
+      "id": "MATCHED_PROJECTION_EVAL",
+      "diagnosis": "Compare only common valid keys; independent invalids and recorded native results preserved.",
+      "acceptance": "Repeat both arms on registered ordinary maps with complete valid traces, no native fallback or deadline misses; do not substitute retries for failures."
+    },
+    {
+      "status": "open",
+      "id": "ACTIVE_ORIGINAL_METHOD",
+      "diagnosis": "Off-policy processed no-LCB profile is proven in this dataset. Raw visits/behavior still differ by design from original Go.",
+      "acceptance": "Isolate each optional root prior/LCB/behavior choice, quantify both-seat results, and retain the unsupported Go-specific features, auxiliaries, and original distributed training as explicit gaps."
+    },
+    {
+      "status": "open",
+      "id": "NATIVE_WINS",
+      "diagnosis": "Finite development evidence does not establish all-win or official strength.",
+      "acceptance": "Actual pure-network wins on multiple fresh maps both seats, zero self damage, no timeout."
+    },
+    {
+      "status": "open",
+      "id": "PERFORMANCE",
+      "diagnosis": "Registered processed/raw invalids remain separate from WDL; timing failures include actor seat.",
+      "acceptance": "Diagnose own vs opponent timing by exact original invalid prefix; reruns cannot replace original failure."
+    },
+    {
+      "status": "open",
+      "id": "NN_ONLY_FIRE",
+      "diagnosis": "Neither autonomous learner requested fire despite observed certified windows.",
+      "acceptance": "Train legal conditional requests and seek real emitted shots and enemy hits under unchanged safety and deadline gates."
+    },
+    {
+      "status": "open",
+      "id": "FIRST_DAMAGE",
+      "diagnosis": "First enemy injury precedes own hits in independently replayed valid games.",
+      "acceptance": "Use actual first-injury windows for public motion evaluation, never hidden referee fields at inference."
+    },
+    {
+      "status": "open",
+      "id": "WARMSTART_TRANSFER",
+      "diagnosis": "True continuation produced distinct weights but identical heldout action sequences and no emission.",
+      "acceptance": "Use independent practices that create pre-first-hit public opportunity without narrowing to selected terminal hits. Keep starting weights/context and in-distribution/off-distribution controls separated."
+    },
+    {
+      "id": "UPSTREAM_CI",
+      "status": "open",
+      "diagnosis": "Prior audit-only commit 93ab913f binds real pinned pass/live fail. Independent behavior controller guard does not allow experimental branch. No honest independent pass.",
+      "acceptance": "Approve original source migration and candidate under exact independent verifier+SHA in a trusted scope; do not change pristine master or accept skipped jobs."
+    },
+    {
+      "status": "open",
+      "id": "ORIGINAL_STACK_TRANSFER",
+      "diagnosis": "An actual bounded combined game-to-checkpoint path now runs, but two deliberately compact simultaneous game layouts measure integrity, not generalization.",
+      "acceptance": "Use the compatible pipeline on independent varied training maps and opponent courses, save model/teacher identity and exact root/behavior controls, then compare full heldout and ordinary native games."
+    },
+    {
+      "status": "open",
+      "id": "REAL_NATIVE_WINS",
+      "diagnosis": "No ordinary Baby match in this method-only observation.",
+      "acceptance": "A frozen deployed policy from a later training generation must face the unchanged native opponent under registered ordinary starts and deadlines."
+    },
+    {
+      "status": "open",
+      "id": "MULTISTEP_CREDIT",
+      "diagnosis": "Single action changes in both new dynamic courses yielded no strictly better qualifying terminal outcome. No training labels or weights were made from them.",
+      "acceptance": "Create independent new training tasks with multi-decision alternatives, hard causal terminal controls and a held-out split; do not mine evaluative Baby trajectories for labels or weaken self-damage/deadline guards."
+    },
+    {
+      "status": "open",
+      "id": "FIRST_COMBAT_DEADLINE",
+      "diagnosis": "2 first-combat calls exceeded the 100 ms hard limit in ordinary native matches; worst 781.16 ms.",
+      "acceptance": "Keep original invalid games. Revalidate exact runtime, cold import separately and live first-turn end-to-end <=100ms on both seats; provenance for setup budget, compilation and resource limits."
+    },
+    {
+      "status": "open",
+      "id": "STEADY_COMBAT_DEADLINE",
+      "diagnosis": "3 later own decisions exceeded 100 ms.",
+      "acceptance": "Recheck actual worst affected public observations, keep all processing and IPC included, preserve load configuration, then actually repeat the full normal roster. Never substitute a serial rerun for an invalid."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_GENERATION_TRANSFER",
+      "diagnosis": "Parent and offspring registered wins 0 and 0; shared valid pairs 13.",
+      "acceptance": "Prospective frozen candidate must create actual active advantage across both seats and multiple normal maps vs the unmodified native opponent, with all starts/timeouts listed. Training and heldout must stay disjoint."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_WINDOW_CREATION",
+      "diagnosis": "Both checked generations rarely reached a certified usable game action window; do not infer a universal abstention or a firing defect from just zero wins.",
+      "acceptance": "Measure certified opportunities, actual emitted/hit projectiles and safety on matched starts; use independent own practice maps and responsive opponents for teacher updates, never train on these evaluation tapes."
+    },
+    {
+      "status": "open",
+      "id": "COURSE_TO_ACTION_MARGIN",
+      "diagnosis": "Actual teacher produced qualifying active wins, but the first learner did not change any training argmax and all 4 heldout action tapes are identical to baseline.",
+      "acceptance": "Preregister training/internal-evaluation whole geometry splits. Measure action margins, rare legal action classes, actual argmax and autonomous full-game emissions before opening entirely new heldout geometries. Keep training caps and failed candidates."
+    },
+    {
+      "status": "open",
+      "id": "FULL_TREE_ADMISSION",
+      "diagnosis": "Strict three-game full replay/learner inlet fixed a concrete coordinated falsification missed by generic validation, but other generic entry points remain unrestricted.",
+      "acceptance": "Bind formally claimed original training to externally fixed provenance plus full replay, or mark excluded fast-mode data explicitly. Do not elevate developer-controlled hashes to third-party sign-off."
+    },
+    {
+      "status": "open",
+      "id": "SOURCE_LR_AND_GRADIENTS",
+      "diagnosis": "Two further arms each made 192 real original-optimizer updates at 3e-6 main/1.5e-6 head; no training action changed, inner correct 0/61 and supervised fire 0/3 for both. The 4-map effective starting configurations are correlated. Fresh holdout remains unopened.",
+      "acceptance": "Check label and mask first; measure per-layer gradient versus real parameter update using matched batches. Compare documented upstream warmup, resume and LR-scale configuration only in predeclared controlled runs; no unsupported claim that low LR is the only cause. Do not use heldout or Baby to choose a training setting."
+    },
+    {
+      "status": "open",
+      "id": "INACTIVE_POLICY_REPRESENTATION",
+      "diagnosis": "The original output readout sees one positive scalar and seven exactly silent features on 61 training observations. The unchanged final representation cannot realize the fixed 5/6 action gate; adjusting the last projection or increasing its learning rate alone cannot fix this.",
+      "acceptance": "Measure where feature channels vanish, compare independent initialization and preserved trunk, then show exact hidden features and a real trained legal decision change on withheld geometry. Distinguish changed weights from changed actions."
+    },
+    {
+      "status": "open",
+      "id": "TRAINING_OPTIMIZER_NOT_ONLY",
+      "diagnosis": "The documented warmup switch produced a roughly 20x real first update at the same gradient, but both matched experiments kept zero correct actions among the six fixed teacher targets.",
+      "acceptance": "Do not increase LR repeatedly without causal evidence; repeat on a single preregistered representation repair, check gradient routing, within-map/cross-map separation and real closed-loop heldout behavior before any native promotion."
+    },
+    {
+      "status": "open",
+      "id": "RESPONSIVE_POLICY_HEAD_TRANSFER",
+      "diagnosis": "Moving beyond the collapsed representation changed legal preferences, but the frozen-trunk, single-seed, six-case fixed gate was not met. Diagnostic state_dicts are not resumable policies.",
+      "acceptance": "Keep all preregistered seeds. Train original full policy/value models with restorable optimizer on whole-map separated actionable and negative examples. Track own-cell channels and action margins; evaluate genuinely new complete games only under the registered gate. Never equate these classroom metrics with ordinary Baby wins."
+    },
+    {
+      "status": "open",
+      "id": "SOURCE_OF_COLLAPSED_HEAD",
+      "diagnosis": "The original 720-step run is reproduced byte-identically. A single own-cell channel on 61 tracked states first occurred at step 575, reverted, then persisted from raw step 708 / SWA step 684 through the recorded end. Time localization alone is not causal or population-wide.",
+      "acceptance": "Use paired runner state at the transition, retain training sampling and actual C course and measure per-source contributions and followup on additional geometry."
+    },
+    {
+      "status": "open",
+      "id": "WHOLE_MAP_MULTISEED_TRANSFER",
+      "diagnosis": "Three independent fresh learners retained informative channels but missed the registered classification gate. Continuing the single-ray model on the same course caused full silence for these 61 rows.",
+      "acceptance": "Use paired multi-seed old vs mixed diverse own training geometry and track complete heldout games under preregistration; keep all failures and never infer native success from label matching."
+    },
+    {
+      "id": "OFFENSIVE_COURSE_COVERAGE",
+      "status": "open",
+      "diagnosis": "The own rival self-hit in every asymmetric course win. All eight are excluded. No learned offensive label from this geometry family.",
+      "acceptance": "Collect an additional independent family with actually executed legal useful actions and active acquired hits; separate no-window/own-opponent errors. Never use rival-only losses as active shooting labels."
+    },
+    {
+      "id": "ACTIONABLE_SEARCH_TARGET",
+      "status": "open",
+      "diagnosis": "Changing budget 8 to 32 increased exact teacher-action support but not mean label probability; 4/8 actual teacher-fire decisions still have zero label at 32.",
+      "acceptance": "Retain true root seats, verified joint visits and processed loss tensors. Measure held-out complete action or native performance; do not replace genuine visits with teacher labels."
+    },
+    {
+      "id": "STANDARD_MULTISEED_EVALUATION",
+      "status": "open",
+      "diagnosis": "Uniform testing of six frozen known-development actors is separate from the protected-course gate. No blind win or standard promotion here.",
+      "acceptance": "Preserve all registered known original map/seat rows, timeout/fallback, active hits, self-hits; do not select only the winning checkpoint or evade failed heldout initial gate."
+    }
+  ]
+}

@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R66.json",
+      "immutable_round": "katatank/rounds/R67.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -464,9 +464,9 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "Matched documented warmup switch produces 20x step; no fixed target becomes top. Real final policy readout only one active positive channel out of eight; strict frozen max 2/6 or 16/61 with actual in-memory witnesses. No native win/qualification. Matched original-head reinitialization restored multiple channels and four of six fixed preferred actions; five required, no new holdout accessed.",
+    "round_end": "R67: reproduced 720 optimizer updates byte-for-byte; trained six complete models and collected actionable root comparisons. No new ordinary win or official qualification in this checkpoint.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R66.json",
+    "latest_evidence_ledger": "katatank/rounds/R67.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,12 +578,10 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R66.json",
+      "ledger": "katatank/rounds/R67.json",
       "release": "BLOCKED",
       "new_native_games": 0,
-      "frozen_math": true,
-      "real_model_witness": true,
-      "side_receipts": 8
+      "side_receipts": 10
     },
     "current_actionable_tasks": [
       {
@@ -743,12 +741,40 @@
         "acceptance": "Do not increase LR repeatedly without causal evidence; repeat on a single preregistered representation repair, check gradient routing, within-map/cross-map separation and real closed-loop heldout behavior before any native promotion."
       },
       {
-        "id": "RESPONSIVE_POLICY_HEAD_TRANSFER",
         "status": "open",
-        "basis": "r66-head-reset/final-summary.json",
-        "evidence_sha": "2967825ab5dfcd6089f5d4840eed0629ea2721b5592b56b2fd42de993e4ba64b",
-        "action": "Preserve the observed original-head collapse as a negative control. A new preregistration must earn fixed >=5/6 with both fire labels correct and reproducible full optimizer-state recovery before start-independent evaluation. Current reset only 4/6; do not deploy or open held-out games.",
-        "acceptance": "After the fixed gate, verify distinct unnamed whole-map heldouts and full clean original-spawn matches. No self-hit or invalids; do not equate classification or course wins with Baby wins."
+        "id": "RESPONSIVE_POLICY_HEAD_TRANSFER",
+        "diagnosis": "Moving beyond the collapsed representation changed legal preferences, but the frozen-trunk, single-seed, six-case fixed gate was not met. Diagnostic state_dicts are not resumable policies.",
+        "acceptance": "Keep all preregistered seeds. Train original full policy/value models with restorable optimizer on whole-map separated actionable and negative examples. Track own-cell channels and action margins; evaluate genuinely new complete games only under the registered gate. Never equate these classroom metrics with ordinary Baby wins."
+      },
+      {
+        "status": "open",
+        "id": "SOURCE_OF_COLLAPSED_HEAD",
+        "diagnosis": "The original 720-step run is reproduced byte-identically. A single own-cell channel on 61 tracked states first occurred at step 575, reverted, then persisted from raw step 708 / SWA step 684 through the recorded end. Time localization alone is not causal or population-wide.",
+        "acceptance": "Use paired runner state at the transition, retain training sampling and actual C course and measure per-source contributions and followup on additional geometry."
+      },
+      {
+        "status": "open",
+        "id": "WHOLE_MAP_MULTISEED_TRANSFER",
+        "diagnosis": "Three independent fresh learners retained informative channels but missed the registered classification gate. Continuing the single-ray model on the same course caused full silence for these 61 rows.",
+        "acceptance": "Use paired multi-seed old vs mixed diverse own training geometry and track complete heldout games under preregistration; keep all failures and never infer native success from label matching."
+      },
+      {
+        "id": "OFFENSIVE_COURSE_COVERAGE",
+        "status": "open",
+        "diagnosis": "The own rival self-hit in every asymmetric course win. All eight are excluded. No learned offensive label from this geometry family.",
+        "acceptance": "Collect an additional independent family with actually executed legal useful actions and active acquired hits; separate no-window/own-opponent errors. Never use rival-only losses as active shooting labels."
+      },
+      {
+        "id": "ACTIONABLE_SEARCH_TARGET",
+        "status": "open",
+        "diagnosis": "Changing budget 8 to 32 increased exact teacher-action support but not mean label probability; 4/8 actual teacher-fire decisions still have zero label at 32.",
+        "acceptance": "Retain true root seats, verified joint visits and processed loss tensors. Measure held-out complete action or native performance; do not replace genuine visits with teacher labels."
+      },
+      {
+        "id": "STANDARD_MULTISEED_EVALUATION",
+        "status": "open",
+        "diagnosis": "Uniform testing of six frozen known-development actors is separate from the protected-course gate. No blind win or standard promotion here.",
+        "acceptance": "Preserve all registered known original map/seat rows, timeout/fallback, active hits, self-hits; do not select only the winning checkpoint or evade failed heldout initial gate."
       }
     ]
   }
