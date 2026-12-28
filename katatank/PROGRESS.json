@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R65.json",
+      "immutable_round": "katatank/rounds/R66.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -464,9 +464,9 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "Own responding teacher 6/8 active course wins but learner heldout 0/4 with identical actions. Same retained R64 weight in NumPy standalone ordinary native 10 losses and 6 invalid later deadlines; earlier 16 environment imports failed. Do not promote.",
+    "round_end": "Matched documented warmup switch produces 20x step; no fixed target becomes top. Real final policy readout only one active positive channel out of eight; strict frozen max 2/6 or 16/61 with actual in-memory witnesses. No native win/qualification. Matched original-head reinitialization restored multiple channels and four of six fixed preferred actions; five required, no new holdout accessed.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R65.json",
+    "latest_evidence_ledger": "katatank/rounds/R66.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,23 +578,12 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R65.json",
+      "ledger": "katatank/rounds/R66.json",
       "release": "BLOCKED",
-      "new_ordinary_schedules": [
-        {
-          "starts": 16,
-          "valid": 0,
-          "reason": "local BLAS not found"
-        },
-        {
-          "starts": 16,
-          "valid": 10,
-          "win": 0,
-          "loss": 10,
-          "invalid": 6
-        }
-      ],
-      "side_receipts": 7
+      "new_native_games": 0,
+      "frozen_math": true,
+      "real_model_witness": true,
+      "side_receipts": 8
     },
     "current_actionable_tasks": [
       {
@@ -696,14 +685,14 @@
       {
         "status": "open",
         "id": "MULTISTEP_CREDIT",
-        "diagnosis": "Responsive self-authored beam teacher converted six old losses to active wins. Learner transfer still failed on both internal and full new-map heldout actions. A previous single-action - only course had no qualified labels.",
-        "acceptance": "Independently reproduce varied response/game geometry advantages and cause positive heldout pure-network action transitions. Require separate standard native confirmation. Never equate teacher wins with deployed wins."
+        "diagnosis": "Single action changes in both new dynamic courses yielded no strictly better qualifying terminal outcome. No training labels or weights were made from them.",
+        "acceptance": "Create independent new training tasks with multi-decision alternatives, hard causal terminal controls and a held-out split; do not mine evaluative Baby trajectories for labels or weaken self-damage/deadline guards."
       },
       {
         "status": "open",
         "id": "FIRST_COMBAT_DEADLINE",
-        "diagnosis": "16 new standalone ordinary first-combat calls <=29.18ms; earlier same-weight Torch first call was 615.7ms. Official runtime/ABI/half CPU still unverified, and six later deadlines veto this run.",
-        "acceptance": "Require first and mid-battle time limits under the actual supported contest runtime. Keep 16 initial environment failures and rerun as different cohorts; no missing attempts."
+        "diagnosis": "2 first-combat calls exceeded the 100 ms hard limit in ordinary native matches; worst 781.16 ms.",
+        "acceptance": "Keep original invalid games. Revalidate exact runtime, cold import separately and live first-turn end-to-end <=100ms on both seats; provenance for setup budget, compilation and resource limits."
       },
       {
         "status": "open",
@@ -740,6 +729,26 @@
         "id": "SOURCE_LR_AND_GRADIENTS",
         "diagnosis": "Two further arms each made 192 real original-optimizer updates at 3e-6 main/1.5e-6 head; no training action changed, inner correct 0/61 and supervised fire 0/3 for both. The 4-map effective starting configurations are correlated. Fresh holdout remains unopened.",
         "acceptance": "Check label and mask first; measure per-layer gradient versus real parameter update using matched batches. Compare documented upstream warmup, resume and LR-scale configuration only in predeclared controlled runs; no unsupported claim that low LR is the only cause. Do not use heldout or Baby to choose a training setting."
+      },
+      {
+        "status": "open",
+        "id": "INACTIVE_POLICY_REPRESENTATION",
+        "diagnosis": "The original output readout sees one positive scalar and seven exactly silent features on 61 training observations. The unchanged final representation cannot realize the fixed 5/6 action gate; adjusting the last projection or increasing its learning rate alone cannot fix this.",
+        "acceptance": "Measure where feature channels vanish, compare independent initialization and preserved trunk, then show exact hidden features and a real trained legal decision change on withheld geometry. Distinguish changed weights from changed actions."
+      },
+      {
+        "status": "open",
+        "id": "TRAINING_OPTIMIZER_NOT_ONLY",
+        "diagnosis": "The documented warmup switch produced a roughly 20x real first update at the same gradient, but both matched experiments kept zero correct actions among the six fixed teacher targets.",
+        "acceptance": "Do not increase LR repeatedly without causal evidence; repeat on a single preregistered representation repair, check gradient routing, within-map/cross-map separation and real closed-loop heldout behavior before any native promotion."
+      },
+      {
+        "id": "RESPONSIVE_POLICY_HEAD_TRANSFER",
+        "status": "open",
+        "basis": "r66-head-reset/final-summary.json",
+        "evidence_sha": "2967825ab5dfcd6089f5d4840eed0629ea2721b5592b56b2fd42de993e4ba64b",
+        "action": "Preserve the observed original-head collapse as a negative control. A new preregistration must earn fixed >=5/6 with both fire labels correct and reproducible full optimizer-state recovery before start-independent evaluation. Current reset only 4/6; do not deploy or open held-out games.",
+        "acceptance": "After the fixed gate, verify distinct unnamed whole-map heldouts and full clean original-spawn matches. No self-hit or invalids; do not equate classification or course wins with Baby wins."
       }
     ]
   }

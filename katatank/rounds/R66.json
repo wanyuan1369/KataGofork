@@ -1,0 +1,1476 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R66",
+  "previous": {
+    "round": "R65",
+    "path": "katatank/rounds/R65.json",
+    "sha256": "99d100c4143d91a4aa609b9ec57547baf874c9ed2e36a514e0661585f8282d8a",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "SEQUENCE_TRANSFER",
+      "ELIGIBLE_POLICY_FIRE",
+      "MOTION_REGRESSION",
+      "PREPARATION_NOT_SUFFICIENT",
+      "LEARN_FIRE_MASS",
+      "JOINT_MOVEMENT_FIRE",
+      "MATCHED_PROJECTION_EVAL",
+      "ACTIVE_ORIGINAL_METHOD",
+      "NATIVE_WINS",
+      "PERFORMANCE",
+      "NN_ONLY_FIRE",
+      "FIRST_DAMAGE",
+      "WARMSTART_TRANSFER",
+      "UPSTREAM_CI",
+      "ORIGINAL_STACK_TRANSFER",
+      "REAL_NATIVE_WINS",
+      "MULTISTEP_CREDIT",
+      "FIRST_COMBAT_DEADLINE",
+      "STEADY_COMBAT_DEADLINE",
+      "ORDINARY_GENERATION_TRANSFER",
+      "ORDINARY_WINDOW_CREATION",
+      "COURSE_TO_ACTION_MARGIN",
+      "FULL_TREE_ADMISSION",
+      "SOURCE_LR_AND_GRADIENTS"
+    ],
+    "private_verified_queue_seed": "S7Q4",
+    "private_queue_revision": 5,
+    "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "status": "Own responding teacher 6/8 active course wins but learner heldout 0/4 with identical actions. Same retained R64 weight in NumPy standalone ordinary native 10 losses and 6 invalid later deadlines; earlier 16 environment imports failed. Do not promote."
+  },
+  "release": "BLOCKED",
+  "scope": "2P in-game training-only mathematical diagnosis, with out-of-sample claims explicitly withheld. No Baby run in this round.",
+  "fidelity_note": "katatank/R66_FROZEN_HEAD.zh.md",
+  "evidence_sha256": {
+    "r66-optimizer-head-manifest.json": "a54dc59543b56f176c9296cd219ff8a4b04925a049e497282d2d10c9867c32aa",
+    "r66-eight-observations.json": "87b42f38bdeecda57ed0eb620d3763c9d9a8af627058b1709f85f28440a94aa2",
+    "r66-final-next.json": "7d7cd763e1767ed3507318d2d9e479fda393d36c3a0485a94fdf141643a5152a",
+    "research-observations/index.json": "100d1b73551f74dde6dc7b532e1b961dc88a513ad4330af7867d1a0267e7d677",
+    "r66-exact-ray-bound.json": "7c8c4809122227ed85edb43cd1e101caea6efa3e8e8c56a287a5973e12b0de16",
+    "r66-actual-ray-witness.json": "474b9a7215158e83a51c1a08f9a5b22cd6c93ec8b625e7a8fb9c8ed0fbd4875d",
+    "r66-merged-tests.log": "e1bfef2d38621816640b7363cab3b598f5f541de6409e66f49ba9c24b9a46fb9",
+    "r66-ray-tests.log": "7bd3c7251b950173c2b127aa73b153b6b00eb766ec0abd920727472ca69a469c",
+    "r66-layer-audit.log": "b0900fff3ea3ed760d35029a0b29c9bd42d4ed55ba36b4f148476f82e1d0cc61",
+    "r66-separability.log": "ec57291a2867f947023adf4b71fee29f04b9a7fed41397f272287ea7a77f3765",
+    "r66-actual-ray-witness.log": "4345028d3a652627a8c05d6a11529c884c267a556bf8b669632bab31bd5737db",
+    "r66-schedule-probe.log": "14172ff2d1365e39e0fb7049be5c2ca94a0b1d3a85f6829f3bfb5f4eee3a689f",
+    "github-r65-final.json": "0556c4bd09fd03140062725f1d908f78c78073575f37047a11679e9c1d8b3c55",
+    "S7Q4/next.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "round-queue/receipt-S7Q4.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "r66-schedule-probe/before.json": "c7098310975316e8af2916b566d5bd2e1b1b20533e8d55209394ee8ba3e92f3c",
+    "r66-schedule-probe/final-summary.json": "3e372ac29fa5468c47d995a7ef4377ec8408a500a52ee2cb9064ebd8be89ef67",
+    "r66-schedule-probe/no-lr-warmup/candidate.ckpt": "a55dcb3c7f3bac6620efa1042d4dc62122d25ce2b11c62f143e986cb3ad714c5",
+    "r66-schedule-probe/no-lr-warmup/probes.json": "d1c65d12b98f22fdc58259e87f4ec424f281929b1bd28dd0fee811a2f3829b8a",
+    "r66-schedule-probe/no-lr-warmup/report.json": "8c790aee56b75b0325fee61103476434503a0df642815fe46adcb473173ceaf8",
+    "r66-schedule-probe/no-lr-warmup/steps.jsonl": "2a922dab2678626658a1839e03746df00b3ee18ca5658d7eeacb6c0cff34a615",
+    "r66-schedule-probe/registration.json": "0bf0093d8edf840ee5bfb3681ebcfb7df9c68ccb27905ae35b2478d66879093c",
+    "r66-schedule-probe/report.json": "b67a910a2cc1e9e9325077b7b852146e2a3f39d04e8eb4d17bfce4b08e5ee651",
+    "r66-schedule-probe/schedule-audit.json": "a866e4230d83861f07e8dc49e20d7cd9f9c194a0b0d22e4c19d1aca8135395e0",
+    "r66-schedule-probe/warmup/candidate.ckpt": "5be7b69db1a3d3beac87797fa0d6e6804f428a0810bf6f45008b6f52df878585",
+    "r66-schedule-probe/warmup/probes.json": "38ed0ffb3b784272bffa1e9b7d92e69de392eb9466a8925ed9b062d0f9ef5eaa",
+    "r66-schedule-probe/warmup/report.json": "f6bb34fcf8848f6c8cc58d593743ecbbb4119d4c753ac32e0a9291c90c7865f1",
+    "r66-schedule-probe/warmup/steps.jsonl": "2c4f23f4c4d3e3595b9435fbc34e311ee85394d2d288d0b8cfdd5de9c54d4cc6",
+    "r66-layer-audit/fresh/eval.json": "13b9ba910260b60b914f7a275fb906608a253cb6cac75bb9a3c83eb72d2bacbe",
+    "r66-layer-audit/fresh/train.json": "44bfdcac6dfb63a20eb11bdc21f458ef4e25d9eb39f5c86d05ae966bc4bf0aa5",
+    "r66-layer-audit/r64_child/eval.json": "a5b069d432989437604cc5a3de4d58af0476066b66959991f1985dee20a410d6",
+    "r66-layer-audit/r64_child/train.json": "91bd4c64632e490b3181aaaad3710d4352c154faec07702691cbd58123a63e09",
+    "r66-layer-audit/r65_fit/eval.json": "6f7238b7beac12f57bda11ae70227d5cb875c3d32a88f74de9d1ce6a2acb0f35",
+    "r66-layer-audit/r65_fit/train.json": "d04fdeeaff29bd94a4716271234293e0b212073403f3030aa4d2ec7ad9cf1883",
+    "r66-layer-audit/r66_no_warmup/eval.json": "e3f62c525ceffa8df55d07ffc68c7e5a705161e84f70f1c25ccca35004dd32e0",
+    "r66-layer-audit/r66_no_warmup/train.json": "e3cc0141003fc65f188ea0fa27e7ad5bd0913c59a8ce843583f502e52c4bd0b4",
+    "r66-layer-audit/r66_warmup/eval.json": "73dcb69a06081b47ab2ac6fb129c529450d2433b7d2a130886a52380698026c4",
+    "r66-layer-audit/r66_warmup/train.json": "bc6e00da92eb27a0e63e1a423b5e71059c24139ccc5b15a743dd106f7fade47f",
+    "r66-layer-audit/registration.json": "9a4955afd189afb02912673bcbfe5a3aa6911aa3c2535bde20d5d4e628282df3",
+    "r66-layer-audit/report.json": "b9698bd5cc5961908aaf9603b2147021e9f54b2506cd7831b814b279a09daf2c",
+    "r66-layer-audit/s0/eval.json": "d9eed1fbe666a70ef7574b2f6e4ecc8de4ede6310f11965b52f51917da90007f",
+    "r66-layer-audit/s0/train.json": "c59a834ae3c2148324d5bce0328ecbdac97bd2092dc18acaca7d3f981eb37c52",
+    "r66-separability/readout.npz": "6997c87ff3fa7ea6eb6784611495adf8189bb23cc29dfdf3b71e395d241d9bb7",
+    "r66-separability/registration.json": "4a591b7454f2ecf61c2d5efe56606491c34c4e37e55f42fcda5bc09ebe51cdbc",
+    "r66-separability/report.json": "6c29dc804c9cbc1a59653cc4a67e0aac6554b8e4805df3c60edb915fa3344151",
+    "own-course-review-1.json": "1a790692150e0aec6dc82947277a40e19268df7ced17ce2e2ff3d725f317ff65",
+    "research-observations/receipt-OwnDynamicSequence1.json": "3090b6adf4b929a695baf6dbf6d3fca27b9d2f70766614564c6cd4ec7443d6b1",
+    "own-mass-review-1.json": "4bb2ab44ee5d4f214118727a877f4b026f87d070383c68f55fe16643fa3a2d56",
+    "research-observations/receipt-OwnDynamicFireMass1.json": "9ed46a42c8655a43b46af2457a90d5ae3689499f626f20e70f84a97bb4439e0b",
+    "own-processed-review-1.json": "98a0d5bd64e546e361bb66462e55bde3fefe6c95a8f39127e73e1d1906115e75",
+    "research-observations/receipt-OriginalPolicyTargets1.json": "9cb36e9452386f0444c24f65ff64036857e16592b3a5359019d5b48e6650e93b",
+    "r63-projection-match-observation.json": "d6d31ce39db07e915fb3b69cc30e18df738fabbd08563b4511267f9cbba1b8f0",
+    "research-observations/receipt-r63-projection-native-v2.json": "656da321b6e04817bc755e490df6d58797b49c162986296ed694a021167792b2",
+    "r64-learning-method-manifest.json": "b365ea51c35686b3ca178232cdf62b8ea687db16880d1e63b46dd8b418e70132",
+    "research-observations/receipt-OriginalMethodAndDynamics1.json": "f9a39de9bf4d30e993ce015cdb3c21ccf451e4488b1bf63fbfed73a22ef51966",
+    "r65-ordinary-generation-observation.json": "98d0fc93b33a1864ba82320cc926ee546211e292ebfc287eb2cd5631cf9874dc",
+    "research-observations/receipt-OriginalNativeGeneration1.json": "5fd0077510643941ad869daa49cee36785b23cfcc1a299b2125655d058ed5b67",
+    "r65-multistep-transfer-manifest.json": "72a5f3a186ff518d8c4c9d07090f0c1c0f01c8aef5d79f9ef0258f80c8af147a",
+    "research-observations/receipt-MultistepBeamTransfer1.json": "5aa010ce0b84a07be4e6756d5eb983de36bba55c35411ea7db684c5e71dca823",
+    "research-observations/receipt-OriginalScheduleAndActionHead1.json": "4a21527a94cea1848bd5be7fcd8fb425cf9d21c0e3348eeef41e98525e7dca75",
+    "r65-beam-fit/candidate.ckpt": "1646518b349bedcbd8d56680ae352455e473a23e97307f51c2b05abb32ba1084",
+    "r65-beam-child-course/course.npz": "d0b96a2b34f330c82fe6722ed28cdc6bb4202061fbd94fd47a0cf21cfc704842",
+    "r66-head-reset/final-summary.json": "2967825ab5dfcd6089f5d4840eed0629ea2721b5592b56b2fd42de993e4ba64b",
+    "r66-head-reset/preserve/before.json": "b725fd928f3c9394deeaf2c47b5f71d85fe0b1fcdfc6bb792278dc4225c3d963",
+    "r66-head-reset/preserve/diagnostic-weights.pt": "abeef7b084b159e22db02ca7013a0767a2d5a525ec8def893323691fdadf834b",
+    "r66-head-reset/preserve/probes.json": "d5e2c3a473ceb1e6a1ab76e1f6bf8c556d5df163d27a3d2c03f05819762572fc",
+    "r66-head-reset/preserve/report.json": "df1da153158dd5b4edb2e2e8b4fd897c58344329533611a1df4c9ae620f14230",
+    "r66-head-reset/preserve/steps.jsonl": "8636483700863061c12a413c12c501dc4218bead63a1d3084cc7970fe75fa35b",
+    "r66-head-reset/registration.json": "9b226a214f4695d0470f738e92a2230cc9a530a4eab33c85ae0b9e3e01b98f1f",
+    "r66-head-reset/report.json": "632631c23b792506d5ad1ceda772b92506b3a68d6279c7962ecb86596d10b730",
+    "r66-head-reset/reset/before.json": "e066a954edd7f28d55b368daaa3fdb8bff0973432ce9c9835aad493a970da8a6",
+    "r66-head-reset/reset/diagnostic-weights.pt": "8c78850cf3a7fda9db69e424775ccc1efd618fb141fdace02145e18f54231afa",
+    "r66-head-reset/reset/probes.json": "7f6bd6c3705f0d7f653f04e1174e3e9338bfff4d8e49fc52b3c8f1a07b242c95",
+    "r66-head-reset/reset/report.json": "3c0f56ffeaf08145666bda65681f5067b443f66c7df8b1ba23da4f5c2cdafa72",
+    "r66-head-reset/reset/steps.jsonl": "a17bdf584f06a4399d690c2fa950c2b13768a17bcf9f04b622d0858fff3f56f6",
+    "r66-layer-reset-summary.json": "1289f3e47f77d4fed94a189d4497eac4f302db6b9581810356b983c3caef674c",
+    "r66-head-reset.log": "0a8ec692d0e05e125fe543040d5a73e8c19982c71f1887cb1d014d41fd2c55d8"
+  },
+  "optimizer_facts": {
+    "checkpoint": "1646518b349bedcbd8d56680ae352455e473a23e97307f51c2b05abb32ba1084",
+    "course_sha": "d0b96a2b34f330c82fe6722ed28cdc6bb4202061fbd94fd47a0cf21cfc704842",
+    "fixed_course_rows": [
+      17,
+      36,
+      0,
+      2,
+      3,
+      4
+    ],
+    "counts": {
+      "fixed": {
+        "rows": 6,
+        "maximum": 2,
+        "maskwise_upper_bound": 3,
+        "enumerated_winner_tuples": 5355,
+        "active_coordinate": 5
+      },
+      "whole_training_split": {
+        "rows": 61,
+        "maximum": 16,
+        "maskwise_upper_bound": 19,
+        "enumerated_winner_tuples": 112455,
+        "active_coordinate": 5
+      }
+    },
+    "numerical_actor_logit_error": 0,
+    "initial_gradient_tensors": 47,
+    "first_delta_ratio_median": 19.99999794407472,
+    "actual_scheduler_steps": 192,
+    "opened_holdout": false
+  },
+  "schedule": {
+    "report_sha": "b67a910a2cc1e9e9325077b7b852146e2a3f39d04e8eb4d17bfce4b08e5ee651",
+    "start": {
+      "gradient_equal_all_layers_first_step": true,
+      "layer_count": 47,
+      "nonzero_gradient_layers": 28,
+      "actual_step_ratio_median": 19.99999794407472,
+      "actual_step_ratio_per_layer": {
+        "conv_spatial.weight": 19.99986650479461,
+        "linear_global.weight": 20.000126485500335,
+        "blocks.0.normactconv1.norm.beta": 19.999984400864193,
+        "blocks.0.normactconv1.conv.weight": 19.999972453680176,
+        "blocks.0.normactconv2.norm.beta": 20.000148122775265,
+        "blocks.0.normactconv2.norm.gamma": 20.00004458401802,
+        "blocks.0.normactconv2.conv.weight": 19.999996142458244,
+        "blocks.1.normactconv1.norm.beta": 20.00006601557376,
+        "blocks.1.normactconv1.convpool.conv1r.weight": 20.00005261936374,
+        "blocks.1.normactconv1.convpool.conv1g.weight": 20.000569182705906,
+        "blocks.1.normactconv1.convpool.normg.beta": 19.999838476109062,
+        "blocks.1.normactconv1.convpool.linear_g.weight": 19.997381847410708,
+        "blocks.1.normactconv2.norm.beta": 19.99979865965081,
+        "blocks.1.normactconv2.norm.gamma": 19.99994891337709,
+        "blocks.1.normactconv2.conv.weight": 19.999989039770366,
+        "norm_trunkfinal.beta": 20.000017141499008,
+        "policy_head.conv1p.weight": 19.999776099890937,
+        "policy_head.conv1g.weight": 20.000453018635206,
+        "policy_head.biasg.beta": 20.000011585117225,
+        "policy_head.linear_g.weight": 19.99946003139419,
+        "policy_head.linear_pass.weight": 20.000388193058914,
+        "policy_head.linear_pass.bias": 20.077964947657836,
+        "policy_head.linear_pass2.weight": 20.006068013628447,
+        "policy_head.bias2.beta": 19.999853563626893,
+        "policy_head.conv2p.weight": 19.999888969619164,
+        "value_head.conv1.weight": 19.997334421635596,
+        "value_head.bias1.beta": 20.000537033991055,
+        "value_head.linear2.weight": 19.999846437702193,
+        "value_head.linear2.bias": 20.00116040177322,
+        "value_head.linear_valuehead.weight": 20.00077759092337,
+        "value_head.linear_valuehead.bias": 19.99999794407472
+      },
+      "selected_layers": {
+        "conv_spatial.weight": {
+          "gradient": 5.596111297607422,
+          "warmup_sgd_delta": 0.00010639085667207837,
+          "no_warmup_sgd_delta": 0.0021278029307723045
+        },
+        "policy_head.conv2p.weight": {
+          "gradient": 26.64183235168457,
+          "warmup_sgd_delta": 0.00029253141838125885,
+          "no_warmup_sgd_delta": 0.005850595887750387
+        },
+        "value_head.linear2.weight": {
+          "gradient": 37.04484558105469,
+          "warmup_sgd_delta": 0.00035175762604922056,
+          "no_warmup_sgd_delta": 0.0070350985042750835
+        }
+      }
+    },
+    "total_steps": 192,
+    "full_phase_opened": false,
+    "new_holdout_opened": false
+  },
+  "last_layer_bound": {
+    "checkpoint_sha": "1646518b349bedcbd8d56680ae352455e473a23e97307f51c2b05abb32ba1084",
+    "course_sha": "d0b96a2b34f330c82fe6722ed28cdc6bb4202061fbd94fd47a0cf21cfc704842",
+    "proof": {
+      "fixed": {
+        "rows": 6,
+        "feature_width": 8,
+        "only_nonzero_coordinate": 5,
+        "min_positive": 9.34228229522705,
+        "max_positive": 9.959443092346191,
+        "groups": [
+          {
+            "legal": [
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              20,
+              21,
+              22,
+              23,
+              25,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ],
+            "target_counts": {
+              "30": 1
+            }
+          },
+          {
+            "legal": [
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              28,
+              29,
+              30,
+              31,
+              33,
+              35
+            ],
+            "target_counts": {
+              "28": 1
+            }
+          },
+          {
+            "legal": [
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              31,
+              33,
+              35
+            ],
+            "target_counts": {
+              "25": 1,
+              "33": 1,
+              "15": 1,
+              "13": 1
+            }
+          }
+        ],
+        "independent_mask_upper_bound": 3,
+        "maximum_strict_top1": 2,
+        "integer_global_preference_high_to_low": [
+          30,
+          13,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "witness_correct_rows": [
+          36,
+          4
+        ],
+        "total_possible_per_mask_winner_tuples": 5355,
+        "pruned_at_or_below_known_feasible": 5159,
+        "checked_for_cycle": 196,
+        "cyclic_dominating_tuples": 195,
+        "scope": "Exact mathematical score order for this frozen positive ray only; real arithmetic or fixed deterministic common score ties, not claims about near-tie float rounding, new states or a trainable trunk."
+      },
+      "whole_training_split": {
+        "rows": 61,
+        "feature_width": 8,
+        "only_nonzero_coordinate": 5,
+        "min_positive": 9.34228229522705,
+        "max_positive": 10.044520378112793,
+        "groups": [
+          {
+            "legal": [
+              7,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15,
+              17,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              29,
+              31,
+              33,
+              35
+            ],
+            "target_counts": {
+              "31": 2
+            }
+          },
+          {
+            "legal": [
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              20,
+              21,
+              22,
+              23,
+              25,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ],
+            "target_counts": {
+              "30": 2
+            }
+          },
+          {
+            "legal": [
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              28,
+              29,
+              30,
+              31,
+              33,
+              35
+            ],
+            "target_counts": {
+              "28": 1
+            }
+          },
+          {
+            "legal": [
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              31,
+              33,
+              35
+            ],
+            "target_counts": {
+              "25": 2,
+              "33": 1,
+              "15": 10,
+              "13": 8,
+              "11": 14,
+              "7": 7,
+              "17": 2,
+              "31": 4,
+              "27": 3,
+              "29": 2,
+              "9": 2,
+              "23": 1
+            }
+          }
+        ],
+        "independent_mask_upper_bound": 19,
+        "maximum_strict_top1": 16,
+        "integer_global_preference_high_to_low": [
+          30,
+          11,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "witness_correct_rows": [
+          5,
+          6,
+          14,
+          23,
+          24,
+          30,
+          31,
+          32,
+          34,
+          36,
+          46,
+          47,
+          53,
+          54,
+          55,
+          59
+        ],
+        "total_possible_per_mask_winner_tuples": 112455,
+        "pruned_at_or_below_known_feasible": 109348,
+        "checked_for_cycle": 3107,
+        "cyclic_dominating_tuples": 3104,
+        "scope": "Exact mathematical score order for this frozen positive ray only; real arithmetic or fixed deterministic common score ties, not claims about near-tie float rounding, new states or a trainable trunk."
+      }
+    },
+    "actual_actor_witness": {
+      "checkpoint_sha": "1646518b349bedcbd8d56680ae352455e473a23e97307f51c2b05abb32ba1084",
+      "readout_sha": "6997c87ff3fa7ea6eb6784611495adf8189bb23cc29dfdf3b71e395d241d9bb7",
+      "rank_witness_file_sha": "7c8c4809122227ed85edb43cd1e101caea6efa3e8e8c56a287a5973e12b0de16",
+      "actual_original_network": {
+        "fixed": {
+          "course_rows": [
+            17,
+            36,
+            0,
+            2,
+            3,
+            4
+          ],
+          "actual_targets": [
+            28,
+            30,
+            25,
+            33,
+            15,
+            13
+          ],
+          "actual_argmax": [
+            30,
+            30,
+            13,
+            13,
+            13,
+            13
+          ],
+          "correct": 2,
+          "changed_in_memory_only": "head0 final 37 spatial 1x1 projections; other output branches/trunk untouched; modified model discarded"
+        },
+        "whole_training_split": {
+          "course_rows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "actual_targets": [
+            25,
+            25,
+            33,
+            15,
+            13,
+            11,
+            11,
+            13,
+            13,
+            15,
+            15,
+            15,
+            13,
+            13,
+            11,
+            7,
+            17,
+            28,
+            31,
+            31,
+            31,
+            13,
+            13,
+            11,
+            11,
+            13,
+            15,
+            15,
+            15,
+            15,
+            11,
+            11,
+            11,
+            7,
+            11,
+            17,
+            30,
+            31,
+            27,
+            27,
+            27,
+            29,
+            29,
+            31,
+            7,
+            9,
+            11,
+            11,
+            9,
+            7,
+            7,
+            7,
+            7,
+            11,
+            11,
+            11,
+            15,
+            15,
+            23,
+            30,
+            31
+          ],
+          "actual_argmax": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            30,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            30,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            30,
+            11
+          ],
+          "correct": 16,
+          "changed_in_memory_only": "head0 final 37 spatial 1x1 projections; other output branches/trunk untouched; modified model discarded"
+        }
+      }
+    },
+    "mathematical_scope": "original final spatial policy_head.conv2p, head0, battle own-cell, existing action and legality; no model written or altered"
+  },
+  "activation_audit": {
+    "r64_child": {
+      "interpretation": "strict actual checkpoint",
+      "file_sha": "d51017619704236a5b78a80ece8188a45e739625f1c0178852c9309317398b6a",
+      "evaluated_positive_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        61,
+        0,
+        0
+      ],
+      "train_mode_positive_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        61,
+        0,
+        0
+      ],
+      "max_reconstruction_error": 0.0,
+      "post_bias_math_error": 0.0,
+      "self_cell_mask_min": 1.0,
+      "self_cell_mask_max": 1.0
+    },
+    "r65_fit": {
+      "interpretation": "strict actual checkpoint",
+      "file_sha": "1646518b349bedcbd8d56680ae352455e473a23e97307f51c2b05abb32ba1084",
+      "evaluated_positive_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        61,
+        0,
+        0
+      ],
+      "train_mode_positive_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        61,
+        0,
+        0
+      ],
+      "max_reconstruction_error": 0.0,
+      "post_bias_math_error": 0.0,
+      "self_cell_mask_min": 1.0,
+      "self_cell_mask_max": 1.0
+    },
+    "r66_warmup": {
+      "interpretation": "strict actual checkpoint",
+      "file_sha": "5be7b69db1a3d3beac87797fa0d6e6804f428a0810bf6f45008b6f52df878585",
+      "evaluated_positive_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        61,
+        0,
+        0
+      ],
+      "train_mode_positive_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        61,
+        0,
+        0
+      ],
+      "max_reconstruction_error": 0.0,
+      "post_bias_math_error": 0.0,
+      "self_cell_mask_min": 1.0,
+      "self_cell_mask_max": 1.0
+    },
+    "r66_no_warmup": {
+      "interpretation": "strict actual checkpoint",
+      "file_sha": "a55dcb3c7f3bac6620efa1042d4dc62122d25ce2b11c62f143e986cb3ad714c5",
+      "evaluated_positive_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        61,
+        0,
+        0
+      ],
+      "train_mode_positive_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        61,
+        0,
+        0
+      ],
+      "max_reconstruction_error": 0.0,
+      "post_bias_math_error": 0.0,
+      "self_cell_mask_min": 1.0,
+      "self_cell_mask_max": 1.0
+    },
+    "s0": {
+      "interpretation": "S0 historical earlier v1 checkpoint weights strictly shape-loaded, diagnostic only; not equivalent runtime feature schema",
+      "file_sha": "33ee10dfef87a6c6108c75ee3c8a96955843a30f18db13a0761cadd5ee6b0c99",
+      "evaluated_positive_counts": [
+        5,
+        0,
+        0,
+        61,
+        61,
+        61,
+        61,
+        60
+      ],
+      "train_mode_positive_counts": [
+        5,
+        0,
+        0,
+        61,
+        61,
+        61,
+        61,
+        60
+      ],
+      "max_reconstruction_error": 0.0,
+      "post_bias_math_error": 0.0,
+      "self_cell_mask_min": 1.0,
+      "self_cell_mask_max": 1.0
+    },
+    "fresh": {
+      "interpretation": "fixed-seed fresh adapted original B2C16; no training",
+      "file_sha": null,
+      "evaluated_positive_counts": [
+        19,
+        0,
+        61,
+        61,
+        0,
+        61,
+        61,
+        0
+      ],
+      "train_mode_positive_counts": [
+        19,
+        0,
+        61,
+        61,
+        0,
+        61,
+        61,
+        0
+      ],
+      "max_reconstruction_error": 0.0,
+      "post_bias_math_error": 0.0,
+      "self_cell_mask_min": 1.0,
+      "self_cell_mask_max": 1.0
+    }
+  },
+  "private_queue": {
+    "main_round": "S7Q4",
+    "revision": 5,
+    "old_receipt": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "side_observations": 8,
+    "auto_rechecks_evidence": true,
+    "auto_deploy": false
+  },
+  "upstream": {
+    "last_verified_push": 52258150530,
+    "last_commit": "ccc62850e035a649133f9937ecb4c2f26f514f9e",
+    "pinned_compare": 0,
+    "live_compare": 1,
+    "remote_jobs": {
+      "success": 1,
+      "failure": 5,
+      "skipped": 1
+    },
+    "current_commit_requires_new_run": true
+  },
+  "next": [
+    {
+      "status": "open",
+      "id": "SEQUENCE_TRANSFER",
+      "diagnosis": "The teacher can obtain second hits; network imitation did not match autonomous heldout outcomes.",
+      "acceptance": "Require multiple independent generated maps and both seats with multiple distinct owned game hits on complete, valid pure-network games; teacher logits or its victories cannot count."
+    },
+    {
+      "status": "open",
+      "id": "ELIGIBLE_POLICY_FIRE",
+      "diagnosis": "PVT creates eligible actions but never requests them.",
+      "acceptance": "Compare fire mass on actual allowed action sets, with dynamic positive and wait controls. Preserve policy outside certified states. Require actual emissions and opponent damage; attempts alone do not count."
+    },
+    {
+      "status": "open",
+      "id": "MOTION_REGRESSION",
+      "diagnosis": "The sequence-trained network created fewer legal opportunities than its matched PVT control.",
+      "acceptance": "Keep the matched baseline. Check movement-only behavior in states that have no certified firing action before increasing imitation weight."
+    },
+    {
+      "status": "open",
+      "id": "PREPARATION_NOT_SUFFICIENT",
+      "diagnosis": "Changing only the initial chassis increased opportunities but did not produce a hit.",
+      "acceptance": "Separate actual autonomous chassis decisions, movement and conditional firing. Do not count forced-choice games as autonomous wins."
+    },
+    {
+      "status": "open",
+      "id": "LEARN_FIRE_MASS",
+      "diagnosis": "Even summed over legal fire actions the frozen policy assigns less than half its mass to that group on all measured windows.",
+      "acceptance": "Use genuine new training maps to learn a calibrated conditional firing preference; grouped argmax alone cannot repair these measurements."
+    },
+    {
+      "status": "open",
+      "id": "JOINT_MOVEMENT_FIRE",
+      "diagnosis": "Flipping just the fire bit would yield an uncertified action in every measured opportunity.",
+      "acceptance": "Train or compare entire allowed movement/turn/fire actions, and preserve the old baseline actions on no-window states. Do not weaken the public certificate."
+    },
+    {
+      "status": "open",
+      "id": "MATCHED_PROJECTION_EVAL",
+      "diagnosis": "Compare only common valid keys; independent invalids and recorded native results preserved.",
+      "acceptance": "Repeat both arms on registered ordinary maps with complete valid traces, no native fallback or deadline misses; do not substitute retries for failures."
+    },
+    {
+      "status": "open",
+      "id": "ACTIVE_ORIGINAL_METHOD",
+      "diagnosis": "Off-policy processed no-LCB profile is proven in this dataset. Raw visits/behavior still differ by design from original Go.",
+      "acceptance": "Isolate each optional root prior/LCB/behavior choice, quantify both-seat results, and retain the unsupported Go-specific features, auxiliaries, and original distributed training as explicit gaps."
+    },
+    {
+      "status": "open",
+      "id": "NATIVE_WINS",
+      "diagnosis": "Finite development evidence does not establish all-win or official strength.",
+      "acceptance": "Actual pure-network wins on multiple fresh maps both seats, zero self damage, no timeout."
+    },
+    {
+      "status": "open",
+      "id": "PERFORMANCE",
+      "diagnosis": "Registered processed/raw invalids remain separate from WDL; timing failures include actor seat.",
+      "acceptance": "Diagnose own vs opponent timing by exact original invalid prefix; reruns cannot replace original failure."
+    },
+    {
+      "status": "open",
+      "id": "NN_ONLY_FIRE",
+      "diagnosis": "Neither autonomous learner requested fire despite observed certified windows.",
+      "acceptance": "Train legal conditional requests and seek real emitted shots and enemy hits under unchanged safety and deadline gates."
+    },
+    {
+      "status": "open",
+      "id": "FIRST_DAMAGE",
+      "diagnosis": "First enemy injury precedes own hits in independently replayed valid games.",
+      "acceptance": "Use actual first-injury windows for public motion evaluation, never hidden referee fields at inference."
+    },
+    {
+      "status": "open",
+      "id": "WARMSTART_TRANSFER",
+      "diagnosis": "True continuation produced distinct weights but identical heldout action sequences and no emission.",
+      "acceptance": "Use independent practices that create pre-first-hit public opportunity without narrowing to selected terminal hits. Keep starting weights/context and in-distribution/off-distribution controls separated."
+    },
+    {
+      "id": "UPSTREAM_CI",
+      "status": "open",
+      "diagnosis": "Prior audit-only commit 93ab913f binds real pinned pass/live fail. Independent behavior controller guard does not allow experimental branch. No honest independent pass.",
+      "acceptance": "Approve original source migration and candidate under exact independent verifier+SHA in a trusted scope; do not change pristine master or accept skipped jobs."
+    },
+    {
+      "status": "open",
+      "id": "ORIGINAL_STACK_TRANSFER",
+      "diagnosis": "An actual bounded combined game-to-checkpoint path now runs, but two deliberately compact simultaneous game layouts measure integrity, not generalization.",
+      "acceptance": "Use the compatible pipeline on independent varied training maps and opponent courses, save model/teacher identity and exact root/behavior controls, then compare full heldout and ordinary native games."
+    },
+    {
+      "status": "open",
+      "id": "REAL_NATIVE_WINS",
+      "diagnosis": "No ordinary Baby match in this method-only observation.",
+      "acceptance": "A frozen deployed policy from a later training generation must face the unchanged native opponent under registered ordinary starts and deadlines."
+    },
+    {
+      "status": "open",
+      "id": "MULTISTEP_CREDIT",
+      "diagnosis": "Single action changes in both new dynamic courses yielded no strictly better qualifying terminal outcome. No training labels or weights were made from them.",
+      "acceptance": "Create independent new training tasks with multi-decision alternatives, hard causal terminal controls and a held-out split; do not mine evaluative Baby trajectories for labels or weaken self-damage/deadline guards."
+    },
+    {
+      "status": "open",
+      "id": "FIRST_COMBAT_DEADLINE",
+      "diagnosis": "2 first-combat calls exceeded the 100 ms hard limit in ordinary native matches; worst 781.16 ms.",
+      "acceptance": "Keep original invalid games. Revalidate exact runtime, cold import separately and live first-turn end-to-end <=100ms on both seats; provenance for setup budget, compilation and resource limits."
+    },
+    {
+      "status": "open",
+      "id": "STEADY_COMBAT_DEADLINE",
+      "diagnosis": "3 later own decisions exceeded 100 ms.",
+      "acceptance": "Recheck actual worst affected public observations, keep all processing and IPC included, preserve load configuration, then actually repeat the full normal roster. Never substitute a serial rerun for an invalid."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_GENERATION_TRANSFER",
+      "diagnosis": "Parent and offspring registered wins 0 and 0; shared valid pairs 13.",
+      "acceptance": "Prospective frozen candidate must create actual active advantage across both seats and multiple normal maps vs the unmodified native opponent, with all starts/timeouts listed. Training and heldout must stay disjoint."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_WINDOW_CREATION",
+      "diagnosis": "Both checked generations rarely reached a certified usable game action window; do not infer a universal abstention or a firing defect from just zero wins.",
+      "acceptance": "Measure certified opportunities, actual emitted/hit projectiles and safety on matched starts; use independent own practice maps and responsive opponents for teacher updates, never train on these evaluation tapes."
+    },
+    {
+      "status": "open",
+      "id": "COURSE_TO_ACTION_MARGIN",
+      "diagnosis": "Actual teacher produced qualifying active wins, but the first learner did not change any training argmax and all 4 heldout action tapes are identical to baseline.",
+      "acceptance": "Preregister training/internal-evaluation whole geometry splits. Measure action margins, rare legal action classes, actual argmax and autonomous full-game emissions before opening entirely new heldout geometries. Keep training caps and failed candidates."
+    },
+    {
+      "status": "open",
+      "id": "FULL_TREE_ADMISSION",
+      "diagnosis": "Strict three-game full replay/learner inlet fixed a concrete coordinated falsification missed by generic validation, but other generic entry points remain unrestricted.",
+      "acceptance": "Bind formally claimed original training to externally fixed provenance plus full replay, or mark excluded fast-mode data explicitly. Do not elevate developer-controlled hashes to third-party sign-off."
+    },
+    {
+      "status": "open",
+      "id": "SOURCE_LR_AND_GRADIENTS",
+      "diagnosis": "Two further arms each made 192 real original-optimizer updates at 3e-6 main/1.5e-6 head; no training action changed, inner correct 0/61 and supervised fire 0/3 for both. The 4-map effective starting configurations are correlated. Fresh holdout remains unopened.",
+      "acceptance": "Check label and mask first; measure per-layer gradient versus real parameter update using matched batches. Compare documented upstream warmup, resume and LR-scale configuration only in predeclared controlled runs; no unsupported claim that low LR is the only cause. Do not use heldout or Baby to choose a training setting."
+    },
+    {
+      "status": "open",
+      "id": "INACTIVE_POLICY_REPRESENTATION",
+      "diagnosis": "The original output readout sees one positive scalar and seven exactly silent features on 61 training observations. The unchanged final representation cannot realize the fixed 5/6 action gate; adjusting the last projection or increasing its learning rate alone cannot fix this.",
+      "acceptance": "Measure where feature channels vanish, compare independent initialization and preserved trunk, then show exact hidden features and a real trained legal decision change on withheld geometry. Distinguish changed weights from changed actions."
+    },
+    {
+      "status": "open",
+      "id": "TRAINING_OPTIMIZER_NOT_ONLY",
+      "diagnosis": "The documented warmup switch produced a roughly 20x real first update at the same gradient, but both matched experiments kept zero correct actions among the six fixed teacher targets.",
+      "acceptance": "Do not increase LR repeatedly without causal evidence; repeat on a single preregistered representation repair, check gradient routing, within-map/cross-map separation and real closed-loop heldout behavior before any native promotion."
+    },
+    {
+      "id": "RESPONSIVE_POLICY_HEAD_TRANSFER",
+      "status": "open",
+      "basis": "r66-head-reset/final-summary.json",
+      "evidence_sha": "2967825ab5dfcd6089f5d4840eed0629ea2721b5592b56b2fd42de993e4ba64b",
+      "action": "Preserve the observed original-head collapse as a negative control. A new preregistration must earn fixed >=5/6 with both fire labels correct and reproducible full optimizer-state recovery before start-independent evaluation. Current reset only 4/6; do not deploy or open held-out games.",
+      "acceptance": "After the fixed gate, verify distinct unnamed whole-map heldouts and full clean original-spawn matches. No self-hit or invalids; do not equate classification or course wins with Baby wins."
+    }
+  ],
+  "single_factor_policy_head_reset": {
+    "schema": "r66-head-reset-final-diagnostic-v1",
+    "source": {
+      "fire_profile": "locked-flight-2p-v3",
+      "commit": "696cf0c4715cbbc935262a7cdb5136cc4e9447b3",
+      "tree": "6e5d42b6a261bf37bcc6df420f03bfe825a60760",
+      "dirty": false,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "referee_archive": "3559de0ed936e3ff94bc11a3e3789a4fbd6447ce37cb6c4758c1b32b4cbeaa22",
+      "referee_c": "8aec1f3d28cf2a123e7eed224cb9555178bba1250bb5078435d832e46341f891"
+    },
+    "source_full_sha": "696cf0c4715cbbc935262a7cdb5136cc4e9447b3",
+    "source_tree_sha": "6e5d42b6a261bf37bcc6df420f03bfe825a60760",
+    "activation_source": {
+      "fire_profile": "locked-flight-2p-v3",
+      "commit": "dcf73311d78dcf72d4ec74e0a139d5dc1363ad3b",
+      "tree": "e61b722dc58d09fea72aaa610a06cd55a8bf9ed3",
+      "dirty": false,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "referee_archive": "3559de0ed936e3ff94bc11a3e3789a4fbd6447ce37cb6c4758c1b32b4cbeaa22",
+      "referee_c": "8aec1f3d28cf2a123e7eed224cb9555178bba1250bb5078435d832e46341f891"
+    },
+    "activation_report_sha": "b9698bd5cc5961908aaf9603b2147021e9f54b2506cd7831b814b279a09daf2c",
+    "registration_sha": "9b226a214f4695d0470f738e92a2230cc9a530a4eab33c85ae0b9e3e01b98f1f",
+    "raw_report_sha": "632631c23b792506d5ad1ceda772b92506b3a68d6279c7962ecb86596d10b730",
+    "combined_layer_summary_sha": "1289f3e47f77d4fed94a189d4497eac4f302db6b9581810356b983c3caef674c",
+    "base_checkpoint_sha": "1646518b349bedcbd8d56680ae352455e473a23e97307f51c2b05abb32ba1084",
+    "arms": {
+      "preserve": {
+        "weight_sha": "abeef7b084b159e22db02ca7013a0767a2d5a525ec8def893323691fdadf834b",
+        "model_fingerprint": "d875d4f385ae08bc6e0ede0febc90c40e3f3ff4f8e81acfbb88b6d9b4f786e7d",
+        "report_sha": "df1da153158dd5b4edb2e2e8b4fd897c58344329533611a1df4c9ae620f14230",
+        "steps_sha": "8636483700863061c12a413c12c501dc4218bead63a1d3084cc7970fe75fa35b",
+        "probe_sha": "d5e2c3a473ceb1e6a1ab76e1f6bf8c556d5df163d27a3d2c03f05819762572fc",
+        "steps": 96,
+        "fixed_gate_pass": false,
+        "frozen_tensors_exact": true,
+        "cleared_policy_optimizer_state": [
+          "policy_head.conv1p.weight",
+          "policy_head.conv1g.weight",
+          "policy_head.biasg.beta",
+          "policy_head.linear_g.weight",
+          "policy_head.linear_pass.weight",
+          "policy_head.linear_pass.bias",
+          "policy_head.linear_pass2.weight",
+          "policy_head.bias2.beta",
+          "policy_head.conv2p.weight"
+        ],
+        "before": {
+          "fixed": {
+            "n": 6,
+            "correct": 0,
+            "fire_n": 2,
+            "fire_correct": 0,
+            "actual_fire_argmax": 1,
+            "median_margin": -2.1882930994033813,
+            "matrix_rank": 1,
+            "active_channels": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            "ce": 3.328833015308744
+          },
+          "train": {
+            "n": 61,
+            "correct": 0,
+            "fire_n": 3,
+            "fire_correct": 0,
+            "actual_fire_argmax": 4,
+            "median_margin": -2.245622158050537,
+            "matrix_rank": 1,
+            "active_channels": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              61,
+              0,
+              0
+            ],
+            "ce": 3.880935275901789
+          },
+          "inner": {
+            "n": 61,
+            "correct": 0,
+            "fire_n": 3,
+            "fire_correct": 0,
+            "actual_fire_argmax": 4,
+            "median_margin": -2.210526466369629,
+            "matrix_rank": 1,
+            "active_channels": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              61,
+              0,
+              0
+            ],
+            "ce": 3.8718108985380506
+          },
+          "argmax_changed_vs_original_policy": {
+            "fixed": 0,
+            "train": 0,
+            "inner": 0
+          }
+        },
+        "after": {
+          "fixed": {
+            "n": 6,
+            "correct": 0,
+            "fire_n": 2,
+            "fire_correct": 0,
+            "actual_fire_argmax": 2,
+            "median_margin": -0.34480905532836914,
+            "matrix_rank": 1,
+            "active_channels": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            "ce": 2.269793963486493
+          },
+          "train": {
+            "n": 61,
+            "correct": 0,
+            "fire_n": 3,
+            "fire_correct": 0,
+            "actual_fire_argmax": 5,
+            "median_margin": -0.816191554069519,
+            "matrix_rank": 1,
+            "active_channels": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              61,
+              0,
+              0
+            ],
+            "ce": 3.2141643887156786
+          },
+          "inner": {
+            "n": 61,
+            "correct": 0,
+            "fire_n": 3,
+            "fire_correct": 0,
+            "actual_fire_argmax": 5,
+            "median_margin": -0.821203351020813,
+            "matrix_rank": 1,
+            "active_channels": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              61,
+              0,
+              0
+            ],
+            "ce": 3.210209248132622
+          },
+          "argmax_changed_vs_original_policy": {
+            "fixed": 1,
+            "train": 1,
+            "inner": 1
+          }
+        }
+      },
+      "reset": {
+        "weight_sha": "8c78850cf3a7fda9db69e424775ccc1efd618fb141fdace02145e18f54231afa",
+        "model_fingerprint": "7ed2e0f2126bc2bccb05ee062b6a3bc7bfb84dafe6042854a90b1b64b6e0d2f0",
+        "report_sha": "3c0f56ffeaf08145666bda65681f5067b443f66c7df8b1ba23da4f5c2cdafa72",
+        "steps_sha": "a17bdf584f06a4399d690c2fa950c2b13768a17bcf9f04b622d0858fff3f56f6",
+        "probe_sha": "7f6bd6c3705f0d7f653f04e1174e3e9338bfff4d8e49fc52b3c8f1a07b242c95",
+        "steps": 96,
+        "fixed_gate_pass": false,
+        "frozen_tensors_exact": true,
+        "cleared_policy_optimizer_state": [
+          "policy_head.conv1p.weight",
+          "policy_head.conv1g.weight",
+          "policy_head.biasg.beta",
+          "policy_head.linear_g.weight",
+          "policy_head.linear_pass.weight",
+          "policy_head.linear_pass.bias",
+          "policy_head.linear_pass2.weight",
+          "policy_head.bias2.beta",
+          "policy_head.conv2p.weight"
+        ],
+        "before": {
+          "fixed": {
+            "n": 6,
+            "correct": 1,
+            "fire_n": 2,
+            "fire_correct": 0,
+            "actual_fire_argmax": 2,
+            "median_margin": -2.557603597640991,
+            "matrix_rank": 6,
+            "active_channels": [
+              6,
+              0,
+              6,
+              1,
+              6,
+              6,
+              6,
+              6
+            ],
+            "ce": 3.219432214372843
+          },
+          "train": {
+            "n": 61,
+            "correct": 8,
+            "fire_n": 3,
+            "fire_correct": 0,
+            "actual_fire_argmax": 5,
+            "median_margin": -2.731894016265869,
+            "matrix_rank": 7,
+            "active_channels": [
+              61,
+              0,
+              61,
+              1,
+              61,
+              61,
+              61,
+              61
+            ],
+            "ce": 3.2081810349372613
+          },
+          "inner": {
+            "n": 61,
+            "correct": 8,
+            "fire_n": 3,
+            "fire_correct": 0,
+            "actual_fire_argmax": 5,
+            "median_margin": -2.7403712272644043,
+            "matrix_rank": 7,
+            "active_channels": [
+              61,
+              0,
+              61,
+              3,
+              61,
+              61,
+              61,
+              61
+            ],
+            "ce": 3.2110501846754373
+          },
+          "argmax_changed_vs_original_policy": {
+            "fixed": 6,
+            "train": 61,
+            "inner": 61
+          }
+        },
+        "after": {
+          "fixed": {
+            "n": 6,
+            "correct": 4,
+            "fire_n": 2,
+            "fire_correct": 2,
+            "actual_fire_argmax": 2,
+            "median_margin": 0.011857688426971436,
+            "matrix_rank": 6,
+            "active_channels": [
+              6,
+              0,
+              0,
+              1,
+              6,
+              6,
+              6,
+              6
+            ],
+            "ce": 1.325493785615966
+          },
+          "train": {
+            "n": 61,
+            "correct": 15,
+            "fire_n": 3,
+            "fire_correct": 3,
+            "actual_fire_argmax": 5,
+            "median_margin": -1.9036084413528442,
+            "matrix_rank": 6,
+            "active_channels": [
+              61,
+              0,
+              0,
+              2,
+              61,
+              61,
+              61,
+              61
+            ],
+            "ce": 3.0246218855111686
+          },
+          "inner": {
+            "n": 61,
+            "correct": 11,
+            "fire_n": 3,
+            "fire_correct": 1,
+            "actual_fire_argmax": 5,
+            "median_margin": -1.9950910806655884,
+            "matrix_rank": 6,
+            "active_channels": [
+              61,
+              0,
+              0,
+              3,
+              61,
+              61,
+              61,
+              61
+            ],
+            "ce": 3.0250024404641085
+          },
+          "argmax_changed_vs_original_policy": {
+            "fixed": 6,
+            "train": 61,
+            "inner": 61
+          }
+        }
+      }
+    },
+    "fixed_gate": "5/6 fixed original train rows target argmax and both fire targets; neither passed",
+    "extra_full_training_started": false,
+    "unseen_holdout_opened": false,
+    "baby_run": false,
+    "promote": false,
+    "scope": "Frozen original R65 trunk/value exact tensor identity, only head trainable; original architecture adapted fresh head initialization single factor, both clear only head optimizer momentum and reset only head lookahead cache, original no-warmup SGD. Historical SWA state intentionally not advanced. Pure PyTorch diagnostic state_dict files (model weights only), NOT resumable production checkpoint, no claimed official strength. Both 96 real fixed-batch policy CE updates; no full-batch further gradient. Train and whole-geometry inner probes are actual 61/61 rows, not game wins. Restore original full training loop and diverse new states next, do not chase six-row overfit."
+  }
+}

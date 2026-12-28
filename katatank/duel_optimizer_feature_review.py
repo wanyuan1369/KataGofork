@@ -1,0 +1,28 @@
+"""Derive a finite, conditional policy-head skill bound, not an all-game theorem."""
+import ast,collections,json,math,re,struct,zipfile,statistics
+from pathlib import Path
+from katatank.duel_course_review import read,need,H,inside
+from katatank.duel_ray_bound import certify
+SCHEMA='katatank-optimizer-and-head-ray-v1'
+def array(z,n,fmt,kind):
+ raw=z.read(n+'.npy');need(raw[:8]==b'\x93NUMPY\x01\x00','NPY format');length=int.from_bytes(raw[8:10],'little');head=ast.literal_eval(raw[10:10+length].decode('ascii'));need(head['descr']==kind and head['fortran_order'] is False and len(head['shape']) in (1,2),'array type/shape');a=[t[0] for t in struct.iter_unpack('<'+fmt,raw[10+length:])];need(math.prod(head['shape'])==len(a),'data size')
+ return [a[i:i+head['shape'][1]] for i in range(0,len(a),head['shape'][1])] if len(head['shape'])==2 else a
+def run(root,manifest,parent):
+ m=read(manifest);need(m['schema']==SCHEMA and re.fullmatch(r'[A-Za-z0-9-]{1,50}',m['id']) and m['parent_receipt_sha256']==parent,'basis mismatch');p={}
+ for k,x in m['artifacts'].items():
+  f=inside(root,x['file']);need(H(f.read_bytes())==x['sha256'],'modified '+k);p[k]=f
+ s,summary,reg,audit,rg,b,rpt,actual=(read(p[k]) for k in ('sched','schedule_summary','sched_plan','audit','reg','bound','report','actor_witness'))
+ basis=H(p['checkpoint'].read_bytes());need(basis==reg['base_sha']==audit['checkpoint_sha']==rg['checkpoint_sha']==actual['checkpoint_sha'],'different checkpoints');need(rg['fixed_batch_original_indices']==reg['fixed_positive'] and rg['actual_targets']==reg['fixed_true_actions'],'different six rows')
+ need(H(p['readout'].read_bytes())==rpt['features_sha']==b['readout_sha']==actual['readout_sha'] and H(p['bound'].read_bytes())==actual['rank_witness_file_sha'] and H(p['sched'].read_bytes())==summary['report_sha'] and H(p['course'].read_bytes())==rg['course_sha']==reg['course_sha'],'sample provenance')
+ with zipfile.ZipFile(p['readout']) as z:f,l,y,ids=[array(z,*a) for a in [('features','f','<f4'),('legal','?','|b1'),('target','q','<i8'),('selected_rows','q','<i8')]]
+ need(all(not b for b in [summary['new_holdout_opened'],summary['full_phase_opened']]) and rpt['original_max_legal_logit_error']==0 and rpt['original_argmax_agree']==len(y)==61,'wrong actual actor comparison')
+ counts={}
+ for k,rows in [('fixed',[ids.index(i) for i in rg['fixed_batch_original_indices']]),('whole_training_split',list(range(len(ids))))]:
+  got=certify(f,l,y,rows);need(json.loads(json.dumps(got))==b['results'][k],'discrete capacity proof mismatch');ar=actual['actual_original_network'][k];need(ar['correct']==got['maximum_strict_top1'] and ar['course_rows']==[ids[i] for i in rows] and ar['actual_targets']==[y[i] for i in rows] and sum(x==v for x,v in zip(ar['actual_argmax'],ar['actual_targets']))==ar['correct'],'actual witness or row mismatch');counts[k]=dict(rows=len(rows),maximum=ar['correct'],maskwise_upper_bound=got['independent_mask_upper_bound'],enumerated_winner_tuples=got['total_possible_per_mask_winner_tuples'],active_coordinate=got['only_nonzero_coordinate'])
+ ss={}
+ for k in ('warmup','no-lr-warmup'):
+  step=[json.loads(x) for x in p[k+'_steps'].read_bytes().splitlines()];need(all(z['phase']=='fixed' and z['positive']==reg['fixed_positive'] and z['negative']==reg['fixed_negative'] for z in step) and H(p[k+'_steps'].read_bytes())==summary['arms'][k]['steps_sha'] and H(p[k+'_ckpt'].read_bytes())==s['arms'][k]['checkpoint_sha'] and len(step)==s['arms'][k]['steps']==96,'wrong optimizer run');ss[k]=step
+ aa,bb=ss['warmup'][0],ss['no-lr-warmup'][0];need(aa['gradient_l2']==bb['gradient_l2'] and all(math.isclose(y['lr'],20*x['lr'],rel_tol=1e-7) and x['wd']==y['wd'] for x,y in zip(aa['group_settings'],bb['group_settings'])),'not matched source-controlled comparison')
+ ratios=[bb['actual_sgd_delta_l2'][k]/v for k,v in aa['actual_sgd_delta_l2'].items() if v>0];need(19.99<statistics.median(ratios)<20.01 and all(not t['fixed_pass'] and t['fixed']['correct']==0 for t in s['arms'].values()),'changed diagnostic result')
+ op=[dict(id='INACTIVE_POLICY_REPRESENTATION',diagnosis='The original output readout sees one positive scalar and seven exactly silent features on 61 training observations. The unchanged final representation cannot realize the fixed 5/6 action gate; adjusting the last projection or increasing its learning rate alone cannot fix this.',acceptance='Measure where feature channels vanish, compare independent initialization and preserved trunk, then show exact hidden features and a real trained legal decision change on withheld geometry. Distinguish changed weights from changed actions.'),dict(id='TRAINING_OPTIMIZER_NOT_ONLY',diagnosis='The documented warmup switch produced a roughly 20x real first update at the same gradient, but both matched experiments kept zero correct actions among the six fixed teacher targets.',acceptance='Do not increase LR repeatedly without causal evidence; repeat on a single preregistered representation repair, check gradient routing, within-map/cross-map separation and real closed-loop heldout behavior before any native promotion.')]
+ return dict(schema='katatank-optimizer-head-observation-receipt-v1',batch=m['id'],parent_receipt_sha256=parent,manifest_sha256=H(Path(manifest).read_bytes()),scope='Finite frozen-head capacity with exact public training features and matched original optimizer; no Baby or heldout run.',facts=dict(checkpoint=basis,course_sha=rg['course_sha'],fixed_course_rows=reg['fixed_positive'],counts=counts,numerical_actor_logit_error=0,initial_gradient_tensors=len(aa['gradient_l2']),first_delta_ratio_median=statistics.median(ratios),actual_scheduler_steps=sum(map(len,ss.values())),opened_holdout=False),open=op,may_promote=False)

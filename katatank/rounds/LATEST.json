@@ -1,7 +1,7 @@
 {
-  "round": "R65",
-  "path": "katatank/rounds/R65.json",
-  "sha256": "99d100c4143d91a4aa609b9ec57547baf874c9ed2e36a514e0661585f8282d8a",
+  "round": "R66",
+  "path": "katatank/rounds/R66.json",
+  "sha256": "38877397e00406438cfdfc3169f9d4ad658c7efcf416ab9f8eaef2308ea9029b",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -27,10 +27,13 @@
     "ORDINARY_WINDOW_CREATION",
     "COURSE_TO_ACTION_MARGIN",
     "FULL_TREE_ADMISSION",
-    "SOURCE_LR_AND_GRADIENTS"
+    "SOURCE_LR_AND_GRADIENTS",
+    "INACTIVE_POLICY_REPRESENTATION",
+    "TRAINING_OPTIMIZER_NOT_ONLY",
+    "RESPONSIVE_POLICY_HEAD_TRANSFER"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "Own responding teacher 6/8 active course wins but learner heldout 0/4 with identical actions. Same retained R64 weight in NumPy standalone ordinary native 10 losses and 6 invalid later deadlines; earlier 16 environment imports failed. Do not promote."
+  "status": "Matched documented warmup switch produces 20x step; no fixed target becomes top. Real final policy readout only one active positive channel out of eight; strict frozen max 2/6 or 16/61 with actual in-memory witnesses. No native win/qualification. Matched original-head reinitialization restored multiple channels and four of six fixed preferred actions; five required, no new holdout accessed."
 }
