@@ -1,0 +1,166 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R55",
+  "release": "BLOCKED",
+  "previous": {
+    "round": "R53",
+    "path": "katatank/rounds/R53.json",
+    "sha256": "bc47e7b5264da5162922dcd6270405c8e274a34fb56d355e2a08ce368465a6be",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "OBSERVABLE_PRECISION",
+      "PERFORMANCE",
+      "NN_ONLY_FIRE",
+      "NATIVE_WINS",
+      "INDEPENDENT"
+    ],
+    "private_verified_queue_seed": "S5Q2",
+    "private_queue_revision": 3,
+    "private_receipt_sha256": "18ab43413ec54ba3fb54d7c53bc287b9605038dc4d536877eddfe1ba7a45a8ab",
+    "status": "Immutable S5Q2 review applied; third repair not yet accepted. No native win.",
+    "private_queue_review_sha256": "a612d2be18a1e0cee7579c4faf7009e5d879e1d330dce69d5886e985029e3e0c"
+  },
+  "scope": "Private offline native 2P development only, no website score, no blind test, 0 demonstrated wins. Six custom near-target games are NOT native-opponent games.",
+  "evidence_sha256": {
+    "S6Q3/next.json": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
+    "S6Q3/steps.json": "e9087ace2f60b05a9353bb13dfbefbd23fca328120509f2f36481ba355d7434f",
+    "S6Q3/baseline-safety.json": "f2efeb53d864a2ae29377bd59b86d9ec18eb9c0c1d1786508e096b5d7e8540e3",
+    "S6Q3/safety.json": "a96d840807ef9a182c58ee9aa047660249212e4a35fe408a4b1fd4fac491cc83",
+    "S6Q3/replay/report.json": "1d47f303e461e8b1c5bdfb1c513f46d2a9fad2a53a08657fb6d334da2e019a8a",
+    "S6Q3-manifest.json": "a00c9abf19223d78f6c18dfc977593c958ea796007c3c92e9a8383b901526e9c",
+    "feature-search-coverage.json": "f50d7ba969cdb2b985198c43ef24214ecf8b47f35c36045b365315bd4a56a7f9",
+    "feature-target-conflict.json": "4ad63b56d67ad84b49df683c831fcb89bd746a3d5c0c343d268f2d444916bfa7",
+    "feature-hidden-control.json": "6ccc14cae463cfa377559e5048036650bf03ddce41a83920321d9af68a1d0864",
+    "feature-subcell-control.json": "ede88248a8be88b8309ae00660d17bba5f96a0b556b5d53537a2a55b0f796233",
+    "feature-sanity-preregister.json": "fe95c0fcf60febb875e01e14e3422087b764b1ddf195b9b75f65e1a9f2b9e2a0",
+    "feature-sanity-root-only/report.json": "d5850c6f4c81447b6eeb585304f696ceeb736c63098779fc0303fb90a6631a03",
+    "feature-sanity-root-plus-own/report.json": "a08f599fcbc402238b70f9fe1b68502e4ca7c68a78b87719fe0a051e4bc280fc",
+    "feature-sanity-single/report.json": "151993cfe00a5222c0cfe7df8da29629906478d9df32955c9657b81e66b9afa1",
+    "feature-sanity-native-root-only-verdict.json": "1422795139ccf6d7b0cd493628cca4477ce04aac4c30be01072b6113c4e9e75c",
+    "feature-sanity-native-root-plus-own-verdict.json": "c0bafcdb82add498e00cfed0be2035d02718f1ed485598b9d0469da1c4b686e5",
+    "feature-sanity-native-root-only-pressure.json": "d872996f6bea3e2593ce3f2f11224a0fa3741535dc2e87c2334f0f9468aac045",
+    "feature-sanity-native-root-plus-own-pressure.json": "1b99b64b665d40ad53135883b2e3a70b39710ec7a357068b4f587663c5b542c7",
+    "r55-compatible-admission-r2.json": "530317e43b28461e1514678b14f268a09d19cd873c94c25047379c71bc352c34",
+    "r55-cross-profile.log": "1075e4b3b1fd420b6b7df73699e0e7e888834e6cc0580d5662cab3553d125ba5",
+    "numpy-export-report.json": "7c9c463342ab16e72291c93a66d4cb3e709dda81a2b686a8ec7c5ce7a0564089",
+    "numpy-parity.json": "e5ade4134def8f8810c2d2c93cce0574c7742c86442b5b1a81a15714a4c25cc5",
+    "numpy-cold-resources.json": "48a463dab9f14dbd41dd189990e724b9f308db62da98cc688c975a2e45b50441",
+    "github-r54-final.json": "3ad77b12f237aa03a49fb0f246f28a47600be23d2c50f63c733458313df91d24",
+    "window-search-train/report.json": "a48c5cc5a79f9891bd06270940f6c222131a76cccd03d212c08e74f6a510cb5f",
+    "r55-admission-real-negative-controls.json": "7bcab4040b7e72ff5673d707dd60ca854fd30d0685b6a0929e33d8e7a436d987"
+  },
+  "native_cycle": {
+    "round": "S6Q3",
+    "claim_parent": "S5Q2",
+    "queue_revision": 4,
+    "receipt_sha256": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
+    "stage_exit": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "fresh_cache_off": {
+      "valid": 13,
+      "loss": 13,
+      "invalid": 3,
+      "shots": 8,
+      "enemy_hits": 8,
+      "own_hits": 0
+    },
+    "fresh_cache_on": {
+      "valid": 15,
+      "loss": 15,
+      "invalid": 1,
+      "shots": 7,
+      "enemy_hits": 7,
+      "own_hits": 0
+    },
+    "gates": "performance remains OPEN, original S5Q2 timeout retained; not fewer-weight/better model"
+  },
+  "data": {
+    "old_mixed_battles": 2661,
+    "old_mixed_fire_support": 0,
+    "old_mixed_visits": 5322,
+    "true_s2_unrestricted_visits": 8292,
+    "deployment_illegal_from_s2": 7305,
+    "older_instant_contact_visits": 1382,
+    "deployment_illegal_from_instant_contact": 1370,
+    "current_admission": "Report declared clean profile plus actual current public inputs, decision by decision; unchanged old V1 2811 rows/9 shards pass; V3 rejects rather than trimming/relabeling. Own historical Baby marginal rows lack independent joint persistence.",
+    "new_schema": "V2 variant retains exact close public projectile subcell data and does not consume hidden cooldown/bounce counts; same dimensions do not imply checkpoint compatibility.",
+    "custom_heldout": "Original V15 policy/terminal/TD objectives preserved. On two held-out custom geometries, adding explicitly separately labelled successful own actions made pre-verified hit moves top-1 10/10, but 0/8 approach moves. All four full custom autonomous rollouts (two arms) failed to reach a window or win.",
+    "negative_controls": "Both missing exact genuine source tape and replacing only the historical profile label in an otherwise unchanged genuine shard were rejected. The latter failed at actual positive visits on a deployment-illegal action."
+  },
+  "true_network": {
+    "pre_registered_arm_sha": {
+      "root-only": "70535e2be21fdf3ec4ec2f04895b1420203aa62eefc8de6442a51329f0766274",
+      "root-plus-own": "ecb7895a89359abeb1c4225e9a09d96b1ca4e9935e292496c0a907f8aa17a8f3"
+    },
+    "scope": "Eight fresh-for-training development geometries, both seats; not independent blind maps",
+    "root_only": {
+      "valid": 15,
+      "loss": 15,
+      "invalid": 1,
+      "shots": 0,
+      "hits": 0,
+      "own_hits": 0
+    },
+    "root_plus_own_independent_aux": {
+      "valid": 16,
+      "loss": 16,
+      "invalid": 0,
+      "shots": 1,
+      "hits": 1,
+      "own_hits": 0
+    },
+    "conclusion": "Not promoted. Both failed to deal first damage. Divergent preparation chassis selection prevents attributing lower total incoming damage to better dodging."
+  },
+  "deployment": {
+    "scope": "Separate earlier S4Q1 instant-contact B2C16 policy ONLY. Frozen standalone NumPy agent with no opponent code or torch; not the new subcell V2 or wide physical policy, not a winning release.",
+    "games_replayed": 16,
+    "choices_replayed": 3476,
+    "all_actions_equal": true,
+    "max_abs_probability_difference": 8.940696716308594e-08,
+    "local_p95_ms": 6.8071,
+    "local_max_ms": 30.3376,
+    "cold_import_ms": 129.17,
+    "cold_peak_KiB": 28868,
+    "address_space_bytes": 536870912,
+    "arena_half_cpu_quota_emulated": false
+  },
+  "next": [
+    {
+      "id": "FROM_START_TO_WINDOW",
+      "status": "active",
+      "accept": "Generate diverse, complete predeclared approach episodes; learn move/turn action with its source separate from true search. In complete holdout games from opening, verify reachability, shots, actual damage before incoming, and outcomes; no cherry-picked starting hit counts."
+    },
+    {
+      "id": "POLICY_TARGET_SCOPE",
+      "status": "guarded-not-universally-solved",
+      "accept": "Use active profile, explicit feature version, replay-bound encoded input and complete joint visits in all new producers and deployments. Older targets must never be silently clipped; recompute from a genuine decision root where necessary."
+    },
+    {
+      "id": "PERFORMANCE",
+      "status": "open",
+      "accept": "Fresh paired whole matches must all meet 100ms with no fallbacks. S6Q3 does not qualify; offline numerical equality and faster percentiles are not sufficient."
+    },
+    {
+      "id": "NN_ONLY_FIRE",
+      "status": "open",
+      "accept": "One genuine neural hit only. Require multiple different maps, controllable approach and robust measured outcomes."
+    },
+    {
+      "id": "NATIVE_WINS",
+      "status": "open",
+      "accept": "First win on more than one heldout map and both seats before independent wider evaluation. No mathematical or empirical all-win claim."
+    },
+    {
+      "id": "INDEPENDENT",
+      "status": "open",
+      "accept": "Resolve external upstream/controller semantic review without weakening ancestry or altering pristine fork."
+    }
+  ]
+}

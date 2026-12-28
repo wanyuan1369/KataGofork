@@ -463,7 +463,7 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "R53: real S5Q2 review migrated 8 persistent problems; actual firing-time training rejected. Pure cache improved latency on an unchanged policy without a win or a closed gate. See hash-bound R53 evidence and acceptance criteria.",
+    "round_end": "S6Q3 rejected. R55 authentic network-only subcell-v2 training achieved 1 hit in 16 valid genuine losses, not a win. Version-aware admission rejects incompatible historical labels. See latest ledger.",
     "current_evidence": {
       "weight_updates": 0,
       "code": "c17d9e06061fadad44c4c77c8af822a5142405cd",
@@ -488,7 +488,7 @@
       "cause": "One 119.64ms candidate timeout at tick 224, invalid retained. Scope-specific safety step nonzero blocks promotion despite zero own-damage in valid games; evidence output is not success."
     },
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R53.json",
+    "latest_evidence_ledger": "katatank/rounds/R55.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "new_unresolved_evidence": [
       {
@@ -515,6 +515,38 @@
         "id": "INDEPENDENT",
         "status": "open",
         "accept": "Trusted independent controller must accept an explicitly bound experimental ref and execute semantic probes; upstream drift review and outside owner approval remain pending."
+      }
+    ],
+    "r55_open_tasks": [
+      {
+        "id": "FROM_START_TO_WINDOW",
+        "status": "active",
+        "accept": "Generate diverse, complete predeclared approach episodes; learn move/turn action with its source separate from true search. In complete holdout games from opening, verify reachability, shots, actual damage before incoming, and outcomes; no cherry-picked starting hit counts."
+      },
+      {
+        "id": "POLICY_TARGET_SCOPE",
+        "status": "guarded-not-universally-solved",
+        "accept": "Use active profile, explicit feature version, replay-bound encoded input and complete joint visits in all new producers and deployments. Older targets must never be silently clipped; recompute from a genuine decision root where necessary."
+      },
+      {
+        "id": "PERFORMANCE",
+        "status": "open",
+        "accept": "Fresh paired whole matches must all meet 100ms with no fallbacks. S6Q3 does not qualify; offline numerical equality and faster percentiles are not sufficient."
+      },
+      {
+        "id": "NN_ONLY_FIRE",
+        "status": "open",
+        "accept": "One genuine neural hit only. Require multiple different maps, controllable approach and robust measured outcomes."
+      },
+      {
+        "id": "NATIVE_WINS",
+        "status": "open",
+        "accept": "First win on more than one heldout map and both seats before independent wider evaluation. No mathematical or empirical all-win claim."
+      },
+      {
+        "id": "INDEPENDENT",
+        "status": "open",
+        "accept": "Resolve external upstream/controller semantic review without weakening ancestry or altering pristine fork."
       }
     ]
   }

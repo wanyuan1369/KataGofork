@@ -29,7 +29,8 @@ def execute(recipe,store):
         weight_origin=f('weight_origin')
         origin=json.loads(weight_origin.read_bytes())
         if origin.get('candidate_sha256',origin.get('checkpoint_sha256'))!=h(base):raise ValueError('weight origin mismatch')
-    else:train,trainmaps=(f(k) for k in ('baseline_train','train_maps'))
+    else:
+        train,trainmaps=(f(k) for k in ('baseline_train','train_maps'));tapes=f('tape_store') if 'tape_store' in r else None
     scope=r['scope'];recipe_sha256=h(rp)
     controls=f('controls') if 'controls' in r else None
     # Validate input paths before claiming; exclusive round mkdir prevents two
@@ -71,7 +72,7 @@ def execute(recipe,store):
             if run('paired','duel_public_guide','--maps',devmaps,'--opponent',opp,'--checkpoint',candidate,'--out',evaluation,'--start',r['map_start'],'--count',r['map_count'],'--style','sniper')==0:
                 run('safety','duel_safety_gate','--log',evaluation,'--maps',devmaps,'--out',out/'safety.json','--require-guard')
                 run('diagnosis','duel_hybrid_funnel','--maps',devmaps,'--eval',evaluation,'--checkpoint',candidate,'--out',out/'funnel')
-        elif run('training','duel_timing','--base',base,'--run',train,'--maps',trainmaps,'--out',out/'model')==0:
+        elif run('training','duel_timing','--base',base,'--run',train,'--maps',trainmaps,'--out',out/'model',*(['--tape-store',tapes] if tapes else []))==0:
             if run('paired','duel_2p_pool','--maps',devmaps,'--opponent',opp,'--checkpoint',candidate,'--out',evaluation,'--start',r['map_start'],'--count',r['map_count'])==0:
                 run('safety','duel_safety_gate','--log',evaluation,'--maps',devmaps,'--out',out/'safety.json','--require-guard')
                 run('diagnosis','duel_fire_funnel','--maps',devmaps,'--eval',evaluation,'--checkpoint',candidate,'--train',train,'--out',out/'funnel')

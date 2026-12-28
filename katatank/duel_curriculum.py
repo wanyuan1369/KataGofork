@@ -58,7 +58,7 @@ def main():
     p.add_argument('--seed',type=int,default=77041);p.add_argument('--budget',type=int,default=2);p.add_argument('--samples',type=int,default=720)
     a=p.parse_args();torch.set_num_threads(1);rng=np.random.default_rng(a.seed);torch.manual_seed(a.seed)
     if not 1<=a.budget<=32 or a.samples%48 or a.samples<144:raise ValueError('bounded trial')
-    out=Path(a.out);out.mkdir(exist_ok=False);maps=load_maps(a.maps)
+    out=Path(a.out);out.mkdir(exist_ok=False);(out/'tapes').mkdir();maps=load_maps(a.maps)
     if len(maps)<8:raise ValueError('split')
     code=identity();t=load_checkpoint(a.base,allow_v17=True);frozen=copy.deepcopy(t.model).eval();e=NetworkEvaluator(frozen)
     if t.auxiliary or t.optimistic or t.trajectory_auxiliary or t.batch_size!=8 or t.model.config.get('predict_q_values'):raise ValueError('unsupported model')
@@ -87,6 +87,7 @@ def main():
         geo,r=maps[1+j]
         for seat in (0,1):
             inp=Path(a.baby_run)/f'{j}-{seat}.json';rec=json.loads(inp.read_text());f=rec['match']
+            (out/'tapes'/(sha(inp)+'.json')).write_bytes(inp.read_bytes())
             if f['map_sha256']!=geo or f['seat']!=seat or f['base_sha256']!=base or f['opponent']['file']!=FILE_SHA or f['opponent']['library']!=ELF_SHA:raise ValueError('Baby identity')
             start=time.monotonic();d=reanalyse(r,seat,f,rec['tape'],e,search,a.budget,f['policy_seed'],td)
             nf=out/(f'baby-{j}-{seat}.npz');np.savez_compressed(nf,**d);add('baby',d,dict(source='actual_baby_reanalysis_not_new_match',seat=seat,points=f['scores'][seat],map_sha256=geo,decisions=len(rec['tape']),seconds=time.monotonic()-start,input_tape_sha256=sha(inp),shard_sha256=sha(nf)))

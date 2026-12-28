@@ -1,18 +1,18 @@
 {
-  "round": "R53",
-  "path": "katatank/rounds/R53.json",
-  "sha256": "bc47e7b5264da5162922dcd6270405c8e274a34fb56d355e2a08ce368465a6be",
+  "round": "R55",
+  "path": "katatank/rounds/R55.json",
+  "sha256": "ba1ae08ac3747f819fd278e4747754262e45092066cc801257258e15b5f9da3b",
   "release": "BLOCKED",
   "open_task_ids": [
-    "OBSERVABLE_PRECISION",
+    "FROM_START_TO_WINDOW",
+    "POLICY_TARGET_SCOPE",
     "PERFORMANCE",
     "NN_ONLY_FIRE",
     "NATIVE_WINS",
     "INDEPENDENT"
   ],
-  "private_verified_queue_seed": "S5Q2",
-  "private_queue_revision": 3,
-  "private_receipt_sha256": "18ab43413ec54ba3fb54d7c53bc287b9605038dc4d536877eddfe1ba7a45a8ab",
-  "status": "Immutable S5Q2 review applied; third repair not yet accepted. No native win.",
-  "private_queue_review_sha256": "a612d2be18a1e0cee7579c4faf7009e5d879e1d330dce69d5886e985029e3e0c"
+  "private_verified_queue_seed": "S6Q3",
+  "private_queue_revision": 4,
+  "private_receipt_sha256": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
+  "status": "Three bounded repair recipes executed. Actual pure network hit once on 16 valid losses, not a strong release."
 }

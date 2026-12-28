@@ -30,11 +30,12 @@ def material(root,maps):
         collect.append({k:d[k] for k in COLS});by.extend([r['source']]*len(d['legal']))
  real={k:np.concatenate([z[k] for z in collect]) for k in COLS};real.update(schema='katatank-curriculum-v1',source='verified_mixed_reanalysis');return real,np.asarray(by),report
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--maps',required=True);ap.add_argument('--train',required=True);ap.add_argument('--model',choices=['b2c16','b7c96h3tfrs-fson-silu'],required=True);ap.add_argument('--steps',type=int,default=48);ap.add_argument('--out',required=True);a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('--maps',required=True);ap.add_argument('--train',required=True);ap.add_argument('--model',choices=['b2c16','b7c96h3tfrs-fson-silu'],required=True);ap.add_argument('--steps',type=int,default=48);ap.add_argument('--out',required=True);ap.add_argument('--tape-store');a=ap.parse_args()
  if a.steps%6 or not 6<=a.steps<=192:raise ValueError('bounded whole Lookahead cycles')
  torch.set_num_threads(1);torch.manual_seed(92493);root=Path(a.train);out=Path(a.out);out.mkdir(exist_ok=False);code=identity()
  if code['dirty'] or code['fire_profile']!='instant-contact-2p-v1':raise ValueError('only clean, same public profile')
- d,by,r=material(root,dict(load_maps(a.maps)));rng=np.random.default_rng(46013);model=build_model(a.model)
+ from katatank.duel_policy_admission import verify as admit
+ maps=dict(load_maps(a.maps));admission=admit(root,maps,a.tape_store);(out/'policy-admission.json').write_text(json.dumps(admission,indent=2)+'\n');d,by,r=material(root,maps);rng=np.random.default_rng(46013);model=build_model(a.model)
  t=TrainerStep(model,8,swa_period=96,auxiliary=True);t.state.update(tank_fire_profile=code['fire_profile'],tank_config_name=a.model,tank_train_maps=sorted({f['map_sha256'] for f in r['facts']}));before=model_fingerprint(model);heads=('policy_head','value_head');hb={k:head_digest(model,k) for k in heads};seq=[];loss=[];src=list(sorted(set(by.tolist())));groups=[np.where(by==k)[0] for k in src];begin=time.perf_counter()
  for i in range(a.steps):
     ids=np.array([rng.choice(groups[(8*i+j)%len(groups)]) for j in range(8)]);seq.extend(ids.tolist());o=t.step(d,d['td'],ids);loss.append(float(o['loss_sum']))

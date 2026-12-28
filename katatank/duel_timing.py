@@ -63,11 +63,12 @@ def metrics(model,ds):
 def main():
     p=argparse.ArgumentParser()
     for k in ('base','run','maps','out'):p.add_argument('--'+k,required=True)
-    p.add_argument('--steps',type=int,default=96);a=p.parse_args();torch.set_num_threads(1);torch.manual_seed(712011)
+    p.add_argument('--tape-store');p.add_argument('--steps',type=int,default=96);a=p.parse_args();torch.set_num_threads(1);torch.manual_seed(712011)
     if a.steps<6 or a.steps%6 or a.steps>300:raise ValueError('steps')
     root=Path(a.run);out=Path(a.out);out.mkdir(exist_ok=False);source=identity();t=load_checkpoint(a.base);report=json.loads((root/'report.json').read_bytes())
     if sha(a.base)!=report['candidate_sha256']:raise ValueError('base/source mismatch')
-    maps=dict(load_maps(a.maps));cols=('spatial','global_input','legal','cell','prep','search_visits','row_terminal_points','td');groups=[]
+    maps=dict(load_maps(a.maps));from katatank.duel_policy_admission import verify as admit
+    admission=admit(root,maps,a.tape_store);(out/'policy-admission.json').write_text(json.dumps(admission,indent=2)+'\n');cols=('spatial','global_input','legal','cell','prep','search_visits','row_terminal_points','td');groups=[]
     with tempfile.TemporaryDirectory() as tmp:
         oracle=Oracle(tmp);train,tf=prepare(range(19100,19148),oracle);hold,hf=prepare(range(68000,68040),oracle);td=build_td(tmp)
         for row in report['facts']:

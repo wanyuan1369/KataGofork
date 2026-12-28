@@ -1,0 +1,151 @@
+diff --git a/katatank/duel_window_search.py b/katatank/duel_window_search.py
+new file mode 100644
+index 00000000..06a9c127
+--- /dev/null
++++ b/katatank/duel_window_search.py
+@@ -0,0 +1,145 @@
++"""Frozen V1 public-encoding, real KataGo-component root reanalysis.
++Offline historical native teacher only; no rollout consumes taped actions,
++no opponent action is a policy target. No checkpoint update in this experiment.
++Selection strata are predeclared before any search; holdout geometries 4-5
++are assessed separately and never supplied to the training-feature shard.
++"""
++import argparse,collections,hashlib,json,math,time
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_2p_train import load_maps,new_arena
++from katatank.duel_provenance import identity,setup_id
++from katatank.checkpoint import load_checkpoint
++from katatank.simultaneous_search import NetworkEvaluator,encode
++from katatank.synchronous_training import GraphTable,WaveSearch,build_graph,build_node_stats,build_puct,build_fpu,build_selection,build_recompute
++from katatank.nn_features import ACTIONS
++from katatank.baby7_worker import FILE_SHA,ELF_SHA
++from katatank.duel_safe_fire import profile
++def digest(v):return hashlib.sha256(v).hexdigest()
++def native_sha(a):
++ raw,c=a.native_state_bytes();return digest(raw+bytes(c))
++def plan(census,split,seed):
++    ids=range(4) if split=='train' else range(4,6)
++    selected=[r for r in census['rows'] if r['index'] in ids]
++    raw=[];target={};fmeta={}
++    for r in selected:
++        i,s=r['index'],r['seat'];ticks=[d['tick'] for d in r['decisions']]
++        if len(set(ticks))!=len(ticks):raise ValueError('duplicate decisions')
++        for z,d in enumerate(r['decisions']):
++            key=(i,s,d['tick']);raw.append(key)
++            fmeta[key]=dict(window=bool(d['window']),emitted=int(d['emitted']),actual_hit=False)
++            if d['window']:
++                for offset in (0,1,2,4):
++                    if z>=offset:
++                        k=(i,s,ticks[z-offset]);target.setdefault(k,[]).append((d['tick'],offset))
++    for l in census['labels']:
++        k=(l['index'],l['seat'],l['tick'])
++        if k in fmeta:fmeta[k]['actual_hit']=True
++    rng=np.random.default_rng(seed)
++    ks=sorted(raw);n=len(target)
++    if n==0:raise ValueError('no windows in split')
++    base=sorted(ks[j] for j in rng.choice(len(ks),size=n,replace=False))
++    rows=[]
++    for k,reasons in sorted(target.items()):
++        rows.append(dict(index=k[0],seat=k[1],tick=k[2],group='window',source_windows=reasons,**fmeta[k]))
++    for k in base:rows.append(dict(index=k[0],seat=k[1],tick=k[2],group='uniform',source_windows=[],**fmeta[k]))
++    return rows
++def search_one(a,feat,hero,evaluator,n,depth,gb,libs):
++    start=time.monotonic()
++    with GraphTable(gb) as table,WaveSearch(table,*libs,evaluator,evaluator.fingerprint.encode(),depth,leaf_batch=min(4,n)) as search:
++        visits=search.run(a,n)
++        if not np.array_equal(visits.sum(1),[n,n]):raise ValueError('marginal budget')
++        rebuilt=np.zeros_like(visits)
++        joint=sorted(search.root_joint_visits.items())
++        legal=np.stack([encode(a,i)[2] for i in (0,1)])
++        for act,count in joint:
++            if count<=0 or len(act)!=2 or not all(0<=k<len(ACTIONS) and legal[i,k] for i,k in enumerate(act)):raise ValueError('root legality')
++            for i,k in enumerate(act):rebuilt[i,k]+=count
++        if not np.array_equal(rebuilt,visits) or np.any(visits[~legal]):raise ValueError('joint marginal mismatch')
++        root=search.root
++        nodes=list(search.nodes.values());ids={id(z):i for i,z in enumerate(nodes)}
++        node_records=[]
++        for z in nodes:
++            node_records.append(dict(id=ids[id(z)],depth=z.depth,tick=z.arena.tick,terminal=z.arena.terminal,state_sha=native_sha(z.arena),visits=z.visits,direct_source='counterfactual_native_terminal' if z.arena.terminal else 'frozen_network_bootstrap',direct=[[v.whiteWinProb,v.whiteLossProb] for v in z.direct],rooted_value=[float(v['winLossValueAvg']) for v in z.stats],children=[(list(k),ids[id(v)]) for k,v in sorted(z.children.items())]))
++        q=np.zeros_like(visits,dtype=np.float64)
++        for i,arms in enumerate(root.arms):
++            for k,arm in arms.items():q[i,k]=arm.snapshot(i,0)['winLossValueAvg']
++        out=dict(budget=n,actual_joint_total=sum(v for _,v in joint),root_id=ids[id(root)],joint=[(list(k),v) for k,v in joint],marginal=visits.tolist(),root_policy=root.priors.tolist(),q_wl=q.tolist(),root_visits=root.visits,root_values=[float(v['winLossValueAvg']) for v in root.stats],legal_indices=[np.flatnonzero(x).tolist() for x in legal],nodes=node_records,network_bootstrap_nodes=sum(not z['terminal'] for z in node_records),native_terminal_nodes=sum(z['terminal'] for z in node_records),seconds=time.monotonic()-start)
++        return out,visits[hero].copy(),q[hero].copy()
++def main():
++    p=argparse.ArgumentParser()
++    for k in ('maps','facts','census','tapes','base','out','split'):p.add_argument('--'+k,required=True)
++    p.add_argument('--shard',default=None,help='index:seat deterministic partition of complete plan');p.add_argument('--seed',type=int,default=838120);p.add_argument('--budgets',default='8,32');p.add_argument('--depth',type=int,default=4);p.add_argument('--plan-only',action='store_true');o=p.parse_args()
++    if profile()!='locked-flight-2p-v3' or o.split not in ('train','holdout'):raise ValueError('scope/profile')
++    torch.set_num_threads(1);torch.manual_seed(o.seed)
++    budgets=[int(v) for v in o.budgets.split(',')]
++    if budgets!=[8,32] or o.depth!=4:raise ValueError('frozen experimental budgets')
++    out=Path(o.out);out.mkdir(exist_ok=False)
++    src=Path(o.facts);csrc=Path(o.census)
++    facts=json.loads(src.read_bytes());census=json.loads(csrc.read_bytes());maps=load_maps(o.maps)[:6]
++    split_ids=set(range(4) if o.split=='train' else range(4,6))
++    rows=plan(census,o.split,o.seed)
++    all_plan_sha=digest(json.dumps(rows,separators=(',',':'),sort_keys=True).encode())
++    if o.shard is not None:
++        ii,ss=map(int,o.shard.split(':'))
++        if ii not in split_ids or ss not in (0,1):raise ValueError('unknown shard')
++        rows=[r for r in rows if (r['index'],r['seat'])==(ii,ss)]
++    model=load_checkpoint(o.base,allow_v17=True)
++    trained=set(model.state.get('tank_train_maps',[]));held={maps[i][0] for i in (4,5)}
++    if trained&held:raise ValueError('holdout exposure in base')
++    e=NetworkEvaluator(model.model.eval())
++    srcid=identity()
++    if srcid['dirty']:raise ValueError('not frozen')
++    manifest=dict(schema='katatank-window-reanalysis-v1',source=srcid,scope=o.split,shard=o.shard,full_plan_sha256=all_plan_sha,source_facts_sha256=digest(src.read_bytes()),source_census_sha256=digest(csrc.read_bytes()),source_maps_hash=digest(Path(o.maps).read_bytes()),model_sha256=digest(Path(o.base).read_bytes()),model_fingerprint=e.fingerprint,trained_geometry=sorted(trained),split_geometry=[maps[i][0] for i in sorted(split_ids)],seed=o.seed,depth=o.depth,budgets=budgets,rows=rows,window_selection='all audited windows plus offsets 1,2,4 decisions before, dedup; equal cardinality deterministic uniform without replacement across this split',label_scope='own original actual terminal score from immutable tape; bootstrap is fresh frozen network from counterfactual search, noncontiguous roots not TD trajectory. No deployment search or opponent-action supervision.')
++    (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
++    if o.plan_only:print('planned',len(rows),flush=True);return
++    native=out/'native';native.mkdir()
++    gb=build_graph(native);libs=(build_node_stats(native),build_puct(native),build_fpu(native),build_selection(native),build_recompute(native))
++    fire=np.array([bool(v.get('fire')) for v in ACTIONS])
++    byroot=collections.defaultdict(list)
++    for r in rows:byroot[(r['index'],r['seat'],r['tick'])].append(r)
++    outrows=[];features=[];metrics=collections.defaultdict(lambda:collections.Counter());tapes=[]
++    with (out/'roots.jsonl').open('x',buffering=1) as handle:
++      for f in facts:
++        i,s=f['index'],f['seat']
++        if i not in split_ids or (o.shard is not None and (i,s)!=(ii,ss)):continue
++        geom,row=maps[i];raw=(Path(o.tapes)/f'{i}-{s}.json').read_bytes();tape=json.loads(raw)
++        if (f['map']!=geom or setup_id(row)!=f['setup'] or digest(raw)!=f['tape_sha'] or f['outcome']!='valid' or f['native_fallback_frames']!=0 or f['source']['dirty'] or f['opponent']!={'file':FILE_SHA,'library':ELF_SHA,'native':True,'clock':True,'budget_ms':15.} or f['calls']!=[len(tape)]*2 or not all(0<v<=100 for v in f['peak_ms'])):raise ValueError('bad source trace')
++        a=new_arena(row);actual_window=0;actual_selected=0
++        for tick,acts in tape:
++            assert a.tick==tick and not a.terminal
++            if tick>=60 and (i,s,tick) in byroot:
++                feat=encode(a,s);mask=feat[2]
++                for r in byroot[i,s,tick]:
++                    if bool(mask[fire].any())!=r['window']:raise ValueError('audited mask changed')
++                    for n in budgets:
++                        z,visits,q=search_one(a,feat,s,e,n,o.depth,gb,libs)
++                        rec=dict(**r,map=geom,root_state_sha=native_sha(a),actual_terminal_points=f['score'],source_tape_sha=f['tape_sha'],**z)
++                        handle.write(json.dumps(rec,separators=(',', ':'))+'\n')
++                        outrows.append(rec)
++                        if o.split=='train':features.append((*feat,visits,q,float(f['score']),i,s,tick,n,0 if r['group']=='window' else 1))
++                        m=metrics[(r['group'],n,i)]
++                        m.update(rows=1,legal_fire_rows=int(r['window']),fire_visited_rows=int(visits[fire].sum()>0),fire_visits=int(visits[fire].sum()),total_visits=int(visits.sum()),multi_action_rows=int(np.count_nonzero(visits)>1),joint_diversity=len(z['joint']),own_action_diversity=int(np.count_nonzero(visits)),native_terminal_nodes=z['native_terminal_nodes'],network_bootstrap_nodes=z['network_bootstrap_nodes'],actual_hit_rows=int(r['actual_hit']),hit_fire_visited_rows=int(r['actual_hit'] and visits[fire].sum()>0))
++                    actual_selected+=1
++            a.advance(acts)
++        points,_=a.scores()
++        if not a.terminal or native_sha(a)!=f['terminal_sha'] or float(points[s])!=f['score']:raise ValueError('replayed terminal mismatch')
++        tapes.append(dict(index=i,seat=s,map=geom,tape_sha=f['tape_sha'],score=float(points[s]),terminal_sha=f['terminal_sha'],selected_rows=actual_selected))
++        print(f'map {i} seat{s}: completed {actual_selected} roots x {len(budgets)}',flush=True)
++    e.verify()
++    if len(outrows)!=len(rows)*len(budgets):raise ValueError('root count')
++    if features:
++        cols=('spatial','global_input','legal','cell','prep','search_visits','search_q_wl','actual_terminal_points','index','seat','tick','budget','group')
++        np.savez_compressed(out/'train-features.npz',**dict(zip(cols,map(np.stack,zip(*features)))))
++    summary=[dict(group=g,budget=n,index=i,**dict(m)) for (g,n,i),m in sorted(metrics.items())]
++    aggregate=[]
++    for group in ('window','uniform'):
++        for n in budgets:
++            counter=collections.Counter()
++            for (g,b,i),m in metrics.items():
++                if g==group and b==n:counter.update(m)
++            aggregate.append(dict(group=group,budget=n,**dict(counter)))
++    report=dict(manifest_sha256=digest((out/'manifest.json').read_bytes()),roots_sha256=digest((out/'roots.jsonl').read_bytes()),features_sha256=digest((out/'train-features.npz').read_bytes()) if features else None,source=srcid,split=o.split,tapes=tapes,aggregate=aggregate,by_map=summary,raw_root_count=len(outrows),mean_seconds=float(np.mean([r['seconds'] for r in outrows])),network_bootstrap_only_is_not_terminal_win=True)
++    (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
++    print(json.dumps(aggregate),flush=True)
++if __name__=='__main__':main()

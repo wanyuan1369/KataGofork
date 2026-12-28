@@ -1,0 +1,37 @@
+{
+  "subcell-v2-game-study": {
+    "base": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_sha": "8f8b17911c3434211815bfb7a9c78c3b14bfe22f",
+    "tree": "51fd65f9d19b0f29f397ea9add49cffb46ed5aec",
+    "patch_sha256": "2608c16cc0724c69341685b49f10027fb755d26ab6a50989f82311e4e2bbe3c6",
+    "file": "subcell-v2-game-study.patch",
+    "paths": [
+      "katatank/duel_actual_fire_labels.py",
+      "katatank/duel_approach_search.py",
+      "katatank/duel_custom_timing_curriculum.py",
+      "katatank/duel_feature_audit.py",
+      "katatank/duel_feature_reencode.py",
+      "katatank/duel_feature_train.py",
+      "katatank/duel_fire_practice.py",
+      "katatank/duel_policy_custom_eval.py",
+      "katatank/duel_policy_sanity.py",
+      "katatank/duel_subcell_features.py",
+      "katatank/duel_target_conflict.py",
+      "katatank/duel_timing.py",
+      "katatank/duel_train_actual_pairs.py",
+      "katatank/duel_warm_pool.py",
+      "katatank/nn_features.py",
+      "katatank/trainer_step.py"
+    ]
+  },
+  "window-search": {
+    "base": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_experiment_sha": "f53122dc14b26ccdfa30d141e6a944a915e308f1",
+    "tree": "ff6bbc6a1aa2a7c71f25aca75b42ab79176c4e0a",
+    "patch_sha256": "a6a38fe7ecc9fd29aa027d8f1402c884d99c22c21bc14a6b754c3e6e92bbb575",
+    "file": "window-search.patch",
+    "paths": [
+      "katatank/duel_window_search.py"
+    ]
+  }
+}
