@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R78.json",
+      "immutable_round": "katatank/rounds/R79.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -466,7 +466,7 @@
     ],
     "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R78.json",
+    "latest_evidence_ledger": "katatank/rounds/R79.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,16 +578,17 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R78.json",
+      "ledger": "katatank/rounds/R79.json",
       "release": "BLOCKED",
       "new_responsive_Baby_matches": 0,
-      "side_receipts": 30,
-      "mirror_physical_frames": 1876,
-      "strict_recomputed_target_rejected": 1,
-      "stored_target_rows": 238,
-      "matched_optimizer_steps": 2040,
-      "local_student_losses": 47,
-      "local_student_timeouts": 1,
+      "side_receipts": 31,
+      "own_course_natural_games": 48,
+      "active_wins_teacher": 14,
+      "actual_pvt_rows": 971,
+      "guide_rows": 580,
+      "guide_over100": 578,
+      "control_over100": 385,
+      "student_trained": false,
       "live": "BLOCKED"
     },
     "current_actionable_tasks": [
@@ -914,6 +915,12 @@
         "id": "STORED_REFLECTION_AND_DATA_DIVERSITY",
         "diagnosis": "One physical reflection of all original stored targets is valid and now explicitly admitted using the actual independent source receipt. Same-budget randomized augmentation improves numeric rank but not matched pure-student outcomes or independent offensive wins.",
         "acceptance": "Retain validated stored-target symmetry as optional original training procedure; generate genuinely new diverse natural-terminal original-search datasets including negative examples, multi-action processed targets and actual alternative exploration. Compare affordable original V15 capacities with actual local deadlines and later verified true native standard opponent, no mirror win double-counting."
+      },
+      {
+        "status": "open",
+        "id": "GUIDED_MULTIACTION_FULL_TRAINING",
+        "diagnosis": "New softened prior permits real multiple-root action exploration and true active wins across original-C complete own-course games. Teacher is too slow to deploy, student improvement remains unverified. Fresh original V15 B4C32 passed limited local actor probing, B6C96 did not.",
+        "acceptance": "On all 580 registered guide rows including win/draw/loss, train independent original V15 B2C16 and B4C32 with same seed, sample order and budget, actual original policy/value/TD loss and original warmup. Bind all three independent receipts and complete natural tapes. Compare initial and trained pure NN on new maps both seats under true local deadlines; test exact native Baby only after transferable evidence."
       }
     ]
   }
