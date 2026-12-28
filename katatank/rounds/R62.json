@@ -1,0 +1,503 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R62",
+  "previous": {
+    "round": "R61",
+    "path": "katatank/rounds/R61.json",
+    "sha256": "80aab68be85e671907198d2b93349ab73e4d918c96c7217e94da02bb4360c602",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "PUBLIC_PROOF_GAP",
+      "PRESERVE_REJECTION",
+      "UNRESOLVED_IS_UNKNOWN",
+      "OWN_SEQUENCE_TO_PURE_POLICY",
+      "NATIVE_WINS",
+      "INDEPENDENT",
+      "NEXT_REVIEWED_TRAINING"
+    ],
+    "private_verified_queue_seed": "S7Q4",
+    "private_queue_revision": 5,
+    "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "status": "36 actual single-bit offline game interventions: 2 conditional enemy hits, 8 actual self hits, 12 misses, 14 unresolved. No existing public safety profiles cover the 36 states. Fresh independent scripted curriculum produced 48 hits in 12 teacher games, not against Baby."
+  },
+  "release": "BLOCKED",
+  "evidence_sha256": {
+    "r62-complete-tests.log": "46ce9cddd32737f862944f5ff01ecf0666d2e020d99bba299671426bbbfeeeb6",
+    "r62-final-next.json": "1b4836e661c08fd5d2def389d87ecfe7520dbd325a0b8eba9bf0d04e3919a587",
+    "r62-two-observations.json": "0dc14f6a0e9261e78ee85131f02b78df18d84d89ae51a2f3d3db06ca11b6dc9d",
+    "own-course-review-1.json": "1a790692150e0aec6dc82947277a40e19268df7ced17ce2e2ff3d725f317ff65",
+    "own-mass-review-1.json": "4bb2ab44ee5d4f214118727a877f4b026f87d070383c68f55fe16643fa3a2d56",
+    "research-observations/index.json": "bde082742f65f431f98e22945668d491931e475510246d21254c7e4bea4e64bd",
+    "research-observations/receipt-OwnDynamicSequence1.json": "3090b6adf4b929a695baf6dbf6d3fca27b9d2f70766614564c6cd4ec7443d6b1",
+    "research-observations/receipt-OwnDynamicFireMass1.json": "9ed46a42c8655a43b46af2457a90d5ae3689499f626f20e70f84a97bb4439e0b",
+    "dynamic-fit-prereg.json": "6f8526407e61ca690430a1e31d2a0836f6b98dcc85ecf1a545588ef4810964c5",
+    "dynamic-course-eval-prereg.json": "c20d40a9a3528f903fb052371c9dba72637ab2993fc9c2bcb8cad1cbce545755",
+    "dynamic-type-control-prereg.json": "a94790b968e22d34116370722b024a95161558994ff5b4cb80abd052d8417c47",
+    "dynamic-course-immutable-handoff.json": "455d61dfd68b237a149b1e92f5ee5facc59a83e15d4ce98d83fb5eb6bbe60ad7",
+    "dynamic-course-final-summary.json": "b8813e61f9b3fd3b82a9d9c9c26a50b30466158d89f0a4138d3ef270123bc310",
+    "dynamic-fire-mass-audit/diagnosis.json": "78597322bab34313cdedb2126cef40c3eab0257b46caecd310a7d609b235247e",
+    "dynamic-fire-mass-audit/decision.json": "ab73c468677b72445373a1fed08ec17639ea068f3d840b82e796c1ea42b3899e",
+    "github-r61-final.json": "9d78800616299f8bff2f629c852629598fc1d48cc73ee8bb8915781bce065f22",
+    "r62-support-probe.json": "e18f0d2e2a9aec7871ff95e5e921d6671581ae6afcd4771f3b28dba913f80cc8",
+    "r62-real-training-fidelity.json": "0336067211ed74818a6093f11b294b639aeb53ce08ef10f49f950a88f5c4fbe3",
+    "r62-verified-raw-joint-targets.json": "eae6c2170f71ef6f512f8ba75f14d914f1edb598a4f9af79bbfe527804eb00dc",
+    "root-coverage-evidence-index.json": "632bb1ee068c421f968996a60bc6716edafa367712ad584aae103f0d322f8e99",
+    "root-coverage-summary.json": "1728c4ac6973f8ccc118bf3a9a66c734961fe6f61538d53c0f1fcfef0e922690",
+    "root-coverage-map-scope.json": "89d52edb57bf0866d35d25c7b6f30e4d773ba8676f14b485c9521b1deea7e0f1",
+    "round-queue/receipt-S7Q4.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "S7Q4/next.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "root-coverage-patch.diff": "fa10b20a3fa2c11bb205b2826715f7ba1c1a977f407257c440b292328920a0a7",
+    "root-coverage-tests.log": "07441425e01bfa3aef8cb5c63b5bd7f70ec4a87b1e3019aff768bcaec51a1ae7",
+    "root-coverage-preregister.json": "9b4f10e10882e546e4b55232fdabc46dd42cab233101b0dac2bff4c17666b1be",
+    "root-coverage-summary.py": "eaa1d607179a0ebf04d59b996aa600ba93d7e92a625653563a6c33373760c6b1",
+    "root-coverage-sequential/report.json": "b3511dd597457b31c0c273027f19a2f151594c3c92ecbb727f4fb5613ef70139",
+    "root-coverage-sequential/roots.jsonl": "7aa65c2a185a0d1ea5fa6ea476f46d1b390dc7c6effa338dd645349c0e958ca0",
+    "root-coverage-wave2/report.json": "83002eea40123600e69f9b439b27e809c0f9010b677de776bebfaf4e06cb2bc6",
+    "root-coverage-wave2/roots.jsonl": "0b591200bbd2a4e458d920ffb4976bcb0ff8d39df4b369f5b3492f4d4ebee2a4",
+    "dynamic-course-plan/prereg.json": "918f565149328e00076972f7291a5d2c4f8eb08689d7290f50a35520d529af43",
+    "dynamic-fit-pvt-r2/report.json": "144a9680c83690c5deee0fee3591e4f5f9dc71056cae32e43d6a25d3d342bc62",
+    "dynamic-fit-pvt-r2/candidate.ckpt": "190034fb5f4ef3383e7d7bcf51990d6871d7cf06e879e26fed0b03535f962612",
+    "dynamic-fit-sequence-r2/report.json": "26af85e7e5a19948c36847d1d25e14acb500f4e36cbfd007b6658e39007a7e63",
+    "dynamic-fit-sequence-r2/candidate.ckpt": "fc9e645bd4c77da68dade9a3b8189cef6fe68aa69386ac6a8ee74b5d52f3fed4",
+    "dynamic-eval-base/report.json": "e947efe1275bf4fce234f58f9ece7ef1a0dc538974009090253a37149585c376",
+    "dynamic-eval-pvt/report.json": "803928efb8d3a6cf87d1b76b5d91cefc154606e3dee49653cac2cc9bfe0028a0",
+    "dynamic-eval-sequence/report.json": "670817c13d09312137df9c62e2940becf9d7c14a2434992980758fb13629ae5d",
+    "dynamic-eval-teacher/report.json": "d8069a651b3aeca8edf95b6c4375d4b6ccfe9d204d6411bef435d9a4462e5060",
+    "dynamic-type-pvt/report.json": "b9adac97a98d01f109fa1cff5c513c19890278709f289817adc5269f1d8ff846",
+    "dynamic-type-sequence/report.json": "4cf7b62c2dbc53250adf2c26c8eeb47eea9b301e2dfb48f340e8e0aadda748ad"
+  },
+  "scope": "Entirely local 2P. This round has 16 scoped learner/teacher generated-course evaluations plus 8 post-main first-chassis interventions and 128 offline search probes, NOT 24 standard starts, 128 matches or any new Baby/official games.",
+  "fidelity_note": "katatank/DUEL_RUNTIME_FIDELITY.md",
+  "true_training": {
+    "initial_weight": "efb404c9610496ff6cfd044eca9420f4b50a0773957226ced9cb8bbfd9c7d48f",
+    "actual_root_labels": {
+      "rows": 324,
+      "total_raw_visits": 2592,
+      "multiple_children_rows": 156,
+      "rows_with_any_legal_fire": 100,
+      "actual_fire_visit_weight": 406
+    },
+    "own_second_hit_prefix_rows": 92,
+    "matching_steps_per_arm": 36,
+    "matching_sampled_rows_per_arm": 288,
+    "candidate_weights": {
+      "pvt": "190034fb5f4ef3383e7d7bcf51990d6871d7cf06e879e26fed0b03535f962612",
+      "sequence": "fc9e645bd4c77da68dade9a3b8189cef6fe68aa69386ac6a8ee74b5d52f3fed4"
+    },
+    "initial_0_step_failures": {
+      "pvt": {
+        "log": "dynamic-fit-pvt.log",
+        "sha": "9fc053482f388ad6c7763f18905782a7ca532715aef1ebf8416591338792fa8d",
+        "optimizer_steps": 0,
+        "reason": "unexpected sequence_choice_batch argument before first update"
+      },
+      "sequence": {
+        "log": "dynamic-fit-sequence.log",
+        "sha": "9fc053482f388ad6c7763f18905782a7ca532715aef1ebf8416591338792fa8d",
+        "optimizer_steps": 0,
+        "reason": "unexpected sequence_choice_batch argument before first update"
+      }
+    },
+    "no_promotion": true,
+    "history_free": true
+  },
+  "actual_observations": [
+    {
+      "id": "OwnDynamicSequence1",
+      "evidence_receipt": "3090b6adf4b929a695baf6dbf6d3fca27b9d2f70766614564c6cd4ec7443d6b1",
+      "facts": {
+        "base": {
+          "win": 0,
+          "draw": 1,
+          "loss": 3,
+          "windows": 10,
+          "requests": 0,
+          "shots": 0,
+          "hits": 0,
+          "self_hits": 0,
+          "second_hit_games": 0
+        },
+        "pvt": {
+          "win": 0,
+          "draw": 1,
+          "loss": 3,
+          "windows": 10,
+          "requests": 0,
+          "shots": 0,
+          "hits": 0,
+          "self_hits": 0,
+          "second_hit_games": 0
+        },
+        "sequence": {
+          "win": 0,
+          "draw": 0,
+          "loss": 4,
+          "windows": 0,
+          "requests": 0,
+          "shots": 0,
+          "hits": 0,
+          "self_hits": 0,
+          "second_hit_games": 0
+        },
+        "teacher": {
+          "win": 0,
+          "draw": 0,
+          "loss": 4,
+          "windows": 34,
+          "requests": 34,
+          "shots": 16,
+          "hits": 16,
+          "self_hits": 0,
+          "second_hit_games": 4
+        },
+        "forced-type-pvt": {
+          "win": 0,
+          "draw": 0,
+          "loss": 4,
+          "windows": 36,
+          "requests": 0,
+          "shots": 0,
+          "hits": 0,
+          "self_hits": 0,
+          "second_hit_games": 0
+        },
+        "forced-type-sequence": {
+          "win": 0,
+          "draw": 0,
+          "loss": 4,
+          "windows": 0,
+          "requests": 0,
+          "shots": 0,
+          "hits": 0,
+          "self_hits": 0,
+          "second_hit_games": 0
+        }
+      },
+      "open": [
+        "SEQUENCE_TRANSFER",
+        "ELIGIBLE_POLICY_FIRE",
+        "MOTION_REGRESSION",
+        "PREPARATION_NOT_SUFFICIENT"
+      ],
+      "may_promote": false
+    },
+    {
+      "id": "OwnDynamicFireMass1",
+      "evidence_receipt": "9ed46a42c8655a43b46af2457a90d5ae3689499f626f20e70f84a97bb4439e0b",
+      "facts": {
+        "windows": 46,
+        "unique_maps": 2,
+        "verified_decisions": 1478,
+        "fire_mass_min": 0.015582944266498089,
+        "fire_mass_max": 0.20437431568279862,
+        "fire_mass_median": 0.1245012916624546,
+        "changed_actions": 0,
+        "same_motion_fire_rejected": 46,
+        "new_games": 0
+      },
+      "open": [
+        "LEARN_FIRE_MASS",
+        "JOINT_MOVEMENT_FIRE"
+      ],
+      "may_promote": false
+    }
+  ],
+  "root_coverage": {
+    "source": "6141e7afc826c2d195512ab17c8414c5efa060a8",
+    "configs": [
+      0,
+      2
+    ],
+    "probes": 128,
+    "hero_seat": {
+      "sequential": {
+        "8/legal_fire_window": {
+          "unique_children_0_and_2": [
+            2.125,
+            2.125
+          ],
+          "entropy_bits_0_and_2": [
+            0.8225299787950358,
+            0.8225299787950358
+          ],
+          "raw_fire_visits_0_and_2": [
+            48,
+            48
+          ],
+          "original_threshold_trigger_events": 8
+        },
+        "8/no_fire_window": {
+          "unique_children_0_and_2": [
+            2,
+            2
+          ],
+          "entropy_bits_0_and_2": [
+            0.954434002924965,
+            0.954434002924965
+          ],
+          "raw_fire_visits_0_and_2": [
+            0,
+            0
+          ],
+          "original_threshold_trigger_events": 8
+        },
+        "32/legal_fire_window": {
+          "unique_children_0_and_2": [
+            4.375,
+            4.375
+          ],
+          "entropy_bits_0_and_2": [
+            1.6886943374447307,
+            1.7039285931115924
+          ],
+          "raw_fire_visits_0_and_2": [
+            164,
+            162
+          ],
+          "original_threshold_trigger_events": 37
+        },
+        "32/no_fire_window": {
+          "unique_children_0_and_2": [
+            5,
+            5
+          ],
+          "entropy_bits_0_and_2": [
+            1.9971817414647544,
+            2.010537256656525
+          ],
+          "raw_fire_visits_0_and_2": [
+            0,
+            0
+          ],
+          "original_threshold_trigger_events": 43
+        }
+      },
+      "wave2": {
+        "8/legal_fire_window": {
+          "unique_children_0_and_2": [
+            2.5,
+            2.5
+          ],
+          "entropy_bits_0_and_2": [
+            1.2028195311147831,
+            1.2028195311147831
+          ],
+          "raw_fire_visits_0_and_2": [
+            41,
+            41
+          ],
+          "original_threshold_trigger_events": 9
+        },
+        "8/no_fire_window": {
+          "unique_children_0_and_2": [
+            3,
+            3
+          ],
+          "entropy_bits_0_and_2": [
+            1.4056390622295665,
+            1.4056390622295665
+          ],
+          "raw_fire_visits_0_and_2": [
+            0,
+            0
+          ],
+          "original_threshold_trigger_events": 8
+        },
+        "32/legal_fire_window": {
+          "unique_children_0_and_2": [
+            4.5,
+            4.5
+          ],
+          "entropy_bits_0_and_2": [
+            1.8324201710622594,
+            1.8324201710622594
+          ],
+          "raw_fire_visits_0_and_2": [
+            152,
+            152
+          ],
+          "original_threshold_trigger_events": 25
+        },
+        "32/no_fire_window": {
+          "unique_children_0_and_2": [
+            5,
+            5
+          ],
+          "entropy_bits_0_and_2": [
+            1.9971817414647544,
+            1.9971817414647544
+          ],
+          "raw_fire_visits_0_and_2": [
+            0,
+            0
+          ],
+          "original_threshold_trigger_events": 39
+        }
+      }
+    },
+    "joint_compatibility": {
+      "raw_compatible": true,
+      "synthetic_negative_count": 120,
+      "scope": "Synthetic incompatible corners are not outputs of official selection pruning. A coupling is required only when claiming an observed-support joint."
+    },
+    "training": false,
+    "new_games": 0,
+    "limitation": "16 earlier train roots repeatedly used for four controls, not independent trials or blind. One layout had also been a different experiment stage-near validation geometry. Raw visits are not transformed training labels."
+  },
+  "source_8_path_check": {
+    "refs": {
+      "official": "74ba865fe380a9b5805749a2feae04c693c4bda5",
+      "pristine": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
+      "research": "d62958885ddf69f8ef701408e100e615b5f4b1ae"
+    },
+    "path_blobs": {
+      "cpp/program/play.cpp": {
+        "official": "0cf3f02e5c6cdfec4a1d42574006e51169e41010",
+        "pristine": "0cf3f02e5c6cdfec4a1d42574006e51169e41010",
+        "research": "0cf3f02e5c6cdfec4a1d42574006e51169e41010"
+      },
+      "cpp/search/searchresults.cpp": {
+        "official": "645e4e32102078e41ebde6698de0f2b54110070f",
+        "pristine": "645e4e32102078e41ebde6698de0f2b54110070f",
+        "research": "645e4e32102078e41ebde6698de0f2b54110070f"
+      },
+      "cpp/search/searchexplorehelpers.cpp": {
+        "official": "e650110f411ff325e064ab428953e32578e3f016",
+        "pristine": "e650110f411ff325e064ab428953e32578e3f016",
+        "research": "e650110f411ff325e064ab428953e32578e3f016"
+      },
+      "cpp/search/searchparams.cpp": {
+        "official": "17075ef29510328e10bbc9381b2e763559c685ae",
+        "pristine": "17075ef29510328e10bbc9381b2e763559c685ae",
+        "research": "17075ef29510328e10bbc9381b2e763559c685ae"
+      },
+      "cpp/configs/training/selfplay1.cfg": {
+        "official": "100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb",
+        "pristine": "100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb",
+        "research": "100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb"
+      },
+      "python/train.py": {
+        "official": "673bc76f8f975cb27e4dae215dbaa2cb2d0e815f",
+        "pristine": "a425910d96c0c7f66940e212b7c976bb1babf7d3",
+        "research": "a425910d96c0c7f66940e212b7c976bb1babf7d3"
+      },
+      "python/katago/train/data_processing_pytorch.py": {
+        "official": "02e61dcb017b7464300e3193bcfe8d44aef37ea3",
+        "pristine": "d0f8dfe4c928a38514718b69da8087e1f778eaa3",
+        "research": "d0f8dfe4c928a38514718b69da8087e1f778eaa3"
+      },
+      "python/katago/train/model_pytorch.py": {
+        "official": "fb2a85c2d0595f74bac5ee538096441b52a34f4e",
+        "pristine": "fb2a85c2d0595f74bac5ee538096441b52a34f4e",
+        "research": "fb2a85c2d0595f74bac5ee538096441b52a34f4e"
+      }
+    },
+    "precise_scope": "This is an 8-path identity check, not runtime parity. Go Play::extractPolicyTarget uses getPlaySelectionValues, not raw edge visits; this adaptation currently retains verified raw simultaneous marginals with joint provenance."
+  },
+  "private_queue": {
+    "round": "S7Q4",
+    "revision": 5,
+    "prior_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "state": "needs_new_reviewed_repair",
+    "separate_observation_receipts": 2,
+    "no_auto_deploy": true
+  },
+  "actual_previous_ci": {
+    "id": 52249561218,
+    "conclusion": "failure",
+    "status": "completed",
+    "jobs": [
+      {
+        "id": 161577408593,
+        "name": "compare",
+        "conclusion": "failure"
+      },
+      {
+        "id": 161577408856,
+        "name": "separate-controller / independent",
+        "conclusion": "failure"
+      },
+      {
+        "id": 161577408988,
+        "name": "evidence-contract",
+        "conclusion": "success"
+      },
+      {
+        "id": 161577409178,
+        "name": "separate-controller / optimizer-probes",
+        "conclusion": "failure"
+      },
+      {
+        "id": 161577409353,
+        "name": "separate-controller / semantic-probes",
+        "conclusion": "failure"
+      },
+      {
+        "id": 161577411197,
+        "name": "separate-controller / controller-staging",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 161577655896,
+        "name": "required-verdict",
+        "conclusion": "failure"
+      }
+    ]
+  },
+  "next": [
+    {
+      "status": "open",
+      "id": "SEQUENCE_TRANSFER",
+      "diagnosis": "The teacher can obtain second hits; network imitation did not match autonomous heldout outcomes.",
+      "acceptance": "Require multiple independent generated maps and both seats with multiple distinct owned game hits on complete, valid pure-network games; teacher logits or its victories cannot count."
+    },
+    {
+      "status": "open",
+      "id": "ELIGIBLE_POLICY_FIRE",
+      "diagnosis": "PVT creates eligible actions but never requests them.",
+      "acceptance": "Compare fire mass on actual allowed action sets, with dynamic positive and wait controls. Preserve policy outside certified states. Require actual emissions and opponent damage; attempts alone do not count."
+    },
+    {
+      "status": "open",
+      "id": "MOTION_REGRESSION",
+      "diagnosis": "The sequence-trained network created fewer legal opportunities than its matched PVT control.",
+      "acceptance": "Keep the matched baseline. Check movement-only behavior in states that have no certified firing action before increasing imitation weight."
+    },
+    {
+      "status": "open",
+      "id": "PREPARATION_NOT_SUFFICIENT",
+      "diagnosis": "Changing only the initial chassis increased opportunities but did not produce a hit.",
+      "acceptance": "Separate actual autonomous chassis decisions, movement and conditional firing. Do not count forced-choice games as autonomous wins."
+    },
+    {
+      "status": "open",
+      "id": "LEARN_FIRE_MASS",
+      "diagnosis": "Even summed over legal fire actions the frozen policy assigns less than half its mass to that group on all measured windows.",
+      "acceptance": "Use genuine new training maps to learn a calibrated conditional firing preference; grouped argmax alone cannot repair these measurements."
+    },
+    {
+      "status": "open",
+      "id": "JOINT_MOVEMENT_FIRE",
+      "diagnosis": "Flipping just the fire bit would yield an uncertified action in every measured opportunity.",
+      "acceptance": "Train or compare entire allowed movement/turn/fire actions, and preserve the old baseline actions on no-window states. Do not weaken the public certificate."
+    },
+    {
+      "status": "open",
+      "id": "ORIGINAL_POLICY_TARGET",
+      "diagnosis": "Real original Go selfplay extracts processed play-selection weights, not the raw edge visits currently fed into the Tank actor.",
+      "acceptance": "Add a separate original-style int16 policy target, preserving raw marginal/joint actions, true behavior tape, separate sampling provenance and Q weights; verify when two requested seat marginals admit a joint on observed support. Show original numeric controls and actual learner input. Do not train from the coverage-only diagnostic."
+    },
+    {
+      "status": "open",
+      "id": "NATIVE_WINS",
+      "diagnosis": "No new Baby games in this round and no evidence of standard wins.",
+      "acceptance": "Frozen original starts and multiple maps/seats must beat an unmodified opponent before blind games or deployment claims."
+    },
+    {
+      "status": "open",
+      "id": "INDEPENDENT",
+      "diagnosis": "R61 real Actions still red; candidate test success does not validate independent authority.",
+      "acceptance": "Do not alter pristine master or discharge independent controller failures locally."
+    }
+  ]
+}

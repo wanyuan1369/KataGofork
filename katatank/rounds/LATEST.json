@@ -1,19 +1,21 @@
 {
-  "round": "R61",
-  "path": "katatank/rounds/R61.json",
-  "sha256": "80aab68be85e671907198d2b93349ab73e4d918c96c7217e94da02bb4360c602",
+  "round": "R62",
+  "path": "katatank/rounds/R62.json",
+  "sha256": "4fb52621c3bf1724dc73480c0d314084320322343f5ae7004cd03cf89cd5ab80",
   "release": "BLOCKED",
   "open_task_ids": [
-    "PUBLIC_PROOF_GAP",
-    "PRESERVE_REJECTION",
-    "UNRESOLVED_IS_UNKNOWN",
-    "OWN_SEQUENCE_TO_PURE_POLICY",
+    "SEQUENCE_TRANSFER",
+    "ELIGIBLE_POLICY_FIRE",
+    "MOTION_REGRESSION",
+    "PREPARATION_NOT_SUFFICIENT",
+    "LEARN_FIRE_MASS",
+    "JOINT_MOVEMENT_FIRE",
+    "ORIGINAL_POLICY_TARGET",
     "NATIVE_WINS",
-    "INDEPENDENT",
-    "NEXT_REVIEWED_TRAINING"
+    "INDEPENDENT"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "36 actual single-bit offline game interventions: 2 conditional enemy hits, 8 actual self hits, 12 misses, 14 unresolved. No existing public safety profiles cover the 36 states. Fresh independent scripted curriculum produced 48 hits in 12 teacher games, not against Baby."
+  "status": "Raw-joint targets and genuine original-backbone training verified, but no heldout transfer. Even summed fire probability <0.205 in all 46 measured legal windows; four strong original-method distinctions remain, including postprocessed targets. Two nonpromoting auxiliary receipts in addition to unchanged training-queue revision 5."
 }

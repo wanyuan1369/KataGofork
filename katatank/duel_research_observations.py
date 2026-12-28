@@ -1,0 +1,49 @@
+"""Append-only non-promoting auxiliary evidence. Reviewers provide typed local
+manifests, not commands. The main accepted training queue remains authoritative.
+A new run of the same type can be ingested with no rewrite of planner code.
+"""
+import argparse,fcntl,hashlib,json,os,re,tempfile
+from pathlib import Path
+from katatank.duel_course_review import derive as six_arm_review,need,H,inside
+from katatank.duel_fire_mass_review import run as mass_review
+def derive(root,manifest,parent):
+ schema=json.loads(Path(manifest).read_bytes()).get("schema");handlers={"katatank-own-course-six-arm-review-v1":six_arm_review,"katatank-own-course-fire-mass-v1":mass_review}
+ if schema not in handlers:raise ValueError("unreviewed observation schema")
+ return handlers[schema](root,manifest,parent)
+def canonical(z):return (json.dumps(z,sort_keys=True,separators=(',',':'),ensure_ascii=False)+'\n').encode()
+def atomic(p,data):
+ fd,temp=tempfile.mkstemp(dir=p.parent)
+ try:
+  with os.fdopen(fd,'wb') as f:f.write(data);f.flush();os.fsync(f.fileno())
+  os.replace(temp,p)
+  fd=os.open(p.parent,os.O_RDONLY);os.fsync(fd);os.close(fd)
+ finally:
+  if os.path.exists(temp):os.unlink(temp)
+def enroll(root,manifest,parent):
+ root=Path(root).resolve();mf=Path(manifest).resolve();need(root in mf.parents,'manifest outside private root')
+ record=derive(root,mf,parent);need(re.fullmatch(r'[A-Za-z0-9-]{1,50}',record['batch']),'unsafe batch ID');d=root/'research-observations';d.mkdir(exist_ok=True);p=d/'index.json';key=record['batch']
+ with (d/'lock').open('a+b') as lock:
+  fcntl.flock(lock,fcntl.LOCK_EX);old=json.loads(p.read_bytes()) if p.exists() else dict(schema='katatank-nonpromoting-observations-v1',records=[])
+  name='receipt-'+key+'.json';ref=dict(id=key,file=name,sha256=H(canonical(record)),manifest=mf.relative_to(root).as_posix(),manifest_sha256=H(mf.read_bytes()),parent=parent)
+  found=[z for z in old['records'] if z['id']==key]
+  if found:
+   need(found==[ref] and (d/name).read_bytes()==canonical(record),'observation id reused or receipt changed');return ref
+  if (d/name).exists():need((d/name).read_bytes()==canonical(record),'orphan receipt differs')
+  else:atomic(d/name,canonical(record))
+  old['records'].append(ref);atomic(p,canonical(old));return ref
+def current(root,parent):
+ root=Path(root).resolve();d=root/'research-observations';idx=json.loads((d/'index.json').read_bytes());need(idx['schema']=='katatank-nonpromoting-observations-v1','index schema')
+ out=[];seen=set()
+ for z in idx['records']:
+  key=z['id'];need(re.fullmatch(r'[A-Za-z0-9-]{1,50}',key) and key not in seen and z['file']=='receipt-'+key+'.json','invalid/duplicate receipt');seen.add(key)
+  if parent!=z['parent']:continue
+  ref=inside(root,z['manifest']);raw=(d/z['file']).read_bytes()
+  need(H(raw)==z['sha256'] and H(ref.read_bytes())==z['manifest_sha256'],'manifest/receipt changed')
+  x=derive(root,ref,parent);need(canonical(x)==raw and x['may_promote'] is False,'evidence no longer matches observations')
+  out.append(dict(id=key,manifest_sha256=z['manifest_sha256'],receipt_sha256=z['sha256'],scope=x['scope'],open=x['open'],facts=x['facts'],may_promote=False))
+ need({p.name for p in d.glob('receipt-*.json')}=={z['file'] for z in idx['records']},'unindexed or missing receipt')
+ return out
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--private',required=True);p.add_argument('--parent',required=True);p.add_argument('--enroll-reviewed-manifest');a=p.parse_args()
+ if a.enroll_reviewed_manifest:enroll(a.private,a.enroll_reviewed_manifest,a.parent)
+ print(json.dumps(current(a.private,a.parent),indent=2))

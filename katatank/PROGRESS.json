@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R61.json",
+      "immutable_round": "katatank/rounds/R62.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -464,9 +464,9 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "36 actual single-bit offline game interventions: 2 conditional enemy hits, 8 actual self hits, 12 misses, 14 unresolved. No existing public safety profiles cover the 36 states. Fresh independent scripted curriculum produced 48 hits in 12 teacher games, not against Baby.",
+    "round_end": "Raw-joint targets and genuine original-backbone training verified, but no heldout transfer. Even summed fire probability <0.205 in all 46 measured legal windows; four strong original-method distinctions remain, including postprocessed targets. Two nonpromoting auxiliary receipts in addition to unchanged training-queue revision 5.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R61.json",
+    "latest_evidence_ledger": "katatank/rounds/R62.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,47 +578,67 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R61.json",
-      "original_counterfactual_inputs": 36,
-      "new_native_games": 0,
-      "independent_local_course_teacher_games": 12,
-      "current_private_queue": "S7Q4/rev5, pre-existing only; additional fail-closed verified input required under this source"
+      "ledger": "katatank/rounds/R62.json",
+      "body": "real V15/B2C16, two genuine training arms",
+      "new_games_vs_Baby": 0,
+      "ordinary_qualification": "not met",
+      "published_deployable": "R60 conservative research policy remains unchanged",
+      "side_observations": 2
     },
     "current_actionable_tasks": [
       {
-        "id": "PUBLIC_PROOF_GAP",
         "status": "open",
-        "acceptance": "Compare existing admissible profiles against the observed missed opportunities, keep strict proofs under all legal replies, and validate novel controls on disjoint geometry; fixed-tape hits alone must not authorize fire."
+        "id": "SEQUENCE_TRANSFER",
+        "diagnosis": "The teacher can obtain second hits; network imitation did not match autonomous heldout outcomes.",
+        "acceptance": "Require multiple independent generated maps and both seats with multiple distinct owned game hits on complete, valid pure-network games; teacher logits or its victories cannot count."
       },
       {
-        "id": "PRESERVE_REJECTION",
         "status": "open",
-        "acceptance": "Do not blindly relax the mask. Reproduce witnessed unsafe events and keep them disallowed unless future motion is explicitly constrained by an independently verified public proof."
+        "id": "ELIGIBLE_POLICY_FIRE",
+        "diagnosis": "PVT creates eligible actions but never requests them.",
+        "acceptance": "Compare fire mass on actual allowed action sets, with dynamic positive and wait controls. Preserve policy outside certified states. Require actual emissions and opponent damage; attempts alone do not count."
       },
       {
-        "id": "UNRESOLVED_IS_UNKNOWN",
         "status": "open",
-        "acceptance": "Do not label live-at-terminal pieces as safe/unsafe without full evidence. Do not train from this known development set or fixed opponent futures."
+        "id": "MOTION_REGRESSION",
+        "diagnosis": "The sequence-trained network created fewer legal opportunities than its matched PVT control.",
+        "acceptance": "Keep the matched baseline. Check movement-only behavior in states that have no certified firing action before increasing imitation weight."
       },
       {
-        "id": "OWN_SEQUENCE_TO_PURE_POLICY",
         "status": "open",
-        "acceptance": "Compare the same frozen adapted original KataGo policy/value/TD base against a supervised prefix to the second witnessed hit on new self-authored train maps only. Judge autonomous fresh heldout activity/second hits, not teacher accuracy, then a separate real native test only if the gate is met."
+        "id": "PREPARATION_NOT_SUFFICIENT",
+        "diagnosis": "Changing only the initial chassis increased opportunities but did not produce a hit.",
+        "acceptance": "Separate actual autonomous chassis decisions, movement and conditional firing. Do not count forced-choice games as autonomous wins."
       },
       {
+        "status": "open",
+        "id": "LEARN_FIRE_MASS",
+        "diagnosis": "Even summed over legal fire actions the frozen policy assigns less than half its mass to that group on all measured windows.",
+        "acceptance": "Use genuine new training maps to learn a calibrated conditional firing preference; grouped argmax alone cannot repair these measurements."
+      },
+      {
+        "status": "open",
+        "id": "JOINT_MOVEMENT_FIRE",
+        "diagnosis": "Flipping just the fire bit would yield an uncertified action in every measured opportunity.",
+        "acceptance": "Train or compare entire allowed movement/turn/fire actions, and preserve the old baseline actions on no-window states. Do not weaken the public certificate."
+      },
+      {
+        "status": "open",
+        "id": "ORIGINAL_POLICY_TARGET",
+        "diagnosis": "Real original Go selfplay extracts processed play-selection weights, not the raw edge visits currently fed into the Tank actor.",
+        "acceptance": "Add a separate original-style int16 policy target, preserving raw marginal/joint actions, true behavior tape, separate sampling provenance and Q weights; verify when two requested seat marginals admit a joint on observed support. Show original numeric controls and actual learner input. Do not train from the coverage-only diagnostic."
+      },
+      {
+        "status": "open",
         "id": "NATIVE_WINS",
-        "status": "open",
-        "acceptance": "No normal wins from counterfactuals or the 12 self-authored matches. Genuine multi-map full game victories with unmodified opponent, both seats, then new holdout."
+        "diagnosis": "No new Baby games in this round and no evidence of standard wins.",
+        "acceptance": "Frozen original starts and multiple maps/seats must beat an unmodified opponent before blind games or deployment claims."
       },
       {
+        "status": "open",
         "id": "INDEPENDENT",
-        "status": "open",
-        "acceptance": "Candidate-controlled local tests are not external review. Actual R60 GitHub verification remained red; preserve distinct upstream drift and fixed independent branch guard."
-      },
-      {
-        "id": "NEXT_REVIEWED_TRAINING",
-        "status": "open",
-        "acceptance": "The exact previous receipt now derives 3 extra concrete constraints from all 36 archived interventions and 4 real public-profile tests. Do not call this a new private queue revision or automatic model promotion."
+        "diagnosis": "R61 real Actions still red; candidate test success does not validate independent authority.",
+        "acceptance": "Do not alter pristine master or discharge independent controller failures locally."
       }
     ]
   }

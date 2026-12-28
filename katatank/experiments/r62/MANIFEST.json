@@ -1,0 +1,42 @@
+{
+  "corrected-original-course-training": {
+    "base": "57a1b64c5722229625d587ae6521b18e057b4ba2",
+    "target": "cd0ed4296a7799614b42edfa37dafcac530452c0",
+    "tree": "d1866422f2d1b5b2a7b2ff3670665e5b0e1507d5",
+    "patch_sha256": "e933a6a609406ac8d94fe2dd4c7aa0ce249142b1ea93ff6a80c2074f80a20b3c",
+    "names": [
+      "katatank/duel_dynamic_course.py",
+      "katatank/duel_dynamic_fit.py",
+      "katatank/trainer_step.py"
+    ],
+    "base_recovery": "public R61 or R59 first-window-verified-training patch. Evaluation lineage has separate snapshot from corrected training."
+  },
+  "course-and-fire-mass-audit": {
+    "base": "57a1b64c5722229625d587ae6521b18e057b4ba2",
+    "target": "73004c6b608ee39235c76de963793cb81310c3bd",
+    "tree": "b1fd305e35965a79b27d1b7daf7426e86e00ed19",
+    "patch_sha256": "a0234337cfcb58cc0c395cffec5ad7e5e99a5e556f81e0d46c7abd5a95688e46",
+    "names": [
+      "katatank/duel_dynamic_course.py",
+      "katatank/duel_dynamic_eval.py",
+      "katatank/duel_dynamic_fire_mass.py",
+      "katatank/duel_dynamic_fit.py",
+      "katatank/trainer_step.py"
+    ],
+    "base_recovery": "public R61 or R59 first-window-verified-training patch. Evaluation lineage has separate snapshot from corrected training."
+  },
+  "original-root-coverage-diagnostic": {
+    "base": "d62958885ddf69f8ef701408e100e615b5f4b1ae",
+    "target": "6141e7afc826c2d195512ab17c8414c5efa060a8",
+    "tree": "0364bcff28a5080af9f17b0810cdd3ff0659edb0",
+    "patch_sha256": "fa10b20a3fa2c11bb205b2826715f7ba1c1a977f407257c440b292328920a0a7",
+    "names": [
+      "katatank/ROOT_COVERAGE_DIAGNOSTIC.md",
+      "katatank/duel_root_coverage_study.py",
+      "katatank/root_coverage_profile.py",
+      "katatank/simultaneous_search.py",
+      "katatank/test_root_coverage_profile.py"
+    ],
+    "base_recovery": "public R61 or R59 first-window-verified-training patch. Evaluation lineage has separate snapshot from corrected training."
+  }
+}

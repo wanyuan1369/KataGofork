@@ -65,6 +65,16 @@ def plan(store,catalog):
 
   except (OSError,KeyError,ValueError,TypeError) as error:
    result.update(state='needs_verified_diagnosis',first=None,diagnostic_blocker=str(error))
+ if (root/'research-observations/index.json').exists() or context['receipt_sha256']=='557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa':
+  try:
+   from katatank.duel_research_observations import current
+   observed=current(root,context['receipt_sha256'])
+   if context['receipt_sha256']=='557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa' and not observed:raise ValueError('missing reviewed development receipt')
+   result['nonpromoting_practice_observations']=observed
+   for task in result['tasks']:
+    if task['id'] in ('NO_FIRE','NO_WINDOW','NN_ONLY_FIRE','NATIVE_WINS'):
+     task['practice_requirements']=[dict(batch=x['id'],receipt_sha256=x['receipt_sha256'],open=[u['id'] for u in x['open']]) for x in observed]
+  except (OSError,KeyError,ValueError,TypeError) as error:result.update(state='needs_verified_diagnosis',first=None,practice_blocker=str(error))
  return result
 
 def once(store,catalog,*,run=False,runner=None):
