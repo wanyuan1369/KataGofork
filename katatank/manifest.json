@@ -12,7 +12,7 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "object": {
       "mode": "100644",
-      "oid": "d127d232f240fd9a52714c37a8d904e8e9642c72",
+      "oid": "d3a8997186b057b8b2ba8b3a343b78f1e5ad2100",
       "type": "blob"
     },
     "previous_reviews": [
@@ -168,10 +168,19 @@
         },
         "reason": "Add R79 independent-label roster and complete terminal controls.",
         "reference": "265 local standard contract tests."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "d127d232f240fd9a52714c37a8d904e8e9642c72",
+          "type": "blob"
+        },
+        "reason": "Additional fixed-controller blob identity tests; preserve actual external gate.",
+        "reference": "267 local contract tests."
       }
     ],
-    "reason": "Additional fixed-controller blob identity tests; preserve actual external gate.",
-    "reference": "267 local contract tests.",
+    "reason": "Add exact row registry and explicit registered source controls.",
+    "reference": "274 actual stdlib contract tests, original external gates unchanged.",
     "status": "A"
   },
   ".github/workflows/katatank-audit.yml": {
@@ -447,7 +456,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "818fce185dda7129bc3f8061e4a50e37da0d0ab4",
+      "oid": "af3b9df7560644a04fa8c0a7844af4cba5743f96",
       "type": "blob"
     },
     "previous_reviews": [
@@ -603,10 +612,19 @@
         },
         "reason": "Track own-course true gains without counting standard strength.",
         "reference": "31 immutable nonpromoting typed observations."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "818fce185dda7129bc3f8061e4a50e37da0d0ab4",
+          "type": "blob"
+        },
+        "reason": "Persist matched-capacity true no-win result and separate old fixed local probe diagnosis.",
+        "reference": "33 real nonpromoting typed observations."
       }
     ],
-    "reason": "Persist matched-capacity true no-win result and separate old fixed local probe diagnosis.",
-    "reference": "33 real nonpromoting typed observations.",
+    "reason": "Persist 38 true nonpromoting observations and all open tasks.",
+    "reference": "R86 combined five receipts; no standard Baby victory.",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -827,6 +845,16 @@
     },
     "reason": "Explain true 580-row equal capacity training failure, real clock and independent probe scope.",
     "reference": "64 attempts, 62 valid own-rival rows, both trained candidates 0 wins.",
+    "status": "A"
+  },
+  "katatank/R86_VERIFIED_SOURCE_GEOMETRY.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "d8f8708f458f41d857dc44b1b6efdfdf1fb47d7d",
+      "type": "blob"
+    },
+    "reason": "Document R81 timing, R83 failure, R84/R86 actual source repair and R85 geometry only.",
+    "reference": "Explicit own-source provenance, Baby not_present.",
     "status": "A"
   },
   "katatank/README.md": {
@@ -1102,7 +1130,7 @@
   "katatank/checkpoint.py": {
     "object": {
       "mode": "100644",
-      "oid": "c8fd68436f9371e6093cef3905288e0d15dc1b80",
+      "oid": "60424fdb391910326174dd382921d01f4bcda997",
       "type": "blob"
     },
     "previous_reviews": [
@@ -1123,10 +1151,19 @@
         },
         "reason": "Persist and verify opt-in processed-player soft-head flag across exact optimizer continuation.",
         "reference": "katatank/duel_processed_soft_resume.py"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "c8fd68436f9371e6093cef3905288e0d15dc1b80",
+          "type": "blob"
+        },
+        "reason": "Persist opt-in original warmup-disabled state; reject missing or wrong expected mode, preserve legacy default.",
+        "reference": "4f94b6a4 actual original reproduction and explicit wrong-mode refusals."
       }
     ],
-    "reason": "Persist opt-in original warmup-disabled state; reject missing or wrong expected mode, preserve legacy default.",
-    "reference": "4f94b6a4 actual original reproduction and explicit wrong-mode refusals.",
+    "reason": "Require outer expected SHA and exact registered recipe/profile on new registered checkpoint loads.",
+    "reference": "R86 true erased metadata and wrong/omitted expected SHA controls.",
     "status": "A"
   },
   "katatank/checkpoint_smoke.py": {
@@ -1157,6 +1194,26 @@
     },
     "reason": "Initial arena contract or migration audit/ledger",
     "reference": "Pinned KataGo and saved PYTHON-ARENA.md",
+    "status": "A"
+  },
+  "katatank/course80_row_commitment.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "d484cc0fb695ddf204b08ebc84e184eb973db52e",
+      "type": "blob"
+    },
+    "reason": "Bind actual original row identities and full tensor/TD bytes to exact trusted register, explicit schedule.",
+    "reference": "580 canonical commitments, 2040x8 observed schedule.",
+    "status": "A"
+  },
+  "katatank/course80_row_registry.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "b25c2967ac48619c4c13f6387128e3e9497be53a",
+      "type": "blob"
+    },
+    "reason": "Immutable canonical digests from exact R79 NPZ originals and R80 actual sample order.",
+    "reference": "Registry SHA3ee601d9543851376d7846f6b93141cc590501e5599778a8020863ba655fda9b.",
     "status": "A"
   },
   "katatank/cpp/graph_bridge.cpp": {
@@ -1537,6 +1594,16 @@
     },
     "reason": "Tank-specific adapter/research boundary: Stage-specific holdout on two newly generated geometries, never training. Original own active rival, pure V2 current/PVT/sequence models or teacher reference. Native full terminal and independently instrumented events.",
     "reference": "R63 committed source f13b40e7f6e9282e8c55b6ddafad73fdd26cae19; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "status": "A"
+  },
+  "katatank/duel_egocentric_features.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "a45d3fdda920273cce51a0ca8b63dc62ac01a5db",
+      "type": "blob"
+    },
+    "reason": "Physical rigid public local-frame raster with coverage mathematics, no opponent implementation.",
+    "reference": "R85 source fbe7eba9, 580 exact source rows.",
     "status": "A"
   },
   "katatank/duel_event_oracle.py": {
@@ -2815,11 +2882,22 @@
   "katatank/duel_r80_capacity_fit.py": {
     "object": {
       "mode": "100644",
-      "oid": "874973e03c88d906d0bef2bc9a4b22c1eb6fd1c2",
+      "oid": "5949cc67f349f48d84a09be2a4cb4ec765012672",
       "type": "blob"
     },
-    "reason": "Original V15 distinct fresh B2 B4 matched 2040 true PVT steps and exact corpus source loading.",
-    "reference": "Original experiment clean e2628433; 580 full rows and 16320 presentations.",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "874973e03c88d906d0bef2bc9a4b22c1eb6fd1c2",
+          "type": "blob"
+        },
+        "reason": "Original V15 distinct fresh B2 B4 matched 2040 true PVT steps and exact corpus source loading.",
+        "reference": "Original experiment clean e2628433; 580 full rows and 16320 presentations."
+      }
+    ],
+    "reason": "Keep training row IDs/raw fields and explicitly bind future registered recipe/checkpoint.",
+    "reference": "Original archived e2628433 evidence immutable; R86 actual six gradient steps match.",
     "status": "A"
   },
   "katatank/duel_r80_capacity_receipt.py": {
@@ -2835,11 +2913,42 @@
   "katatank/duel_r80_registered_eval.py": {
     "object": {
       "mode": "100644",
-      "oid": "b2ce4fbe51c9db4ad38f4c9804200b001644cf7d",
+      "oid": "8daca800ffb3ba7004e565d7b79e32c32c19fe02",
       "type": "blob"
     },
-    "reason": "Run four pure NN arms over registered eight unseen own-rival maps with actual clocks.",
-    "reference": "True independent geometry and four frozen weights.",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "b2ce4fbe51c9db4ad38f4c9804200b001644cf7d",
+          "type": "blob"
+        },
+        "reason": "Run four pure NN arms over registered eight unseen own-rival maps with actual clocks.",
+        "reference": "True independent geometry and four frozen weights."
+      }
+    ],
+    "reason": "New frozen roster requires external expected file SHA and registry if model registered.",
+    "reference": "Historical exact old roster preserved, new binding not retroclaimed.",
+    "status": "A"
+  },
+  "katatank/duel_r81_encode_perf.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "2c7d18f1facd2a748cebe334e0d3f3d973840ad7",
+      "type": "blob"
+    },
+    "reason": "Paired actual exact-root optional public cache benchmark.",
+    "reference": "Original bf706f74 and 144 timed matched observations.",
+    "status": "A"
+  },
+  "katatank/duel_r81_perf_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "bb9972ba002680b112df16c5719641912c6059f7",
+      "type": "blob"
+    },
+    "reason": "Derive original paired timing and actual window selection without promoting.",
+    "reference": "R81ExactCache e2a3197b, all 72 candidate timings over100ms.",
     "status": "A"
   },
   "katatank/duel_r82_local_diagnostic_receipt.py": {
@@ -2850,6 +2959,106 @@
     },
     "reason": "Distinguish local exact independent original script results from blocked remote branch admission.",
     "reference": "R82FixedLocalProbe receipt 445e80fd.",
+    "status": "A"
+  },
+  "katatank/duel_r83_b4_warmup.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "82aa2e3164198877f47ee2cf6f7184f647d4dbbf",
+      "type": "blob"
+    },
+    "reason": "Actual original official warmup flag matched experiment retained, new fit explicitly bound.",
+    "reference": "Original ca5cb602 full evidence separate; developer32 all lost.",
+    "status": "A"
+  },
+  "katatank/duel_r83_registered_eval.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "ff75e3a17beb11840571a412dcfd98a719def0ac",
+      "type": "blob"
+    },
+    "reason": "Bind checkpoint expected no-warmup and registered outer identity for future replay.",
+    "reference": "Actual original R83 historical source ca5cb602 retains old loader.",
+    "status": "A"
+  },
+  "katatank/duel_r83_warmup_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "53a2fdabc5894011456b2070b7eb33596baa6e4e",
+      "type": "blob"
+    },
+    "reason": "Verify identical source/dose and actual original flag rate, all failed old maps and unopened holdout.",
+    "reference": "R83OriginalWarmup 61282056, 32 developer losses.",
+    "status": "A"
+  },
+  "katatank/duel_r84_build_row_registry.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "2892dd2430b7d4223d9aced68db4361d022c55f2",
+      "type": "blob"
+    },
+    "reason": "Create canonical immutable register only from already independently verified actual original arrays.",
+    "reference": "Actual regenerated SHA3ee601d9, 580 rows.",
+    "status": "A"
+  },
+  "katatank/duel_r84_row_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "e1df1f64fc27049607d3d9500d8309208d966bc4",
+      "type": "blob"
+    },
+    "reason": "Stdlib independently recompute every actual original NPY canonical row byte commitment.",
+    "reference": "R84RowCommitment 70884f33, all 580 and 2040 scheduled rows.",
+    "status": "A"
+  },
+  "katatank/duel_r84_verify_row_commitment.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "3f4ab2eeac221fe4a16433f371ecf2b47db0f60e",
+      "type": "blob"
+    },
+    "reason": "Historical exact six-step R84 real diagnostic source retained separately from stronger R86.",
+    "reference": "Private actual frozen e05354a5, 10 actual negative controls.",
+    "status": "A"
+  },
+  "katatank/duel_r85_ego_conversion.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "3c2ec3eccfae0c018416a9e4faf291353a90f658",
+      "type": "blob"
+    },
+    "reason": "Public geometry-only conversion of genuine 580 rows and actual source label/TD identity.",
+    "reference": "Exact original source fbe7eba9 private proof.",
+    "status": "A"
+  },
+  "katatank/duel_r85_ego_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "dd3eb313e42f508c50de17d1145700f99235506a",
+      "type": "blob"
+    },
+    "reason": "Independently check all unchanged original arrays and actual spatial direction/alias census.",
+    "reference": "R85EgocentricGeometry 0272ee19, 102 to 201 of 250 direction rows.",
+    "status": "A"
+  },
+  "katatank/duel_r86_registered_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "8ee57b88102310d119a91cb62e3599300a905004",
+      "type": "blob"
+    },
+    "reason": "Validate separate strong explicit-state and file-digest controls without claiming general safety.",
+    "reference": "R86ExplicitRegisteredCourse 4c76dab0, exact 20 rejects and six positives.",
+    "status": "A"
+  },
+  "katatank/duel_r86_verify_registered.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "9f65bf6b5296a6b0a3a87265883e696f78bfaf21",
+      "type": "blob"
+    },
+    "reason": "Actual original trainer six-step parity plus genuine unrelated optimizer and erased metadata negatives.",
+    "reference": "Private frozen ae2e96c4, 20 distinct actual failures to admit forged inputs.",
     "status": "A"
   },
   "katatank/duel_ray_bound.py": {
@@ -2915,7 +3124,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "30c64effd76385f88fc648f6169dd55eb41f8180",
+      "oid": "23edd9f9636dfe4129b11df008802e38989990c3",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3071,10 +3280,19 @@
         },
         "reason": "Add typed R79 adapter and open new separate capacity training task.",
         "reference": "31 receipt plan state needs_new_reviewed_repair."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "30c64effd76385f88fc648f6169dd55eb41f8180",
+          "type": "blob"
+        },
+        "reason": "Admit two explicit evidence receipts to automatic next-round tasks, never promote.",
+        "reference": "33 actual index entries, still needs_new_reviewed_repair."
       }
     ],
-    "reason": "Admit two explicit evidence receipts to automatic next-round tasks, never promote.",
-    "reference": "33 actual index entries, still needs_new_reviewed_repair.",
+    "reason": "Admit five verified explicit source records into persistent next-round queue.",
+    "reference": "38 observations, needs_new_reviewed_repair.",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -3846,7 +4064,7 @@
   "katatank/nn_features.py": {
     "object": {
       "mode": "100644",
-      "oid": "a2b23531d466fd8b0c0d4498c01e0e1e59eaaee7",
+      "oid": "7bd9237e59edb37cee0d816d55fac744d3462b73",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3858,10 +4076,19 @@
         },
         "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
         "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73; R64 inventory refresh of committed R63 object 1fd8c2995f6d9d6cbf5dd5c389ad2e7063ca0d94"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a2b23531d466fd8b0c0d4498c01e0e1e59eaaee7",
+          "type": "blob"
+        },
+        "reason": "Expose isolated experimental one-field unit schema behind explicit opt-in; default and legacy unchanged.",
+        "reference": "Original referee world distance lines 467–468; no new-schema promotion; same true old corpus."
       }
     ],
-    "reason": "Expose isolated experimental one-field unit schema behind explicit opt-in; default and legacy unchanged.",
-    "reference": "Original referee world distance lines 467–468; no new-schema promotion; same true old corpus.",
+    "reason": "Merge optional root-scoped public cache and distinct new egocentric public spatial projection, default old unchanged.",
+    "reference": "Original cache bf706f74, geometry fbe7eba9, old source retained.",
     "status": "A"
   },
   "katatank/nn_model.py": {
@@ -4062,6 +4289,16 @@
     "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
     "status": "A"
   },
+  "katatank/registered_course.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "92915af616f7d426a6124561840e5b7eb7ad03cb",
+      "type": "blob"
+    },
+    "reason": "Explicit source binding to trusted fixed row module, exact original model/optimizer/init profile.",
+    "reference": "R86 actual warmup/SGD/registry negative checks.",
+    "status": "A"
+  },
   "katatank/root_coverage_profile.py": {
     "object": {
       "mode": "100644",
@@ -4085,7 +4322,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "d125ef231ae0dc30608327615c8c9d96ab195fa2",
+      "oid": "d555c4d7a0a1d6cd4ba93e5eea7c709b5e8b043b",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4241,10 +4478,19 @@
         },
         "reason": "Bind R79 immutable evidence with new unclosed training task.",
         "reference": "Current parent S7Q4 remains authoritative, revision5."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "d125ef231ae0dc30608327615c8c9d96ab195fa2",
+          "type": "blob"
+        },
+        "reason": "Advance immutable evidence ledger without admitting failed student models.",
+        "reference": "Current main experimental queue S7Q4 revision5 remains unpromoted."
       }
     ],
-    "reason": "Advance immutable evidence ledger without admitting failed student models.",
-    "reference": "Current main experimental queue S7Q4 revision5 remains unpromoted.",
+    "reason": "Advance immutable latest ledger and preserve all open requirements.",
+    "reference": "R86 5 new side observations, release BLOCKED.",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -4535,6 +4781,16 @@
     },
     "reason": "Record all R80 training/holdout, actual R82 pinned local probes and open independent authorization gate.",
     "reference": "181 private evidence references and two new immutable side receipts.",
+    "status": "A"
+  },
+  "katatank/rounds/R86.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "f2d0f358c99920cf07634c0677e7dff139e6183f",
+      "type": "blob"
+    },
+    "reason": "Record measured real artifact hashes and observed failures with original data provenance.",
+    "reference": "206 private evidence path hashes; not counting teacher as official strength.",
     "status": "A"
   },
   "katatank/search_data.py": {
@@ -5098,6 +5354,26 @@
     "reference": "Two independent source digest negative control tests.",
     "status": "A"
   },
+  "katatank/test_duel_r84_row_registry.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "bff916da767f547e3268f321f127da99232d0013",
+      "type": "blob"
+    },
+    "reason": "Pin entire registry and exact schedule coverage, independent immutable object semantics.",
+    "reference": "4 stdlib tests; 580 canonical and 24 source identities.",
+    "status": "A"
+  },
+  "katatank/test_duel_r86_registered_binding.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "2a07af31846a9bb76307d0dcc3796d5493d0b6da",
+      "type": "blob"
+    },
+    "reason": "Reject unknown schema and re-labeling metadata with wrong original source.",
+    "reference": "3 stdlib tests and actual private 20 external-SHA controls.",
+    "status": "A"
+  },
   "katatank/test_duel_ray_bound.py": {
     "object": {
       "mode": "100644",
@@ -5392,7 +5668,7 @@
   "katatank/trainer_step.py": {
     "object": {
       "mode": "100644",
-      "oid": "1985391e8ba5dee330a8bf632edb443fcfc7778f",
+      "oid": "0a608cf88712d43507c7a429be2eb6d5fcf13b43",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5431,10 +5707,19 @@
         },
         "reason": "Consume validated explicit R78 reflected source through original PVT loss only.",
         "reference": "No original Python training path modification; true A/B experimental checkpoint."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "1985391e8ba5dee330a8bf632edb443fcfc7778f",
+          "type": "blob"
+        },
+        "reason": "Accept distinct course16 source through actual old original PVT only, log true loss components.",
+        "reference": "Both actual 2040step experiments, no original upstream file modified."
       }
     ],
-    "reason": "Accept distinct course16 source through actual old original PVT only, log true loss components.",
-    "reference": "Both actual 2040step experiments, no original upstream file modified.",
+    "reason": "Check actual row/TD payload and immutable registered optimizer source, zero cursor/profile, no uncommitted timing loss.",
+    "reference": "Verified original six gradient updates exact and 20 source tamper tests.",
     "status": "A"
   },
   "katatank/training_window.py": {

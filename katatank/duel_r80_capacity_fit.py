@@ -79,12 +79,13 @@ def load(w,out):
    require(not np.any(abs(x['root_nr'])>1e-7),'root utility')
    wl=(np.clip(x['root_wl'],-1,1)+1)/2;v=np.column_stack((wl,1-wl,np.zeros_like(wl)));p0=points[e['seat']]/100;v=np.vstack((v,[p0,1-p0,0.]));td=np.stack([[mixture(dll,v,j,f) for f in factors(361)] for j in range(len(wl))]);require(np.array_equal(td,x['td']),'real original TD exact')
    x.update(schema=COURSE80_SCHEMA,source=COURSE80_SOURCE,hero_seat=e['seat'],conditional_mode='guide',corpus_receipt_sha=COURSE80_INDEX_SHA,course_label_sha=e['labels_sha'],course_map_sha=e['map'],course_batch_receipt_sha=e['batch_receipt'],target_profile=LCB_PROFILE,target_cpuct=1.1,target_coverage_profile='upstream-selfplay1-coverage-diagnostic')
-   validate_targets(x);target=x['target_normalized'];vis=x['search_visits'];facts.append(dict(**e,td_sha=H(td.tobytes()),target_sha=H(target.tobytes()),multi_visit_rows=int(((vis>0).sum(1)>1).sum()),fire_visit_rows=int((vis[:,FIRE].sum(1)>0).sum()),fire_visits=int(vis[:,FIRE].sum()),fire_mass=float(target[:,FIRE].sum()),fire_top_rows=int(FIRE[target.argmax(1)].sum()),actual_fire_requests=sum(int(FIRE[k]) for k in x['chosen'])));chunks.append(x)
+   validate_targets(x);x["course_row_ids"]=np.arange(len(x["seat"]),dtype=np.int64);from katatank.course80_row_commitment import validate_bound_rows;validate_bound_rows(x,x["td"]);target=x['target_normalized'];vis=x['search_visits'];facts.append(dict(**e,td_sha=H(td.tobytes()),target_sha=H(target.tobytes()),multi_visit_rows=int(((vis>0).sum(1)>1).sum()),fire_visit_rows=int((vis[:,FIRE].sum(1)>0).sum()),fire_visits=int(vis[:,FIRE].sum()),fire_mass=float(target[:,FIRE].sum()),fire_top_rows=int(FIRE[target.argmax(1)].sum()),actual_fire_requests=sum(int(FIRE[k]) for k in x['chosen'])));chunks.append(x)
    print('COURSE16_REPLAY',e['index'],e['seat'],len(td),e['points'],flush=True)
  require(len(chunks)==24 and sum(len(x['seat']) for x in chunks)==580 and sum(x['multi_visit_rows'] for x in facts)==580,'all diversified guide rows')
  return chunks,facts
 def batch(x,ids):
- keys=('spatial','global_input','legal','cell','prep','search_visits','seat','target_weights','target_utilities','target_priors','target_normalized','target_int16','target_scales','target_weight_sq','target_utility_sq')
+ from katatank.course80_row_commitment import FIELDS
+ keys=tuple(FIELDS)+("course_row_ids",)
  return {**{k:x[k][ids] for k in keys},**{k:x[k] for k in ('schema','source','terminal_points','target_profile','target_cpuct','target_coverage_profile','hero_seat','conditional_mode','corpus_receipt_sha','course_label_sha','course_map_sha','course_batch_receipt_sha')}}
 def negatives(x):
  tests={}
@@ -122,7 +123,7 @@ def train(w,out,config):
  for j,x in enumerate(chunks):require(set(i for k,ids in order if k==j for i in ids)==set(range(len(x['seat']))),'complete source coverage')
  di=w/'r73-encoding-audit';meta=read(di/'states.json')
  with np.load(di/'diagnostic-features.npz',allow_pickle=False) as z:ds={k:z[k].copy() for k in z.files}
- torch.manual_seed(SEED);t=TrainerStep(build_model(config),BS,lr_scale=1.,swa_period=96,optimizer_name='SGD')
+ torch.manual_seed(SEED);t=TrainerStep(build_model(config),BS,lr_scale=1.,swa_period=96,optimizer_name='SGD',registered_course=COURSE80_SCHEMA)
  require(t.state['global_step_samples']==0 and not t.optimizer.state and int(t.swa_model.n_averaged)==0 and not t.env['no_lr_warmup'],'fresh original default')
  if config=='b2c16':require(model_fingerprint(t.model)==FP,'same original initial B2 fingerprint')
  before=snapshot(t);init=folder/'initial.ckpt';save_checkpoint(t,init,config);parameters=sum(p.numel() for p in t.model.parameters());params={k:p.detach().clone() for k,p in t.model.named_parameters()};blocks=[dict(step=0,state=before,metrics=metrics(t.model,chunks),diag=diag(t.model,ds,meta))];logs=[]
@@ -133,7 +134,7 @@ def train(w,out,config):
   if step in BLOCKS:
    b=dict(step=step,state=snapshot(t),metrics=metrics(t.model,chunks),diag=diag(t.model,ds,meta),parameter_delta={k:float((p.detach()-params[k]).norm()) for k,p in t.model.named_parameters()});blocks.append(b);print(config,'BLOCK',step,b['metrics']['processed_top_set_match'],b['metrics']['fire_top_match'],b['diag']['actions'],flush=True)
  require(len(logs)==STEPS and t.state['global_step_samples']==STEPS*BS,'real equal dose')
- t.state['tank_train_maps']=sorted(manifest['train_map_hashes']);t.state['tank_fire_profile']='locked-flight-2p-v3';p=folder/'candidate.ckpt';save_checkpoint(t,p,config);after=snapshot(t);again=load_checkpoint(p,expected_config=config,expected_batch=BS,expected_optimizer='SGD',expected_no_lr_warmup=False);require(snapshot(again)==after and after['raw']!=before['raw'] and after['optimizer']!=before['optimizer'] and after['swa']!=before['swa'],'resume exact')
+ t.state['tank_train_maps']=sorted(manifest['train_map_hashes']);t.state['tank_fire_profile']='locked-flight-2p-v3';p=folder/'candidate.ckpt';save_checkpoint(t,p,config);after=snapshot(t);again=load_checkpoint(p,expected_config=config,expected_batch=BS,expected_optimizer='SGD',expected_no_lr_warmup=False,expected_registered_registry=t.state['tank_registered_binding']['registry_sha'],expected_file_sha256=sha(p));require(snapshot(again)==after and after['raw']!=before['raw'] and after['optimizer']!=before['optimizer'] and after['swa']!=before['swa'],'resume exact')
  counts=collections.Counter((j,int(k)) for j,ids in order for k in ids);require(len(counts)==580,'all580 rows')
  dump(folder/'fit.json',dict(source=identity(),config=config,params=parameters,schema=COURSE80_SCHEMA,source_tag=COURSE80_SOURCE,corpus_sha=sha(out/'corpus.json'),order_sha=sha(out/'sample-order.json'),proof_sha=sha(folder/'verified-rows.json'),before=before,after=after,steps=logs,blocks=blocks,initial_sha=sha(init),candidate_sha=sha(p),actual_samples=STEPS*BS,actual_fire_visit_samples=sum(x['fire_visit_rows'] for x in logs),unique_rows=len(counts),sample_count_receipt={f'{j}:{k}':n for (j,k),n in counts.items()},full_resume=True))
 def roster(w,out):
@@ -142,7 +143,7 @@ def roster(w,out):
   q=out/config;f=read(q/'fit.json');require(f['source']==identity() and f['corpus_sha']==sha(out/'corpus.json') and f['order_sha']==sha(out/'sample-order.json') and f['actual_samples']==STEPS*BS and f['unique_rows']==580,'same full frozen learners')
   proofs.append(f['proof_sha'])
   for stage,p,key,fp in [('initial',q/'initial.ckpt','initial_sha',f['before']['raw']),('trained',q/'candidate.ckpt','candidate_sha',f['after']['raw'])]:
-   require(sha(p)==f[key],'exact roster model');arms[config+'-'+stage]=dict(file=str(p.relative_to(w)),sha=f[key],fingerprint=fp,config=config,no_lr_warmup=False)
+   require(sha(p)==f[key],'exact roster model');arms[config+'-'+stage]=dict(file=str(p.relative_to(w)),sha=f[key],fingerprint=fp,config=config,no_lr_warmup=False,registry_sha=__import__('katatank.course80_row_commitment',fromlist=['REGISTRY_SHA']).REGISTRY_SHA)
  require(proofs[0]==proofs[1],'exact same independently verified corpus')
  dump(out/'roster.json',dict(registration_sha=sha(out/'eval/eval-registration.json'),corpus_sha=sha(out/'corpus.json'),schema=FEATURE_SCHEMA,positive_gate_passed=True,base_arm='b2c16-trained',arms=arms))
 if __name__=='__main__':

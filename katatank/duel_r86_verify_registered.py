@@ -1,0 +1,111 @@
+"""Run actual archived R80 rows through strengthened loss/optimizer gate."""
+import argparse,copy,json,math,time,tempfile
+from pathlib import Path
+import numpy as np,torch
+from katatank.duel_r80_capacity_fit import load,batch,SEED,BS
+from katatank.duel_r71_isolated_lineage import read,dump,snapshot,require
+from katatank.nn_model import build_model
+from katatank.trainer_step import TrainerStep,loss_parts
+from katatank.checkpoint import load_checkpoint,save_checkpoint
+from katatank.course80_row_commitment import validate_bound_rows,validate_schedule,REGISTRY_SHA,H
+from katatank.policy_target_schema import INTEGRATED_SCHEMA
+from katatank.duel_provenance import identity
+def clone(d):return {k:v.copy() if isinstance(v,np.ndarray) else copy.deepcopy(v) for k,v in d.items()}
+def main(w,out):
+ torch.set_num_threads(1);torch.set_num_interop_threads(1);out.mkdir(exist_ok=False)
+ chunks,facts=load(w,w/'r80-capacity');old=read(w/'r80-capacity/b4c32/fit.json');order=read(w/'r80-capacity/sample-order.json')
+ require(len(chunks)==24 and sum(len(x['seat']) for x in chunks)==580,'all original loaded rows')
+ # Verify all exact scheduled selections, not just one fixture.
+ start=time.perf_counter()
+ for i,(j,ids) in enumerate(order):
+  x=chunks[j];r=np.arange(BS);q=batch(x,np.array(ids));validate_schedule(q,r,i*8,BS);validate_bound_rows(q,x['td'][ids],r)
+ elapsed=time.perf_counter()-start
+ j,ids=order[0];x=chunks[j];b=batch(x,np.array(ids));td=x['td'][ids].copy();rows=np.arange(BS);torch.manual_seed(SEED);t=TrainerStep(build_model('b4c32'),BS,lr_scale=1.,swa_period=96,optimizer_name='SGD',registered_course='katatank-r80-conditional-course16-pvt-v1');require(snapshot(t)==old['before'],'initial original fingerprint')
+ negatives={}
+ def rejects(n,fn):
+  before=snapshot(t)
+  try:fn()
+  except ValueError as e:negatives[n]=str(e);require(snapshot(t)==before,'rejected input changed optimizer or weights')
+  else:raise AssertionError('tamper accepted: '+n)
+ # Keep all correct assertions/receipt hashes while mutating actual tensors.
+ a=clone(b);a['spatial'][0,0,0,0]+=np.float32(.25);rejects('spatial-retained-digests',lambda:loss_parts(t.model,a,td,rows))
+ a=clone(b);a['global_input'][0,0]+=np.float32(.125);rejects('global-retained-digests',lambda:loss_parts(t.model,a,td,rows))
+ a=td.copy();a[0,0,:]=[.5,.5,0.];require(not np.array_equal(a,td),'TD mismatch positive control');rejects('TD-valid-distribution-retained-digests',lambda:loss_parts(t.model,b,a,rows))
+ a=clone(b);a['search_q_wl'][0,0]+=np.float32(.125);rejects('Q-retained-digests',lambda:loss_parts(t.model,a,td,rows))
+ a=clone(b);a['course_row_ids'][0]=int((a['course_row_ids'][0]+1)%len(x['seat']));rejects('false-row-index-retained-file-sha',lambda:loss_parts(t.model,a,td,rows))
+ a=clone(b);a.pop('course_row_ids');rejects('missing-original-row',lambda:loss_parts(t.model,a,td,rows))
+ # Entire genuine same-game row (including self-consistent visits/processed
+ # targets/TD and all legal fields) substituted while retaining the claimed
+ # original row ID and original label receipt. Old gate accepts its PVT math.
+ changed=list(ids);changed[0]=int((ids[0]+1)%len(x['seat']));a=batch(x,np.array(changed));a['course_row_ids'][0]=b['course_row_ids'][0]
+ from katatank.policy_target_schema import validate_targets
+ validate_targets(a)
+ rejects('recomputed-genuine-target-and-feature-row-retained-id',lambda:loss_parts(t.model,a,x['td'][changed],rows))
+
+ a=clone(b);a['schema']=INTEGRATED_SCHEMA;a['source']='simultaneous_marginal_search';rejects('source-relabeling-retained-course-metadata',lambda:loss_parts(t.model,a,td,rows))
+ changed=list(ids);changed[0]=int((ids[0]+1)%len(x['seat']));a=batch(x,np.array(changed));validate_bound_rows(a,x['td'][changed],rows);rejects('valid-genuine-row-different-schedule',lambda:t.step(a,x['td'][changed],rows))
+ # Legitimate exact order and real loss/gradient remain unchanged at first six
+ # original archived updates, then verify source lock is persisted in checkpoint.
+ positive=[]
+ for i,(j,ids) in enumerate(order[:6],1):
+  x=chunks[j];b=batch(x,np.array(ids));met=t.step(b,x['td'][ids],rows);gr={k:float(p.grad.detach().norm()) if p.grad is not None else 0. for k,p in t.model.named_parameters()};q=old['steps'][i-1]
+  require(met==q['metrics'] and gr==q['gradients'],'changed original actual training update');positive.append(dict(step=i,metrics=met,gradient_fields=len(gr),gradient_exact=True))
+ require(t.state['tank_course80_registry_sha']==REGISTRY_SHA,'source lock')
+ p=out/'six-steps.ckpt';save_checkpoint(t,p,'b4c32');again=load_checkpoint(p,expected_config='b4c32',expected_batch=BS,expected_optimizer='SGD',expected_no_lr_warmup=False,expected_registered_registry=REGISTRY_SHA,expected_file_sha256=H(p.read_bytes()))
+ require(again.state.get('tank_course80_registry_sha')==REGISTRY_SHA and snapshot(again)==snapshot(t),'bound checkpoint resume')
+ j,ids=order[6];x=chunks[j];b=batch(x,np.array(ids));wrong=clone(b)
+ for k in list(wrong):
+  if k.startswith('course_'):wrong.pop(k)
+ wrong['schema']=INTEGRATED_SCHEMA;wrong['source']='simultaneous_marginal_search'
+ before=snapshot(again)
+ try:again.step(wrong,x['td'][ids],rows)
+ except ValueError as e:negatives['resumed-optimizer-source-switch']=str(e);require(snapshot(again)==before,'state changed on rejected resumed fit')
+ else:raise AssertionError('resumed source switch accepted')
+ # Exercise explicit zero-step lock, missing metadata/outer digest, timing and
+ # genuine prior unrelated training before opening the registered course.
+ old_t=TrainerStep(build_model('b4c32'),BS,lr_scale=1.,swa_period=96,optimizer_name='SGD')
+ from katatank.duel_r75_conditional_fit import load as oldload,batch as oldbatch
+ with tempfile.TemporaryDirectory() as tmp:
+  tmp=Path(tmp);(tmp/'corpus.json').write_bytes((w/'r75-fit/corpus.json').read_bytes());ox=oldload(w,tmp);xx=ox['guide'][0];ii=np.arange(BS);old_t.step(oldbatch(xx,ii),xx['td'][ii],ii)
+ require(old_t.state['global_step_samples']==8,'actual prior non-course sample step')
+ prior_state=snapshot(old_t);j,ids=order[1];xx=chunks[j];q=batch(xx,np.array(ids))
+ try:old_t.step(q,xx['td'][ids],rows)
+ except ValueError as e:negatives['actual-unrelated-trained-optimizer-midcourse']=str(e);require(snapshot(old_t)==prior_state,'rejected midcourse changed state')
+ else:raise AssertionError('midcourse attachment accepted')
+ j,ids=order[0];xx=chunks[j];q=batch(xx,np.array(ids));tt=TrainerStep(build_model('b4c32'),BS,lr_scale=1.,swa_period=96,optimizer_name='SGD',registered_course='katatank-r80-conditional-course16-pvt-v1')
+ # Explicit required recipe prevents re-labeling even if all course metadata
+ # removed before its first optimizer update.
+ bad=clone(q)
+ for k in list(bad):
+  if k.startswith('course_'):bad.pop(k)
+ bad['schema']=INTEGRATED_SCHEMA;bad['source']='simultaneous_marginal_search'
+ def locked_reject(name,fn):
+  before=snapshot(tt)
+  try:fn()
+  except ValueError as e:negatives[name]=str(e);require(snapshot(tt)==before,'negative changed trainer')
+  else:raise AssertionError('bad explicit input accepted '+name)
+ locked_reject('wrong-fresh-model-initialization',lambda:tt.step(q,xx['td'][ids],rows))
+ torch.manual_seed(SEED);tt=TrainerStep(build_model('b4c32'),BS,lr_scale=1.,swa_period=96,optimizer_name='SGD',registered_course='katatank-r80-conditional-course16-pvt-v1')
+ require(snapshot(tt)==old['before'],'exact registered fresh initializer for stripped-source negative')
+ locked_reject('fresh-explicit-recipe-stripped-source',lambda:tt.step(bad,xx['td'][ids],rows))
+ locked_reject('uncommitted-timing-loss-injection',lambda:tt.step(q,xx['td'][ids],rows,timing_batch={'injected':True}))
+ # Fake progress from a registered but fresh object cannot move its cursor.
+ tt.state['global_step_samples']=8;j,ids=order[1];xx=chunks[j];q=batch(xx,np.array(ids));locked_reject('fake-registered-sample-cursor',lambda:tt.step(q,xx['td'][ids],rows));tt.state['global_step_samples']=0
+ # Remove immutable source lock from a copied real checkpoint, preserve actual
+ # raw/optimizer tensors. It cannot resume via expected registry+outer bytes.
+ ck=torch.load(p,map_location='cpu',weights_only=True);ck['train_state'].pop('tank_registered_binding');ck['train_state'].pop('tank_course80_registry_sha');badfile=out/'erased-lock-negative.ckpt';torch.save(ck,badfile)
+ def load_reject(name,fp,**kw):
+  try:load_checkpoint(fp,expected_config='b4c32',expected_batch=BS,expected_optimizer='SGD',expected_no_lr_warmup=False,**kw)
+  except ValueError as e:negatives[name]=str(e)
+  else:raise AssertionError('bad checkpoint accepted '+name)
+ load_reject('expected-original-file-sha-rejects-tampered-lock',badfile,expected_registered_registry=REGISTRY_SHA,expected_file_sha256=H(p.read_bytes()))
+ load_reject('even-new-file-sha-cannot-omit-registry-lock',badfile,expected_registered_registry=REGISTRY_SHA,expected_file_sha256=H(badfile.read_bytes()))
+ load_reject('bound-checkpoint-no-expected-registry',p,expected_file_sha256=H(p.read_bytes()))
+ load_reject('expected-registry-no-external-sha',p,expected_registered_registry=REGISTRY_SHA)
+ try:TrainerStep(build_model('b4c32'),BS,lr_scale=2.,swa_period=96,optimizer_name='SGD',registered_course='katatank-r80-conditional-course16-pvt-v1')
+ except ValueError as e:negatives['wrong-registered-optimizer-profile']=str(e)
+ else:raise AssertionError('wrong optimizer profile accepted')
+ dump(out/'report.json',dict(source=identity(),registry_sha=REGISTRY_SHA,source_corpus_sha=H((w/'r80-capacity/corpus.json').read_bytes()),source_order_sha=H((w/'r80-capacity/sample-order.json').read_bytes()),full_replayed_rows=sum(len(x['seat']) for x in chunks),source_games=len(chunks),schedule_steps=len(order),validated_exposures=len(order)*BS,validation_seconds=elapsed,negative_controls=negatives,actual_positive_first_steps=positive,checkpoint_sha=H(p.read_bytes()),after=snapshot(t),resumed=snapshot(again),scope='R86 stricter explicit registered-course profile, zero-step encoder initialization or externally SHA-bound restored checkpoint, no uncommitted timing loss; all R84 row commitments and six original gradient updates verified. Genuine old R75 optimizer step only for negative isolation. No full new training or strength.'))
+ print('R86_BOUND',len(negatives),len(positive),len(order)*BS,REGISTRY_SHA)
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();main(a.workspace,a.out)

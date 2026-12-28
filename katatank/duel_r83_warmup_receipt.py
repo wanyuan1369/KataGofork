@@ -1,0 +1,34 @@
+"""Actual one-factor no-lr-warmup R83 failed development comparison.
+Do not read or count unopened heldout maps."""
+import collections,math,json
+from pathlib import Path
+from katatank.duel_course_review import H,read,need
+from katatank.duel_r73_findings_receipt import verify_files
+SCHEMA='katatank-r83-b4-original-warmup-matched-v1'
+def run(root,manifest,parent):
+ root=Path(root).resolve();mf=Path(manifest);m=read(mf);need(m['schema']==SCHEMA and m['id']=='R83OriginalWarmup' and m['parent_receipt_sha256']==parent,'basis');f=verify_files(root,m);h=lambda k:H(f[k].read_bytes())
+ r=read(f['reg']);s=read(f['summary']);old=read(f['old_fit']);n=read(f['fit']);o=read(f['order']);gate=read(f['gate']);dev=read(f['eval']);ro=read(f['roster']);maps=read(f['maps'])
+ need(h('reg')==s['registration_sha']==gate['registration_sha'] and h('old_fit')==s['old_fit_sha']==n['old_fit_sha']==r['old_fit_sha'] and h('old_weight')==s['old_candidate_sha']==r['old_candidate_sha'] and h('new_weight')==s['candidate_sha']==n['candidate_sha'] and h('fit')==s['fit_sha'],'actual matching weights')
+ need(h('corpus')==r['corpus_sha']==n['corpus_sha']==s['corpus_sha']==old['corpus_sha'] and h('order')==r['sample_order_sha']==n['sample_order_sha']==s['sample_order_sha']==old['order_sha'] and len(o)==r['steps']==s['actual_steps']==2040 and r['batch']==8 and r['fresh_seed']==711228,'same data and dose')
+ need(s['source']==n['source']==r['source'] and not n['source']['dirty'] and n['initial_pre_flag']==old['before'] and old['before']['raw']==r['old_expected_initial'] and s['same_exact_init_and_first_loss_grads'] and n['same_first_loss_grad'],'initial/gradient')
+ p=n['initial_pre_flag'];q=n['initial_post_flag'];need(p['raw']==q['raw'] and p['swa']==q['swa'] and p['samples']==q['samples']==0 and all(abs(a*20-b)<1e-12 for a,b in zip(p['lrs'],q['lrs'])),'only original warmup rate')
+ need(len(n['steps'])==len(old['steps']) and n['steps'][0]['metrics']==old['steps'][0]['metrics'] and n['steps'][0]['gradients']==old['steps'][0]['gradients'] and n['full_resume'] and s['full_resume'] and n['actual_samples']==n['after']['samples']==16320 and n['actual_fire_visit_samples']==old['actual_fire_visit_samples']==3907 and n['unique_rows']==580 and n['after']['swa_count']==170,'actual same source optimization')
+ need(set(n['flag_negatives'])=={'omitted','wrong'} and all('no-lr-warmup mode mismatch' in x for x in n['flag_negatives'].values()),'checkpoint flag controls')
+ for i,(order,a,b) in enumerate(zip(o,n['steps'],old['steps']),1):
+  need(a['step']==b['step']==i and [a['game'],a['rows']]==[b['game'],b['rows']]==order and a['metrics']['samples']==b['metrics']['samples']==8*i and a['fire_visit_rows']==b['fire_visit_rows'] and all(math.isfinite(x) for x in a['gradients'].values()) and all(math.isfinite(a['metrics'][k]) for k in ('policy_loss_sum','value_loss_sum','td_loss_sum')),'incorrect step')
+ need(h('eval')==s['dev_summary_sha'] and h('gate')==s['holdout_gate_sha'] and h('roster')==gate['dev_roster_sha']==dev['roster_sha'] and h('maps')==h('old_maps') and h('eval_reg')==dev['registration_sha']==ro['registration_sha']==r['dev_registration_sha'],'not same old development maps')
+ gm=[H(json.dumps(z['map'],sort_keys=True,separators=(',',':')).encode()) for z in maps];need(len(gm)==len(set(gm))==8,'paired keys')
+ games={}
+ for arm,weight in [('warmup','old_weight'),('no-warmup','new_weight')]:
+  z=read(f[arm+'_result']);need(z['model']==ro['arms'][arm] and z['model']['sha']==h(weight) and z['source']==n['source'] and z['registration_sha']==h('eval_reg') and z['roster_sha']==h('roster') and h(arm+'_result')==dev['arms'][arm]['report_sha'],'eval actual frozen')
+  seen=set();cnt=collections.Counter();peak=0
+  for a in z['facts']:
+   i=a['index'];se=a['seat'];need((i,se) not in seen and i in range(8) and se in (0,1) and a['map']==gm[i] and a['game_seed']==maps[i]['seed'],'foreign matched keys');seen.add((i,se))
+   d=f[arm+'_result'].parent;t=d/f'{i}-{se}-tape.json';u=d/f'{i}-{se}-funnel.json';need(H(t.read_bytes())==a['tape_sha'] and H(u.read_bytes())==a['funnel_sha'],'missing actual full tape')
+   tape=read(t);fu=read(u);need(len(tape)==len(fu)==(a['tick']+3)//4 and all(x[0]==y['tick']==i*4 and bool(x[1][se].get('fire',False))==bool(y['request']) for i,(x,y) in enumerate(zip(tape,fu))),'missing decisions')
+   ms=max(v['decision_ms'] for v in fu);late=[v['tick'] for v in fu if v['decision_ms']>100];need(late==a['timeout_ticks'] and a['valid']==(not late) and abs(ms-a['decision_ms']['max'])<1e-8,'clock mismatch')
+   cnt['valid']+=a['valid'];cnt['losses']+=a['valid'] and a['score']==0;cnt['wins']+=a['valid'] and a['score']==100;cnt['shots']+=sum(x['emitted'] for x in fu);cnt['hits']+=sum(x['owner']==se and x['victim']!=se and x['hp_before_damage']>0 for x in a['events']);cnt['self_hits']+=sum(x['owner']==x['victim']==se for x in a['events']);cnt['pre_windows']+=a['pre_damage_certified'];peak=max(peak,ms)
+  need(len(seen)==16 and cnt['valid']==cnt['losses']==16 and all(cnt[k]==0 for k in ('wins','shots','hits','self_hits','pre_windows')),'actual outcome')
+  games[arm]=dict(cnt,max_ms=peak)
+ need(gate['developer_only'] and gate['strict_pairs']==16 and gate['holdout_allowed'] is False and s['holdout_games_executed']==0 and all(gate[k]==0 for k in ('gain_wins','lost_old_wins','gain_active_hits','gain_predamage_windows','gain_self_hits')),'unopened holdout gate')
+ return dict(schema='katatank-r83-original-no-warmup-review-v1',batch=m['id'],parent_receipt_sha256=parent,manifest_sha256=H(mf.read_bytes()),facts=dict(origin=dict(baby_role='not_present',baby_action_labels=False,opponent='own responsive rival',parameters='original lightvector KataGo V15, train.py no-lr-warmup; real game referee parameters'),samples=16320,fire_samples=3907,same_initial_exact=True,same_first_loss_grad=True,lr_before=p['lrs'],lr_after=q['lrs'],default_last=old['blocks'][-1]['metrics'],no_warmup_last=n['blocks'][-1]['metrics'],paired_development=games,holdout_games=0),scope='Actual original no-warmup flag on same complete source and optimizer, reused old development roster (not independent holdout); no external strength, no positive gate.',may_promote=False,open=[dict(id='GAME_STATE_ACTION_REPRESENTATION',diagnosis='Official no-warmup switch changes actual LR 20x and improves fire-target matching on training examples, but losses on all 16 paired development cases for both warmup arms, 0 actual shots. More LR steps alone are not proof of stronger public action selection.',acceptance='Investigate coordinate-aware, physically valid public observation representation while preserving original V15 architecture and real legal actions. Distinct schema and complete registered source mapping, strict row commitments and original trajectory label preservation. Prove input representation math, train identical controlled architectures and evaluate true full new independent games; no new heldout opening for failed R83.')])

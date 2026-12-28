@@ -60,8 +60,13 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     # unified root collector may use it only after a separately tracked test.
     if type(processed_player_soft)!=bool or (processed_player_soft and (source[0] in (INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,REFLECTED_SCHEMA,COURSE80_SCHEMA) or not processed or auxiliary or trajectory_auxiliary or optimistic)):
         raise ValueError("processed player-soft requires exclusive verified v2 profile")
+    from katatank.course80_row_commitment import course_payload
+    if course_payload(data) and source!=(COURSE80_SCHEMA,COURSE80_SOURCE):raise ValueError("course80 source relabeling")
     if processed:
         validate_targets(data)
+    if source==(COURSE80_SCHEMA,COURSE80_SOURCE):
+        from katatank.course80_row_commitment import validate_bound_rows
+        validate_bound_rows(data,td,rows)
         if auxiliary or trajectory_auxiliary or optimistic:raise ValueError("v2 auxiliary/optimistic targets not yet adapted")
     if not processed and source not in ((OFF_RAW_SCHEMA,OFF_SOURCE),("katatank-search-visits-v1","simultaneous_marginal_search"),("katatank-shuffled-rows-v1","verified_search_window"),("katatank-sparring-reanalysis-v1","replayed_native_opponent_hero_search"),("katatank-curriculum-v1","verified_mixed_reanalysis")):
         raise ValueError("search data required")
@@ -108,7 +113,7 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     return parts
 
 class TrainerStep:
-    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False,trajectory_auxiliary=False,optimistic=False,optimizer_name="SGD",processed_player_soft=False):
+    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False,trajectory_auxiliary=False,optimistic=False,optimizer_name="SGD",processed_player_soft=False,registered_course=None,registered_no_lr_warmup=False):
         import torch
         verify()
         from katago.train.metrics_pytorch import Metrics
@@ -132,6 +137,15 @@ class TrainerStep:
         self.adaptive=v17
         self.model=model;self.batch_size=batch_size
         self.state={"global_step_samples":0};self.running={}
+        if type(registered_no_lr_warmup)!=bool or (registered_course is None and registered_no_lr_warmup):raise ValueError("explicit registered warmup mode")
+        self.registered_course=registered_course
+        self._registered_step_cursor=0
+        if registered_course is not None:
+            from katatank.registered_course import profile
+            contract=profile(registered_course,model,batch_size,lr_scale,swa_period,optimizer_name,auxiliary,trajectory_auxiliary,optimistic,processed_player_soft,registered_no_lr_warmup)
+            self.state["tank_registered_binding"]=contract
+            self.state["tank_course80_registry_sha"]=contract["registry_sha"] # backward diagnostic marker, not sole trust
+
         if self.adaptive:
             norms=Metrics.get_model_norms(model)
             self.state["modelnorm_normal_baseline"]=norms["normal"]
@@ -141,7 +155,7 @@ class TrainerStep:
         self.env=dict(torch=torch,math=math,logging=logging,Dict=Dict,List=List,raw_model=model,train_state=self.state,running_metrics=self.running,
             use_adamw=optimizer_name=="AdamW",use_muon=optimizer_name=="Muon",muon_adam_lr_factor=1.,
             world_size=1,batch_size=batch_size,input_wd_factor=1.,normal_wd_factor=1.,
-            normal_attn_wd_factor=1.,get_effective_lr_scale=lambda state:lr_scale,no_lr_warmup=False,
+            normal_attn_wd_factor=1.,get_effective_lr_scale=lambda state:lr_scale,no_lr_warmup=registered_no_lr_warmup,
             noreg_lr_factor=1.,head_lr_factor=.5,lookahead_alpha=.5,lookahead_k=6,lookahead_counter=0)
         self.lookahead=upstream_functions(self.env)
         self.optimizer=self.env["optimizer"]
@@ -166,10 +180,43 @@ class TrainerStep:
         exec(compile(init,SOURCE+":939","exec"),self.env)
         self.swa_model=self.env["swa_model"]
         self.swa_update=compile(update,SOURCE+":1920","exec")
+    def set_registered_no_lr_warmup(self,enabled):
+        from katatank.registered_course import profile
+        if self.registered_course is None or type(enabled)!=bool or self.state["global_step_samples"]!=0 or len(self.optimizer.state):
+            raise ValueError("registered warmup requires explicit fresh zero-step optimizer")
+        self.state["tank_registered_binding"]=profile(self.registered_course,self.model,self.batch_size,self.lr_scale,self.swa_period,self.optimizer_name,self.auxiliary,self.trajectory_auxiliary,self.optimistic,self.processed_player_soft,enabled)
+        self.env["no_lr_warmup"]=enabled
+        self.env["update_and_return_lr_and_wd"]("never")
     def step(self,data,td,rows,*,timing_batch=None):
         import torch
         from katago.train.trainloop_helpers import clip_gradients_and_record
         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
+        from katatank.registered_course import binding,profile,source_metadata,exact_source
+        course_schema="katatank-r80-conditional-course16-pvt-v1"
+        course=data.get("schema")==course_schema or source_metadata(data)
+        recorded=self.state.get("tank_registered_binding")
+        if course and self.registered_course is None:
+            raise ValueError("registered course requires explicit zero-sample or bound restored optimizer")
+        if self.registered_course is not None:
+            if timing_batch is not None:raise ValueError("registered course cannot consume uncommitted timing_batch")
+            if self._registered_step_cursor!=self.state["global_step_samples"]:raise ValueError("registered optimizer cursor not authenticated by zero-step or checkpoint restore")
+            if self._registered_step_cursor==0:
+                from katatank.trajectory import model_fingerprint
+                if not isinstance(recorded,dict) or model_fingerprint(self.model)!=recorded["initial_fingerprint"] or len(self.optimizer.state) or self.swa_model is None or int(self.swa_model.n_averaged)!=0:
+                    raise ValueError("registered course requires verified fresh initialization")
+            if recorded!=profile(self.registered_course,self.model,self.batch_size,self.lr_scale,self.swa_period,self.optimizer_name,self.auxiliary,self.trajectory_auxiliary,self.optimistic,self.processed_player_soft,self.env["no_lr_warmup"]):
+                raise ValueError("registered course optimizer/profile lock")
+            if not exact_source(data,self.registered_course):raise ValueError("registered course optimizer source lock")
+            if self.state.get("tank_course80_registry_sha")!=recorded["registry_sha"]:raise ValueError("registered course registry lock")
+            m,_=binding(self.registered_course)
+            if not isinstance(self.optimizer,torch.optim.SGD) or self.optimizer is not self.env["optimizer"] or self.env["use_muon"] or self.env["use_adamw"] or self.env["lookahead_k"]!=6 or self.env["lookahead_alpha"]!=.5:
+                raise ValueError("registered course optimizer mechanism")
+            expected=6e-5 if recorded["no_lr_warmup"] else 3e-6
+            if len(self.optimizer.param_groups)!=6 or any(abs(g["lr"]-lr)>1e-15 for g,lr in zip(self.optimizer.param_groups,[expected]*4+[expected*.5]*2)):
+                raise ValueError("registered course optimizer learning-rate lock")
+            m.validate_schedule(data,rows,self.state["global_step_samples"],self.batch_size)
+        elif recorded is not None or self.state.get("tank_course80_registry_sha") is not None:
+            raise ValueError("registered course missing explicit optimizer authorization")
         self.model.train();self.optimizer.zero_grad(set_to_none=True)
         parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary,optimistic=self.optimistic,processed_player_soft=self.processed_player_soft)
         if self.adaptive:
@@ -191,6 +238,7 @@ class TrainerStep:
         clip_gradients_and_record(self.model,cap,metrics,self.batch_size)
         self.optimizer.step()
         self.state["global_step_samples"]+=self.batch_size
+        if self.registered_course is not None:self._registered_step_cursor=self.state["global_step_samples"]
         if self.adaptive:
             # Original no-lookahead-print accumulation branch. Norms are
             # pre-update as in the original training metrics call. No epoch

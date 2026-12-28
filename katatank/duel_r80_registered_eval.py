@@ -48,7 +48,7 @@ def evaluate(w,out,roster,arm):
  require(len(ro['arms'])>=2 and arm in ro['arms'],'explicit paired arms')
  item=ro['arms'][arm];cp=w/item['file'];require(sha(cp)==item['sha'],'model SHA')
  d=out/arm;d.mkdir(exist_ok=False);start=time.perf_counter_ns();compiler();compiler_ms=(time.perf_counter_ns()-start)/1e6
- start=time.perf_counter_ns();t=load_checkpoint(cp,expected_config=item['config'],expected_optimizer='SGD',expected_no_lr_warmup=False);m=t.model.eval();load_ms=(time.perf_counter_ns()-start)/1e6;require(model_fingerprint(m)==item['fingerprint'],'model fingerprint')
+ start=time.perf_counter_ns();t=load_checkpoint(cp,expected_config=item['config'],expected_optimizer='SGD',expected_no_lr_warmup=False,expected_registered_registry=item.get('registry_sha'),expected_file_sha256=item['sha']);m=t.model.eval();load_ms=(time.perf_counter_ns()-start)/1e6;require(model_fingerprint(m)==item['fingerprint'],'model fingerprint')
  rows=read(out/'test-maps.json');facts=[]
  with tempfile.TemporaryDirectory() as tmp:
   orc=Oracle(tmp)

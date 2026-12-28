@@ -3,12 +3,15 @@ The exact referee state is kept separately for physics/search; rasterization
 is lossy. This is NOT the Go feature schema or an official action restriction.
 """
 import math,os
+from contextvars import ContextVar
+from contextlib import contextmanager
+import marshal
 import numpy as np
 from katatank.contract import BATTLE_ACTIONS,TANK_TYPES,legal_actions
 
 FEATURE_PROFILE=os.environ.get("KATATANK_FEATURE_PROFILE","v1")
-if FEATURE_PROFILE not in ("v1","subcell-v2","subcell-v2-pickup128"):raise ValueError("unknown feature profile")
-FEATURE_SCHEMA={"v1":"katatank-public-observation-v1","subcell-v2":"katatank-public-subcell-v2","subcell-v2-pickup128":"katatank-public-subcell-v2-pickup128-v1"}[FEATURE_PROFILE]
+if FEATURE_PROFILE not in ("v1","subcell-v2","subcell-v2-pickup128","egocentric-v1"):raise ValueError("unknown feature profile")
+FEATURE_SCHEMA={"v1":"katatank-public-observation-v1","subcell-v2":"katatank-public-subcell-v2","subcell-v2-pickup128":"katatank-public-subcell-v2-pickup128-v1","egocentric-v1":"katatank-public-egocentric19-v1"}[FEATURE_PROFILE]
 POS_LEN=19
 SPATIAL=4+6*6
 TANK_FIELDS=21
@@ -30,7 +33,7 @@ def zone_scale(s):
     if t<s.stormEnd:return s.holdScale+(s.finalScale-s.holdScale)*(t-s.holdE)/(s.stormEnd-s.holdE)
     return s.finalScale
 
-def encode_public(obs,configuration,fire_cache=None):
+def _encode_legacy_public(obs,configuration,fire_cache=None,*,feature_profile):
     """Only documented public state. No native state, inference of hidden
     cooldown, kill/elim history, bullet bounces or opponent pickup progress.
     Retain established projection shapes; unobservable slots are neutral zero.
@@ -130,10 +133,10 @@ def encode_public(obs,configuration,fire_cache=None):
         for a in legal_actions(obs):
             if live_own and (a.get('move',0)!=0 or a.get('fire',False)):continue
             if not guarded or not a.get("fire",False) or ((ACTIONS.index(a) in short_ids if short_ids is not None else gate(a)) if use_wide else allowed(a,cert)) or (extra and not a['move'] and not a['turn']):legal[ACTIONS.index(a)]=True
-    if FEATURE_PROFILE in ("subcell-v2","subcell-v2-pickup128"):
+    if feature_profile in ("subcell-v2","subcell-v2-pickup128"):
         from katatank.duel_subcell_features import augment
         glob=augment(obs,glob)
-    if FEATURE_PROFILE=="subcell-v2-pickup128":
+    if feature_profile=="subcell-v2-pickup128":
         # C referee compares pickup contact with hypot(x-pickupX,y-pickupY).
         # Use the existing subcell public relative-distance scale 128.
         # New schema is deliberately incompatible with legacy checkpoints.
@@ -142,11 +145,53 @@ def encode_public(obs,configuration,fire_cache=None):
     if not np.isfinite(glob).all() or not np.isfinite(sp).all():raise ValueError("nonfinite public features")
     return sp,glob,legal,iy*POS_LEN+ix,prep
 
+def encode_subcell_v2_reference(obs,configuration,fire_cache=None):
+    """Fixed legacy world projection for offline migration verification only."""
+    return _encode_legacy_public(obs,configuration,fire_cache,feature_profile="subcell-v2")
+
+def encode_public(obs,configuration,fire_cache=None):
+    if FEATURE_PROFILE=="egocentric-v1":
+        if len(obs["players"])!=2:raise ValueError("egocentric schema is 2P only")
+        # Keep actual untransformed public legal mask and legacy global vector.
+        _,g,l,_,prep=encode_subcell_v2_reference(obs,configuration,fire_cache)
+        from katatank.duel_egocentric_features import ego_spatial
+        sp,cell=ego_spatial(obs,configuration)
+        return sp,g,l,cell,prep
+    return _encode_legacy_public(obs,configuration,fire_cache,feature_profile=FEATURE_PROFILE)
+
+# Opt-in, scoped only to one offline teacher root. Exact primitive public
+# observation/configuration key (not hash-only), feature profile, current
+# safety profile and terminal override. Fresh arrays returned on every call.
+# No hidden state is a policy input or cache key; no cross-root reuse.
+_root_encode_cache=ContextVar("kt_root_encode_cache",default=None)
+
+@contextmanager
+def root_encode_cache(enabled):
+    if type(enabled)!=bool:raise ValueError("explicit cache mode")
+    if _root_encode_cache.get() is not None:raise RuntimeError("nested cache scope")
+    scope={"entries":{},"hits":0,"misses":0} if enabled else None
+    token=_root_encode_cache.set(scope)
+    try:yield scope
+    finally:
+        if scope is not None:scope["entries"].clear()
+        _root_encode_cache.reset(token)
+
 def encode(arena,seat):
     if not 0<=seat<arena.n:raise ValueError("seat")
     obs,conf=arena.observation(seat)
+    store=_root_encode_cache.get()
+    if store is not None:
+        from katatank.duel_safe_fire import profile
+        key=(FEATURE_PROFILE,profile(),bool(arena.terminal),marshal.dumps([obs,conf],2))
+        if key in store["entries"]:
+            store["hits"]+=1
+            sp,g,l,cell,prep=store["entries"][key]
+            return sp.copy(),g.copy(),l.copy(),cell,prep
+        store["misses"]+=1
     sp,g,l,cell,prep=encode_public(obs,conf)
-    # Shortened private regression fixtures end before the public 120s limit;
-    # terminal nodes bypass network evaluation. Mask them for legacy tests.
     if arena.terminal:l[:]=False
+    if store is not None:
+        saved=(sp.copy(),g.copy(),l.copy(),cell,prep)
+        for x in saved[:3]:x.flags.writeable=False
+        store["entries"][key]=saved
     return sp,g,l,cell,prep

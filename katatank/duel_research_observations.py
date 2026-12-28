@@ -7,6 +7,11 @@ from pathlib import Path
 from katatank.duel_course_review import derive as six_arm_review,need,H,inside
 from katatank.duel_fire_mass_review import run as mass_review
 from katatank.duel_projection_match_review import run as match_review,SCHEMA as MATCH
+from katatank.duel_r81_perf_receipt import run as r81_perf,SCHEMA as R81_PERF
+from katatank.duel_r83_warmup_receipt import run as r83_warmup,SCHEMA as R83_WARMUP
+from katatank.duel_r84_row_receipt import run as r84_rows,SCHEMA as R84_ROWS
+from katatank.duel_r85_ego_receipt import run as r85_ego,SCHEMA as R85_EGO
+from katatank.duel_r86_registered_receipt import run as r86_registered,SCHEMA as R86_REG
 from katatank.duel_r82_local_diagnostic_receipt import run as r82_local,SCHEMA as R82_LOCAL
 from katatank.duel_r80_capacity_receipt import run as r80_cap,SCHEMA as R80_CAP
 from katatank.duel_r79_course_receipt import run as r79_course,SCHEMA as R79_COURSE
@@ -38,7 +43,7 @@ from katatank.duel_generation_native_review import run as generation_review,SCHE
 from katatank.duel_learning_method_review import run as method_review,SCHEMA as METHOD
 from katatank.duel_processed_review import run as processed_review,SCHEMA as PROCESSED
 def derive(root,manifest,parent):
- schema=json.loads(Path(manifest).read_bytes()).get("schema");handlers={R80_CAP:r80_cap,R82_LOCAL:r82_local,R79_COURSE:r79_course,R78_AUG:r78_aug,R77_MATCHED:r77_matched,R76_MATCHED:r76_matched,R75_STUDENT:r75_student,R75_GUIDE:r75_guide,R74_MATCHED:r74_matched,R73_FINDINGS:r73_findings,MOTION_PAIR:motion_pair,RECOVERY:evidence_recovery,OWN_GEN:own_gen_receipt,FRESH_SEARCH:fresh_search_receipt,ISOLATED:isolated_receipt,FORK_PVT:fork_receipt,RAY_DIAG:ray_diag,FIRE_COVERAGE:fire_coverage,OWN_BRIDGE:own_bridge,FIXED_MOTION:fixed_motion,ORIGINAL_CF:original_cf,NATIVE_WINDOW:native_window_review,NATIVE_MULTI:native_multi_review,COLLAPSE:collapse_review,RESET:reset_review,OPT_FEATURE:optimizer_feature_review,BEAM:beam_review,GENERATION:generation_review,METHOD:method_review,MATCH:match_review,PROCESSED:processed_review,"katatank-own-course-six-arm-review-v1":six_arm_review,"katatank-own-course-fire-mass-v1":mass_review}
+ schema=json.loads(Path(manifest).read_bytes()).get("schema");handlers={R81_PERF:r81_perf,R83_WARMUP:r83_warmup,R84_ROWS:r84_rows,R85_EGO:r85_ego,R86_REG:r86_registered,R80_CAP:r80_cap,R82_LOCAL:r82_local,R79_COURSE:r79_course,R78_AUG:r78_aug,R77_MATCHED:r77_matched,R76_MATCHED:r76_matched,R75_STUDENT:r75_student,R75_GUIDE:r75_guide,R74_MATCHED:r74_matched,R73_FINDINGS:r73_findings,MOTION_PAIR:motion_pair,RECOVERY:evidence_recovery,OWN_GEN:own_gen_receipt,FRESH_SEARCH:fresh_search_receipt,ISOLATED:isolated_receipt,FORK_PVT:fork_receipt,RAY_DIAG:ray_diag,FIRE_COVERAGE:fire_coverage,OWN_BRIDGE:own_bridge,FIXED_MOTION:fixed_motion,ORIGINAL_CF:original_cf,NATIVE_WINDOW:native_window_review,NATIVE_MULTI:native_multi_review,COLLAPSE:collapse_review,RESET:reset_review,OPT_FEATURE:optimizer_feature_review,BEAM:beam_review,GENERATION:generation_review,METHOD:method_review,MATCH:match_review,PROCESSED:processed_review,"katatank-own-course-six-arm-review-v1":six_arm_review,"katatank-own-course-fire-mass-v1":mass_review}
  if schema not in handlers:raise ValueError("unreviewed observation schema")
  return handlers[schema](root,manifest,parent)
 def canonical(z):return (json.dumps(z,sort_keys=True,separators=(',',':'),ensure_ascii=False)+'\n').encode()

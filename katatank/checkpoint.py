@@ -2,7 +2,7 @@
 Only synchronized single-device Lookahead boundaries are supported.
 Not compatible with original Go weights or arbitrary production trainers.
 """
-import ast
+import ast,io
 from collections import defaultdict
 import hashlib,json,logging,os,time,subprocess,textwrap
 from pathlib import Path
@@ -95,6 +95,10 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
         raise ValueError("checkpoint config mismatch")
     path=Path(path).resolve()
     if not path.parent.is_dir():raise ValueError("checkpoint parent missing")
+    if trainer.registered_course is not None:
+        from katatank.registered_course import profile
+        if trainer.state.get("tank_registered_binding")!=profile(trainer.registered_course,trainer.model,trainer.batch_size,trainer.lr_scale,trainer.swa_period,trainer.optimizer_name,trainer.auxiliary,trainer.trajectory_auxiliary,trainer.optimistic,trainer.processed_player_soft,trainer.env["no_lr_warmup"]) or trainer._registered_step_cursor!=trainer.state["global_step_samples"]:
+            raise ValueError("registered checkpoint save binding mismatch")
     state=dict(trainer.state,optimizer_name=trainer.optimizer_name,tank_schema=SCHEMA,tank_config_name=config_name,
                tank_optimizer_digest=optimizer_digest(trainer.optimizer.state_dict()),
                tank_io=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT],tank_feature_schema=FEATURE_SCHEMA,tank_auxiliary=trainer.auxiliary,tank_processed_player_soft=trainer.processed_player_soft,tank_trajectory_auxiliary=trainer.trajectory_auxiliary,tank_optimistic=trainer.optimistic,tank_batch_size=trainer.batch_size,
@@ -109,15 +113,32 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
         trainer.running,state,{},path=str(path),skip_optimizer=False)
     return path
 
-def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*,allow_v17=False,expected_optimizer=None,expected_processed_player_soft=None,expected_no_lr_warmup=None):
+def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*,allow_v17=False,expected_optimizer=None,expected_processed_player_soft=None,expected_no_lr_warmup=None,expected_registered_registry=None,expected_file_sha256=None):
     import torch
     check_sources()
     from katago.train import load_model
     # No fallback to unsafe unpickling or resetting the optimizer.
-    ck=torch.load(path,map_location="cpu",weights_only=True)
+    if expected_registered_registry is not None and expected_file_sha256 is None:
+        raise ValueError("registered checkpoint requires external exact file SHA256")
+    if expected_file_sha256 is not None:
+        raw=Path(path).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=expected_file_sha256:raise ValueError("checkpoint external file SHA256 mismatch")
+        ck=torch.load(io.BytesIO(raw),map_location="cpu",weights_only=True)
+    else:ck=torch.load(path,map_location="cpu",weights_only=True)
     required={"model","optimizer","metrics","running_metrics","train_state","last_val_metrics","config"}
     if not isinstance(ck,dict) or set(ck) not in (required,required|{"swa_model"}):raise ValueError("unexpected checkpoint fields")
     s=ck["train_state"]
+    binding_meta=s.get("tank_registered_binding")
+    old_course=s.get("tank_course80_registry_sha")
+    if binding_meta is not None or old_course is not None or expected_registered_registry is not None:
+        from katatank.registered_course import binding
+        if not isinstance(binding_meta,dict) or expected_registered_registry is None or expected_file_sha256 is None:
+            raise ValueError("registered checkpoint requires explicit bound metadata, expected registry and external file SHA256")
+        module,_=binding(binding_meta.get("schema"))
+        if expected_registered_registry!=module.REGISTRY_SHA or binding_meta.get("registry_sha")!=expected_registered_registry or old_course!=expected_registered_registry:
+            raise ValueError("checkpoint expected registered registry mismatch")
+        registered_course=binding_meta["schema"]
+    else:registered_course=None
     no_warmup=s.get("tank_no_lr_warmup",False)
     if type(no_warmup)!=bool or (no_warmup and expected_no_lr_warmup is not True) or (expected_no_lr_warmup is not None and (type(expected_no_lr_warmup)!=bool or expected_no_lr_warmup!=no_warmup)):
         raise ValueError("explicit checkpoint no-lr-warmup mode mismatch")
@@ -150,7 +171,8 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     processed_player_soft=s.get("tank_processed_player_soft",False)
     if type(processed_player_soft)!=bool:raise ValueError("invalid processed player-soft profile")
     if expected_processed_player_soft is not None and (type(expected_processed_player_soft)!=bool or processed_player_soft!=expected_processed_player_soft):raise ValueError("requested processed player-soft profile mismatch")
-    t=TrainerStep(model,batch,lr,swa_period=period,auxiliary=auxiliary,trajectory_auxiliary=trajectory_auxiliary,optimistic=optimistic,optimizer_name=opt,processed_player_soft=processed_player_soft)
+    t=TrainerStep(model,batch,lr,swa_period=period,auxiliary=auxiliary,trajectory_auxiliary=trajectory_auxiliary,optimistic=optimistic,optimizer_name=opt,processed_player_soft=processed_player_soft,registered_course=registered_course,registered_no_lr_warmup=no_warmup if registered_course is not None else False)
+    if registered_course is not None and t.state["tank_registered_binding"]!=binding_meta:raise ValueError("checkpoint registered optimizer/profile mismatch")
     if t.adaptive:
         for k in ("modelnorm_normal_baseline","modelnorm_input_baseline"):
             if k not in s or not math.isfinite(s[k]) or s[k]<=0:raise ValueError("invalid adaptive norm baseline")
@@ -180,7 +202,10 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
         if s["tank_fire_profile"] not in ("unrestricted","instant-contact-2p-v1","forward-contact-2p-v2","locked-flight-2p-v3"):raise ValueError("invalid action profile")
         t.state["tank_fire_profile"]=s["tank_fire_profile"]
     if s.get("tank_unknown_history") or (legacy and samples):t.state["tank_unknown_history"]=True
+    if registered_course is not None:
+        if batch!=8 or not 0<=samples<=16320:raise ValueError("checkpoint registered dose mismatch")
     t.state["global_step_samples"]=samples
+    if registered_course is not None:t._registered_step_cursor=samples
     if not t.adaptive:t.running.update(ck["running_metrics"])
     t.env["no_lr_warmup"]=no_warmup
     if no_warmup:
