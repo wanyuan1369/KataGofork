@@ -12,7 +12,7 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "object": {
       "mode": "100644",
-      "oid": "1060c56a35323ea76aeaff963207ae3d5b54f3af",
+      "oid": "63d9c1720971982aa7e15fc154d642f463cc6229",
       "type": "blob"
     },
     "previous_reviews": [
@@ -105,10 +105,19 @@
         },
         "reason": "Exercise recovery gap and strict current-reference tests.",
         "reference": "Local 238-test run, including seven new controls."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "1060c56a35323ea76aeaff963207ae3d5b54f3af",
+          "type": "blob"
+        },
+        "reason": "Add receipt controls to pinned independent evidence contract.",
+        "reference": "Actual 243 stdlib tests, separate five NumPy root tests."
       }
     ],
-    "reason": "Add receipt controls to pinned independent evidence contract.",
-    "reference": "Actual 243 stdlib tests, separate five NumPy root tests.",
+    "reason": "Add scoped R74 manifest and hash controls to evidence contract.",
+    "reference": "Actual 245 tests including two new negatives.",
     "status": "A"
   },
   ".github/workflows/katatank-audit.yml": {
@@ -384,7 +393,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "e419a4b8ac6482cd19013173b31f78ccd8ab90ce",
+      "oid": "a2b2ca505e3a51baa58e11d1709ccc382fbc8b0f",
       "type": "blob"
     },
     "previous_reviews": [
@@ -477,10 +486,19 @@
         },
         "reason": "Retain actual prior receipt and recovery gaps for restart.",
         "reference": "Round R72 and verified twenty-two side receipts."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "e419a4b8ac6482cd19013173b31f78ccd8ab90ce",
+          "type": "blob"
+        },
+        "reason": "Keep latest complete findings with offline clocks separate from actual release.",
+        "reference": "Current R73 and 24 nonpromoting observations."
       }
     ],
-    "reason": "Keep latest complete findings with offline clocks separate from actual release.",
-    "reference": "Current R73 and 24 nonpromoting observations.",
+    "reason": "Record complete local losses and bounded reachable windows as distinct scopes.",
+    "reference": "R74 receipt and unchanged main revision five.",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -631,6 +649,16 @@
     },
     "reason": "Record full offline losses, conditional root comparisons and actual pose-input ordering.",
     "reference": "R73 motion, conditioned-response and state audit evidence.",
+    "status": "A"
+  },
+  "katatank/R74_UNIT_REACH.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "a236c4bcab516909697ac899ca7c82d22d6ac695",
+      "type": "blob"
+    },
+    "reason": "Explain true matched scalar units, timing boundaries and finite beam pruning.",
+    "reference": "64 complete local attempts plus 36 bounded arms from 12 true roots.",
     "status": "A"
   },
   "katatank/README.md": {
@@ -2276,6 +2304,46 @@
     "reference": "158 own decisions/target rows; 24 initial re-searches.",
     "status": "A"
   },
+  "katatank/duel_r74_matched_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "fde584e3fa17d0899231f9562735e3b652325d32",
+      "type": "blob"
+    },
+    "reason": "Verify both matched unit label proofs, actual samples and strict local clocks, then original root and beam event accounts.",
+    "reference": "R74UnitAndReach typed receipt, no standard Baby result.",
+    "status": "A"
+  },
+  "katatank/duel_r74_reach_compare.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "4c51d442834e28572c7ded9fb80b690f7d2aa1a9",
+      "type": "blob"
+    },
+    "reason": "Preregister all legal finite beam branches under original constraints and current own-rival responses.",
+    "reference": "Exact original a0c9be32… experiment bundle, 2486 branches, explicit pruning.",
+    "status": "A"
+  },
+  "katatank/duel_r74_reach_verify.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "d0ecb94893ac5efc2d96f311456599130812b38c",
+      "type": "blob"
+    },
+    "reason": "Independently replay each enumerated state transition and actual event timing.",
+    "reference": "246 decisions and 2486 original C child transitions.",
+    "status": "A"
+  },
+  "katatank/duel_r74_unit_ab.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "afeb243420f58acfe42c04127b03da0a0bc78dcc",
+      "type": "blob"
+    },
+    "reason": "Use same original seed, history labels and optimizer budget to compare one explicit distance unit.",
+    "reference": "Exact ec9a6c20… original branch and all64 local own games.",
+    "status": "A"
+  },
   "katatank/duel_ray_bound.py": {
     "object": {
       "mode": "100644",
@@ -2339,7 +2407,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "973b02c940db668b289b371e2b0c8aa71e5e87ee",
+      "oid": "01bb54f3e1a0367fcec12189ba51dffe998f58fa",
       "type": "blob"
     },
     "previous_reviews": [
@@ -2432,10 +2500,19 @@
         },
         "reason": "Allow missing-artifact type to be reread by next planner, never promote old witness.",
         "reference": "Recovered R71 index plus twenty-second failure receipt."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "973b02c940db668b289b371e2b0c8aa71e5e87ee",
+          "type": "blob"
+        },
+        "reason": "Make new complete motion and bounded representation findings persistent nonpromoting next-plan requirements.",
+        "reference": "24 typed receipts with unchanged main basis."
       }
     ],
-    "reason": "Make new complete motion and bounded representation findings persistent nonpromoting next-plan requirements.",
-    "reference": "24 typed receipts with unchanged main basis.",
+    "reason": "Add typed matched unit/reach study to immutable nonpromoting continuation.",
+    "reference": "25 current independently re-readable receipts.",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -3207,11 +3284,22 @@
   "katatank/nn_features.py": {
     "object": {
       "mode": "100644",
-      "oid": "1fd8c2995f6d9d6cbf5dd5c389ad2e7063ca0d94",
+      "oid": "a2b23531d466fd8b0c0d4498c01e0e1e59eaaee7",
       "type": "blob"
     },
-    "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
-    "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73; R64 inventory refresh of committed R63 object 1fd8c2995f6d9d6cbf5dd5c389ad2e7063ca0d94",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "1fd8c2995f6d9d6cbf5dd5c389ad2e7063ca0d94",
+          "type": "blob"
+        },
+        "reason": "Use documented public observations for all neural features; bind model and checkpoint to feature schema, independently verify geometry and hidden-state noninterference",
+        "reference": "supplied referee.py L229–294; public PYTHON-ARENA.md; original model projection boundary unchanged; controller 578d375f100f77e5a64632870da3a603c7781f73; R64 inventory refresh of committed R63 object 1fd8c2995f6d9d6cbf5dd5c389ad2e7063ca0d94"
+      }
+    ],
+    "reason": "Expose isolated experimental one-field unit schema behind explicit opt-in; default and legacy unchanged.",
+    "reference": "Original referee world distance lines 467–468; no new-schema promotion; same true old corpus.",
     "status": "A"
   },
   "katatank/nn_model.py": {
@@ -3408,7 +3496,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "236fb18e988e958ba9cc86693a2586ba0dfb2ba8",
+      "oid": "4e15456712434d5f7a82c7200e0ed9faca8ed80f",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3501,10 +3589,19 @@
         },
         "reason": "Advance immutable latest round without claiming any new wins, retain private revision5.",
         "reference": "Public recovery round pointer verified against original chain."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "236fb18e988e958ba9cc86693a2586ba0dfb2ba8",
+          "type": "blob"
+        },
+        "reason": "Advance the pointer to new complete offline diagnostic findings without strict result claims.",
+        "reference": "R73 ledger and matching private revision5."
       }
     ],
-    "reason": "Advance the pointer to new complete offline diagnostic findings without strict result claims.",
-    "reference": "R73 ledger and matching private revision5.",
+    "reason": "Advance latest public pointer only, not the verified main training queue.",
+    "reference": "R74 evidence chain, no claimed wins.",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -3725,6 +3822,16 @@
     },
     "reason": "Hash-bind actual original outputs, original Git bundles, tests, failure and next tasks.",
     "reference": "190 evidence references and exact R72 prior link.",
+    "status": "A"
+  },
+  "katatank/rounds/R74.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "6748161fbf6e85e85ac2c51be197ec85bfeda4c6",
+      "type": "blob"
+    },
+    "reason": "Bind exact source Git bundles and private full raw evidence; persist actionable next experiment.",
+    "reference": "292 path references validated.",
     "status": "A"
   },
   "katatank/search_data.py": {
@@ -4216,6 +4323,16 @@
     },
     "reason": "Exercise no hidden fire change, truncated or corrupt arrays and evidence hash failures.",
     "reference": "Five actual negative/positive controls.",
+    "status": "A"
+  },
+  "katatank/test_duel_r74_matched.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "47c64c909172727f7de0f3aea334267878a4c432",
+      "type": "blob"
+    },
+    "reason": "Reject wrong trial basis and mismatched evidence bytes.",
+    "reference": "New typed manifest negative controls.",
     "status": "A"
   },
   "katatank/test_duel_ray_bound.py": {

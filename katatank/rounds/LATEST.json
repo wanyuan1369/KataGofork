@@ -1,7 +1,7 @@
 {
-  "round": "R73",
-  "path": "katatank/rounds/R73.json",
-  "sha256": "f328fd579ab7e86a1be5f9806bcc1b64196516592dddcd4486f4d2eba9647def",
+  "round": "R74",
+  "path": "katatank/rounds/R74.json",
+  "sha256": "f691874b34a14dc4c5c5e5d9cf70cadcd20a0d54621ed75b92ac3cf49138e32d",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -51,10 +51,11 @@
     "MULTISTEP_ATTACK_VALUE_AND_TEACHER_STRENGTH",
     "R72_RAW_EVIDENCE_MISSING",
     "MOTION_WINDOW_NOT_ENOUGH_TO_WIN",
-    "REPRESENTATION_ORDER_AND_RESPONSE_HORIZON"
+    "REPRESENTATION_ORDER_AND_RESPONSE_HORIZON",
+    "REACHABLE_WINDOW_SEARCH_TARGETS"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "New 32 natural complete offline own matches, all defeat, no clock records. 24 bounded rollouts from 12 matched roots end at first injury. No Baby wins."
+  "status": "All 64 local timed own tests lost; bounded movement 3 hits/0 self-hit including 2 strictly before injury, no complete bounded win."
 }

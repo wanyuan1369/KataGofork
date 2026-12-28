@@ -7,8 +7,8 @@ import numpy as np
 from katatank.contract import BATTLE_ACTIONS,TANK_TYPES,legal_actions
 
 FEATURE_PROFILE=os.environ.get("KATATANK_FEATURE_PROFILE","v1")
-if FEATURE_PROFILE not in ("v1","subcell-v2"):raise ValueError("unknown feature profile")
-FEATURE_SCHEMA="katatank-public-observation-v1" if FEATURE_PROFILE=="v1" else "katatank-public-subcell-v2"
+if FEATURE_PROFILE not in ("v1","subcell-v2","subcell-v2-pickup128"):raise ValueError("unknown feature profile")
+FEATURE_SCHEMA={"v1":"katatank-public-observation-v1","subcell-v2":"katatank-public-subcell-v2","subcell-v2-pickup128":"katatank-public-subcell-v2-pickup128-v1"}[FEATURE_PROFILE]
 POS_LEN=19
 SPATIAL=4+6*6
 TANK_FIELDS=21
@@ -130,9 +130,14 @@ def encode_public(obs,configuration,fire_cache=None):
         for a in legal_actions(obs):
             if live_own and (a.get('move',0)!=0 or a.get('fire',False)):continue
             if not guarded or not a.get("fire",False) or ((ACTIONS.index(a) in short_ids if short_ids is not None else gate(a)) if use_wide else allowed(a,cert)) or (extra and not a['move'] and not a['turn']):legal[ACTIONS.index(a)]=True
-    if FEATURE_PROFILE=="subcell-v2":
+    if FEATURE_PROFILE in ("subcell-v2","subcell-v2-pickup128"):
         from katatank.duel_subcell_features import augment
         glob=augment(obs,glob)
+    if FEATURE_PROFILE=="subcell-v2-pickup128":
+        # C referee compares pickup contact with hypot(x-pickupX,y-pickupY).
+        # Use the existing subcell public relative-distance scale 128.
+        # New schema is deliberately incompatible with legacy checkpoints.
+        glob[14] /= 128.
     iy,ix=valid_cell(me["x"],me["y"])
     if not np.isfinite(glob).all() or not np.isfinite(sp).all():raise ValueError("nonfinite public features")
     return sp,glob,legal,iy*POS_LEN+ix,prep
