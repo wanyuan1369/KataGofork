@@ -12,7 +12,7 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "object": {
       "mode": "100644",
-      "oid": "7003943186b7e24429f89b06ff0ef918edb9eea4",
+      "oid": "95353146a3ec30b797bd2ea0a6a6288d9309f117",
       "type": "blob"
     },
     "previous_reviews": [
@@ -204,10 +204,19 @@
         },
         "reason": "Add three focused registry and scalar environment tests to existing candidate evidence suite.",
         "reference": "Actual 281 stdlib checks passed; fixed external controller untouched."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "7003943186b7e24429f89b06ff0ef918edb9eea4",
+          "type": "blob"
+        },
+        "reason": "Add standard-library original soft binding and wall geometry checks.",
+        "reference": "284 actual local stdlib checks pass; no external control changes."
       }
     ],
-    "reason": "Add standard-library original soft binding and wall geometry checks.",
-    "reference": "284 actual local stdlib checks pass; no external control changes.",
+    "reason": "Add scoped primitive copy fallback and independence tests.",
+    "reference": "286 actual local stdlib tests pass; unchanged third-party controller.",
     "status": "A"
   },
   ".github/workflows/katatank-audit.yml": {
@@ -483,7 +492,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "2770990e54014a7195f6ae872f153b940383ae67",
+      "oid": "2d6ecf4afe049ebcc5a1d1f9baf396ee1e1a859b",
       "type": "blob"
     },
     "previous_reviews": [
@@ -675,10 +684,19 @@
         },
         "reason": "Record 46 verified nonpromoting receipts and prioritized wall-motion failure.",
         "reference": "Actual R95 machine planner remains needs_new_reviewed_repair."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "2770990e54014a7195f6ae872f153b940383ae67",
+          "type": "blob"
+        },
+        "reason": "Record 50 checked non-promoting observations and actual R97 failed strength.",
+        "reference": "Real R100 planner remains needs_new_reviewed_repair."
       }
     ],
-    "reason": "Record 50 checked non-promoting observations and actual R97 failed strength.",
-    "reference": "Real R100 planner remains needs_new_reviewed_repair.",
+    "reason": "Record actual three native offline losses and 53 nonpromoting facts.",
+    "reference": "R89 remaining13 unobserved, no strict wins.",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -719,6 +737,16 @@
     },
     "reason": "Document actual matched route failure, original soft loss scope and exact wall alias.",
     "reference": "R96/R97/R98/R99 real evidence and no standard opponent win.",
+    "status": "A"
+  },
+  "katatank/R107_NATIVE_PARTIAL_ZONE_AND_SPEED.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "2d7f199cc2829d8a6549bff9b25e024aa169cf05",
+      "type": "blob"
+    },
+    "reason": "Explain exact actual poison loss, partial denominator and finite early route existence.",
+    "reference": "R101 measured small speedup, R105 earlier neutral witnesses only.",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -2508,6 +2536,16 @@
     "reference": "Pinned KataGo upstream and calibrated C referee; see DUEL_2P.md.",
     "status": "A"
   },
+  "katatank/duel_public_copy.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "e84d7b675c191722cb7903671aedd8585d8e709f",
+      "type": "blob"
+    },
+    "reason": "Opt-in trusted internal primitive observation copy, keep default deepcopy.",
+    "reference": "R101 22 exact pairs actual 7.818 to7.038s, all over100.",
+    "status": "A"
+  },
   "katatank/duel_public_guide.py": {
     "object": {
       "mode": "100644",
@@ -2516,6 +2554,66 @@
     },
     "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
     "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.; R64 inventory refresh of committed R63 object 6103d393aadc63d63001bcb58f2a06f164c09084",
+    "status": "A"
+  },
+  "katatank/duel_r101_copy_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "0b35eef49d22c41b0e83d917a15e73300a9b0ac9",
+      "type": "blob"
+    },
+    "reason": "Recheck real matching root signatures and wall-clock copy timing.",
+    "reference": "11 actual roots, 22 paired repeats, no deployment.",
+    "status": "A"
+  },
+  "katatank/duel_r102_zone_loss.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "52597e1ff6e9175c4f5fcc5647776ec699383202",
+      "type": "blob"
+    },
+    "reason": "Preserve historical original C frame damage replay and finite alternative diagnostics.",
+    "reference": "4559 actual battle frames, all three injuries from zone; no new opponent actions.",
+    "status": "A"
+  },
+  "katatank/duel_r103_zone_witness.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "7769202297583dcd114f02859eb48f4dd700966f",
+      "type": "blob"
+    },
+    "reason": "Preserve failed shortest-path diagnostic under independent neutral rival.",
+    "reference": "Original C real path arrived after losing one HP, no promoted result.",
+    "status": "A"
+  },
+  "katatank/duel_r104_timed_zone_witness.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "22f444956e4620cc6b246a616143f9a22b98d4a9",
+      "type": "blob"
+    },
+    "reason": "Preserve finite time-constrained path screen on four late actual history roots.",
+    "reference": "No found sampled route in late test, not continuous impossibility.",
+    "status": "A"
+  },
+  "katatank/duel_r105_earlier_zone_witness.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "3e6ca36e4c028c21ecae027490a5165d01a6f96a",
+      "type": "blob"
+    },
+    "reason": "Preserve earlier fixed-root finite neutral escape comparison using same route algorithm.",
+    "reference": "Four actual C arrivals152 frames then hold to4740 no storm damage; no actual match wins.",
+    "status": "A"
+  },
+  "katatank/duel_r105_zone_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "974a5931cbdcd4ef0541d28ff87ede0a6c659c40",
+      "type": "blob"
+    },
+    "reason": "Verify actual historical damage, late negatives and earlier neutral complete tape evidence.",
+    "reference": "All four roots not independent games, no new training label.",
     "status": "A"
   },
   "katatank/duel_r63_diagnose.py": {
@@ -3315,6 +3413,16 @@
     "reference": "R88ExactRankReuse receipt 06a5fda8.",
     "status": "A"
   },
+  "katatank/duel_r89_partial_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "446fb7406794d534b8cf1209fc7e134b842f820c",
+      "type": "blob"
+    },
+    "reason": "Verify only actual completed standard native offline matches and fixed sixteen-key denominator.",
+    "reference": "Three completed losses, all own deadline-invalid and remaining13 unknown.",
+    "status": "A"
+  },
   "katatank/duel_r90_continuation_receipt.py": {
     "object": {
       "mode": "100644",
@@ -3628,7 +3736,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "0ef3ee94f38294696b47ce31f32526d8a3c1f60f",
+      "oid": "33a7e4be30342625b343d4e7750cedb1f01cd83f",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3820,10 +3928,19 @@
         },
         "reason": "Dispatch five new typed private receipt schemas, maintaining nonpromotion and immutable parent.",
         "reference": "46 actual recomputed observations; no generic arbitrary recipe execution."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "0ef3ee94f38294696b47ce31f32526d8a3c1f60f",
+          "type": "blob"
+        },
+        "reason": "Dispatch four further independent typed receipts and keep existing automatic nonpromotion.",
+        "reference": "Actual recomputation includes 50 reviewed observations."
       }
     ],
-    "reason": "Dispatch four further independent typed receipts and keep existing automatic nonpromotion.",
-    "reference": "Actual recomputation includes 50 reviewed observations.",
+    "reason": "Dispatch three additional typed nonpromoting receipts with old immutable parent.",
+    "reference": "Actual machine planner 53 observations, still needs new reviewed repair.",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -4575,11 +4692,22 @@
   "katatank/native_arena.py": {
     "object": {
       "mode": "100644",
-      "oid": "102cc67dae086b50d18ac01698ec7df568b43285",
+      "oid": "8d1d8faa4b9d05cd20d33eb3b206b377c1232710",
       "type": "blob"
     },
-    "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
-    "reference": "1_work.zip, referee.c/referee.py/check_rules.py",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "102cc67dae086b50d18ac01698ec7df568b43285",
+          "type": "blob"
+        },
+        "reason": "Pin user-supplied calibrated referee, native state adapter and reproducible tests",
+        "reference": "1_work.zip, referee.c/referee.py/check_rules.py"
+      }
+    ],
+    "reason": "Route observation copying through explicit optional trusted primitive context.",
+    "reference": "Default deepcopy preserved; R101 same public and search signatures, no deployment.",
     "status": "A"
   },
   "katatank/nn_cache.py": {
@@ -4949,7 +5077,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "ca9669005918f1c3f0bbe793dc2d1d9483283490",
+      "oid": "1390e72e1b19519c9fc5742799dd9f1dc1d0bb81",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5141,10 +5269,19 @@
         },
         "reason": "Advance immutable checkpoint pointer with release still blocked.",
         "reference": "R95 actual evidence only, no new standard native win."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "ca9669005918f1c3f0bbe793dc2d1d9483283490",
+          "type": "blob"
+        },
+        "reason": "Bind latest actual nonpromoting evidence ledger, release blocked.",
+        "reference": "R100 50 verified observations, source default unchanged."
       }
     ],
-    "reason": "Bind latest actual nonpromoting evidence ledger, release blocked.",
-    "reference": "R100 50 verified observations, source default unchanged.",
+    "reason": "Advance exact current immutable ledger pointer without release.",
+    "reference": "No actual strict native win, 53 side observations.",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -5155,6 +5292,16 @@
     },
     "reason": "Record every failure, source, actual evidence SHA and next task.",
     "reference": "213 raw artifact references; no official performance admission.",
+    "status": "A"
+  },
+  "katatank/rounds/R107.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "dfa393947f3ba00e8dd0030eff6172354b2176c2",
+      "type": "blob"
+    },
+    "reason": "Record actual 119 artifact references and scoped native partial and geometry findings.",
+    "reference": "R89 data fixed subset, no ongoing logs or opponent executable.",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -5956,6 +6103,16 @@
     },
     "reason": "Regression/negative-control test module test_duel_projection_match_review; test cases ProjectionReview. Inventory registration only, not a test verdict.",
     "reference": "Added Tank adapter tests; katatank.duel_projection_match_review; R63 committed source 935d058fe53ce306c5266efe223162bc88c38033",
+    "status": "A"
+  },
+  "katatank/test_duel_r101_public_copy.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "8a1323dff0ecb96b1f1741c0e52b5032c5b0a947",
+      "type": "blob"
+    },
+    "reason": "Test independent primitive alias shape, scope and unsupported copy fallback.",
+    "reference": "Real stdlib focused tests plus original 284 tests unchanged.",
     "status": "A"
   },
   "katatank/test_duel_r73_receipts.py": {

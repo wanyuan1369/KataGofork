@@ -1,7 +1,7 @@
 {
-  "round": "R100",
-  "path": "katatank/rounds/R100.json",
-  "sha256": "06f4913493824f96864b41b39e958e2fc7ff2c5c11ae0cc12684af5edcf52f18",
+  "round": "R107",
+  "path": "katatank/rounds/R107.json",
+  "sha256": "59b54d1bfb2c2b7601155ba57186961092f96574a0c8c4850bf8154ca5242a74",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -73,10 +73,11 @@
     "ORIGINAL_STUDENT_WINDOW_AND_ACTIVE_STRENGTH",
     "NATIVE_NO_FIRE_WINDOW_FUNDAMENTAL",
     "WALL_ROUTE_BEFORE_FIRST_WINDOW",
-    "PUBLIC_WALL_SUBCELL_MOVEMENT_INPUT"
+    "PUBLIC_WALL_SUBCELL_MOVEMENT_INPUT",
+    "TIMED_ZONE_WALL_ROUTE"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "R96 actual route short-cover failure, R97 exact original soft head implemented but no strength, R99 exact public observation alias resolved with new inactive schema; real wall-rich source needed. Release blocked."
+  "status": "R89 three completed offline native defeats no valid; R101 exact scoped performance probe all late; R105 earlier finite neutral original-C route evidence, no strength gain. New independent wall/zone course ongoing."
 }

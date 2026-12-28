@@ -5,6 +5,7 @@ from copy import copy,deepcopy
 from ctypes import byref
 import math
 from katatank.referee_build import load
+from katatank.duel_public_copy import copy_observation
 
 def _idle(o,c):return {}
 
@@ -52,7 +53,7 @@ class NativeArena:
         return obj
 
     def observation(self,seat):
-        return deepcopy(self.match._build_obs_conf(seat))
+        return copy_observation(self.match._build_obs_conf(seat))
 
     def advance(self,actions):
         """One joint action from the same state, followed by up to 4 frames.

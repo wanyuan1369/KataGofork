@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R100.json",
+      "immutable_round": "katatank/rounds/R107.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -466,7 +466,7 @@
     ],
     "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R100.json",
+    "latest_evidence_ledger": "katatank/rounds/R107.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,27 +578,25 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R100.json",
+      "ledger": "katatank/rounds/R107.json",
       "release": "BLOCKED",
-      "new_responsive_Baby_matches": 0,
-      "side_receipts": 50,
-      "R96_offline_attempts": 16,
-      "R96_actual_pvt_rows": 925,
-      "R96_policy_only_censored_rows": 180,
-      "R97_actual_fit_exposures": 16320,
-      "R97_actual_loss_controls": 36,
-      "R97_dev_valid": 16,
-      "R97_dev_losses": 16,
-      "R97_dev_hits": 0,
-      "R99_old_aliases": 23,
-      "R99_C_motion_probes": 1110,
-      "R99_hidden_twins": 74,
-      "R99_real_source_rows": 857,
-      "R99_wall_affected_source_rows": 31,
-      "R99_wall_choice_old_rows": 18,
-      "R98_pressure_pairs": 0,
-      "R98_finite_paths": 8,
-      "baby_role_latest": "not_present",
+      "new_responsive_Baby_matches": 3,
+      "R89_registered": 16,
+      "R89_offline_losses": 3,
+      "R89_strict_valid": 0,
+      "R89_unobserved": 13,
+      "side_receipts": 53,
+      "R101_exact_copy_roots": 11,
+      "R101_copy_speedup": 1.1108719516102623,
+      "R101_all_copy_attempts_over100": 44,
+      "R105_actual_zone_damage_frames": [
+        4499,
+        4559,
+        4619
+      ],
+      "R105_late_finite_paths_found": 0,
+      "R105_early_neutral_witnesses": 4,
+      "baby_role_latest": "historical-evaluation-only",
       "remote_controller_approved": false,
       "live": "BLOCKED"
     },
@@ -654,8 +652,8 @@
       {
         "status": "open",
         "id": "NATIVE_WINS",
-        "diagnosis": "Finite development evidence does not establish all-win or official strength.",
-        "acceptance": "Actual pure-network wins on multiple fresh maps both seats, zero self damage, no timeout."
+        "diagnosis": "R89 partial frozen16 roster: three complete original-C losses, all own clock-invalid, third neither fired and own died three zone damage ticks. No actual valid win. Remaining13 unknown, never count as losses or wins.",
+        "acceptance": "Preserve fixed complete denominator and opponent native/clock/fallback, continue or preregister source-defined resource failure only. Future batches must durable heartbeat/partial traces, no target-label copying. Actual valid independent ordinary wins required."
       },
       {
         "status": "open",
@@ -714,8 +712,8 @@
       {
         "status": "open",
         "id": "STEADY_COMBAT_DEADLINE",
-        "diagnosis": "3 later own decisions exceeded 100 ms.",
-        "acceptance": "Recheck actual worst affected public observations, keep all processing and IPC included, preserve load configuration, then actually repeat the full normal roster. Never substitute a serial rerun for an invalid."
+        "diagnosis": "Actual 22 paired root times combined copy7.818→7.038s (1.111x) all>100ms. Original profiling reveals overhead but actual wall clock improvement far smaller. No deployment pass.",
+        "acceptance": "Keep optional scoped known-primitive research only, continue actual root latency profiling and retained original search semantics before strict 100ms full ordinary evaluation."
       },
       {
         "status": "open",
@@ -1022,6 +1020,12 @@
         "id": "PUBLIC_WALL_SUBCELL_MOVEMENT_INPUT",
         "diagnosis": "23 original encode aliases produce different actual wall displacement; new 24 otherwise zero 2P raster planes separate them. 1110 original action cases equality, 74 actual hidden twins, old weight rejects. 31/857 old real rows contain wall-impeded alternatives and 18 chose wall-impeded move, only five maps. No evidence new network strength.",
         "acceptance": "Use new own wall-rich corrected legal search targets before fitting this explicitly new schema; actual same-dose source/labels/optimizer, no old checkpoint bypass, independent geometry and genuine original full opponent performance."
+      },
+      {
+        "status": "open",
+        "id": "TIMED_ZONE_WALL_ROUTE",
+        "diagnosis": "Actual standard loss: 825 roots stationary behind corner, 824 chose idle, predictable future zone death. Late 91 four-frame counterfactual samples only final margin improvement and no HP save. Shortest path alone loses one HP; all late timed-grid roots fail finite constraints; four earlier fixed times actual neutral original-C arrival in152 frames and held full HP through4740.",
+        "acceptance": "Generate independent fresh wall-rich timed-zone course with real responding own rival and unchanged V3/original root-search/TD, no history labels. Demonstrate early physical escape and actual active improvement with full terminal/time evidence; no universal guarantee or passive survival called victory."
       }
     ]
   }
