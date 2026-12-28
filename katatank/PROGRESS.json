@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R70.json",
+      "immutable_round": "katatank/rounds/R71.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -466,7 +466,7 @@
     ],
     "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R70.json",
+    "latest_evidence_ledger": "katatank/rounds/R71.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,25 +578,19 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R70.json",
+      "ledger": "katatank/rounds/R71.json",
       "release": "BLOCKED",
-      "new_responsive_Baby_matches": 32,
-      "side_receipts": 18,
-      "fork_child": "4c20a02d9773ba76e2bb402fad4a99b786f3a3b3b6f8956fb5bfcbc285caf531",
-      "ordinary": {
-        "parent": {
-          "win": 0,
-          "draw": 0,
-          "loss": 15,
-          "invalid": 1
-        },
-        "offspring": {
-          "win": 0,
-          "draw": 0,
-          "loss": 12,
-          "invalid": 4
-        }
-      }
+      "new_responsive_Baby_matches": 0,
+      "side_receipts": 21,
+      "fresh_offspring": "e2294e4166e294c66f2ea8b61127d057ee7c70a0462d6f8c77dd989c26efee82",
+      "own_course_schedules": [
+        36,
+        32
+      ],
+      "own_course_valid_losses": [
+        35,
+        31
+      ]
     },
     "current_actionable_tasks": [
       {
@@ -850,6 +844,24 @@
         "id": "FRESH_SOURCE_LINEAGE",
         "diagnosis": "Increasing coverage in the collapsed parent did not change held-out action tapes; two genuine joint-search suffixes did not produce a standard win.",
         "acceptance": "Start an isolated original initialization lineage, record independent seeds, channel activity per checkpoint and P/V/TD data lineage. Test across unseen whole maps vs responsive own opponents, then re-evaluate standard opponents without substituting course wins. Retain hard deadlines."
+      },
+      {
+        "status": "open",
+        "id": "NEW_LINEAGE_EARLY_SEARCH_MASS",
+        "diagnosis": "Only eleven of 7180 historical seat rows had any search visits to fire. Three initialized networks received real updates but none won the unseen responsive course; all certified requests occurred after the first opponent hit.",
+        "acceptance": "Collect useful approach and timing actions with the same fresh model in its own new registered search games. Train a separate child on that exact data; compare to the same fresh baseline on whole unseen responsive maps with both seats and strict deadlines. Retain negative courses and no-harm controls. Do not spend the formal blind set yet."
+      },
+      {
+        "status": "open",
+        "id": "FRESH_SEARCH_TO_OWN_AGENT",
+        "diagnosis": "New original initialization produced both attack sequences and failures in genuine own-game search. Only 26 of 3188 seat rows have a fire visit, and none started with an immediate certificate. Selfplay search strength does not deploy itself.",
+        "acceptance": "Use every registered search game and retain losing/no-window rows. Restore same initial checkpoint, optimize policy/value/TD, freeze candidate and independent maps before evaluation, and compare actual movement and pre-damage offense on both seats against a responsive opponent."
+      },
+      {
+        "status": "open",
+        "id": "MULTISTEP_ATTACK_VALUE_AND_TEACHER_STRENGTH",
+        "diagnosis": "The fresh same-seed student truly trained on every row. The new curriculum included many legal no-fire rows, fewer effective positive fire presentations than historical weighting, and produced no early certificate or new wins on eight new maps.",
+        "acceptance": "Compare shallow and deeper or higher-budget original search from the same fresh initialization in new pre-contact states. Pre-register source mix, held-out reactive teacher-vs-student controls and strict budgets. Quantify full support, effective target mass, approach action consequences and terminal wins; never label a teacher-only result as an autonomous student victory."
       }
     ]
   }

@@ -12,7 +12,7 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "object": {
       "mode": "100644",
-      "oid": "a2a6c66fc9a8362a1583c3072334e702b58d5118",
+      "oid": "6d003e3c7b1325af2a6217ab554f4271bac0a78d",
       "type": "blob"
     },
     "previous_reviews": [
@@ -78,10 +78,19 @@
         },
         "reason": "Exercise causal false-positive and true-sample-count regression controls.",
         "reference": "katatank/test_duel_standard_counterfactual_review.py"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a2a6c66fc9a8362a1583c3072334e702b58d5118",
+          "type": "blob"
+        },
+        "reason": "Run coverage, ranking contradiction, illegal winner, weights and strict-deadline regression controls.",
+        "reference": "katatank/test_duel_coverage_receipt.py; 223 local tests."
       }
     ],
-    "reason": "Run coverage, ranking contradiction, illegal winner, weights and strict-deadline regression controls.",
-    "reference": "katatank/test_duel_coverage_receipt.py; 223 local tests.",
+    "reason": "Exercise lineage deadline, event timing, legal mass and completeness controls.",
+    "reference": "katatank/test_duel_isolated_lineage.py; 231 regression checks.",
     "status": "A"
   },
   ".github/workflows/katatank-audit.yml": {
@@ -357,7 +366,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "e995570dbb96ac074dc1106268c182eba76aca0b",
+      "oid": "202c66207ca2430f407fde2a1d29f5ca1af1bba6",
       "type": "blob"
     },
     "previous_reviews": [
@@ -423,10 +432,19 @@
         },
         "reason": "Record failed student transfer and fifteen distinct auxiliary diagnostics.",
         "reference": "katatank/rounds/R69.json"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "e995570dbb96ac074dc1106268c182eba76aca0b",
+          "type": "blob"
+        },
+        "reason": "Point live protocol and diagnosis to the most recent private receipt without claiming promotion.",
+        "reference": "R70.json three actual receipts and thirty-two native starts."
       }
     ],
-    "reason": "Point live protocol and diagnosis to the most recent private receipt without claiming promotion.",
-    "reference": "R70.json three actual receipts and thirty-two native starts.",
+    "reason": "Keep the last verified main queue and point follow-up readers at new source, selection and failure.",
+    "reference": "21 typed nonpromoting receipts; R71 immutable round.",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -547,6 +565,16 @@
     },
     "reason": "Separate course training, strict mathematical limits and registered ordinary loss counts.",
     "reference": "CourseForkPVTAndOriginal32 and RankOnAll191 receipts.",
+    "status": "A"
+  },
+  "katatank/R71_FRESH_LINEAGE.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "3bcbf6d2454817e0622a990f951931afe5b6fcdc",
+      "type": "blob"
+    },
+    "reason": "Disambiguate actual joint visits, repeated samples, training scores and strict responsive outcomes.",
+    "reference": "R71 self-generated and historical sources; 36 and 32 evaluation attempts.",
     "status": "A"
   },
   "katatank/README.md": {
@@ -1340,6 +1368,16 @@
     "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
     "status": "A"
   },
+  "katatank/duel_fresh_search_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "7f317c90ab7c76191f7b4371a98b622feba60324",
+      "type": "blob"
+    },
+    "reason": "Verify every alleged joint vote and legal move, normalized and quantitative targets, TD distributions and persisted events.",
+    "reference": "Original seed 711228; four retained courses and full compressed traces.",
+    "status": "A"
+  },
   "katatank/duel_frontload_course.py": {
     "object": {
       "mode": "100644",
@@ -1519,6 +1557,16 @@
     },
     "reason": "Replay complete joint trajectory and every root network prior; compare three native tree builds per game.",
     "reference": "katatank/simultaneous_search.py and cpp/search/searchhelpers.cpp",
+    "status": "A"
+  },
+  "katatank/duel_isolated_lineage_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "b1860576bb0ff8531d51ccb38eb22f1e25a6f221",
+      "type": "blob"
+    },
+    "reason": "Cross-check all sampled optimizer steps and six paired held-out arms; never turn a timeout into a result.",
+    "reference": "Three new initialization fingerprints, 192 steps/arm, 36 true own-game traces.",
     "status": "A"
   },
   "katatank/duel_joint_support.py": {
@@ -1779,6 +1827,16 @@
     },
     "reason": "Reconstruct warmup and restricted-rank facts from source-bound reports and raw own training matrices for nonpromoting feedback.",
     "reference": "katatank/duel_course_schedule_probe.py and katatank/duel_ray_bound.py",
+    "status": "A"
+  },
+  "katatank/duel_own_generation_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "ebfcfb15348745484a9a26f496a9b9e92f6b7b69",
+      "type": "blob"
+    },
+    "reason": "Join all fresh-search targets to actual optimizer draws and map-disjoint responsive game tapes.",
+    "reference": "Differentiate 26 positive presentations and 17.615 policy mass from 66 visit votes.",
     "status": "A"
   },
   "katatank/duel_performance_binding.py": {
@@ -2042,6 +2100,36 @@
     "reference": "r70-fire-coverage; own heldout both seats, failed to improve.",
     "status": "A"
   },
+  "katatank/duel_r71_isolated_lineage.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "c5f9b607cc4102be56c997fd3cca24fb5aa03078",
+      "type": "blob"
+    },
+    "reason": "Train original fresh initializations independently of the previous D510 optimizer; audit four historical own-game sources.",
+    "reference": "a1f769485585f5f635da0ea3726db58e2a549ae7 original clean experiment and stored checkpoints.",
+    "status": "A"
+  },
+  "katatank/duel_r71_new_lineage.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "67a02ffed7fc71c7745ffdb3e2e5edb2578a8384",
+      "type": "blob"
+    },
+    "reason": "Produce original-reference joint search, new positions, root records, events and resolved TD using the identical fresh seed.",
+    "reference": "003ef659cc5da308f02a02800ab0cbc56355aa63; sampled tree reruns not all-root repetitions.",
+    "status": "A"
+  },
+  "katatank/duel_r71_own_generation.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "3b17a193dd3b4e93ba238ffa02aff5183b259984",
+      "type": "blob"
+    },
+    "reason": "Consume all four same-seed search courses with the raw fresh network and evaluate eight unseen responsive geometries.",
+    "reference": "300119daabf36b4dc8ae7147f68b912c73d31cf5; 402 true optimizer steps and 32 new attempts.",
+    "status": "A"
+  },
   "katatank/duel_ray_bound.py": {
     "object": {
       "mode": "100644",
@@ -2105,7 +2193,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "7f18a24f85ef2dc35ffffda6854de2b9183af271",
+      "oid": "a8b7c38aaf4a4dfe807c96528569b6deea33685f",
       "type": "blob"
     },
     "previous_reviews": [
@@ -2171,10 +2259,19 @@
         },
         "reason": "Join three strongly typed nonpromoting receipts into the existing continuation planner.",
         "reference": "r69-fifteen-index.json and r69-fifteen-next.json"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "7f18a24f85ef2dc35ffffda6854de2b9183af271",
+          "type": "blob"
+        },
+        "reason": "Integrate exactly three typed nonpromoting reports into the persistent follow-up reader.",
+        "reference": "18 actual indexed receipts associated with unchanged main S7Q4 basis."
       }
     ],
-    "reason": "Integrate exactly three typed nonpromoting reports into the persistent follow-up reader.",
-    "reference": "18 actual indexed receipts associated with unchanged main S7Q4 basis.",
+    "reason": "Expose three new strict receipt types in the same persistent nonpromoting decision path.",
+    "reference": "Receipts FreshOriginalThreeSeeds, FreshSeedOwnSearchFour and FirstTrueSelfGeneration.",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -3126,7 +3223,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "96410c8ce7e091d8d73290d74ab737cc6417a02c",
+      "oid": "b7720f96b9e90847f6d275b0d25e236ef525346b",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3192,10 +3289,19 @@
         },
         "reason": "Point to the immutable R69 counterfactual and responsive-course ledger.",
         "reference": "katatank/rounds/R69.json"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "96410c8ce7e091d8d73290d74ab737cc6417a02c",
+          "type": "blob"
+        },
+        "reason": "Advance the public hash pointer and explicit unresolved tasks to R70.",
+        "reference": "Authenticated round chain with prior R69 and private revision5."
       }
     ],
-    "reason": "Advance the public hash pointer and explicit unresolved tasks to R70.",
-    "reference": "Authenticated round chain with prior R69 and private revision5.",
+    "reason": "Advance the latest immutable source and unresolved action pointer to R71; keep main release blocked.",
+    "reference": "Private queue revision 5 and public evidence chain verification.",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -3386,6 +3492,16 @@
     },
     "reason": "Freeze hashes and held-out win/loss/invalid denominators; register required new lineage.",
     "reference": "684 original private evidence files, verified by complete resume-chain reader.",
+    "status": "A"
+  },
+  "katatank/rounds/R71.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "a6ac7765920c4c0c17e86a2ebc2d6dc11d82a92f",
+      "type": "blob"
+    },
+    "reason": "Bind the newest actual selective and negative tests and expose the explicit future teacher/transfer decision.",
+    "reference": "231 private evidence references; three disjoint experiment receipts.",
     "status": "A"
   },
   "katatank/search_data.py": {
@@ -3727,6 +3843,16 @@
     },
     "reason": "Reject malformed combat labels, wrong denominator and incorrect fixed-fire gate.",
     "reference": "katatank/duel_head_transfer_review.py",
+    "status": "A"
+  },
+  "katatank/test_duel_isolated_lineage.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "58a362f78149ce14a13690b1a2485fb040fc9b38",
+      "type": "blob"
+    },
+    "reason": "Fail invalid time accounting, missing tape, unknown injury, invented fire request and probability on illegal actions.",
+    "reference": "Coverage, legality and event trace contracts, including positive smoke controls.",
     "status": "A"
   },
   "katatank/test_duel_joint_support.py": {

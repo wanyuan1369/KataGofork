@@ -7,6 +7,9 @@ from pathlib import Path
 from katatank.duel_course_review import derive as six_arm_review,need,H,inside
 from katatank.duel_fire_mass_review import run as mass_review
 from katatank.duel_projection_match_review import run as match_review,SCHEMA as MATCH
+from katatank.duel_own_generation_receipt import run as own_gen_receipt,SCHEMA as OWN_GEN
+from katatank.duel_fresh_search_receipt import run as fresh_search_receipt,SCHEMA as FRESH_SEARCH
+from katatank.duel_isolated_lineage_receipt import run as isolated_receipt,SCHEMA as ISOLATED
 from katatank.duel_forked_training_receipt import run as fork_receipt,SCHEMA as FORK_PVT
 from katatank.duel_ray_receipt import run as ray_diag,SCHEMA as RAY_DIAG
 from katatank.duel_coverage_receipt import run as fire_coverage,SCHEMA as FIRE_COVERAGE
@@ -23,7 +26,7 @@ from katatank.duel_generation_native_review import run as generation_review,SCHE
 from katatank.duel_learning_method_review import run as method_review,SCHEMA as METHOD
 from katatank.duel_processed_review import run as processed_review,SCHEMA as PROCESSED
 def derive(root,manifest,parent):
- schema=json.loads(Path(manifest).read_bytes()).get("schema");handlers={FORK_PVT:fork_receipt,RAY_DIAG:ray_diag,FIRE_COVERAGE:fire_coverage,OWN_BRIDGE:own_bridge,FIXED_MOTION:fixed_motion,ORIGINAL_CF:original_cf,NATIVE_WINDOW:native_window_review,NATIVE_MULTI:native_multi_review,COLLAPSE:collapse_review,RESET:reset_review,OPT_FEATURE:optimizer_feature_review,BEAM:beam_review,GENERATION:generation_review,METHOD:method_review,MATCH:match_review,PROCESSED:processed_review,"katatank-own-course-six-arm-review-v1":six_arm_review,"katatank-own-course-fire-mass-v1":mass_review}
+ schema=json.loads(Path(manifest).read_bytes()).get("schema");handlers={OWN_GEN:own_gen_receipt,FRESH_SEARCH:fresh_search_receipt,ISOLATED:isolated_receipt,FORK_PVT:fork_receipt,RAY_DIAG:ray_diag,FIRE_COVERAGE:fire_coverage,OWN_BRIDGE:own_bridge,FIXED_MOTION:fixed_motion,ORIGINAL_CF:original_cf,NATIVE_WINDOW:native_window_review,NATIVE_MULTI:native_multi_review,COLLAPSE:collapse_review,RESET:reset_review,OPT_FEATURE:optimizer_feature_review,BEAM:beam_review,GENERATION:generation_review,METHOD:method_review,MATCH:match_review,PROCESSED:processed_review,"katatank-own-course-six-arm-review-v1":six_arm_review,"katatank-own-course-fire-mass-v1":mass_review}
  if schema not in handlers:raise ValueError("unreviewed observation schema")
  return handlers[schema](root,manifest,parent)
 def canonical(z):return (json.dumps(z,sort_keys=True,separators=(',',':'),ensure_ascii=False)+'\n').encode()

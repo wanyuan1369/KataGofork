@@ -1,7 +1,7 @@
 {
-  "round": "R70",
-  "path": "katatank/rounds/R70.json",
-  "sha256": "4d07de02dbd2052881e61948c7fcbe3d8fd199f5d758e5c791bbf224f81fd5d1",
+  "round": "R71",
+  "path": "katatank/rounds/R71.json",
+  "sha256": "b440e5340493f14abc4fcab5f3e6d78b7e231e4716a2dab86eb786bcaf91b47e",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -45,10 +45,13 @@
     "SEARCH_OR_STATE_DEPENDENT_POLICY",
     "STATE_CONDITIONED_POLICY_FEATURES",
     "ORDINARY_TRANSFER_AFTER_FORK_SEARCH",
-    "FRESH_SOURCE_LINEAGE"
+    "FRESH_SOURCE_LINEAGE",
+    "NEW_LINEAGE_EARLY_SEARCH_MASS",
+    "FRESH_SEARCH_TO_OWN_AGENT",
+    "MULTISTEP_ATTACK_VALUE_AND_TEACHER_STRENGTH"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "32 genuine ordinary starts, 27 valid losses and 5 own timeouts. Candidate rejected."
+  "status": "No Baby games; 35/35 and 31/31 valid responsive development matches lost, two separate cold invalids. Full new lineage not promoted."
 }
