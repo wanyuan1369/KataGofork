@@ -12,7 +12,7 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "object": {
       "mode": "100644",
-      "oid": "6d003e3c7b1325af2a6217ab554f4271bac0a78d",
+      "oid": "0c5e698915ca946c5d0233c32eb589c3047e73ec",
       "type": "blob"
     },
     "previous_reviews": [
@@ -87,10 +87,19 @@
         },
         "reason": "Run coverage, ranking contradiction, illegal winner, weights and strict-deadline regression controls.",
         "reference": "katatank/test_duel_coverage_receipt.py; 223 local tests."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "6d003e3c7b1325af2a6217ab554f4271bac0a78d",
+          "type": "blob"
+        },
+        "reason": "Exercise lineage deadline, event timing, legal mass and completeness controls.",
+        "reference": "katatank/test_duel_isolated_lineage.py; 231 regression checks."
       }
     ],
-    "reason": "Exercise lineage deadline, event timing, legal mass and completeness controls.",
-    "reference": "katatank/test_duel_isolated_lineage.py; 231 regression checks.",
+    "reason": "Exercise recovery gap and strict current-reference tests.",
+    "reference": "Local 238-test run, including seven new controls.",
     "status": "A"
   },
   ".github/workflows/katatank-audit.yml": {
@@ -366,7 +375,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "202c66207ca2430f407fde2a1d29f5ca1af1bba6",
+      "oid": "19fb7e54232830427b8afa90af89828e98a0ac0f",
       "type": "blob"
     },
     "previous_reviews": [
@@ -441,10 +450,19 @@
         },
         "reason": "Point live protocol and diagnosis to the most recent private receipt without claiming promotion.",
         "reference": "R70.json three actual receipts and thirty-two native starts."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "202c66207ca2430f407fde2a1d29f5ca1af1bba6",
+          "type": "blob"
+        },
+        "reason": "Keep the last verified main queue and point follow-up readers at new source, selection and failure.",
+        "reference": "21 typed nonpromoting receipts; R71 immutable round."
       }
     ],
-    "reason": "Keep the last verified main queue and point follow-up readers at new source, selection and failure.",
-    "reference": "21 typed nonpromoting receipts; R71 immutable round.",
+    "reason": "Retain actual prior receipt and recovery gaps for restart.",
+    "reference": "Round R72 and verified twenty-two side receipts.",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -575,6 +593,16 @@
     },
     "reason": "Disambiguate actual joint visits, repeated samples, training scores and strict responsive outcomes.",
     "reference": "R71 self-generated and historical sources; 36 and 32 evaluation attempts.",
+    "status": "A"
+  },
+  "katatank/R72_RECOVERY.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "640f906be804c6ca7b111b6aea6fb53afc2a3922",
+      "type": "blob"
+    },
+    "reason": "Distinguish restored byte-checked R71 and unavailable R72 experiment data.",
+    "reference": "R72 confirmed recovery receipt and current readonly audit.",
     "status": "A"
   },
   "katatank/README.md": {
@@ -1286,6 +1314,16 @@
     },
     "reason": "Strict public-only 2P self-fire action subset, offline event-verification or genuine terminal curriculum.",
     "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.",
+    "status": "A"
+  },
+  "katatank/duel_evidence_recovery.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "9f7238aaafe983c822188bbb0ee4652cc7e1ca76",
+      "type": "blob"
+    },
+    "reason": "Reject missing original data as a match; bind restoration evidence and its impact to a typed task.",
+    "reference": "R72MissingOriginals immutable manifest and explicit no promotion.",
     "status": "A"
   },
   "katatank/duel_feedback.py": {
@@ -2193,7 +2231,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "a8b7c38aaf4a4dfe807c96528569b6deea33685f",
+      "oid": "64129efe1d28b76f3176cf233d5213aa1e3a347c",
       "type": "blob"
     },
     "previous_reviews": [
@@ -2268,10 +2306,19 @@
         },
         "reason": "Integrate exactly three typed nonpromoting reports into the persistent follow-up reader.",
         "reference": "18 actual indexed receipts associated with unchanged main S7Q4 basis."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a8b7c38aaf4a4dfe807c96528569b6deea33685f",
+          "type": "blob"
+        },
+        "reason": "Expose three new strict receipt types in the same persistent nonpromoting decision path.",
+        "reference": "Receipts FreshOriginalThreeSeeds, FreshSeedOwnSearchFour and FirstTrueSelfGeneration."
       }
     ],
-    "reason": "Expose three new strict receipt types in the same persistent nonpromoting decision path.",
-    "reference": "Receipts FreshOriginalThreeSeeds, FreshSeedOwnSearchFour and FirstTrueSelfGeneration.",
+    "reason": "Allow missing-artifact type to be reread by next planner, never promote old witness.",
+    "reference": "Recovered R71 index plus twenty-second failure receipt.",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -2964,6 +3011,16 @@
     "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
     "status": "A"
   },
+  "katatank/live_readonly_audit.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "af34da202bc66a01180edb489412cdc174abdf58",
+      "type": "blob"
+    },
+    "reason": "Use fresh public refs twice, temporary bare repo, frozen comparator, no remote writes.",
+    "reference": "Comparator commit c25a35f and actual new stable ref fetch.",
+    "status": "A"
+  },
   "katatank/loss_policy.py": {
     "object": {
       "mode": "100644",
@@ -3223,7 +3280,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "b7720f96b9e90847f6d275b0d25e236ef525346b",
+      "oid": "e06bed34daaeb95cf99f6cc29b88d149df24c21a",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3298,10 +3355,19 @@
         },
         "reason": "Advance the public hash pointer and explicit unresolved tasks to R70.",
         "reference": "Authenticated round chain with prior R69 and private revision5."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "b7720f96b9e90847f6d275b0d25e236ef525346b",
+          "type": "blob"
+        },
+        "reason": "Advance the latest immutable source and unresolved action pointer to R71; keep main release blocked.",
+        "reference": "Private queue revision 5 and public evidence chain verification."
       }
     ],
-    "reason": "Advance the latest immutable source and unresolved action pointer to R71; keep main release blocked.",
-    "reference": "Private queue revision 5 and public evidence chain verification.",
+    "reason": "Advance immutable latest round without claiming any new wins, retain private revision5.",
+    "reference": "Public recovery round pointer verified against original chain.",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -3502,6 +3568,16 @@
     },
     "reason": "Bind the newest actual selective and negative tests and expose the explicit future teacher/transfer decision.",
     "reference": "231 private evidence references; three disjoint experiment receipts.",
+    "status": "A"
+  },
+  "katatank/rounds/R72.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "5f97d60223734207be7614b91cd1aef6200cbbd0",
+      "type": "blob"
+    },
+    "reason": "Bind actual cloud recovery gap plus independent current upstream compare and next requirements.",
+    "reference": "Seventeen hashed evidence references; no reconstructed old match.",
     "status": "A"
   },
   "katatank/search_data.py": {
@@ -3795,6 +3871,16 @@
     "reference": "Added Tank adapter tests; katatank.duel_development_roster; R63 committed source c594f5e416fe81b5effa08e83b9f5d6aac0f347b",
     "status": "A"
   },
+  "katatank/test_duel_evidence_recovery.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "000ca46190a18f1180a723490cbbcd4f0bcdc0dd",
+      "type": "blob"
+    },
+    "reason": "Reject wrong basis or witness hash.",
+    "reference": "Typed recovery failure negative controls.",
+    "status": "A"
+  },
   "katatank/test_duel_feedback.py": {
     "object": {
       "mode": "100644",
@@ -4073,6 +4159,16 @@
     },
     "reason": "Original edge visit/catch-up body and synchronous native game transitions; preserve independent tests",
     "reference": "search.cpp 1570–1607; searchnode.h 109–142; searchnode.cpp 79–100; controller 0f5790d31a42fa0faee73753ba96a5d71587fba2; CI 51897202227",
+    "status": "A"
+  },
+  "katatank/test_live_readonly_audit.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "6f549e6e7ddedaceeca81796fbc69377ae3d7761",
+      "type": "blob"
+    },
+    "reason": "Reject duplicate refs, old CI, missing mandatory jobs or incorrect comparator binding.",
+    "reference": "Five read-only comparator controls.",
     "status": "A"
   },
   "katatank/test_native_arena.py": {

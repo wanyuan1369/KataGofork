@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R71.json",
+      "immutable_round": "katatank/rounds/R72.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -466,7 +466,7 @@
     ],
     "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R71.json",
+    "latest_evidence_ledger": "katatank/rounds/R72.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,19 +578,13 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R71.json",
+      "ledger": "katatank/rounds/R72.json",
       "release": "BLOCKED",
       "new_responsive_Baby_matches": 0,
-      "side_receipts": 21,
-      "fresh_offspring": "e2294e4166e294c66f2ea8b61127d057ee7c70a0462d6f8c77dd989c26efee82",
-      "own_course_schedules": [
-        36,
-        32
-      ],
-      "own_course_valid_losses": [
-        35,
-        31
-      ]
+      "side_receipts": 22,
+      "r72_certified_new_games": 0,
+      "recovered_round": "R71",
+      "live": "BLOCKED"
     },
     "current_actionable_tasks": [
       {
@@ -862,6 +856,12 @@
         "id": "MULTISTEP_ATTACK_VALUE_AND_TEACHER_STRENGTH",
         "diagnosis": "The fresh same-seed student truly trained on every row. The new curriculum included many legal no-fire rows, fewer effective positive fire presentations than historical weighting, and produced no early certificate or new wins on eight new maps.",
         "acceptance": "Compare shallow and deeper or higher-budget original search from the same fresh initialization in new pre-contact states. Pre-register source mix, held-out reactive teacher-vs-student controls and strict budgets. Quantify full support, effective target mass, approach action consequences and terminal wins; never label a teacher-only result as an autonomous student victory."
+      },
+      {
+        "status": "open",
+        "id": "R72_RAW_EVIDENCE_MISSING",
+        "diagnosis": "Original post-R71 R72 response-depth and motion/certificate experiments were not uploaded before cloud restoration. All reported results are historical witness only; no certificate, code or strength promotion.",
+        "acceptance": "Recover exact original source and byte-checked arrays/replays, or publish separate versioned new experiments with new identities and complete raw evidence. Before each subsequent experiment is called finished, upload reproducible artifacts including original inputs, executable source identities and raw outputs. Never reconstruct an old missing record using new numbers."
       }
     ]
   }

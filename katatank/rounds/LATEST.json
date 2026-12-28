@@ -1,7 +1,7 @@
 {
-  "round": "R71",
-  "path": "katatank/rounds/R71.json",
-  "sha256": "b440e5340493f14abc4fcab5f3e6d78b7e231e4716a2dab86eb786bcaf91b47e",
+  "round": "R72",
+  "path": "katatank/rounds/R72.json",
+  "sha256": "5b339858c651bcf9eec629f6eb50994499a772b8c2390eb732d26f2f375b4c77",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -48,10 +48,11 @@
     "FRESH_SOURCE_LINEAGE",
     "NEW_LINEAGE_EARLY_SEARCH_MASS",
     "FRESH_SEARCH_TO_OWN_AGENT",
-    "MULTISTEP_ATTACK_VALUE_AND_TEACHER_STRENGTH"
+    "MULTISTEP_ATTACK_VALUE_AND_TEACHER_STRENGTH",
+    "R72_RAW_EVIDENCE_MISSING"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "No Baby games; 35/35 and 31/31 valid responsive development matches lost, two separate cold invalids. Full new lineage not promoted."
+  "status": "R71 byte-for-byte restored; prior R72 original raw outputs missing. No newly certified games. Recovery recorded without promotion."
 }
