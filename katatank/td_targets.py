@@ -57,13 +57,16 @@ def mixture(dll,values,index,factor):
     dll.kt_td(v.ctypes.data_as(C.POINTER(C.c_double)),len(v),index,factor,out)
     return np.array(out[:3],np.float32)
 
-def targets(dll,data,area):
+def targets(dll,data,area,*,_fork_start=None):
     from katatank.policy_target_schema import OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE
     off=(data["schema"],data["source"]) in ((OFF_POLICY_SCHEMA,OFF_SOURCE),(OFF_RAW_SCHEMA,OFF_SOURCE))
     if not off and (data["schema"] not in ("katatank-search-visits-v1","katatank-search-policy-target-v2","katatank-integrated-selfplay-v1") or data["source"]!="simultaneous_marginal_search"):raise ValueError("search provenance")
     values=np.asarray(data["root_values"],np.float64)
     points=np.asarray(data["terminal_points"],np.float64)/100
     seat=np.asarray(data["seat"]);tick=np.asarray(data["tick"]);joint=np.where(data["behavior_active"],0,-1) if off else np.asarray(data["joint_replay"]) # internal row-availability only, not action indices for off-policy
+    if _fork_start is not None:
+        if data["schema"]!="katatank-integrated-selfplay-v1" or type(_fork_start)!=int or _fork_start<=0 or _fork_start%4 or len(tick)==0 or int(tick.min())!=_fork_start:raise ValueError("explicit integrated fork TD boundary")
+        tick=tick-_fork_start # relative index for original suffix TD only; actual tick/features unchanged
     n=len(points);m=len(seat);steps=len(joint)
     if n not in (2,4,6) or values.shape!=(steps,n,2) or joint.shape!=(steps,n) or not steps or not m or tick.shape!=(m,) or seat.dtype.kind not in "iu" or tick.dtype.kind not in "iu" or joint.dtype.kind not in "iu":
         raise ValueError("trajectory shape")

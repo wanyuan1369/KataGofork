@@ -12,7 +12,7 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "object": {
       "mode": "100644",
-      "oid": "0c2965f5db898f650b05da6e306e4723b3edc1d8",
+      "oid": "a2a6c66fc9a8362a1583c3072334e702b58d5118",
       "type": "blob"
     },
     "previous_reviews": [
@@ -69,10 +69,19 @@
         },
         "reason": "Run the independent-input rejection cases for new typed nonpromotion feedback.",
         "reference": "katatank/test_duel_native_multiseed_review.py"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "0c2965f5db898f650b05da6e306e4723b3edc1d8",
+          "type": "blob"
+        },
+        "reason": "Exercise causal false-positive and true-sample-count regression controls.",
+        "reference": "katatank/test_duel_standard_counterfactual_review.py"
       }
     ],
-    "reason": "Exercise causal false-positive and true-sample-count regression controls.",
-    "reference": "katatank/test_duel_standard_counterfactual_review.py",
+    "reason": "Run coverage, ranking contradiction, illegal winner, weights and strict-deadline regression controls.",
+    "reference": "katatank/test_duel_coverage_receipt.py; 223 local tests.",
     "status": "A"
   },
   ".github/workflows/katatank-audit.yml": {
@@ -348,7 +357,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "cfbb3b7e3ce40ad0dd346fa0f60b241afcb56b94",
+      "oid": "e995570dbb96ac074dc1106268c182eba76aca0b",
       "type": "blob"
     },
     "previous_reviews": [
@@ -405,10 +414,19 @@
         },
         "reason": "Show actual roots checked, six frozen raw weights and the versioned next conditions.",
         "reference": "katatank/rounds/R68.json"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "cfbb3b7e3ce40ad0dd346fa0f60b241afcb56b94",
+          "type": "blob"
+        },
+        "reason": "Record failed student transfer and fifteen distinct auxiliary diagnostics.",
+        "reference": "katatank/rounds/R69.json"
       }
     ],
-    "reason": "Record failed student transfer and fifteen distinct auxiliary diagnostics.",
-    "reference": "katatank/rounds/R69.json",
+    "reason": "Point live protocol and diagnosis to the most recent private receipt without claiming promotion.",
+    "reference": "R70.json three actual receipts and thirty-two native starts.",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -519,6 +537,16 @@
     },
     "reason": "Separate fixed commands, responsive course teachers and held-out deployable actors.",
     "reference": "r69c-bridge-final-summary.json and r69b-reach/report.json",
+    "status": "A"
+  },
+  "katatank/R70_COVERAGE_SEARCH.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "a7931273dc767c2af93e82e3e186607c38ca81df",
+      "type": "blob"
+    },
+    "reason": "Separate course training, strict mathematical limits and registered ordinary loss counts.",
+    "reference": "CourseForkPVTAndOriginal32 and RankOnAll191 receipts.",
     "status": "A"
   },
   "katatank/README.md": {
@@ -1142,6 +1170,16 @@
     "reference": "R63 committed source c749bf5bbf01aa1c379e86f8a89247422b7677ae; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
     "status": "A"
   },
+  "katatank/duel_coverage_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "ecbbe891c26dc2a1099d815174bda939a0fd13a4",
+      "type": "blob"
+    },
+    "reason": "Require actual SGD sample indices, fire coverage and all held-out invalids rather than nominal step counts.",
+    "reference": "MatchedCoverage96 manifest; 768 presentations in each arm.",
+    "status": "A"
+  },
   "katatank/duel_curriculum.py": {
     "object": {
       "mode": "100644",
@@ -1232,6 +1270,16 @@
     "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.; R64 inventory refresh of committed R63 object 2fc07daa7b8d74b26cc32895b2b373ea5400ef27",
     "status": "A"
   },
+  "katatank/duel_finite_ranking.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "85bae826fe1def9f605b25fd958e96fc2d28edc2",
+      "type": "blob"
+    },
+    "reason": "Enumerate partial winner choices under simultaneous legal-mask rankings on positive ray features.",
+    "reference": "191 own labels; 224 tuples plus integer witness, strict real-number comparison only.",
+    "status": "A"
+  },
   "katatank/duel_fire_funnel.py": {
     "object": {
       "mode": "100644",
@@ -1260,6 +1308,26 @@
     },
     "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
     "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "status": "A"
+  },
+  "katatank/duel_fork_native_pair.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "a142efdef513844e8e317d6468953f1e47f61aac",
+      "type": "blob"
+    },
+    "reason": "Preregister paired ordinary opponents and compare matching setups without deleting cold invalids.",
+    "reference": "r70-ordinary-fork-pair/intent.json and conclusion.json.",
+    "status": "A"
+  },
+  "katatank/duel_forked_training_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "64da6047906e0d80e6fa8d64fae94aa625c29275",
+      "type": "blob"
+    },
+    "reason": "Join the original/repeated joint roots, learner targets, inherited projectiles, checkpoints and distinct native evaluation.",
+    "reference": "Two actual historical forks, 4960 joint votes; registered ordinary roster.",
     "status": "A"
   },
   "katatank/duel_forward_cert.py": {
@@ -1425,11 +1493,22 @@
   "katatank/duel_integrated_selfplay.py": {
     "object": {
       "mode": "100644",
-      "oid": "b6300d5a419b6bad0a599871425167a089987a41",
+      "oid": "a4320b71cd7346887827524569417768f65a5b90",
       "type": "blob"
     },
-    "reason": "Join original root temperature/noise, selection, LCB labels and separate behavior in two-player simultaneous collector.",
-    "reference": "cpp/search/searchresults.cpp and cpp/program/play.cpp",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "b6300d5a419b6bad0a599871425167a089987a41",
+          "type": "blob"
+        },
+        "reason": "Join original root temperature/noise, selection, LCB labels and separate behavior in two-player simultaneous collector.",
+        "reference": "cpp/search/searchresults.cpp and cpp/program/play.cpp"
+      }
+    ],
+    "reason": "Allow registered initialized referee history for both seats, preserving default start path.",
+    "reference": "cpp/program/play.cpp L2625-2723 historical start semantics; r70-course-fork.",
     "status": "A"
   },
   "katatank/duel_integrated_verify.py": {
@@ -1925,11 +2004,42 @@
   "katatank/duel_r69c_bridge_fit.py": {
     "object": {
       "mode": "100644",
-      "oid": "39aad779ea214db0c64cf502adeede9ad20bd56b",
+      "oid": "1ab969ace744ef9d5d5d59cad36cb3e6f55393f9",
       "type": "blob"
     },
-    "reason": "Run an actual restored optimizer and compare raw actors on preregistered own holdout geometry.",
-    "reference": "r69c-bridge-fit/report.json and r69c-bridge-eval/report.json",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "39aad779ea214db0c64cf502adeede9ad20bd56b",
+          "type": "blob"
+        },
+        "reason": "Run an actual restored optimizer and compare raw actors on preregistered own holdout geometry.",
+        "reference": "r69c-bridge-fit/report.json and r69c-bridge-eval/report.json"
+      }
+    ],
+    "reason": "Bind the prose step count to the optimizer count, not a stale text constant.",
+    "reference": "R69 report six real minibatches confirmed from actual counters.",
+    "status": "A"
+  },
+  "katatank/duel_r70_course_fork.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "fc555b8e99f45a21ee8c574d7d046a6dfdaa837d",
+      "type": "blob"
+    },
+    "reason": "Run genuine two-seat search continuations with teacher source prefix but independent targets and replay.",
+    "reference": "Original fork-position concept in cpp/program/play.cpp; two repeated natural termini.",
+    "status": "A"
+  },
+  "katatank/duel_r70_fire_coverage.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "13c3ad060f7216665154223f9b386acae6a31388",
+      "type": "blob"
+    },
+    "reason": "Compare fixed learning budget with complete uniform versus fire-stratified sampling on own data.",
+    "reference": "r70-fire-coverage; own heldout both seats, failed to improve.",
     "status": "A"
   },
   "katatank/duel_ray_bound.py": {
@@ -1940,6 +2050,16 @@
     },
     "reason": "Exhaust finite legal winner combinations and reject impossible cyclic priority orders, without generalizing to unrestricted policies.",
     "reference": "katatank/test_duel_ray_bound.py and katatank/duel_head_separability.py",
+    "status": "A"
+  },
+  "katatank/duel_ray_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "abfafabda457e158115bc8cc3523c40997f94a2e",
+      "type": "blob"
+    },
+    "reason": "Reconstruct logits and verify finite-ranking witness on all actual feature rows.",
+    "reference": "r70-ray-manifest.json; compatible positive scalar feature readout, not full-model bound.",
     "status": "A"
   },
   "katatank/duel_ray_witness_replay.py": {
@@ -1962,6 +2082,16 @@
     "reference": "r69-motion-manifest.json and r69-fourteen-next.json",
     "status": "A"
   },
+  "katatank/duel_readout_191.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "8283651f4dc2dc396b0adf7a71e9b17e26e4608e",
+      "type": "blob"
+    },
+    "reason": "Capture faithful policy output inputs and legal logits on all frozen own examples.",
+    "reference": "R70 readout, three source checkpoints and legal masks.",
+    "status": "A"
+  },
   "katatank/duel_registered_numpy_actors.py": {
     "object": {
       "mode": "100644",
@@ -1975,7 +2105,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "fcf3237e93cd3496eb755c305cb0cfb739df3214",
+      "oid": "7f18a24f85ef2dc35ffffda6854de2b9183af271",
       "type": "blob"
     },
     "previous_reviews": [
@@ -2032,10 +2162,19 @@
         },
         "reason": "Admit two versioned diagnostic types without promoting any candidate.",
         "reference": "r68-window-index.json and r68-window-next.json"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "fcf3237e93cd3496eb755c305cb0cfb739df3214",
+          "type": "blob"
+        },
+        "reason": "Join three strongly typed nonpromoting receipts into the existing continuation planner.",
+        "reference": "r69-fifteen-index.json and r69-fifteen-next.json"
       }
     ],
-    "reason": "Join three strongly typed nonpromoting receipts into the existing continuation planner.",
-    "reference": "r69-fifteen-index.json and r69-fifteen-next.json",
+    "reason": "Integrate exactly three typed nonpromoting reports into the persistent follow-up reader.",
+    "reference": "18 actual indexed receipts associated with unchanged main S7Q4 basis.",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -2987,7 +3126,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "5754f1913d78ca73e8a3a2f12a9acc4d0e3d360c",
+      "oid": "96410c8ce7e091d8d73290d74ab737cc6417a02c",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3044,10 +3183,19 @@
         },
         "reason": "Point to the exact new ledger with the preexisting parent receipt unchanged.",
         "reference": "katatank/rounds/R68.json"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "5754f1913d78ca73e8a3a2f12a9acc4d0e3d360c",
+          "type": "blob"
+        },
+        "reason": "Point to the immutable R69 counterfactual and responsive-course ledger.",
+        "reference": "katatank/rounds/R69.json"
       }
     ],
-    "reason": "Point to the immutable R69 counterfactual and responsive-course ledger.",
-    "reference": "katatank/rounds/R69.json",
+    "reason": "Advance the public hash pointer and explicit unresolved tasks to R70.",
+    "reference": "Authenticated round chain with prior R69 and private revision5.",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -3230,10 +3378,20 @@
     "reference": "r69-all-final-hashes.json and r69-fifteen-next.json",
     "status": "A"
   },
+  "katatank/rounds/R70.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "9e7170c6c9591d7fa66b7df82f17f3deaa228215",
+      "type": "blob"
+    },
+    "reason": "Freeze hashes and held-out win/loss/invalid denominators; register required new lineage.",
+    "reference": "684 original private evidence files, verified by complete resume-chain reader.",
+    "status": "A"
+  },
   "katatank/search_data.py": {
     "object": {
       "mode": "100644",
-      "oid": "4f07ede150cc65589f666bfdccec11ba19d04321",
+      "oid": "7e646c02a01ee97e4aea4782f6996d0e85cf2940",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3245,10 +3403,19 @@
         },
         "reason": "Original V17 optional winloss Q head, actual native marginal targets, verified shuffle and checkpoint; no fabricated score label",
         "reference": "cpp/program/play.cpp 966–995; trainingwrite.cpp 386–411; metrics_pytorch.py 90–118,887–931; model_pytorch.py 2844–2866; controller 78e6cbafa9f16a64dc73061f12f04f77cbaa266b; R64 inventory refresh of committed R63 object b041f76d4814d1e61589139fee1940708add0880"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "4f07ede150cc65589f666bfdccec11ba19d04321",
+          "type": "blob"
+        },
+        "reason": "Allow explicit verified root context and separate action stochastic weights from learned policy targets.",
+        "reference": "cpp/search/searchresults.cpp, cpp/program/play.cpp"
       }
     ],
-    "reason": "Allow explicit verified root context and separate action stochastic weights from learned policy targets.",
-    "reference": "cpp/search/searchresults.cpp, cpp/program/play.cpp",
+    "reason": "Use real existing start history in raw replay validation while rejecting incompatible trajectory coordinates.",
+    "reference": "Independent complete joint-axis replay of two registered original-style fork starts.",
     "status": "A"
   },
   "katatank/search_data_smoke.py": {
@@ -3355,7 +3522,7 @@
   "katatank/td_targets.py": {
     "object": {
       "mode": "100644",
-      "oid": "4424b351a6c3340037bf0538e106a6406ccf2ae6",
+      "oid": "8d14265073287b1029061218bca23725b48c36d2",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3367,10 +3534,19 @@
         },
         "reason": "Original TD targets and loss with explicit fixed seat values; official verified Node24 workflow pins; retain independent blockers",
         "reference": "trainingwrite.cpp 412–448,578–580; metrics_pytorch.py 129–137; controller 5529467ec87b8c74b8ce2bba99e8e71b29d576c9; prior CI 51903262473; R64 inventory refresh of committed R63 object 39d1cc7729baef9fec23bb616fbf5be5183b906c"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "4424b351a6c3340037bf0538e106a6406ccf2ae6",
+          "type": "blob"
+        },
+        "reason": "Recognize integrated data tag for original terminal and TD generation; no unverified opponent head.",
+        "reference": "katatank/duel_integrated_verify.py and cpp/dataio/trainingwrite.cpp"
       }
     ],
-    "reason": "Recognize integrated data tag for original terminal and TD generation; no unverified opponent head.",
-    "reference": "katatank/duel_integrated_verify.py and cpp/dataio/trainingwrite.cpp",
+    "reason": "Index value/TD replay to actually collected roots when a registered course position starts midgame.",
+    "reference": "R70 1240 seat rows from two complete continuations.",
     "status": "A"
   },
   "katatank/test_backup_bridge.py": {
@@ -3471,6 +3647,16 @@
     },
     "reason": "Regression/negative-control test module test_duel_course_targets; test cases RealVisits. Inventory registration only, not a test verdict.",
     "reference": "Added Tank adapter tests; katatank.duel_course_targets; R63 committed source 0a965a20ec231a1d7e8240154cf66832f9ab1e40",
+    "status": "A"
+  },
+  "katatank/test_duel_coverage_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "b6e06cc7ed9959ed7424bbf084ca15e52100f511",
+      "type": "blob"
+    },
+    "reason": "Exercise counts, coverage, optimizer bits, strict deadline, impossible legal rankings and invalid targets.",
+    "reference": "223 integrated test cases, negative controls on typed evidence.",
     "status": "A"
   },
   "katatank/test_duel_decision_cache.py": {

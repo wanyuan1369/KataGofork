@@ -13,7 +13,7 @@ ARRAYS=set("tick seat spatial global_input legal cell prep search_visits search_
 def digest(arena):
     raw,changes=arena.native_state_bytes()
     return hashlib.sha256(raw+bytes(changes)).hexdigest()
-def validate(data,initial,expected_fingerprint,*,_behavior=None):
+def validate(data,initial,expected_fingerprint,*,_behavior=None,_fork_start=None):
     from katatank.policy_target_schema import SCHEMA as V2,extra_fields,raw_view,validate_targets
     if data.get("schema")==V2:
         if set(data)!=SCALARS|ARRAYS|extra_fields(data["target_profile"]):raise ValueError("v2 archive fields")
@@ -27,7 +27,8 @@ def validate(data,initial,expected_fingerprint,*,_behavior=None):
     seed,budget,end=(data[k] for k in ("seed","playouts","end_tick"))
     if any(type(x)!=int for x in (seed,budget,end)) or not 0<=seed<2**63 or not 1<=budget<=10000 or not 0<end<=7200:
         raise ValueError("game metadata")
-    if initial.tick!=0 or initial.terminal or digest(initial)!=data["initial_state_sha256"]:
+    if _fork_start is not None and (type(_fork_start)!=int or _fork_start<=0 or _fork_start%4 or _behavior is None):raise ValueError("explicit replay-verified fork boundary required")
+    if initial.tick!=(0 if _fork_start is None else _fork_start) or initial.terminal or digest(initial)!=data["initial_state_sha256"]:
         raise ValueError("initial state mismatch")
     a=initial.clone();n=a.n
     for k in ARRAYS:

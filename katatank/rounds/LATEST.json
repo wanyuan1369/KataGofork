@@ -1,7 +1,7 @@
 {
-  "round": "R69",
-  "path": "katatank/rounds/R69.json",
-  "sha256": "f80f540b700ad87fdfba2354c3ccea472c8aad4b148b224f06e7558f90d558ce",
+  "round": "R70",
+  "path": "katatank/rounds/R70.json",
+  "sha256": "4d07de02dbd2052881e61948c7fcbe3d8fd199f5d758e5c791bbf224f81fd5d1",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -41,10 +41,14 @@
     "STANDALONE_DEPLOYMENT",
     "FIXED_TRACE_NOT_PERMISSION",
     "RESPONSIVE_EARLY_WINDOW_TRANSFER",
-    "SAMPLED_ACTION_TRANSFER"
+    "SAMPLED_ACTION_TRANSFER",
+    "SEARCH_OR_STATE_DEPENDENT_POLICY",
+    "STATE_CONDITIONED_POLICY_FEATURES",
+    "ORDINARY_TRANSFER_AFTER_FORK_SEARCH",
+    "FRESH_SOURCE_LINEAGE"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation."
+  "status": "32 genuine ordinary starts, 27 valid losses and 5 own timeouts. Candidate rejected."
 }

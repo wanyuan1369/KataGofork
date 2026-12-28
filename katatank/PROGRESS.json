@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R69.json",
+      "immutable_round": "katatank/rounds/R70.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -466,7 +466,7 @@
     ],
     "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R69.json",
+    "latest_evidence_ledger": "katatank/rounds/R70.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,11 +578,25 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R69.json",
+      "ledger": "katatank/rounds/R70.json",
       "release": "BLOCKED",
-      "new_responsive_Baby_matches": 0,
-      "side_receipts": 15,
-      "own_student_checkpoint": "90efd273bb23c20366fde7d1388b0ed59d118f65fe068bccff8dcdc1b89bc7a8"
+      "new_responsive_Baby_matches": 32,
+      "side_receipts": 18,
+      "fork_child": "4c20a02d9773ba76e2bb402fad4a99b786f3a3b3b6f8956fb5bfcbc285caf531",
+      "ordinary": {
+        "parent": {
+          "win": 0,
+          "draw": 0,
+          "loss": 15,
+          "invalid": 1
+        },
+        "offspring": {
+          "win": 0,
+          "draw": 0,
+          "loss": 12,
+          "invalid": 4
+        }
+      }
     },
     "current_actionable_tasks": [
       {
@@ -812,6 +826,30 @@
         "id": "SAMPLED_ACTION_TRANSFER",
         "diagnosis": "Only six genuine minibatches were executed. Of 191 verified eligible labels, only 44 distinct indices were sampled and only one example asked for fire. The frozen candidate did not create a new pre-damage opportunity on its own new held-out maps.",
         "acceptance": "Preregister a different curriculum and actual minimum effective optimizer/label coverage with an assertion before seeing a NEW holdout. Match original optimizer, seed, targets and evaluation budgets. Current two held-out maps are test history, not a fresh gate."
+      },
+      {
+        "status": "open",
+        "id": "SEARCH_OR_STATE_DEPENDENT_POLICY",
+        "diagnosis": "Same initial network, optimizer and 96 steps. Repeating four true fire labels twelve times more did not change any held-out trajectory between trained arms, or turn any of the five old losses into a win.",
+        "acceptance": "Measure genuinely state-dependent movement signals and protected early windows; test original P/V/TD search from source-forked training positions and a separate full-game validation. Keep membership and training facts independent from forceful claims of strength."
+      },
+      {
+        "status": "open",
+        "id": "STATE_CONDITIONED_POLICY_FEATURES",
+        "diagnosis": "Original, fully covered and fire-stratified networks have exactly seven zero channels at all 191 own-action cells. The final linear layer sees a positive multiple of the same vector, so it cannot independently rank actions at different states with the same mask.",
+        "acceptance": "Improve features earlier than the frozen output layer through preregistered noncollapsed original-architecture controls or mixed true search signals; measure recovered feature rank, legal margins, holdout behavior and responsive opponent games. The 66/191 witness is a diagnostic, not a deployment candidate."
+      },
+      {
+        "status": "open",
+        "id": "ORDINARY_TRANSFER_AFTER_FORK_SEARCH",
+        "diagnosis": "Course MCTS can produce real legal policy/value/TD targets. These two selected training forks are not representative of ordinary start states; their scores alone cannot enter the win ledger.",
+        "acceptance": "Add genuinely diverse pre-contact movement training roots and an initialization that retains state-dependent outputs. Separately re-evaluate complete responsive original games with strict clocks, and never use ordinary-match results as fork labels."
+      },
+      {
+        "status": "open",
+        "id": "FRESH_SOURCE_LINEAGE",
+        "diagnosis": "Increasing coverage in the collapsed parent did not change held-out action tapes; two genuine joint-search suffixes did not produce a standard win.",
+        "acceptance": "Start an isolated original initialization lineage, record independent seeds, channel activity per checkpoint and P/V/TD data lineage. Test across unseen whole maps vs responsive own opponents, then re-evaluate standard opponents without substituting course wins. Retain hard deadlines."
       }
     ]
   }

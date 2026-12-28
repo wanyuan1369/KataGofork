@@ -25,8 +25,10 @@ def plan(i):
 def arena(p):return NativeArena(p['map'],p['spawns'],['scout','scout'],seed=p['seed'])
 def weight(row):
     return policy_target(row['search_visits'],row['target_weights'],row['target_priors'],row['target_utilities'],row['legal'],row['target_scales'],behavior_weights=True)
-def collect(p,e,graph,libs,lib,out):
-    a=arena(p);initial=native_sha(a);rows=[];joint=[];counts=[];off=[0];replay=[];rv=[];traces=[];rg=[np.random.default_rng(s) for s in p['action_seeds']]
+def collect(p,e,graph,libs,lib,out,*,initial_arena=None):
+    a=arena(p) if initial_arena is None else initial_arena.clone()
+    if initial_arena is not None and (p.get("fork_start")!=a.tick or a.tick<=0 or a.terminal):raise ValueError("explicit verified fork start")
+    initial=native_sha(a);rows=[];joint=[];counts=[];off=[0];replay=[];rv=[];traces=[];rg=[np.random.default_rng(s) for s in p['action_seeds']]
     with RootPriorContext(lib,p['root_seeds'],RootPriorConfig(p['prior_temp'],True,p['concentration'],p['mix'])) as ctx:
         while not a.terminal:
             act=[]
@@ -50,12 +52,14 @@ def collect(p,e,graph,libs,lib,out):
     # Inner v2 is a learner view ONLY; full external envelope is mandatory for behavior.
     np.savez_compressed(out/'learner-view.npz',**d)
     (out/'trace.json').write_text(json.dumps(dict(schema=SCHEMA,plan=p,source=identity(),model_fingerprint=e.fingerprint,root_trace=traces,learner_sha=sha((out/'learner-view.npz').read_bytes())),separators=(',',':')))
-def read_verified(out,lib):
+def read_verified(out,lib,*,initial_arena=None):
     e=json.loads((out/'trace.json').read_text());p=e['plan']
     assert e['schema']==SCHEMA and p['noise'] is True and p['profile']==LCB_PROFILE and p['coverage']==EXPERIMENT and p['cpuct']==1.1
     assert e['learner_sha']==sha((out/'learner-view.npz').read_bytes())
     with np.load(out/'learner-view.npz',allow_pickle=False) as z:d={k:z[k].item() if z[k].shape==() else z[k] for k in z.files}
-    a=arena(p);rg=[np.random.default_rng(s) for s in p['action_seeds']];n=len(d['joint_replay']);assert len(e['root_trace'])==n
+    a=arena(p) if initial_arena is None else initial_arena.clone()
+    if initial_arena is not None and (p.get("fork_start")!=a.tick or a.tick<=0 or a.terminal):raise ValueError("explicit verified fork start")
+    rg=[np.random.default_rng(s) for s in p['action_seeds']];n=len(d['joint_replay']);assert len(e['root_trace'])==n
     with RootPriorContext(lib,p['root_seeds'],RootPriorConfig(p['prior_temp'],True,p['concentration'],p['mix'])) as ctx:
         row=0
         for j,tr in enumerate(e['root_trace']):
@@ -70,7 +74,8 @@ def read_verified(out,lib):
                 if not np.array_equal(w,r['behavior_weights']) or not np.array_equal(s.normalized_probabilities,r['behavior_prob']) or u!=r['behavior_u'] or s.chosen_index!=r['chosen'] or s.chosen_index!=d['chosen'][row]:raise ValueError('behavior proof mismatch')
                 row+=1
             a.advance([dict(ACTIONS[k]) for k in d['joint_replay'][j]])
-    validate(raw_view(d),arena(p),e['model_fingerprint'],_behavior=d['chosen']);validate_targets(d)
+    trusted=arena(p) if initial_arena is None else initial_arena
+    validate(raw_view(d),trusted,e['model_fingerprint'],_behavior=d['chosen'],_fork_start=None if initial_arena is None else p["fork_start"]);validate_targets(d)
     return d
 def main(args):
     i=args.index;out=Path(args.out);out.mkdir(exist_ok=False);p=plan(i);(out/'preregister.json').write_text(json.dumps(p,indent=2));torch.set_num_threads(1)

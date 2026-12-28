@@ -13,6 +13,7 @@ from katatank.trajectory import model_fingerprint,ModelPrior
 from katatank.checkpoint import load_checkpoint,save_checkpoint
 from katatank.duel_2p_pool import sha
 from katatank.duel_event_oracle import Oracle
+HISTORICAL_BRIDGE_STEPS=6
 def h(b):return hashlib.sha256(b).hexdigest()
 def fit(a):
  torch.set_num_threads(1);torch.set_num_interop_threads(1);source=identity();root=Path(a.course);out=Path(a.out);out.mkdir(exist_ok=False)
@@ -57,7 +58,7 @@ def fit(a):
  from katago.train.trainloop_helpers import clip_gradients_and_record
  rng=np.random.default_rng(651299);before=model_fingerprint(t.model);initial_samples=t.state['global_step_samples'];steps=[]
  t.model.train()
- for _ in range(6):
+ for _ in range(HISTORICAL_BRIDGE_STEPS):
     ii=rng.choice(selected,t.batch_size,replace=True);batch=[torch.from_numpy(data[k][ii]) for k in range(5)];target=torch.from_numpy(data[5][ii]).long()
     pts=torch.from_numpy(data[6][ii].astype(np.float32))/100;vtarget=torch.stack((pts,1-pts,torch.zeros_like(pts)),1)
     t.optimizer.zero_grad(set_to_none=True);logits,value,_=forward(t.model,*batch)
@@ -73,9 +74,10 @@ def fit(a):
  if before==after:raise ValueError('no parameter update')
  t.state['tank_train_maps']=sorted(set(t.state.get('tank_train_maps',[]))|{k[0] for k in groups})
  t.state['tank_frontload_course_source']='actual-self-owned-long-bridge-prewindow-course-v1';t.state['tank_course_cli_no_lr_warmup']=True
+ assert len(steps)==HISTORICAL_BRIDGE_STEPS and t.state['global_step_samples']==initial_samples+HISTORICAL_BRIDGE_STEPS*t.batch_size
  p=out/'candidate.ckpt';save_checkpoint(t,p,'b2c16');new=load_checkpoint(p,expected_config='b2c16',expected_optimizer='SGD')
  if model_fingerprint(new.model)!=after:raise ValueError('reload')
- rep=dict(source=source,registration_sha=sha(root/'registration.json'),course_report_sha=sha(root/'report.json'),course_data_sha=sha(root/'course.npz'),before=before,after=after,candidate_sha=sha(p),selected_rows=selected,positive_groups=[dict(map=k[0],seat=k[1]) for k in sorted(groups)],steps=steps,initial_samples=initial_samples,final_samples=new.state['global_step_samples'],scope='24 fixed original-SGD updates with original documented no-lr-warmup, clean prewindow course action/value CE only, not MCTS visits or full PVT. Reapply no-lr-warmup on reload before any resume',holdout_accessed=False)
+ rep=dict(source=source,registration_sha=sha(root/'registration.json'),course_report_sha=sha(root/'report.json'),course_data_sha=sha(root/'course.npz'),before=before,after=after,candidate_sha=sha(p),selected_rows=selected,positive_groups=[dict(map=k[0],seat=k[1]) for k in sorted(groups)],steps=steps,initial_samples=initial_samples,final_samples=new.state['global_step_samples'],scope=f'{len(steps)} executed original-SGD updates with original documented no-lr-warmup, clean prewindow course action/value CE only, not MCTS visits or full PVT. Reapply no-lr-warmup on reload before any resume',holdout_accessed=False)
  (out/'report.json').write_text(json.dumps(rep,indent=2));print(json.dumps({k:v for k,v in rep.items() if k not in ('steps','selected_rows')}),flush=True)
 def evaluate(a):
  torch.set_num_threads(1);torch.set_num_interop_threads(1);source=identity();root=Path(a.course);fit=Path(a.fit);out=Path(a.out);out.mkdir(exist_ok=False)
