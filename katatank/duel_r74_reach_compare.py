@@ -110,13 +110,21 @@ def rollout(root,seat,e,libs,g,lib,orc,label,seeds):
         pts,_=a.scores();stats['points']=[pts[i] for i in (0,1)]
     arrays={k:np.stack([r[k] for r in rows]) for k in rows[0]}
     return stats,traces,tree,arrays
-def beamroll(root,seat,orc):
+def beamroll(root,seat,orc,*,reuse_rank=False):
+    if type(reuse_rank)!=bool:raise ValueError("explicit rank reuse mode")
     hp=[root.match.S.tanks[s].hp for s in (seat,1-seat)]
     start=time.monotonic();edges=[];layers=[];front=[(root.clone(),[],[],False,0,0,None)]
     leaves=[];nodes=0;pruned=0;stalled=False
     def key(x):
         ar,seq,trace,win,hit,shot,hurt=x
-        return (hurt is None,hit,shot,win,rank(ar,seat,hp),tuple(-j for j in seq))
+        # Each candidate owns an exact native clone created immediately
+        # before item['rank']; retained candidates are never advanced in place.
+        # Expansions clone them again. Fixed seat and initial HP for this call;
+        # rank reads only public observation or terminal read-only score.
+        # Thus its recorded float is the same pure value; no cross-state key,
+        # hidden physics information, changed tie ordering or new policy input.
+        score=trace[-1]['rank'] if reuse_rank and trace else rank(ar,seat,hp)
+        return (hurt is None,hit,shot,win,score,tuple(-j for j in seq))
     for dep in range(HORIZON):
         nxt=[];layer=[]
         for ar,seq,trace,win,hit,shot,hurt in front:

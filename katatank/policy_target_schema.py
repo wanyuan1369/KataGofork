@@ -153,7 +153,16 @@ def validate_reflected_stored_targets(data):
         raise ValueError("stored target inverse permutation mismatch")
     return data
 
+COURSE87_SCHEMA="katatank-r87-verified-egocentric-course16-pvt-v1"
+COURSE87_SOURCE="r79_verified_label_preserving_ego_reencoding"
 def validate_targets(data):
+    if data.get("schema")==COURSE87_SCHEMA:
+        from katatank.course87_row_commitment import registry
+        g=next((x for x in registry()['games'] if x['label']==data.get('course_label_sha')),None)
+        if g is None or data.get('source')!=COURSE87_SOURCE or data.get('course_converted_sha')!=g['converted']:
+            raise ValueError("course87 exact converted source")
+        return validate_targets(dict(data,schema=COURSE80_SCHEMA,source=COURSE80_SOURCE))
+
     if data.get("schema")==REFLECTED_SCHEMA:return validate_reflected_stored_targets(data)
     if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,COURSE80_SCHEMA) or data["target_profile"] not in (PROFILE,LCB_PROFILE) or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
     v=data["search_visits"];n=len(v)

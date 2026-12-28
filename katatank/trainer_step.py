@@ -54,20 +54,20 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     import torch
     from katago.train.metrics_pytorch import Metrics
     source=(data["schema"],data["source"])
-    from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE,REFLECTED_SCHEMA,REFLECTED_SOURCE,COURSE80_SCHEMA,COURSE80_SOURCE,validate_targets
-    processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE),(INTEGRATED_SCHEMA,"simultaneous_marginal_search"),(CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE),(REFLECTED_SCHEMA,REFLECTED_SOURCE),(COURSE80_SCHEMA,COURSE80_SOURCE))
+    from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE,REFLECTED_SCHEMA,REFLECTED_SOURCE,COURSE80_SCHEMA,COURSE80_SOURCE,COURSE87_SCHEMA,COURSE87_SOURCE,validate_targets
+    processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE),(INTEGRATED_SCHEMA,"simultaneous_marginal_search"),(CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE),(REFLECTED_SCHEMA,REFLECTED_SOURCE),(COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE))
     # Soft-head evidence is scoped to the previous verified v2 profile; the
     # unified root collector may use it only after a separately tracked test.
-    if type(processed_player_soft)!=bool or (processed_player_soft and (source[0] in (INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,REFLECTED_SCHEMA,COURSE80_SCHEMA) or not processed or auxiliary or trajectory_auxiliary or optimistic)):
+    if type(processed_player_soft)!=bool or (processed_player_soft and (source[0] in (INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,REFLECTED_SCHEMA,COURSE80_SCHEMA,COURSE87_SCHEMA) or not processed or auxiliary or trajectory_auxiliary or optimistic)):
         raise ValueError("processed player-soft requires exclusive verified v2 profile")
-    from katatank.course80_row_commitment import course_payload
-    if course_payload(data) and source!=(COURSE80_SCHEMA,COURSE80_SOURCE):raise ValueError("course80 source relabeling")
+    from katatank.registered_course import source_metadata as course_payload,binding
+    if course_payload(data) and source not in ((COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE)):raise ValueError("course80 source relabeling")
     if processed:
         validate_targets(data)
-    if source==(COURSE80_SCHEMA,COURSE80_SOURCE):
-        from katatank.course80_row_commitment import validate_bound_rows
-        validate_bound_rows(data,td,rows)
         if auxiliary or trajectory_auxiliary or optimistic:raise ValueError("v2 auxiliary/optimistic targets not yet adapted")
+    if source in ((COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE)):
+        module,_=binding(source[0])
+        module.validate_bound_rows(data,td,rows)
     if not processed and source not in ((OFF_RAW_SCHEMA,OFF_SOURCE),("katatank-search-visits-v1","simultaneous_marginal_search"),("katatank-shuffled-rows-v1","verified_search_window"),("katatank-sparring-reanalysis-v1","replayed_native_opponent_hero_search"),("katatank-curriculum-v1","verified_mixed_reanalysis")):
         raise ValueError("search data required")
     device=next(model.parameters()).device
@@ -167,6 +167,9 @@ class TrainerStep:
         self.lr_scale=lr_scale
         self.swa_model=None;self.swa_period=swa_period
         if swa_period is not None:self._enable_swa(swa_period)
+        if self.registered_course is not None:
+            from katatank.registered_mechanics import establish
+            establish(self)
     def _enable_swa(self,period):
         from torch.optim.swa_utils import AveragedModel
         if type(period)!=int or period<1:raise ValueError("SWA period")
@@ -184,16 +187,19 @@ class TrainerStep:
         from katatank.registered_course import profile
         if self.registered_course is None or type(enabled)!=bool or self.state["global_step_samples"]!=0 or len(self.optimizer.state):
             raise ValueError("registered warmup requires explicit fresh zero-step optimizer")
+        from katatank.registered_mechanics import assert_live,establish
+        assert_live(self)
         self.state["tank_registered_binding"]=profile(self.registered_course,self.model,self.batch_size,self.lr_scale,self.swa_period,self.optimizer_name,self.auxiliary,self.trajectory_auxiliary,self.optimistic,self.processed_player_soft,enabled)
         self.env["no_lr_warmup"]=enabled
         self.env["update_and_return_lr_and_wd"]("never")
+        establish(self)
     def step(self,data,td,rows,*,timing_batch=None):
         import torch
         from katago.train.trainloop_helpers import clip_gradients_and_record
         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
         from katatank.registered_course import binding,profile,source_metadata,exact_source
         course_schema="katatank-r80-conditional-course16-pvt-v1"
-        course=data.get("schema")==course_schema or source_metadata(data)
+        course=data.get("schema") in (course_schema,"katatank-r87-verified-egocentric-course16-pvt-v1") or source_metadata(data)
         recorded=self.state.get("tank_registered_binding")
         if course and self.registered_course is None:
             raise ValueError("registered course requires explicit zero-sample or bound restored optimizer")
@@ -214,6 +220,8 @@ class TrainerStep:
             expected=6e-5 if recorded["no_lr_warmup"] else 3e-6
             if len(self.optimizer.param_groups)!=6 or any(abs(g["lr"]-lr)>1e-15 for g,lr in zip(self.optimizer.param_groups,[expected]*4+[expected*.5]*2)):
                 raise ValueError("registered course optimizer learning-rate lock")
+            from katatank.registered_mechanics import assert_live
+            assert_live(self)
             m.validate_schedule(data,rows,self.state["global_step_samples"],self.batch_size)
         elif recorded is not None or self.state.get("tank_course80_registry_sha") is not None:
             raise ValueError("registered course missing explicit optimizer authorization")
@@ -248,7 +256,10 @@ class TrainerStep:
         exec(self.env["schedule_update"],self.env)
         exec(self.lookahead,self.env)
         if self.swa_model is not None:exec(self.swa_update,self.env)
+        if self.registered_course is not None:
+            from katatank.registered_mechanics import update_live
+            update_live(self)
         result={"loss_sum":float(loss.detach()),"samples":self.state["global_step_samples"],"lookahead_counter":self.env["lookahead_counter"]}
-        if data.get("schema") in ("katatank-r75-conditional-pvt-v1","katatank-r78-stored-policy-reflection-v1","katatank-r80-conditional-course16-pvt-v1"):
+        if self.registered_course is not None or data.get("schema") in ("katatank-r75-conditional-pvt-v1","katatank-r78-stored-policy-reflection-v1","katatank-r80-conditional-course16-pvt-v1"):
             result.update(policy_loss_sum=float(parts[0].detach()),value_loss_sum=float(parts[1].detach()),td_loss_sum=float(parts[2].detach()))
         return result

@@ -1,7 +1,7 @@
 {
-  "round": "R86",
-  "path": "katatank/rounds/R86.json",
-  "sha256": "5b92b5a2270c00390026e58895b7d033b311b872154fbb9da1c7ba977509758c",
+  "round": "R91",
+  "path": "katatank/rounds/R91.json",
+  "sha256": "49abfcae419c7fc650383baf13bf75fce41274ded3daad9ed358890890875566",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -65,10 +65,13 @@
     "GAME_STATE_ACTION_REPRESENTATION",
     "CANONICAL_SOURCE_ROW_BOUNDARY",
     "EGOCENTRIC_ORIGINAL_V15_MATCHED_STUDENT",
-    "EXPLICIT_NEW_REGISTERED_COURSE_VALIDATION"
+    "EXPLICIT_NEW_REGISTERED_COURSE_VALIDATION",
+    "FAILURE_STATE_ORIGINAL_COURSE_TRANSFER",
+    "EXACT_OFFLINE_RANK_THROUGHPUT",
+    "REGISTERED_OPTIMIZER_STATE_AND_TELEMETRY"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "R83 warmup flag both failed all old dev cases; R84 and R86 exact row/optimizer controls fix observed evidence swaps. R85 public feature geometry verified, training not yet strength-proven. Offline cache faster only."
+  "status": "R87 exact same-data spatial-only original architecture training gave no wins and a real timeout. R88 offline exact rank reuse faster only. R91 restored original auxiliary guard and actual full registered optimizer group/live-state controls, six-step gradient norm parity."
 }

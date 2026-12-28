@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R86.json",
+      "immutable_round": "katatank/rounds/R91.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -466,7 +466,7 @@
     ],
     "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R86.json",
+    "latest_evidence_ledger": "katatank/rounds/R91.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,19 +578,18 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R86.json",
+      "ledger": "katatank/rounds/R91.json",
       "release": "BLOCKED",
       "new_responsive_Baby_matches": 0,
-      "side_receipts": 38,
+      "side_receipts": 41,
       "actual_pvt_rows": 580,
-      "strict_dev_attempts_R83": 32,
-      "strict_dev_losses_R83": 32,
-      "offline_cache_speedup": 1.262283185002719,
-      "registered_row_commitments": 580,
-      "actual_registered_negative_controls": 20,
-      "original_literal_gradient_steps": 6,
-      "ego_geometry_rows": 580,
-      "ego_trained_strength_verified": false,
+      "R87_dev_attempts": 32,
+      "R87_strict_losses": 31,
+      "R87_dev_invalid": 1,
+      "R87_standard_Baby_wins": 0,
+      "offline_rank_speedup": 1.1659751299683905,
+      "actual_registered_negative_controls": 29,
+      "original_gradient_norm_parity_steps": 6,
       "baby_role_latest": "not_present",
       "remote_controller_approved": false,
       "live": "BLOCKED"
@@ -967,6 +966,24 @@
         "id": "EXPLICIT_NEW_REGISTERED_COURSE_VALIDATION",
         "diagnosis": "The known course16 source and optimizer entry is now explicitly bound from fresh seed or exact outer-SHA checkpoint, preserving original first six numerical updates and rejecting 20 actual negative inputs. Generic historical routes and future verified schema need explicit new bindings, not blanket trust.",
         "acceptance": "Every new data schema must supply explicit immutable registry with actual row/TD hashes and committed order, exact new profile/initializer and same strict trainer/checkpoint tests; reject incompatible old feature schema/weight, undeclared timing and source changes. Full independent controller approval and true standard opponent performance remain mandatory."
+      },
+      {
+        "status": "open",
+        "id": "FAILURE_STATE_ORIGINAL_COURSE_TRANSFER",
+        "diagnosis": "Ego projection improved spatial direction readability but actual 2040 matched original B4 training failed to create new wins; 15 common strict old dev both lost, ego single late hit and one timeout. Changing representation alone has no robust strength result.",
+        "acceptance": "Use real pre-damage states actually visited by failed student policies to generate new own original-search PVT natural terminal continuation data on predeclared all-loss paths. Prove full exact source/real legal root and own response, retain all failures, original target processing and independent new heldout strength gate."
+      },
+      {
+        "status": "open",
+        "id": "EXACT_OFFLINE_RANK_THROUGHPUT",
+        "diagnosis": "Retain optional true same-candidate pure rank reuse after verified 1.166x against prior cache, 6 roots regress; no actual deadline passed.",
+        "acceptance": "Only explicit offline use with source/target/timing equivalence; next optimize audited public projection/deepcopy overhead if beneficial. Keep deployment gate separate."
+      },
+      {
+        "status": "open",
+        "id": "REGISTERED_OPTIMIZER_STATE_AND_TELEMETRY",
+        "diagnosis": "Restored original all-processed unadapted auxiliary-loss rejection accidentally narrowed during earlier source-gate insertion. Explicit registered source now checks actual named parameters, momentum/decay and live state; 29 real negatives and 6 original PVT metrics+gradient norm positives. R87 new per-step actual component telemetry now implemented and one real step checked, previous complete training did not store these separate fields.",
+        "acceptance": "Every future registered corpus must use fixed trusted externally authenticated model/checkpoint and complete row/state/source protection; retained generic historical paths not approved for new course. Independent external controller approval and genuine actual opponent strength still required."
       }
     ]
   }

@@ -57,12 +57,12 @@ def restore(r,info,rec,lib):
         a.advance(x['actual_joint']);assert native(a)==x['after_state_sha']
     assert native(a)==info['root_sha'];u=float(rng.random());assert u==rec['search'][info['row']]['behavior_u']
     return a,ctx,u
-def single(root,seat,mode,e,g,libs,ctx,u,orc,on):
+def single(root,seat,mode,e,g,libs,ctx,u,orc,on,*,reuse_rank=False):
     a=root.clone();hint=None;guide=None;start=time.perf_counter_ns()
     with root_encode_cache(on) as cache:
         enc=encode(a,seat);fireids=np.flatnonzero(enc[2]&FIRE).tolist();gstart=time.perf_counter_ns()
         if mode=='guide':
-            gs,gtr,gt,_=beamroll(a,seat,orc);hint=gtr[0]['chosen'];assert enc[2][hint]
+            gs,gtr,gt,_=beamroll(a,seat,orc,reuse_rank=reuse_rank);hint=gtr[0]['chosen'];assert enc[2][hint]
             guide=dict(tick=a.tick,root_sha=native(a),hint=hint,report=gs,selected=gtr,tree=gt)
         gms=(time.perf_counter_ns()-gstart)/1e6
         with GraphTable(g) as table:

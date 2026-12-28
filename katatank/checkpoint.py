@@ -96,6 +96,8 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
     path=Path(path).resolve()
     if not path.parent.is_dir():raise ValueError("checkpoint parent missing")
     if trainer.registered_course is not None:
+        from katatank.registered_mechanics import assert_live
+        assert_live(trainer)
         from katatank.registered_course import profile
         if trainer.state.get("tank_registered_binding")!=profile(trainer.registered_course,trainer.model,trainer.batch_size,trainer.lr_scale,trainer.swa_period,trainer.optimizer_name,trainer.auxiliary,trainer.trajectory_auxiliary,trainer.optimistic,trainer.processed_player_soft,trainer.env["no_lr_warmup"]) or trainer._registered_step_cursor!=trainer.state["global_step_samples"]:
             raise ValueError("registered checkpoint save binding mismatch")
@@ -213,4 +215,9 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
         t.env["update_and_return_lr_and_wd"]("never")
         if optimizer_digest(t.optimizer.state_dict())!=before:raise ValueError("resumed no-lr-warmup schedule differs")
     require_sync(t)
+    if registered_course is not None:
+        from katatank.registered_mechanics import group_spec,establish
+        if s.get("tank_registered_groups_sha")!=t._registered_groups_sha or group_spec(t)!=t._registered_groups_sha:
+            raise ValueError("checkpoint registered optimizer groups mismatch")
+        establish(t)
     return t
