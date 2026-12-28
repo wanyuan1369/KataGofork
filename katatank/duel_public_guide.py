@@ -13,6 +13,7 @@ from katatank.duel_provenance import identity,setup_id
 from katatank.duel_safe_fire import contact,profile
 from katatank.duel_forward_cert import certifier
 from katatank.native_arena import action
+from katatank.duel_hybrid_binding import binding
 class Guide:
     def __init__(self,style='contact',timing=None,chassis=None):self.chassis=chassis;self.prev=None;self.enemy_v=(0.,0.);self.timing=timing;self.graph=None;self.last=None;self.style=style;self.shelter=None;self.next_cover_tick=-1
     def grid(self,m):
@@ -137,6 +138,7 @@ def main():
         for g,row in maps:
             for seat in ((0,1) if a.seats=='both' else (int(a.seats),)):
                 arena=new_arena(row);guide=Guide(a.style,timing,a.chassis);op=Baby(a.opponent);peak=[0.,0.];calls=[0,0];tape=[];h=hashlib.sha256();f=dict(outcome='invalid',invalid=None,map_sha256=g,setup_sha256=setup_id(row),seed=row['seed'],model_sha256=sha(a.checkpoint),seat=seat,opponent=op.info,source=code,policy='experimental_public_'+a.style+'_guide_with_network_tiebreak_not_pure_KataGo',initial_type_override=a.chassis,timing_head_sha256=sha(a.timing_head) if a.timing_head else None,trained_geometry=t.state.get('tank_train_maps',[]))
+                f['policy_binding']=binding(f['model_sha256'],code,a.style,a.chassis,f['timing_head_sha256'])
                 try:
                     while not arena.terminal:
                         moves=[None,None]

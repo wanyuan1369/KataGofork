@@ -49,6 +49,7 @@ class Feedback(unittest.TestCase):
     bl=logs('baseline','a'*64);ca=logs('candidate','b'*64)
     n=16;dr=b'\n'.join(map(enc,dec));(d/'decisions.jsonl').write_bytes(dr)
     ci=dict(tree='c'*40,commit='d'*40,run=1,jobs={k:'success' for k in CI_REQUIRED},executed_jobs=len(CI_REQUIRED),conclusion='success',live_three_way_pass=True,independent_semantics_executed=True)
+    ci['controller_staging']=dict(valid=True,run=51934882000,job=160572084587,commit='27fd3badfe90f3f8547c5b0dbf6e188c4461839b',scope='controller-staging-only')
     (d/'control-log.txt').write_bytes(b'synthetic controls fixture')
     controls=dict(evidence_file='control-log.txt',tree='c'*40,commit='d'*40,independent=True,authority='synthetic-independent-fixture',evidence_sha256=H(b'synthetic controls fixture'),controls={x:'success' for x in CONTROL_REQUIRED})
     if case=='ci_red':ci['jobs']['compare']='failure'
@@ -113,3 +114,67 @@ class Feedback(unittest.TestCase):
     atomic(rp,r)
     with self.assertRaises(ValueError):execute(rp,self.s)
     self.assertIsNone(meta(self.s).get('lease'));self.assertFalse((self.d/'bad').exists())
+
+ def hybrid_fixture(self,case='pass'):
+    from katatank.duel_hybrid_binding import REPAIR,PARAMS,binding
+    m=self.fixture();m['repair']=REPAIR;m['issue']='NO_WINDOW';m['baseline_sha']=m['candidate_sha']
+    def save(k,raw):
+        (self.d/k).write_bytes(raw);m['files'][k]=dict(file=k,sha256=H(raw))
+    stages=[]
+    for stage in ['paired','safety','diagnosis']:
+        raw=(stage+' fixture log').encode();(self.d/(stage+'.log')).write_bytes(raw);stages.append(dict(stage=stage,reason='exit',exit=0,log_sha256=H(raw)))
+    if case=='stage_error':stages[-1]['exit']=124
+    if case=='log_mismatch':stages[0]['log_sha256']='0'*64
+    save('stages',enc(stages))
+    a=[json.loads(z) for z in (self.d/'baseline').read_bytes().splitlines()]
+    for r in a:r['model_sha256']=m['candidate_sha']
+    save('baseline',b'\n'.join(map(enc,a)))
+    b=[json.loads(z) for z in (self.d/'candidate').read_bytes().splitlines()]
+    for r in b:
+        r['source']['fire_profile']=PARAMS['fire_profile'];r['policy_binding']=binding(m['candidate_sha'],r['source'])
+    bind=b[0]['policy_binding']
+    if case=='policy_mismatch':b[0]['policy_binding']=dict(bind,style='other')
+    save('candidate',b'\n'.join(map(enc,b)))
+    w=enc(dict(candidate_sha256=m['candidate_sha']));save('weight_origin',w)
+    train=dict(schema='katatank-inference-only-v1',candidate_sha256=m['candidate_sha'],weight_origin_file='weight_origin',weight_origin_sha256=H(w),optimizer_steps=1 if case=='optimizer_steps' else 0,repair=REPAIR)
+    save('training',enc(train))
+    safety=json.loads((self.d/'safety').read_bytes());safety['source_eval_sha256']=m['files']['candidate']['sha256'];save('safety',enc(safety))
+    dec=[json.loads(z) for z in (self.d/'decisions.jsonl').read_bytes().splitlines()]
+    for z in dec:z.update(action={'fire':True},reconstructed_action={'fire':True},policy_sha256=bind['policy_sha256'],certified_window=True,selected_certificate='forward-contact',emitted=1)
+    if case=='action_mismatch':dec[0]['reconstructed_action']={}
+    if case=='uncertified':dec[0]['selected_certificate']=None
+    if case=='wrong_emit':dec[0]['emitted']=0
+    dr=b'\n'.join(map(enc,dec));(self.d/'decisions.jsonl').write_bytes(dr)
+    f=json.loads((self.d/'funnel').read_bytes());f.update(schema='katatank-hybrid-funnel-v1',source_eval_sha256=m['files']['candidate']['sha256'],decisions_sha256=H(dr),policy_binding=bind,verified_action_decisions=16,metrics={'actual_emitted':16})
+    save('funnel',enc(f));atomic(self.p,m);return m
+ def test_nonzero_after_artifacts_cannot_verify(self):
+    self.hybrid_fixture('stage_error');self.assertFalse(finalize(self.s,self.p)['complete'])
+ def test_altered_stage_log_cannot_verify(self):
+    self.hybrid_fixture('log_mismatch');self.assertFalse(finalize(self.s,self.p)['complete'])
+ def test_hybrid_valid_structure(self):
+    self.hybrid_fixture();r=finalize(self.s,self.p)
+    self.assertTrue(r['complete']);self.assertNotIn('NO_WINDOW',r['next'])
+ def test_successful_hybrid_does_not_close_network_only(self):
+    self.hybrid_fixture();r=finalize(self.s,self.p);self.assertIn('NN_ONLY_FIRE',r['next']);self.assertEqual(r['issues']['NO_WINDOW']['assessment_subject']['kind'],'frozen-own-hybrid')
+ def test_hybrid_wrong_action(self):
+    self.hybrid_fixture('action_mismatch');self.assertFalse(finalize(self.s,self.p)['complete'])
+ def test_hybrid_wrong_policy(self):
+    self.hybrid_fixture('policy_mismatch');self.assertFalse(finalize(self.s,self.p)['complete'])
+ def test_hybrid_wrong_emission(self):
+    self.hybrid_fixture('wrong_emit');self.assertFalse(finalize(self.s,self.p)['complete'])
+ def test_hybrid_uncertified_request(self):
+    self.hybrid_fixture('uncertified');self.assertFalse(finalize(self.s,self.p)['complete'])
+ def test_hybrid_false_training(self):
+    self.hybrid_fixture('optimizer_steps');self.assertFalse(finalize(self.s,self.p)['complete'])
+ def test_hybrid_recipe_dispatches_no_training(self):
+    from katatank.duel_hybrid_binding import REPAIR
+    self.fixture('zero_shot');finalize(self.s,self.p)
+    rp=self.d/'hybrid.json';base=self.d/'base.ckpt';base.write_bytes(b'fixture')
+    atomic(self.d/'origin.json',dict(candidate_sha256=H(base.read_bytes())))
+    r=dict(round_id='hybrid',repair=REPAIR,issue='NO_WINDOW',scope='test-only',map_start=0,map_count=8,baseline_checkpoint='base.ckpt',baseline_log='baseline',weight_origin='origin.json',dev_maps='candidate',opponent='training',ci='ci')
+    atomic(rp,r)
+    with patch('katatank.duel_cycle.subprocess.run',return_value=type('R',(),{'returncode':0})()) as run:
+        receipt=execute(rp,self.s)
+    self.assertFalse(receipt['complete'])
+    self.assertEqual([c.args[0][2] for c in run.call_args_list],['katatank.duel_public_guide','katatank.duel_safety_gate','katatank.duel_hybrid_funnel'])
+    self.assertEqual(json.loads((self.d/'hybrid'/'frozen-weight-origin.json').read_bytes())['optimizer_steps'],0)

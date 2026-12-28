@@ -1,5 +1,5 @@
 # 2P private feedback v2 (no release promotion)
-The executable bounded repair is still only `NO_FIRE / timing-physics-v1`.
+Two distinct bounded repairs are executable. `NO_FIRE / timing-physics-v1` retrains the own KataGo backbone with legal timing fixtures. `NO_WINDOW / public-forward-physics-v3` keeps its source-bound weights frozen and uses the existing public movement/certification wrapper (zero optimizer updates, not NN-only). For the latter, include weight_origin (original checkpoint training report), baseline_checkpoint, baseline_log, dev_maps, opponent, ci, new round_id, matching scope and map_start=0,map_count=8 in the private recipe. Both arms need complete predeclared seat/seed/map data. Reproduce the hybrid per decision before counting a window or actual shot. Neither recipe promotes solely on no self-damage.
 `evidence-recheck-v1` is a binding for manual evidence reconciliation; there
 is no automatic repair for arbitrary source-code defects, native wins, or CI.
 No website submission, GitHub protection changes, automatic merge, or blind-map
@@ -52,3 +52,9 @@ single-factor negative fixtures); no match or native opponent is run by them.
 Re-execute a v2 batch against real frozen code and use the actual CI result
 before reporting any task closed. A local contract-test pass does not imply an
 Actions pass, victory, safety over all maps, or competitive readiness.
+
+The fixed audit-control staging run is a separate scope: run 51934882000, SHA 27fd3bad, job 160572084587. Its actual staging step must have passed. The design-only staging skip on a candidate push is not approval: that candidate separately must execute/clear three independent semantic/integrity/optimizer jobs, the live diff and verdict. The original staging check does not resolve the experimental-branch ancestry restriction.
+
+Executable receipts require a hashed steps.json and log for every predeclared phase. Missing, altered or timed-out phase blocks verification even if output files exist. Original failed match data remain for diagnosis.
+
+The assessment subject binds every result to code/weight/wrapper. A hybrid can close its own firing/window issues; a separate NN_ONLY_FIRE issue stays open.

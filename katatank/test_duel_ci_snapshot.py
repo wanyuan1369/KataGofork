@@ -13,3 +13,11 @@ class Snapshot(unittest.TestCase):
     cm=dict(sha=H,commit={'tree':{'sha':'b'*40}});jobs=[dict(head_sha=H,run_id=3,name=k.replace('/',' / '),conclusion='success',steps=[dict(name=v,conclusion='success')]) for k,v in STEPS.items()];j=dict(total_count=len(jobs),jobs=jobs)
     self.assertTrue(normalize(r,j,cm,H)['independent_semantics_executed']);jobs[-1]['steps'][0]['name']='checkout'
     self.assertFalse(normalize(r,j,cm,H)['independent_semantics_executed'])
+
+ def test_independent_staging_cannot_be_a_candidate_run(self):
+    from katatank.duel_ci_snapshot import controller_stage,STAGE,CONTROL_PIN,CONTROL_RUN
+    r=dict(id=CONTROL_RUN,head_sha=CONTROL_PIN,head_branch='audit-control',head_repository={'full_name':REPO},path='.github/workflows/katatank-independent.yml',event='push',conclusion='success')
+    j=dict(name='controller-staging',id=160572084587,head_sha=CONTROL_PIN,run_id=CONTROL_RUN,conclusion='success',steps=[dict(name=STAGE,conclusion='success')],html_url='')
+    js=dict(total_count=1,jobs=[j]);self.assertTrue(controller_stage(r,js)['valid']);j['steps'][0]['conclusion']='skipped';self.assertFalse(controller_stage(r,js)['valid'])
+    r['head_branch']=BRANCH
+    with self.assertRaises(ValueError):controller_stage(r,js)
