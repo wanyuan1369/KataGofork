@@ -1,17 +1,18 @@
 {
-  "round": "R56",
-  "path": "katatank/rounds/R56.json",
-  "sha256": "8d35198efde30cf0c7c540cacf8b30be62dcc1bc7106064fbddcd6eb363283bd",
+  "round": "R57",
+  "path": "katatank/rounds/R57.json",
+  "sha256": "703d93389d678a4f07a0e9b0b0b8662da15fcdab0e91eec5381012042a815dd5",
   "release": "BLOCKED",
   "open_task_ids": [
-    "APPROACH_NATIVE_BRIDGE",
-    "FROM_START_TO_WINDOW",
+    "MOVING_PUBLIC_WINDOW",
+    "NATIVE_MIXED_TO_DEPLOYED_POLICY",
     "NATIVE_WINS",
     "PERFORMANCE",
-    "INDEPENDENT"
+    "INDEPENDENT",
+    "QUEUE_NEW_RECIPE"
   ],
   "private_verified_queue_seed": "S6Q3",
   "private_queue_revision": 4,
   "private_receipt_sha256": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
-  "status": "True native wins only in symmetric 46-unit constructed starts. Zero standard wins. Queue 4 preserved; next recipe must be reviewed."
+  "status": "Standard 8-map development: root-only 15 losses plus 1 invalid; plus own demonstrations 16 losses. Zero shots both. Controlled practice had 3 offensive wins across 2 heldout geometries; separate custom native near wins depend on chassis."
 }

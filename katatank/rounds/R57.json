@@ -1,0 +1,394 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R57",
+  "release": "BLOCKED",
+  "previous": {
+    "round": "R56",
+    "path": "katatank/rounds/R56.json",
+    "sha256": "8d35198efde30cf0c7c540cacf8b30be62dcc1bc7106064fbddcd6eb363283bd",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "APPROACH_NATIVE_BRIDGE",
+      "FROM_START_TO_WINDOW",
+      "NATIVE_WINS",
+      "PERFORMANCE",
+      "INDEPENDENT"
+    ],
+    "private_verified_queue_seed": "S6Q3",
+    "private_queue_revision": 4,
+    "private_receipt_sha256": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
+    "status": "True native wins only in symmetric 46-unit constructed starts. Zero standard wins. Queue 4 preserved; next recipe must be reviewed."
+  },
+  "scope": "Verified normal eight-map fixed-chassis paired arms, customized native mixed courses and own practice. No official games, no independent blind test.",
+  "evidence_sha256": {
+    "approach-diverse-native-preregister.json": "60e144c47c5544f4287a40a1c736986f65534a7f95b2fd052e68ed1479c297e2",
+    "bridge-evidence-summary-final.json": "c6f8dc232a055e26f987237fc4fe3ab3954a329c11eb2992a535adfd37c66795",
+    "bridge-v2-trained/report.json": "5829ec14b06812412bcf7f58bd162aab28ae350484dd271c5a286ecb6a6aa042",
+    "bridge-v2-train/report.json": "05bdd411509401c99abb88bb6340b6a8d1c4826524b92adf84949a0cbe3ee63a",
+    "bridge-v2-holdout/report.json": "4a66574f61e50064553cc68266b8ac1447e08417a2db798fdcf16d3e4843ca26",
+    "bridge-v2-eval-prereg.json": "20e52b6a2280c3dd16fcd2527261402e57c7be5ced43cf2882c9d8882182573a",
+    "bridge-scout-control-prereg.json": "421bf05f66daef9d8fe0b9a62e21cf8cec1ca4186d71402c9579922d8537da84",
+    "bridge-v2-base/initial.ckpt": "2d4e5c7e47b7573814a833aeee0646bbafa8fffb22e0d2dba55cbe94ddb1f89e",
+    "bridge-v2-trained/candidate.ckpt": "6a56a1c85f52227aec501b13be63fdde5cbf2cafc2863562efafa963b8dc03e2",
+    "r56-frozen-next-plan.json": "f177ce5589030f0c4e549ef8942db49664b4981ac2dec35a6d47fe0ed8ae0327",
+    "r56-github-connector-final.json": "6b0c01da9cb807980233f054827aa128e006cff04b5214d80ff7d0d60b9bec8b",
+    "r57-native-gate-tests.log": "da1ee8578029a2d2d7fe2e00a57ef45cd718f722e36e779bdd974f9f5ed099fb",
+    "approach-diverse/preregister.json": "f0b6f3da62103be040849a3a22c30bf26225e20ec8b7f9c6844a467da7cd4b31",
+    "approach-diverse/report.json": "062df36d44fb9032aaff574485768ee66207b7af72b4835c0fc17c21f042c662",
+    "approach-diverse-aux/report.json": "efc9d46b9465e6be0304b8ddd71dd6c57db2bfbb382c1b9205e3162762a8b042",
+    "approach-search-amendment.json": "7d75d7ffec9633c1ca95adcd33ad0d3b99633592c77745d184b3175d06621a97",
+    "approach-diverse-original-loss-eval.json": "a99ec69703d6694c9e92234c42d1764754ebc9017e9ef22b52c1db1e15fde1a1",
+    "approach-diverse-native-distance.json": "f673b2aa2cbaaa50c6ab1c9a16809415078f6a6313fb86df19f39a9115870839",
+    "approach-search-map0/report.json": "20d0daf66647b9d7b68ed55302e3d9689f5dfd70049bde9b7660a6ed76ddd966",
+    "approach-search-map1/report.json": "6a1e6cc74d2cd39bd44e7215edd116101a302260c2b1502cb630834aca0623e8",
+    "approach-search-map2/report.json": "c3b0bec33ba1158488c43fde38bf5c65a7a1089b9fcd0fd1bf88ac7697b9fbde",
+    "approach-search-map3/report.json": "cd25bb665a992173ff3fa7d81dbe7d99be0101bccf7c52e91d37e796cd79aac1",
+    "approach-search-map4/report.json": "a832f3599fb0f21f0b98688c5c65c5b8611a90562381fa47b0d5471f5e657784",
+    "approach-search-map5/report.json": "4fa30b776f03a818b3bc88d3ff4002653bc4a847464c2ea090ff7535d4d8ebc3",
+    "approach-diverse-native-root-only.jsonl": "d1f5b9a50c50c5425bdd29a3fdb7ec6a45e8ec3bdce1fdd557202ce443f882b0",
+    "approach-diverse-native-root-only-verdict.json": "8b5f0518f4cfeb74125fc3b585e448b707bd5979ac0a45019eb399e72884a106",
+    "approach-diverse-native-root-only-pressure.json": "03204fa1ee72ccb2e85a3470b095dfd8bc234940c1a40604f3c5379fa48753cf",
+    "approach-diverse-trained-root-only/report.json": "1d4ac37fb808c04cdedac844f1f2fdbf4fac2c8c61b2f24df5272d9f2f28b3e7",
+    "approach-diverse-rollout-fixed-root-only/report.json": "19b9d048f65865ccb3bc46131ddff300ca22dc921db56dd2e65adb18b6006f94",
+    "approach-diverse-rollout-pure-root-only/report.json": "514a3d77eea0108d98063de94c0baa2d46403eb5de6fe4d1b04fc453ea012055",
+    "approach-diverse-native-root-plus-own.jsonl": "9375ca6183444970a2faedcf6e08831bccc72eb76fdde50a18c666b6c09a46a8",
+    "approach-diverse-native-root-plus-own-verdict.json": "c74c967c07a6c9e685069b39e7191e9a9ee98905787a401ebe09ca1e8ecc78ba",
+    "approach-diverse-native-root-plus-own-pressure.json": "ba4bae0b46f71349b5116435cccc2466e1ef744c9c53a43f2435db43fb9b8d54",
+    "approach-diverse-trained-root-plus-own/report.json": "bae0ae061c08fe989ebe843caa151506bf28128f7fbc0cd8b98472ec3ec5cfb2",
+    "approach-diverse-rollout-fixed-root-plus-own/report.json": "26b9b01a72824b9b8591992006f5b78c45440240171c1c5f4bb1fa3c3560d015",
+    "approach-diverse-rollout-pure-root-plus-own/report.json": "ea0d81c8e613225d4f7c3e28a6d9d10f6cbfc4a4eed10011247388fbc974c603"
+  },
+  "mixed_native_course": {
+    "primary": {
+      "near": {
+        "planned": 8,
+        "WDL": {
+          "win": 7,
+          "invalid": 1
+        },
+        "valid": 7,
+        "emitted": 21,
+        "hits": 21,
+        "self_hits": 0,
+        "certified": 35,
+        "max_valid_ms": 97.79233900007966
+      },
+      "medium": {
+        "planned": 8,
+        "WDL": {
+          "loss": 6,
+          "invalid": 2
+        },
+        "valid": 6,
+        "emitted": 7,
+        "hits": 7,
+        "self_hits": 0,
+        "certified": 12,
+        "max_valid_ms": 84.01329999924201
+      },
+      "standard": {
+        "planned": 8,
+        "WDL": {
+          "loss": 8
+        },
+        "valid": 8,
+        "emitted": 2,
+        "hits": 2,
+        "self_hits": 0,
+        "certified": 2,
+        "max_valid_ms": 74.41401700089045
+      }
+    },
+    "serial_first_valid_separate": {
+      "near": {
+        "planned": 8,
+        "WDL": {
+          "win": 8
+        },
+        "valid": 8,
+        "emitted": 24,
+        "hits": 24,
+        "self_hits": 0,
+        "certified": 40,
+        "max_valid_ms": 97.79233900007966
+      },
+      "medium": {
+        "planned": 8,
+        "WDL": {
+          "loss": 8
+        },
+        "valid": 8,
+        "emitted": 9,
+        "hits": 9,
+        "self_hits": 0,
+        "certified": 14,
+        "max_valid_ms": 84.01329999924201
+      },
+      "standard": {
+        "planned": 8,
+        "WDL": {
+          "loss": 8
+        },
+        "valid": 8,
+        "emitted": 2,
+        "hits": 2,
+        "self_hits": 0,
+        "certified": 2,
+        "max_valid_ms": 74.41401700089045
+      }
+    },
+    "same_chassis_control": {
+      "planned": 8,
+      "WDL": {
+        "loss": 7,
+        "draw": 1
+      },
+      "valid": 8,
+      "emitted": 17,
+      "hits": 17,
+      "self_hits": 0,
+      "certified": 41,
+      "max_valid_ms": 50.882767000075546
+    },
+    "new_original_v15_teacher": {
+      "fresh_own_checkpoint": "2d4e5c7e47b7573814a833aeee0646bbafa8fffb22e0d2dba55cbe94ddb1f89e",
+      "trained_own_checkpoint": "6a56a1c85f52227aec501b13be63fdde5cbf2cafc2863562efafa963b8dc03e2",
+      "optimizer_steps": 36,
+      "train_complete_games": 12,
+      "all_train_rows": 292,
+      "actual_sampled_train_rows": 288,
+      "train_terminal": {
+        "win": 6,
+        "loss": 6
+      },
+      "stage_holdout_games": 4,
+      "stage_holdout_rows": 98,
+      "train_legal_windows": 41,
+      "train_windows_with_fire_visit": 12
+    },
+    "stage_holdout_pure_v2_matched": {
+      "fresh": {
+        "games": 6,
+        "outcomes": {
+          "loss": 6
+        },
+        "counts": {
+          "battle_decisions": 447,
+          "certified_windows": 2,
+          "other_fire_requests": 37,
+          "other_emitted": 30,
+          "certified_but_no_request": 2
+        }
+      },
+      "trained": {
+        "games": 6,
+        "outcomes": {
+          "loss": 6
+        },
+        "counts": {
+          "battle_decisions": 448,
+          "certified_windows": 2,
+          "other_fire_requests": 38,
+          "other_emitted": 30,
+          "certified_but_no_request": 2
+        }
+      }
+    }
+  },
+  "controlled_approach_tests": {
+    "fixed-root-only": {
+      "attempts": 16,
+      "valid": 12,
+      "invalid": 4,
+      "outright_score_wins": 2,
+      "actual_offensive_wins": 0,
+      "actual_hits": 0,
+      "self_hits": 0,
+      "distinct_geometry_with_offensive_wins": 0
+    },
+    "pure-root-only": {
+      "attempts": 4,
+      "valid": 4,
+      "invalid": 0,
+      "outright_score_wins": 0,
+      "actual_offensive_wins": 0,
+      "actual_hits": 0,
+      "self_hits": 0,
+      "distinct_geometry_with_offensive_wins": 0
+    },
+    "fixed-root-plus-own": {
+      "attempts": 16,
+      "valid": 14,
+      "invalid": 2,
+      "outright_score_wins": 6,
+      "actual_offensive_wins": 3,
+      "actual_hits": 15,
+      "self_hits": 0,
+      "distinct_geometry_with_offensive_wins": 2
+    },
+    "pure-root-plus-own": {
+      "attempts": 4,
+      "valid": 4,
+      "invalid": 0,
+      "outright_score_wins": 1,
+      "actual_offensive_wins": 0,
+      "actual_hits": 2,
+      "self_hits": 0,
+      "distinct_geometry_with_offensive_wins": 0
+    }
+  },
+  "standard_development": {
+    "root-only": {
+      "checkpoint": "9bb7ee2f1286d1fa014812d576e35e0d466b3ebf06631ce2089e3fe6a81c5971",
+      "source": "ed123545b4025f6b7c135a933e80d896c031462d",
+      "source_tree": "1ca70196a4cd4daf5a4c38bec949c9bc501fb9b8",
+      "scope": "fixed own scout preparation; battle pure NN argmax and public mask, Baby freely chooses chassis",
+      "roster": {
+        "scope": "Baby-native-development",
+        "registered_original_starts": true,
+        "roster_sha256": "f39882bb25c14d6fa212510d7d969df24d96fab68c0bfb5d8dc27ee53c336791"
+      },
+      "attempts": 16,
+      "valid": 15,
+      "WDL": {
+        "loss": 15
+      },
+      "invalid": 1,
+      "peak_valid_ms": 91.53168699958769,
+      "own_shots": 0,
+      "opponent_hits": 0,
+      "self_hits": 0,
+      "eligible_decisions": 3,
+      "pressure": {
+        "valid": 15,
+        "wins": 0,
+        "direct_enemy_hits": 44,
+        "bounced_enemy_hits": 1,
+        "incoming_hit_events": 45,
+        "offense_hit_events": 0,
+        "own_storm_hits": 0,
+        "deaths_credited_enemy": 15,
+        "own_scored_first": 0,
+        "received_before_first_shot_or_no_request": 15,
+        "alive_enemy_hp_hist": {
+          "4": 15
+        }
+      },
+      "distance": {
+        "valid": 15,
+        "maps_entered_course_range": 8,
+        "games_entered_course_range": 15,
+        "games_entered_before_hp_loss": 15,
+        "median_initial": 1943.8518462063923,
+        "median_min": 50.02279262897104,
+        "stationary_fraction": 0.0006523157208088715
+      },
+      "learner": {
+        "optimizer_steps": 720,
+        "initial_weights_sha256": "1fc9d69573b0ddfe779294cafe3696fa52671c1647f3177d3dbe19585a0c4cb4",
+        "actual_base_root_rows": 239,
+        "base_root_battle_rows": 119,
+        "base_root_approach": 31,
+        "base_root_window": 94
+      }
+    },
+    "root-plus-own": {
+      "checkpoint": "4bdd0194f52cfad511fb1fae8147fda96701fb0c81261f676bfdd918e0af0763",
+      "source": "ed123545b4025f6b7c135a933e80d896c031462d",
+      "source_tree": "1ca70196a4cd4daf5a4c38bec949c9bc501fb9b8",
+      "scope": "fixed own scout preparation; battle pure NN argmax and public mask, Baby freely chooses chassis",
+      "roster": {
+        "scope": "Baby-native-development",
+        "registered_original_starts": true,
+        "roster_sha256": "f39882bb25c14d6fa212510d7d969df24d96fab68c0bfb5d8dc27ee53c336791"
+      },
+      "attempts": 16,
+      "valid": 16,
+      "WDL": {
+        "loss": 16
+      },
+      "invalid": 0,
+      "peak_valid_ms": 89.83148700008314,
+      "own_shots": 0,
+      "opponent_hits": 0,
+      "self_hits": 0,
+      "eligible_decisions": 1,
+      "pressure": {
+        "valid": 16,
+        "wins": 0,
+        "direct_enemy_hits": 46,
+        "bounced_enemy_hits": 1,
+        "incoming_hit_events": 47,
+        "offense_hit_events": 0,
+        "own_storm_hits": 1,
+        "deaths_credited_enemy": 16,
+        "own_scored_first": 0,
+        "received_before_first_shot_or_no_request": 16,
+        "alive_enemy_hp_hist": {
+          "4": 16
+        }
+      },
+      "distance": {
+        "valid": 16,
+        "maps_entered_course_range": 8,
+        "games_entered_course_range": 16,
+        "games_entered_before_hp_loss": 16,
+        "median_initial": 1943.8518462063923,
+        "median_min": 49.92686359347255,
+        "stationary_fraction": 0.0
+      },
+      "learner": {
+        "optimizer_steps": 720,
+        "initial_weights_sha256": "1fc9d69573b0ddfe779294cafe3696fa52671c1647f3177d3dbe19585a0c4cb4",
+        "actual_base_root_rows": 239,
+        "base_root_battle_rows": 119,
+        "base_root_approach": 31,
+        "base_root_window": 94
+      }
+    }
+  },
+  "source_patches": "katatank/experiments/r57/MANIFEST.json",
+  "next": [
+    {
+      "id": "MOVING_PUBLIC_WINDOW",
+      "status": "open",
+      "accept": "All 31 valid normal games entered <=175 before first HP loss. Diagnose current own-state relative headings, collision/geometry/cooldown windows with exact C projections; keep concurrent reasons and unknowns. Train on dynamic independently written legal partners and own actual trajectories. Reward must distinguish entering range from actual damage before receiving damage."
+    },
+    {
+      "id": "NATIVE_MIXED_TO_DEPLOYED_POLICY",
+      "status": "open",
+      "accept": "Own new mixed genuine 6W/6L, four stage-heldout training metrics improved but deployed fresh/trained are 6 losses each and zero requests. Examine first miss under own learned chassis, continue original full search P/V/TD; independent counterfactual targets explicitly separate, never Baby action labels."
+    },
+    {
+      "id": "NATIVE_WINS",
+      "status": "open",
+      "accept": "No standard start win; model must deliver genuine victories on multiple distinct original maps across seats with clean native execution and no own projectile damage before independent gate."
+    },
+    {
+      "id": "PERFORMANCE",
+      "status": "open",
+      "accept": "Retain timeout and cold/resource qualifiers, enforce game server-equivalent constraints separately."
+    },
+    {
+      "id": "INDEPENDENT",
+      "status": "open",
+      "accept": "Latest verified R56 CI 1 success/5 failure/1 skipped; independent reviewer-controlled candidate authorization and live upstream drift remain unapproved. Never change pristine master or drop required jobs."
+    },
+    {
+      "id": "QUEUE_NEW_RECIPE",
+      "status": "open",
+      "accept": "Queue remains revision4 with eight open tasks; three old repair types were actually run. A proposed fourth outcome reader must bind true source and training, consume one actual unresolved issue, clearly distinguish retrospective checking from new competition and retain failures."
+    }
+  ],
+  "queue": {
+    "last": "S6Q3",
+    "revision": 4,
+    "receipt_sha256": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
+    "automatically_executed_new_repair_in_this_snapshot": false
+  },
+  "limitations": [
+    "Practice own static actor, not Baby, and positive-only targets drove value to near-certain wins on that distribution.",
+    "Standard source C is local supplied referee; organizer/server equivalence and real 0.5CPU enclosure unproved.",
+    "Near custom node has chassis and bilateral positional advantages/disadvantages not representative of normal maps. No circular general win theorem or 5000-game result."
+  ]
+}

@@ -452,71 +452,22 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_cycle --recipe \"$PRIVATE/next-repair.json\" --store \"$PRIVATE/round-queue\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R51.json",
+      "immutable_round": "katatank/rounds/R57.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
-      "last_actual_private_round": "S5Q2",
-      "revision": 3,
-      "receipt_sha256": "18ab43413ec54ba3fb54d7c53bc287b9605038dc4d536877eddfe1ba7a45a8ab"
+      "last_actual_private_round": "S6Q3",
+      "revision": 4,
+      "receipt_sha256": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
+      "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\""
     },
     "constraints": [
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "R56: four preregistered training geometries, real Baby near custom 7 wins/1 invalid; angled medium 6 losses/2 invalid; normal starts 8 losses. No approved release or normal-start victory.",
-    "current_evidence": {
-      "weight_updates": 0,
-      "code": "c17d9e06061fadad44c4c77c8af822a5142405cd",
-      "native": {
-        "valid": 15,
-        "games": 16,
-        "WDL": {
-          "loss": 15
-        },
-        "own_shots": 8,
-        "hits_on_opponent": 8,
-        "self_hits": 0,
-        "selfshot_deaths": 0,
-        "eligible_decisions": 14
-      },
-      "active": 3690,
-      "verified_actions": 3915,
-      "attribution": {
-        "no_public_certificate": 3676,
-        "certified": 14
-      },
-      "cause": "One 119.64ms candidate timeout at tick 224, invalid retained. Scope-specific safety step nonzero blocks promotion despite zero own-damage in valid games; evidence output is not success."
-    },
+    "round_end": "Standard 8-map development: root-only 15 losses plus 1 invalid; plus own demonstrations 16 losses. Zero shots both. Controlled practice had 3 offensive wins across 2 heldout geometries; separate custom native near wins depend on chassis.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R56.json",
+    "latest_evidence_ledger": "katatank/rounds/R57.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
-    "new_unresolved_evidence": [
-      {
-        "id": "OBSERVABLE_PRECISION",
-        "status": "working",
-        "accept": "Distinguish publicly different subcell projectile states, keep hidden twins indistinguishable and measure full actual training-mask support. Fresh explicitly versioned compatible net or retrain; compare heldout groups then genuine games."
-      },
-      {
-        "id": "PERFORMANCE",
-        "status": "working",
-        "accept": "Integrate third predeclared exact-action cache repair only after its generator and negative controls are reviewed; this checkpoint did not execute a third repair. Both arms must run all 16 without errors."
-      },
-      {
-        "id": "NN_ONLY_FIRE",
-        "status": "open",
-        "accept": "A learned policy by itself must reach genuine firing opportunities and hit on multiple real maps. 110 harmless misses are not automatically negative policy labels."
-      },
-      {
-        "id": "NATIVE_WINS",
-        "status": "open",
-        "accept": "Zero demonstrated native wins; first obtain valid genuine wins on multiple untrained maps and both seats using verified-model execution before formal blind testing."
-      },
-      {
-        "id": "INDEPENDENT",
-        "status": "open",
-        "accept": "Trusted independent controller must accept an explicitly bound experimental ref and execute semantic probes; upstream drift review and outside owner approval remain pending."
-      }
-    ],
     "r55_open_tasks": [
       {
         "id": "FROM_START_TO_WINDOW",
@@ -574,6 +525,98 @@
         "id": "INDEPENDENT",
         "status": "open",
         "accept": "Current same-owner controller ancestry and upstream drift still block external semantic approval."
+      }
+    ],
+    "historical_S5Q2_evidence": {
+      "weight_updates": 0,
+      "code": "c17d9e06061fadad44c4c77c8af822a5142405cd",
+      "native": {
+        "valid": 15,
+        "games": 16,
+        "WDL": {
+          "loss": 15
+        },
+        "own_shots": 8,
+        "hits_on_opponent": 8,
+        "self_hits": 0,
+        "selfshot_deaths": 0,
+        "eligible_decisions": 14
+      },
+      "active": 3690,
+      "verified_actions": 3915,
+      "attribution": {
+        "no_public_certificate": 3676,
+        "certified": 14
+      },
+      "cause": "One 119.64ms candidate timeout at tick 224, invalid retained. Scope-specific safety step nonzero blocks promotion despite zero own-damage in valid games; evidence output is not success."
+    },
+    "historical_R53_open_snapshot": [
+      {
+        "id": "OBSERVABLE_PRECISION",
+        "status": "working",
+        "accept": "Distinguish publicly different subcell projectile states, keep hidden twins indistinguishable and measure full actual training-mask support. Fresh explicitly versioned compatible net or retrain; compare heldout groups then genuine games."
+      },
+      {
+        "id": "PERFORMANCE",
+        "status": "working",
+        "accept": "Integrate third predeclared exact-action cache repair only after its generator and negative controls are reviewed; this checkpoint did not execute a third repair. Both arms must run all 16 without errors."
+      },
+      {
+        "id": "NN_ONLY_FIRE",
+        "status": "open",
+        "accept": "A learned policy by itself must reach genuine firing opportunities and hit on multiple real maps. 110 harmless misses are not automatically negative policy labels."
+      },
+      {
+        "id": "NATIVE_WINS",
+        "status": "open",
+        "accept": "Zero demonstrated native wins; first obtain valid genuine wins on multiple untrained maps and both seats using verified-model execution before formal blind testing."
+      },
+      {
+        "id": "INDEPENDENT",
+        "status": "open",
+        "accept": "Trusted independent controller must accept an explicitly bound experimental ref and execute semantic probes; upstream drift review and outside owner approval remain pending."
+      }
+    ],
+    "current_evidence": {
+      "ledger": "katatank/rounds/R57.json",
+      "source": "ed123545b4025f6b7c135a933e80d896c031462d",
+      "checkpoint_pair": {
+        "root-only": "9bb7ee2f1286d1fa014812d576e35e0d466b3ebf06631ce2089e3fe6a81c5971",
+        "root-plus-own": "4bdd0194f52cfad511fb1fae8147fda96701fb0c81261f676bfdd918e0af0763"
+      },
+      "normal_scope": "same eight registered standard development maps both seats for each arm",
+      "result": "Standard 8-map development: root-only 15 losses plus 1 invalid; plus own demonstrations 16 losses. Zero shots both. Controlled practice had 3 offensive wins across 2 heldout geometries; separate custom native near wins depend on chassis."
+    },
+    "current_actionable_tasks": [
+      {
+        "id": "MOVING_PUBLIC_WINDOW",
+        "status": "open",
+        "accept": "All 31 valid normal games entered <=175 before first HP loss. Diagnose current own-state relative headings, collision/geometry/cooldown windows with exact C projections; keep concurrent reasons and unknowns. Train on dynamic independently written legal partners and own actual trajectories. Reward must distinguish entering range from actual damage before receiving damage."
+      },
+      {
+        "id": "NATIVE_MIXED_TO_DEPLOYED_POLICY",
+        "status": "open",
+        "accept": "Own new mixed genuine 6W/6L, four stage-heldout training metrics improved but deployed fresh/trained are 6 losses each and zero requests. Examine first miss under own learned chassis, continue original full search P/V/TD; independent counterfactual targets explicitly separate, never Baby action labels."
+      },
+      {
+        "id": "NATIVE_WINS",
+        "status": "open",
+        "accept": "No standard start win; model must deliver genuine victories on multiple distinct original maps across seats with clean native execution and no own projectile damage before independent gate."
+      },
+      {
+        "id": "PERFORMANCE",
+        "status": "open",
+        "accept": "Retain timeout and cold/resource qualifiers, enforce game server-equivalent constraints separately."
+      },
+      {
+        "id": "INDEPENDENT",
+        "status": "open",
+        "accept": "Latest verified R56 CI 1 success/5 failure/1 skipped; independent reviewer-controlled candidate authorization and live upstream drift remain unapproved. Never change pristine master or drop required jobs."
+      },
+      {
+        "id": "QUEUE_NEW_RECIPE",
+        "status": "open",
+        "accept": "Queue remains revision4 with eight open tasks; three old repair types were actually run. A proposed fourth outcome reader must bind true source and training, consume one actual unresolved issue, clearly distinguish retrospective checking from new competition and retain failures."
       }
     ]
   }

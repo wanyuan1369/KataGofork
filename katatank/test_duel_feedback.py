@@ -69,7 +69,15 @@ class Feedback(unittest.TestCase):
     self.fixture(case);r=finalize(self.s,self.p)
     self.assertEqual(r['complete'],complete);self.assertIn(blocked,r['next'])
  def test_positive(self):
-    self.fixture();r=finalize(self.s,self.p);self.assertTrue(r['complete']);self.assertFalse(r['next'])
+    self.fixture();r=finalize(self.s,self.p);self.assertTrue(r['complete']);self.assertEqual(r['next'],['NATIVE_WINS']);self.assertEqual(r['issues']['NATIVE_WINS']['observed']['nonstandard_win_count'],16)
+ def test_only_registered_standard_roster_can_pass_native_wins(self):
+    from katatank.duel_development_roster import SCOPE,fingerprint
+    m=self.fixture();m['scope']=SCOPE;atomic(self.p,m)
+    # Lightweight **synthetic** positive-control corpus; do not expose a production override.
+    keys=[('%064x'%i,'%064x'%i,i,j) for i in range(8) for j in (0,1)]
+    with patch('katatank.duel_development_roster.ORIGINAL_EIGHT_DOUBLE_SEAT',fingerprint(keys)):
+        r=finalize(self.s,self.p)
+    self.assertFalse(r['next']);self.assertTrue(r['issues']['NATIVE_WINS']['observed']['roster']['registered_original_starts'])
  def test_ci_wrong_sha(self):self.check_failure('ci_wrong_sha','UPSTREAM')
  def test_ci_missing_required(self):self.check_failure('ci_missing','UPSTREAM')
  def test_ci_red(self):self.check_failure('ci_red','UPSTREAM')

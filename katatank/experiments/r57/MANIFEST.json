@@ -1,0 +1,70 @@
+{
+  "native-mixed-v2": {
+    "base": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_commit": "c33098b58925a200c082340bc4450a2de0444c7d",
+    "expected_tree": "34a0f946e18167cb5ce044fe2e1d0251a4f4405b",
+    "patch_sha256": "c46936119c2281a203bc50b4ebc9c3a33dd2a15f7a3b1751e643a9627664547c",
+    "bytes": 78230,
+    "changed_paths": [
+      "katatank/duel_actual_fire_labels.py",
+      "katatank/duel_approach_search.py",
+      "katatank/duel_bridge_v2_eval.py",
+      "katatank/duel_bridge_v2_teacher.py",
+      "katatank/duel_curriculum_bridge.py",
+      "katatank/duel_custom_timing_curriculum.py",
+      "katatank/duel_feature_audit.py",
+      "katatank/duel_feature_reencode.py",
+      "katatank/duel_feature_train.py",
+      "katatank/duel_fire_practice.py",
+      "katatank/duel_subcell_features.py",
+      "katatank/duel_timing.py",
+      "katatank/duel_train_actual_pairs.py",
+      "katatank/duel_warm_pool.py",
+      "katatank/nn_features.py"
+    ],
+    "independent_index_apply_verified": true
+  },
+  "native-same-chassis-control": {
+    "base": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_commit": "29dce42c01c719491ff6fc509cfffb53c8022e34",
+    "expected_tree": "307b786017cb7bdc33d033ef5e5a3357f1af97dc",
+    "patch_sha256": "0bd3ca617254ed1b640d2bcfeeba994411e7ceb1fbda0006160631f9025edcad",
+    "bytes": 11952,
+    "changed_paths": [
+      "katatank/duel_curriculum_bridge.py"
+    ],
+    "independent_index_apply_verified": true
+  },
+  "own-approach-v2": {
+    "base": "ed31689d8d724bc0fe10b9288f929e06349f5449",
+    "local_commit": "ed123545b4025f6b7c135a933e80d896c031462d",
+    "expected_tree": "1ca70196a4cd4daf5a4c38bec949c9bc501fb9b8",
+    "patch_sha256": "17aa02b54231572811462c9b43f45c40ab27bdfdb2c852f2dca190d7c088be6d",
+    "bytes": 98184,
+    "changed_paths": [
+      "katatank/duel_2p_pool.py",
+      "katatank/duel_actual_fire_labels.py",
+      "katatank/duel_approach_diverse.py",
+      "katatank/duel_approach_diverse_aux.py",
+      "katatank/duel_approach_diverse_eval.py",
+      "katatank/duel_approach_diverse_search.py",
+      "katatank/duel_approach_diverse_train.py",
+      "katatank/duel_approach_search.py",
+      "katatank/duel_custom_timing_curriculum.py",
+      "katatank/duel_feature_audit.py",
+      "katatank/duel_feature_reencode.py",
+      "katatank/duel_feature_train.py",
+      "katatank/duel_fire_practice.py",
+      "katatank/duel_policy_custom_eval.py",
+      "katatank/duel_policy_sanity.py",
+      "katatank/duel_subcell_features.py",
+      "katatank/duel_target_conflict.py",
+      "katatank/duel_timing.py",
+      "katatank/duel_train_actual_pairs.py",
+      "katatank/duel_warm_pool.py",
+      "katatank/nn_features.py",
+      "katatank/trainer_step.py"
+    ],
+    "independent_index_apply_verified": true
+  }
+}
