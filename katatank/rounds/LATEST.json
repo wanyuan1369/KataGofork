@@ -1,18 +1,18 @@
 {
-  "round": "R57",
-  "path": "katatank/rounds/R57.json",
-  "sha256": "703d93389d678a4f07a0e9b0b0b8662da15fcdab0e91eec5381012042a815dd5",
+  "round": "R59",
+  "path": "katatank/rounds/R59.json",
+  "sha256": "a4f2188289f1650132501754a54f5c999fca7c6a5f023da39e0976c4fa1103fa",
   "release": "BLOCKED",
   "open_task_ids": [
-    "MOVING_PUBLIC_WINDOW",
-    "NATIVE_MIXED_TO_DEPLOYED_POLICY",
+    "CREATE_BEFORE_DAMAGE_WINDOW",
+    "SECOND_WINDOW",
     "NATIVE_WINS",
     "PERFORMANCE",
     "INDEPENDENT",
-    "QUEUE_NEW_RECIPE"
+    "NEXT_REVIEWED_TRAINING"
   ],
-  "private_verified_queue_seed": "S6Q3",
-  "private_queue_revision": 4,
-  "private_receipt_sha256": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
-  "status": "Standard 8-map development: root-only 15 losses plus 1 invalid; plus own demonstrations 16 losses. Zero shots both. Controlled practice had 3 offensive wins across 2 heldout geometries; separate custom native near wins depend on chassis."
+  "private_verified_queue_seed": "S7Q4",
+  "private_queue_revision": 5,
+  "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+  "status": "Verified genuine improvement in first firing opportunity only on a stage-local geometry; no ordinary-start wins. Fourth vetted feedback task rechecked 32 old games, not new games, and retained all eight blockers."
 }

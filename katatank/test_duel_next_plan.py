@@ -36,3 +36,14 @@ class NextPlan(unittest.TestCase):
   def runner(recipe,store,*,expected_recipe_sha,expected_basis):
    calls.append(1);self.assertEqual(expected_basis,self.b);self.assertEqual(expected_recipe_sha,hashlib.sha256(self.r.read_bytes()).hexdigest());self.q['claims']=[dict(round_id='n',recipe_sha256=expected_recipe_sha)];self.write(self.s/'queue.json',self.q);return dict(round_id='n')
   r=once(self.s,self.c,run=True,runner=runner);self.assertEqual(calls,[1]);self.assertEqual(r['after']['state'],'needs_new_reviewed_repair')
+
+class WindowContinuation(unittest.TestCase):
+ def test_prioritize_timing_not_distance_when_observed(self):
+  from katatank.duel_window_continuation import forecast
+  self.assertEqual(forecast(16,16,176,0,0),'CREATE_BEFORE_DAMAGE_WINDOW')
+  self.assertEqual(forecast(16,16,176,2,0),'INSPECT_EXISTING_WINDOWS')
+  self.assertEqual(forecast(16,10,176,0,0),'MORE_EVIDENCE')
+  with self.assertRaises(ValueError):forecast(16,17,176,0,0)
+ def test_nonstandard_scope_never_masquerades_as_diagnostic(self):
+  from katatank.duel_window_continuation import derive
+  with self.assertRaisesRegex(ValueError,'different analysis scope'):derive('.',{'round_id':'near'})

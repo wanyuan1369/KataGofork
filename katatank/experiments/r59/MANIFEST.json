@@ -1,0 +1,38 @@
+{
+  "first-window-verified-training": {
+    "base_commit": "c33098b58925a200c082340bc4450a2de0444c7d",
+    "base_already_reconstructible_via": "experiments/r57/MANIFEST.json",
+    "target_local_commit": "57a1b64c5722229625d587ae6521b18e057b4ba2",
+    "expected_tree": "2d0c91dae814a28b8cfd62df35cbe79f8a3bfa0d",
+    "patch_sha256": "3a839af75c3f51274af5f207a831c65c83be580be641acf8138ecbae7fb13ed0",
+    "changed": [
+      "katatank/duel_v2_fire_accept.py",
+      "katatank/duel_v2_fire_fit.py",
+      "katatank/duel_v2_fire_repair.py",
+      "katatank/trainer_step.py"
+    ]
+  },
+  "first-action-sweep": {
+    "base_commit": "c33098b58925a200c082340bc4450a2de0444c7d",
+    "base_already_reconstructible_via": "experiments/r57/MANIFEST.json",
+    "target_local_commit": "f567469551d99a77a960b8fa5604590e5992716f",
+    "expected_tree": "e5a62d8f68767a5a291ca780c1dbc8aa60e03e47",
+    "patch_sha256": "c49eff03d5c067e7f24094f984e35b2db498a07ad7ab630fe164b2636d55c18e",
+    "changed": [
+      "katatank/duel_v2_fire_repair.py"
+    ]
+  },
+  "moving-relative-window": {
+    "base_commit": "ed123545b4025f6b7c135a933e80d896c031462d",
+    "base_already_reconstructible_via": "experiments/r57/MANIFEST.json",
+    "target_local_commit": "536ec71d29445e8cd1c730ecfe41540b8fe93df0",
+    "expected_tree": "4ff0c6b18efffb7f1d84d761ba9566461251a55f",
+    "patch_sha256": "b1b9e6bf6e3641990cc5d4b3b224e6870904fc85e873379ddfacb9fd5b38d5a8",
+    "changed": [
+      "katatank/duel_dynamic_latency_labels.py",
+      "katatank/duel_dynamic_window_cf.py",
+      "katatank/duel_dynamic_window_pilot.py",
+      "katatank/duel_window_rejection_audit.py"
+    ]
+  }
+}

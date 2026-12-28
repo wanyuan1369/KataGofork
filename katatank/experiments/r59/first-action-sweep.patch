@@ -1,0 +1,144 @@
+diff --git a/katatank/duel_v2_fire_repair.py b/katatank/duel_v2_fire_repair.py
+new file mode 100644
+index 00000000..c5d57049
+--- /dev/null
++++ b/katatank/duel_v2_fire_repair.py
+@@ -0,0 +1,138 @@
++"""Own-policy V2 legal-window intervention study in synthetic near curriculum.
++Independent native opponent each game. No enemy action targets. Baseline,
++one fire, matched one hold, repeat legal fire; arms differ only at own battle
++decisions. Full tape preserved; later opponent responses are actual.
++"""
++import argparse,hashlib,json,time,tempfile
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_2p_train import new_arena
++from katatank.duel_2p_pool import Baby
++from katatank.duel_provenance import identity,setup_id
++from katatank.checkpoint import load_checkpoint
++from katatank.trajectory import ModelPrior
++from katatank.nn_features import ACTIONS,FEATURE_SCHEMA,encode_public
++from katatank.duel_safe_fire import profile
++from katatank.duel_flight_oracle import compiler
++from katatank.duel_curriculum_bridge import audit
++from katatank.duel_public_guide import Guide
++from katatank.nn_features import action_id
++from katatank.duel_fire_funnel import unrestricted,physics
++from katatank.duel_event_oracle import Oracle
++from katatank.nn_model import forward
++from katatank.native_arena import action
++from katatank.simultaneous_search import NetworkEvaluator,encode,search_decision
++from katatank.synchronous_training import GraphTable,WaveSearch,build_graph,build_node_stats,build_puct,build_fpu,build_selection,build_recompute
++from contextlib import contextmanager
++FIRE=np.array([bool(z.get('fire')) for z in ACTIONS])
++ARMS=('greedy','first-fire','matched-hold','repeat-fire')
++def sha(b):return hashlib.sha256(b).hexdigest()
++def js(p):return json.loads(p.read_bytes())
++def dump(p,z):p.write_text(json.dumps(z,indent=2)+'\n')
++def nsha(a):b,c=a.native_state_bytes();return sha(b+bytes(c))
++def play(mod,row,seat,opp,arm):
++ a=new_arena(row);p=ModelPrior(mod);guide=Guide('sniper',None,'sniper');b=Baby(opp);first=None;peak=[0.,0.];calls=[0,0];tape=[];tags=[];trace=hashlib.sha256()
++ f=dict(seat=seat,outcome='invalid',invalid=None,opponent=b.info,arm=arm)
++ try:
++  while not a.terminal:
++   acts=[None,None]
++   for s in (0,1):
++    o,c=a.observation(s);at=time.perf_counter()
++    if s==seat:
++        feat=encode_public(o,c);prob=p([feat])[0];ix=int(np.argmax(prob));choices=np.flatnonzero(feat[2]&FIRE);changed=False
++        if choices.size and o['phase']=='battle':
++            fi=int(choices[np.argmax(prob[choices])]);ho=ACTIONS.index(dict(ACTIONS[fi],fire=False));assert feat[2][ho]
++            oldfirst=first is None
++            if oldfirst:first=dict(tick=a.tick,greedy=ix,fire=fi,hold=ho,p_greedy=float(prob[ix]),p_fire=float(prob[fi]),p_hold=float(prob[ho]),public_state_sha=sha(json.dumps([o,c],sort_keys=True,separators=(',',':')).encode()))
++            if arm=='repeat-fire' or arm=='first-fire' and oldfirst:ix=fi;changed=True
++            if arm=='matched-hold' and oldfirst:ix=ho;changed=True
++            tags.append(dict(tick=a.tick,action=ix,intervention=changed,legal_fire=choices.tolist()))
++        if arm.startswith('mentor-') and (o['phase']=='battle' or arm=='mentor-sniper'):
++            own=guide.choose(o,c,prob);ix=action_id(own,o['phase']=='preparation')
++            if not feat[2][ix]:raise ValueError('mentor own action not certified/legal')
++            if tags and tags[-1]['tick']==a.tick:tags[-1].update(action=ix,intervention=True)
++        if arm.startswith('sweep-first-') and o['phase']=='battle':
++            own=guide.choose(o,c,prob);ix=action_id(own,False)
++            if first is not None and first['tick']==a.tick:
++                ix=int(arm.rsplit('-',1)[-1])
++                if ix not in choices:raise ValueError('preregistered first action unavailable')
++            if not feat[2][ix]:raise ValueError('own sweep action invalid')
++            if tags and tags[-1]['tick']==a.tick:tags[-1].update(action=ix,intervention=True)
++        acts[s]=dict(ACTIONS[ix])
++    else:acts[s]=b.call(o,c)
++    action(acts[s]);ms=(time.perf_counter()-at)*1000;peak[s]=max(ms,peak[s]);calls[s]+=1
++    if ms>100:raise TimeoutError('deadline')
++   trace.update(json.dumps(acts,sort_keys=True,separators=(',',':')).encode()+b'\n');tape.append([a.tick,acts]);a.advance(acts)
++  points,_=a.scores();f.update(outcome={0:'loss',50:'draw',100:'win'}[points[seat]],scores=[points[0],points[1]],terminal_state_sha256=nsha(a),trace_sha256=trace.hexdigest(),native_fallback_frames=0)
++ except Exception as ex:f['invalid']=dict(reason=type(ex).__name__,tick=a.tick)
++ finally:b.close()
++ f.update(tick=a.tick,peak_ms=peak,calls=calls,first=first,decision_tags=tags)
++ return f,tape
++def games(plan,model,opp,out,index,arms):
++ if index not in (0,1,2):raise ValueError('no heldout source')
++ t=load_checkpoint(model);compiler();src=identity()
++ if src['dirty']:raise ValueError('freeze')
++ manifest=js(plan/'manifest.json');item=next(x for x in manifest['levels'] if x['index']==index and x['level']=='near')
++ raw=(plan/item['file']).read_bytes();r=json.loads(raw);assert sha(raw)==item['sha256'] and setup_id(r)==item['setup']
++ for arm in arms:
++    d=out/f'{index}-{arm}';d.mkdir(exist_ok=False,parents=True);(d/'tapes').mkdir();rows=[]
++    for seat in (0,1):
++        f,tape=play(t.model,r,seat,opp,arm);b=json.dumps(tape,separators=(',',':')).encode();(d/'tapes'/f'{seat}.json').write_bytes(b)
++        f.update(index=index,level='near',scope='synthetic near course training; actual response of native opponent to own interventions',map_sha256=item['map'],setup_sha256=item['setup'],seed=item['seed'],model_sha256=sha(Path(model).read_bytes()),source=src,tape_file_sha256=sha(b))
++        rows.append(f);print(index,arm,seat,f['outcome'],flush=True)
++        with (d/'matches.jsonl').open('a') as fh:fh.write(json.dumps(f)+'\n')
++    dump(d/'report.json',dict(scope='synthetic near course intervention; not standard victories',planned=item,preregister_manifest_sha256=sha((plan/'manifest.json').read_bytes()),model_sha256=sha(Path(model).read_bytes()),results=rows))
++    audit(plan,d)
++def inspect(plan,model,root,out):
++ out.mkdir(exist_ok=False);t=load_checkpoint(model);e=NetworkEvaluator(t.model);native=out/'native';native.mkdir();gb=build_graph(native);libs=(build_node_stats(native),build_puct(native),build_fpu(native),build_selection(native),build_recompute(native));compiler()
++ @contextmanager
++ def factory():
++    with GraphTable(gb) as tab,WaveSearch(tab,*libs,e,e.fingerprint.encode(),4,leaf_batch=4) as search:yield search
++ results=[]
++ with tempfile.TemporaryDirectory() as tmp:
++  oracle=Oracle(tmp)
++  for i in (0,1,2):
++   d=root/f'{i}-greedy';r=js(plan/f'{i}-near.json')
++   for f in js(d/'report.json')['results']:
++    if f['outcome']=='invalid':continue
++    seat=f['seat'];a=new_arena(r);raw=(d/'tapes'/f'{seat}.json').read_bytes();assert sha(raw)==f['tape_file_sha256']
++    rec=None
++    for tick,acts in json.loads(raw):
++        assert a.tick==tick
++        if f['first'] is not None and tick==f['first']['tick']:
++            o,c=a.observation(seat);feat=encode_public(o,c);rawfeat=unrestricted(o,c)
++            with torch.inference_mode():
++                masklog=forward(t.model,*(torch.from_numpy(np.stack([v])) for v in feat))[0][0,0]
++                rawlog=forward(t.model,*(torch.from_numpy(np.stack([v])) for v in rawfeat))[0][0,0]
++            prob=torch.softmax(masklog,dim=0).numpy();rawprob=torch.softmax(rawlog,dim=0).numpy()
++            if sha(json.dumps([o,c],sort_keys=True,separators=(',',':')).encode())!=f['first']['public_state_sha']:raise ValueError('public observation drift')
++            results_action=[]
++            # Fixed opponent command from the original observed joint input is
++            # used only to compare the immediate next native decision state.
++            # It is never an action target; terminal responsive branches are
++            # actual independent native-opponent matches above.
++            for k in np.flatnonzero(feat[2]):
++                alt=list(acts);alt[seat]=dict(ACTIONS[k]);b=a.clone();probe=a.clone()
++                h0=[a.match.S.tanks[z].hp for z in (0,1)];tim,emit=physics(probe,alt,seat);ev=oracle.step(b,alt)
++                if b.native_state_bytes()!=probe.native_state_bytes():raise ValueError('counterfactual mismatch')
++                h1=[b.match.S.tanks[z].hp for z in (0,1)]
++                results_action.append(dict(action=int(k),raw_logit=float(rawlog[k]),raw_probability=float(rawprob[k]),masked_probability=float(prob[k]),own_emitted=emit,hp_delta=[x-y for x,y in zip(h1,h0)],own_hits=sum(z['owner']==seat and z['victim']!=seat for z in ev),own_self_hits=sum(z['owner']==seat and z['victim']==seat for z in ev),next_tick=b.tick,terminal=b.terminal,next_state_sha=nsha(b)))
++            budgets=[]
++            for n in (8,32):
++                roots=[];jt=[];rq=[];_,visits,_=search_decision(a,factory,n,np.random.default_rng(8181+i*2+seat),root_values=roots,root_trace=jt,expected_evaluator=e,root_q=rq)
++                rebuilt=np.zeros_like(visits)
++                for pair,cnt in jt[-1]:
++                    for j,k in enumerate(pair):rebuilt[j,k]+=cnt
++                if not np.array_equal(rebuilt,visits) or list(visits.sum(1))!=[n,n]:raise ValueError('visit mismatch')
++                budgets.append(dict(visits=n,joint=jt[-1],marginal=visits.tolist(),root_q=np.asarray(rq[-1]).tolist(),root_values=np.asarray(roots[-1]).tolist()))
++            rec=dict(index=i,seat=seat,tick=tick,source_tape_sha=f['tape_file_sha256'],state_sha=nsha(a),first=f['first'],legal_actions=np.flatnonzero(feat[2]).tolist(),counterfactuals=results_action,root_search=budgets)
++        a.advance(acts)
++    if not a.terminal or nsha(a)!=f['terminal_state_sha256']:raise ValueError('terminal replay')
++    if rec:results.append(rec)
++ dump(out/'report.json',dict(source=identity(),model_sha=sha(Path(model).read_bytes()),scope='same public V2 first-window native observations, exact one-decision immediate effects and original root search; taped enemy command offline diagnostic only, not policy supervision; full responsive comparisons in separate real matches',results=results))
++ print('first-window actual observations',len(results),flush=True)
++if __name__=='__main__':
++ p=argparse.ArgumentParser();p.add_argument('command',choices=['games','inspect']);p.add_argument('--plan',required=True);p.add_argument('--model',required=True);p.add_argument('--opponent');p.add_argument('--out',required=True);p.add_argument('--index',type=int);p.add_argument('--root');p.add_argument('--mentor',action='store_true');p.add_argument('--enumerate',action='store_true');a=p.parse_args();torch.set_num_threads(1)
++ if FEATURE_SCHEMA!='katatank-public-subcell-v2' or profile()!='locked-flight-2p-v3':raise ValueError('profile')
++ if a.command=='games':games(Path(a.plan),a.model,a.opponent,Path(a.out),a.index,tuple('sweep-first-'+str(k) for k in (12,18,20,22,24,26)) if a.enumerate else ('mentor-free-type','mentor-sniper') if a.mentor else ARMS)
++ else:inspect(Path(a.plan),a.model,Path(a.root),Path(a.out))

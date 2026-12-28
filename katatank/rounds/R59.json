@@ -1,0 +1,292 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R59",
+  "previous": {
+    "round": "R57",
+    "path": "katatank/rounds/R57.json",
+    "sha256": "703d93389d678a4f07a0e9b0b0b8662da15fcdab0e91eec5381012042a815dd5",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "MOVING_PUBLIC_WINDOW",
+      "NATIVE_MIXED_TO_DEPLOYED_POLICY",
+      "NATIVE_WINS",
+      "PERFORMANCE",
+      "INDEPENDENT",
+      "QUEUE_NEW_RECIPE"
+    ],
+    "private_verified_queue_seed": "S6Q3",
+    "private_queue_revision": 4,
+    "private_receipt_sha256": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
+    "status": "Standard 8-map development: root-only 15 losses plus 1 invalid; plus own demonstrations 16 losses. Zero shots both. Controlled practice had 3 offensive wins across 2 heldout geometries; separate custom native near wins depend on chassis."
+  },
+  "release": "BLOCKED",
+  "evidence_sha256": {
+    "bridge-v2-eval-prereg.json": "20e52b6a2280c3dd16fcd2527261402e57c7be5ced43cf2882c9d8882182573a",
+    "repair-S7Q4.json": "370b8be805e19ebd31d16896faeff277cbafa39bbb28da540a5759d138d26e6a",
+    "next-recipe-catalog-v2.json": "ca8eaf2e2e28db086b0f19ef9118241237f131a6fa505f3725998822ae11b7e1",
+    "S7Q4-manifest.json": "1c14ba5d86b61f968ec1cafbefe52f638abb17917e85c7405ce52602e359f12f",
+    "S7Q4/claim.json": "c15fbc71ef9b399fdc86a9b13ce42d7547735ba47c9aa5714a81df85bfe9f31b",
+    "S7Q4/learning-preflight.json": "1369774e60c451929579cf051cf0f0f27ed5e65f41fe61931c83399d2c9f1284",
+    "S7Q4/steps.json": "c5bb0c2402dace9a67f5386332c291f4cf71d8929aa1850a6f7775b6608426d7",
+    "S7Q4/baseline-archive-derived.jsonl": "062c981cbe93b5e0284bed52d5a222c6ef61d2398b07b51dfa1463fade6684cc",
+    "S7Q4/candidate-archive-derived.jsonl": "d90908c1a632b7cb05b9d3b9f8707d33c93cb917fa6f31bfa50d2059fc9d566f",
+    "S7Q4/baseline-safety.json": "b49a2cc22a0a63011d5b7c0beeb79b895af53a6b0c5298ad85e66f535c82d8b5",
+    "S7Q4/safety.json": "c21996a341e73457f06a0bbde8f39c9c440b62f7bbd54de3b7c25daa6cd5de08",
+    "S7Q4/baseline-funnel/report.json": "dc6a1964e3362e96a197f423ca2b2a72a974da493d7f58006f25546cae3807dc",
+    "S7Q4/funnel/report.json": "acdc13705b889aa0635810806041ae890bac88a19cf51312f58e56e540854d8d",
+    "S7Q4/baseline-funnel/decisions.jsonl": "f082d1fcd7156c6fe3ce38275f0f734473047ea9a62072133f8e77616433eff5",
+    "S7Q4/funnel/decisions.jsonl": "57fa055d7c2695c632fb255709de7f54ec752ef483486e9ce32b84d3bef7ca6b",
+    "S7Q4/next.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "round-queue/receipt-S7Q4.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "round-queue/receipt-S6Q3.json": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
+    "plan-before-S7Q4.json": "1daad3fd00e225d6dfc348aba377c00459bef5ae039600b65177d223e6b455a5",
+    "plan-after-S7Q4.json": "b948d444efbc6643f44a4be5c2c8f2179ea679b5b7fb4a4b6971c0287fa0649d",
+    "r58-verify-tests.log": "ad737e487a242d25c28f0a8c80cbd81d03747f43ae7d1935a726d97d936210e8",
+    "r59-scope-next.json": "af8149843ebb9f2299c37d70d4826cd17402ea2f0e4f9626296e11c29d42e4a3",
+    "github-r58-final.json": "ed637f305731257cb6f639e59cc1dc6a3218e60a87144b150e4c9109d23f1816",
+    "approach-diverse-window-root-only.json": "c7131f268e335cee23795acd7122d736c5d757d72f9c078f2ffae46b05b06cfe",
+    "approach-diverse-window-root-plus-own.json": "6b72a5e276a663fed1a128af18b5511fa24cd22fbf86298bf83a24c4238619f1",
+    "approach-diverse-native-distance.json": "f673b2aa2cbaaa50c6ab1c9a16809415078f6a6313fb86df19f39a9115870839",
+    "approach-diverse-native-root-only-pressure.json": "03204fa1ee72ccb2e85a3470b095dfd8bc234940c1a40604f3c5379fa48753cf",
+    "approach-diverse-native-root-plus-own-pressure.json": "ba4bae0b46f71349b5116435cccc2466e1ef744c9c53a43f2435db43fb9b8d54",
+    "approach-diverse-native-root-only.jsonl": "d1f5b9a50c50c5425bdd29a3fdb7ec6a45e8ec3bdce1fdd557202ce443f882b0",
+    "approach-diverse-native-root-plus-own.jsonl": "9375ca6183444970a2faedcf6e08831bccc72eb76fdde50a18c666b6c09a46a8",
+    "v2-fire-repair-inspect/report.json": "154b3dc07344185fc9b4aad4e9bf80db197ddc5dbc0442045ac1b34e4ceefd21",
+    "v2-fire-fit-data/report.json": "9d568ce213dd8ae7db2bf43f4ed311649e0345605fbfadcba6968cc5eccf654c",
+    "v2-fire-accept-base/report.json": "8397657f3f96e6958da240b0482c34bfe923f0e09aa42802d78aefe609b86ab8",
+    "v2-fire-accept-choice/report.json": "85ca4510daaeb29af519db255948e5d45841734b8e10e84429f914b5ef48d34a",
+    "v2-fire-accept-pvt/report.json": "aff2486ea1e9dfed295d8891bb5a2a6a869fb23d8e5c9e7b418aee56be8869e5",
+    "v2-fire-fit-pvt/report.json": "956cef206e5dca35a02a8334e1fc454539732702156b1c8c8fbc3593d0b28dd8",
+    "v2-fire-fit-choice/report.json": "0ea676d8e10f68287e9aee07aefc43e8d2d92953005460da2ed7293d8119bdc8",
+    "v2-fire-repair-final-summary.json": "67826bb4710060000f308768ab600aab955cbf1838e2bc3c8906f23471dc3afe",
+    "dynamic-window-pilot-train/report.json": "b9b8cb046ed8bd94a47f697e17f2b6edbe21c18df1d659cd56a2b15dab2d5ff0",
+    "dynamic-window-pilot-holdout/report.json": "dcee52694ef03946f4af7925cd80d7497247d40736b2d6e8d144c14b41127426",
+    "dynamic-window-cf-train/report.json": "a681ea2d9e54d0bb9be4d1bac42164d674034695b7d1f28382605bfe4632ce62",
+    "dynamic-window-latency-train/report.json": "98d8f67b53b93da454dc0a62f0eef58bf9d9eaf423e6fd04e2603a453356c822"
+  },
+  "scope": "2P offline; custom stage-local first window, moving toy opponent and exact archived normal-start distribution are not interchangeable.",
+  "queue": {
+    "round": "S7Q4",
+    "revision": 5,
+    "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "complete": false,
+    "next": [
+      "EVIDENCE",
+      "PERFORMANCE",
+      "SELF_HIT",
+      "NN_ONLY_FIRE",
+      "NO_FIRE",
+      "NO_WINDOW",
+      "NATIVE_WINS",
+      "UPSTREAM"
+    ],
+    "new_games": 0,
+    "optimizer_steps": 0,
+    "stage_exits": [
+      [
+        "learning_preflight",
+        0
+      ],
+      [
+        "baseline",
+        0
+      ],
+      [
+        "candidate",
+        0
+      ],
+      [
+        "baseline_safety",
+        1
+      ],
+      [
+        "safety",
+        0
+      ],
+      [
+        "baseline_diagnosis",
+        0
+      ],
+      [
+        "diagnosis",
+        0
+      ]
+    ],
+    "audited_decisions": {
+      "root-only": 3291,
+      "root-plus-own": 3553
+    },
+    "training_files": 73,
+    "actual_base_root_rows": 239,
+    "actual_aux_rows": 696,
+    "stored_trajectory_source": "ed123545b4025f6b7c135a933e80d896c031462d",
+    "new_auditor_source": "3c2e546ab10a1ecfbf22456019ad675ec69c4e4a"
+  },
+  "verified_scope_diagnosis": {
+    "schema": "katatank-window-continuation-v1",
+    "scope": "registered original-start development; retrospective only",
+    "new_games": 0,
+    "may_promote": false,
+    "arms": {
+      "root-only": {
+        "games": 15,
+        "reached_before_damage": 15,
+        "near_decisions": 196,
+        "fire_candidates": 2940,
+        "states_with_certified_fire": 0,
+        "actual_enemy_hits": 0,
+        "task": "CREATE_BEFORE_DAMAGE_WINDOW",
+        "nonexclusive_reasons": {
+          "outside_short_proof_domain_112": 1830,
+          "full_flight_witness_rejected_or_unknown": 196,
+          "enemy_contact_disk_not_enclosed": 756,
+          "possible_tank_push": 260,
+          "own_possible_wall_projection": 608,
+          "enemy_possible_wall_projection": 279,
+          "initial_push_overlap": 30
+        }
+      },
+      "root-plus-own": {
+        "games": 16,
+        "reached_before_damage": 16,
+        "near_decisions": 176,
+        "fire_candidates": 2640,
+        "states_with_certified_fire": 0,
+        "actual_enemy_hits": 0,
+        "task": "CREATE_BEFORE_DAMAGE_WINDOW",
+        "nonexclusive_reasons": {
+          "outside_short_proof_domain_112": 1500,
+          "full_flight_witness_rejected_or_unknown": 176,
+          "enemy_contact_disk_not_enclosed": 840,
+          "own_possible_wall_projection": 722,
+          "enemy_possible_wall_projection": 259,
+          "possible_tank_push": 192
+        }
+      }
+    },
+    "addresses": [
+      "NN_ONLY_FIRE",
+      "NO_WINDOW",
+      "NATIVE_WINS"
+    ],
+    "next_action": "Train relative movement with a moving independent in-game actor and verify that a physically certified opportunity is created before initial HP loss. Compare full original-start paired games and actual first hit; mere distance or static target hits are not success.",
+    "witness_note": "Overlapping reasons are failures of sufficient certificates, never proof that an off-mask shot would miss."
+  },
+  "first_window": {
+    "training_interventions": {
+      "loss": 95,
+      "invalid": 1
+    },
+    "scope": "Three designated custom-start training geometries; genuine unmodified opponent, not original starts",
+    "original_search_rows": 339,
+    "visits": 2712,
+    "optimizer_steps_each": 42,
+    "actual_sampled_rows_each": 336,
+    "local_auxiliary_targets": 6,
+    "local_ce_grad_L1": 19.69412612915039,
+    "stage_local_heldout_two_seat": {
+      "base": {
+        "games": 2,
+        "wdl": {
+          "loss": 2
+        },
+        "peak_ms": 47.134786999777134,
+        "windows": 2,
+        "requests": 0,
+        "own_shots": 0,
+        "hits": 0,
+        "self_hits": 0,
+        "all_terminal_verified": true
+      },
+      "pvt": {
+        "games": 2,
+        "wdl": {
+          "loss": 2
+        },
+        "peak_ms": 27.274577000753197,
+        "windows": 6,
+        "requests": 0,
+        "own_shots": 0,
+        "hits": 0,
+        "self_hits": 0,
+        "all_terminal_verified": true
+      },
+      "choice": {
+        "games": 2,
+        "wdl": {
+          "loss": 2
+        },
+        "peak_ms": 73.23033900047449,
+        "windows": 2,
+        "requests": 2,
+        "own_shots": 2,
+        "hits": 2,
+        "self_hits": 0,
+        "all_terminal_verified": true
+      }
+    },
+    "candidate_weight": "efb404c9610496ff6cfd044eca9420f4b50a0773957226ced9cb8bbfd9c7d48f",
+    "pvt_control_weight": "bbf355d7aa66edd718ce50e16285321a54e950fc5306f3242d817742ce48bf54",
+    "limitations": "Localized auxiliary target is an explicitly chosen legal firing action, not MCTS visit truth or uniquely optimal. All six possible immediate hits in sampled roots do not imply a winning continuation. All terminal games here lost."
+  },
+  "own_moving_curriculum": {
+    "train": {
+      "paired_origins": 8,
+      "physical_ticks_earlier_at_first_certificate": [
+        8,
+        4,
+        4,
+        4,
+        24,
+        4,
+        4,
+        8
+      ],
+      "all_improved": true,
+      "scope": "own moving non-firing opponent only, shortened time not a Baby victory"
+    },
+    "holdout": {
+      "paired_origins": 4,
+      "physical_ticks_earlier_at_first_certificate": [
+        4,
+        8,
+        4,
+        4
+      ],
+      "all_improved": true,
+      "scope": "own moving non-firing opponent only, shortened time not a Baby victory"
+    }
+  },
+  "next": [
+    {
+      "id": "CREATE_BEFORE_DAMAGE_WINDOW",
+      "status": "open",
+      "accept": "Train relative movement with a moving independent in-game actor and verify that a physically certified opportunity is created before initial HP loss. Compare full original-start paired games and actual first hit; mere distance or static target hits are not success."
+    },
+    {
+      "id": "SECOND_WINDOW",
+      "status": "open",
+      "accept": "Stage-near pure-network first window now works in both seats, but produces one hit then loses. Train response-conditioned subsequent opportunities on own lawful observations; verify second and third hits in complete games, not a better first-state logit."
+    },
+    {
+      "id": "NATIVE_WINS",
+      "status": "open",
+      "accept": "Stage-local and static/moving practice cannot count. Need repeatable original-start native wins on multiple maps/seats, independent holdout still sealed."
+    },
+    {
+      "id": "PERFORMANCE",
+      "status": "open",
+      "accept": "Root-only preserved actual 107.803ms timeout in normal game; ensure all required source-bound trials valid and no dangerous self damage."
+    },
+    {
+      "id": "INDEPENDENT",
+      "status": "open",
+      "accept": "Real R58 CI still failed upstream live drift and ancestry guards before independent candidate fixtures. No third-party approval or official server verification."
+    },
+    {
+      "id": "NEXT_REVIEWED_TRAINING",
+      "status": "open",
+      "accept": "The selector executed one previously unseen archived transfer review and recognized that there is no unrun approved recipe. Add a distinctly tested training recipe based on these genuine open issues; do not rename or replay old negative batches as new learning."
+    }
+  ]
+}

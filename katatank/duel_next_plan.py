@@ -45,7 +45,21 @@ def plan(store,catalog):
   picked.append((q['issues'][issue]['priority'],rid,dict(recipe=name,sha256=d,round=rid,issue=issue,repair=repair,change=entry['change'])))
  picked.sort(key=lambda x:(x[0],x[1]))
  tasks=[dict(id=i,state=q['issues'][i]['state'],module=q['issues'][i]['module'],acceptance=q['issues'][i]['acceptance'],diagnosis=q['issues'][i]['diagnosis']) for i in open_ids]
- return dict(schema='katatank-next-plan-v1',basis=context,state='ready' if picked else 'needs_new_reviewed_repair' if tasks else 'no_open_tasks',first=picked[0][-1] if picked else None,tasks=tasks,skipped=skipped,new_games=0)
+ result=dict(schema='katatank-next-plan-v1',basis=context,state='ready' if picked else 'needs_new_reviewed_repair' if tasks else 'no_open_tasks',first=picked[0][-1] if picked else None,tasks=tasks,skipped=skipped,new_games=0)
+ # Bind this specific archived diagnostic to the exact finalized manifest. A
+ # later unrelated dataset never inherits its conclusions or queues code.
+ if context['parent']=='S7Q4':
+  try:
+   from katatank.duel_window_continuation import derive
+   raw=(root/'S7Q4-manifest.json').read_bytes();receipt=json.loads((Path(store)/'receipt-S7Q4.json').read_bytes())
+   if H(raw)!=receipt['manifest_sha256'] or H((Path(store)/'receipt-S7Q4.json').read_bytes())!=context['receipt_sha256']:raise ValueError('receipt/diagnosis mismatch')
+   result['verified_scope_diagnosis']=diag=derive(root,json.loads(raw))
+   for task in result['tasks']:
+    if task['id'] in diag['addresses']:task['experiment_to_run_next']=diag['next_action']
+  except (OSError,KeyError,ValueError,TypeError) as error:
+   result.update(state='needs_verified_diagnosis',first=None,diagnostic_blocker=str(error))
+ return result
+
 def once(store,catalog,*,run=False,runner=None):
  step=plan(store,catalog)
  if not run or step['state']!='ready':return step

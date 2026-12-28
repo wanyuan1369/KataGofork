@@ -1,0 +1,298 @@
+diff --git a/katatank/duel_v2_fire_accept.py b/katatank/duel_v2_fire_accept.py
+new file mode 100644
+index 00000000..dbdff0db
+--- /dev/null
++++ b/katatank/duel_v2_fire_accept.py
+@@ -0,0 +1,30 @@
++"""Same stage-heldout geometry3 near spawn, actual pure V2 greedy.
++Baseline/current, equal PVT update, extra causal local CE. No action override.
++"""
++import argparse,hashlib,json
++from pathlib import Path
++import torch
++from katatank.checkpoint import load_checkpoint
++from katatank.duel_2p_pool import play
++from katatank.duel_provenance import identity,setup_id
++from katatank.duel_curriculum_bridge import audit
++from katatank.duel_flight_oracle import compiler
++from katatank.nn_features import FEATURE_SCHEMA
++from katatank.duel_safe_fire import profile
++def h(b):return hashlib.sha256(b).hexdigest()
++def js(p):return json.loads(p.read_bytes())
++def main():
++ p=argparse.ArgumentParser();p.add_argument('--plan',required=True);p.add_argument('--prereg',required=True);p.add_argument('--arm',required=True,choices=('base','pvt','choice'));p.add_argument('--model',required=True);p.add_argument('--opponent',required=True);p.add_argument('--out',required=True);a=p.parse_args();torch.set_num_threads(1)
++ if FEATURE_SCHEMA!='katatank-public-subcell-v2' or profile()!='locked-flight-2p-v3':raise ValueError('profile')
++ plan=Path(a.plan);pr=js(Path(a.prereg));base=js(plan/'manifest.json');item=next(z for z in base['levels'] if z['index']==3 and z['level']=='near');r=js(plan/item['file']);assert h((plan/item['file']).read_bytes())==item['sha256'] and setup_id(r)==item['setup']
++ t=load_checkpoint(a.model);trained=t.state.get('tank_train_maps',[]);cp=h(Path(a.model).read_bytes());source=identity()
++ if source['dirty'] or item['map'] in trained or cp!=pr['arms'][a.arm] or h((plan/'manifest.json').read_bytes())!=pr['spawn_plan_sha']:raise ValueError('scope/model changed')
++ compiler();out=Path(a.out);out.mkdir(exist_ok=False);(out/'tapes').mkdir();rows=[]
++ for seat in (0,1):
++    f,tape=play(t.model,r,seat,a.opponent,0,stochastic=False,collect=True);raw=json.dumps(tape,separators=(',',':')).encode();(out/'tapes'/f'{seat}.json').write_bytes(raw)
++    f.update(index=3,level='near',scope='synthetic heldout-in-stage only; pure network',map_sha256=item['map'],setup_sha256=item['setup'],seed=item['seed'],model_sha256=cp,source=source,policy='pure_public_V2_masked_greedy',arm=a.arm,tape_file_sha256=h(raw))
++    rows.append(f);print(a.arm,seat,f['outcome'],flush=True)
++    with (out/'matches.jsonl').open('a') as w:w.write(json.dumps(f)+'\n')
++ (out/'report.json').write_text(json.dumps(dict(scope='synthetic near course only, true native opponent, pure masked policy',planned=item,preregister_manifest_sha256=h((plan/'manifest.json').read_bytes()),experiment_prereg_sha=h(Path(a.prereg).read_bytes()),model_sha256=cp,results=rows),indent=2)+'\n')
++ audit(plan,out)
++if __name__=='__main__':main()
+diff --git a/katatank/duel_v2_fire_fit.py b/katatank/duel_v2_fire_fit.py
+new file mode 100644
+index 00000000..d28a994f
+--- /dev/null
++++ b/katatank/duel_v2_fire_fit.py
+@@ -0,0 +1,96 @@
++"""Bounded paired repair: identical original PVT and actual optimizer, with
++or without own first-window full-legal-policy CE. Auxiliary targets use only
++a local causal hit witness (same own motion, actual native immediate damage);
++no claim that one shot wins the whole course. All terminal targets true losses.
++"""
++import argparse,hashlib,json,time
++from pathlib import Path
++from contextlib import contextmanager
++import numpy as np,torch
++from katatank.duel_2p_train import new_arena,head_digest
++from katatank.duel_provenance import identity,setup_id
++from katatank.checkpoint import load_checkpoint,save_checkpoint
++from katatank.simultaneous_search import NetworkEvaluator
++from katatank.synchronous_training import GraphTable,WaveSearch,build_graph,build_node_stats,build_puct,build_fpu,build_selection,build_recompute
++from katatank.td_targets import build_td
++from katatank.duel_2p_sparring import reanalyse
++from katatank.nn_features import ACTIONS,encode_public,FEATURE_SCHEMA
++from katatank.duel_safe_fire import profile
++from katatank.nn_model import forward
++from katatank.trajectory import model_fingerprint
++import torch.nn.functional as F
++COLS=('spatial','global_input','legal','cell','prep','search_visits','row_terminal_points','td')
++SEED=31052
++def h(b):return hashlib.sha256(b).hexdigest()
++def js(p):return json.loads(p.read_bytes())
++def dump(p,z):p.write_text(json.dumps(z,indent=2)+'\n')
++def nsha(a):r,c=a.native_state_bytes();return h(r+bytes(c))
++def prepare(plan,model,root,inspect,out):
++ out.mkdir(exist_ok=False);t=load_checkpoint(model);e=NetworkEvaluator(t.model);native=out/'native';native.mkdir();gb=build_graph(native);libs=(build_node_stats(native),build_puct(native),build_fpu(native),build_selection(native),build_recompute(native));tdlib=build_td(native)
++ @contextmanager
++ def factory():
++    with GraphTable(gb) as tab,WaveSearch(tab,*libs,e,e.fingerprint.encode(),4,leaf_batch=4) as s:yield s
++ try:assert FEATURE_SCHEMA=='katatank-public-subcell-v2' and profile()=='locked-flight-2p-v3'
++ except AssertionError:raise ValueError('profile')
++ # Fixed matched one-fire versus one-hold course, six seats each. No outcome
++ # selection and no prior trajectory dataset. Original V2 current checkpoint.
++ facts=[]
++ for i in range(3):
++    r=js(plan/f'{i}-near.json')
++    for arm in ('first-fire','matched-hold'):
++      d=root/f'{i}-{arm}'
++      for f in js(d/'report.json')['results']:
++        if f['outcome']=='invalid':raise ValueError('complete matched valid game required')
++        seat=f['seat'];raw=(d/'tapes'/f'{seat}.json').read_bytes();assert h(raw)==f['tape_file_sha256'] and setup_id(r)==f['setup_sha256']
++        st=time.monotonic();data=reanalyse(r,seat,f,json.loads(raw),e,factory,8,SEED+i*4+seat,tdlib)
++        filename=f'{i}-{arm}-{seat}.npz';np.savez_compressed(out/filename,**data)
++        x=dict(index=i,arm=arm,seat=seat,map=f['map_sha256'],source_tape_sha=f['tape_file_sha256'],source_result_sha=h((d/'report.json').read_bytes()),terminal=f['terminal_state_sha256'],outcome=f['outcome'],rows=len(data['td']),visits=int(data['search_visits'].sum()),npz=filename,npz_sha=h((out/filename).read_bytes()),seconds=time.monotonic()-st);facts.append(x);print(json.dumps(x),flush=True)
++ witness=js(inspect/'report.json');aux=[]
++ if len(witness['results'])!=6:raise ValueError('expected six own first windows')
++ labels=[]
++ for z in witness['results']:
++    i,seat,tick=z['index'],z['seat'],z['tick'];f=z['first'];assert i in (0,1,2)
++    cf=next(q for q in z['counterfactuals'] if q['action']==f['fire']);hold=next(q for q in z['counterfactuals'] if q['action']==f['hold'])
++    if not(cf['own_emitted']>0 and cf['own_hits']>0 and cf['own_self_hits']==0 and hold['own_hits']==0 and cf['hp_delta'][1-seat]<hold['hp_delta'][1-seat] and cf['hp_delta'][seat]==hold['hp_delta'][seat]):raise ValueError('not a strict own immediate difference')
++    r=js(plan/f'{i}-near.json');a=new_arena(r);b=(root/f'{i}-greedy'/'tapes'/f'{seat}.json').read_bytes()
++    if h(b)!=z['source_tape_sha']:raise ValueError('tape')
++    for k,act in json.loads(b):
++        if k==tick:
++            assert nsha(a)==z['state_sha'];o,c=a.observation(seat);feat=encode_public(o,c);assert feat[2][f['fire']]
++            aux.append((*feat,int(f['fire'])));labels.append(dict(index=i,seat=seat,tick=tick,target=f['fire'],state=z['state_sha'],basis='actual local original-C hit and equal own HP against matched no-fire; not terminal winning target'));break
++        a.advance(act)
++ if len(aux)!=6:raise ValueError('six witnesses')
++ np.savez_compressed(out/'local-witness.npz',**dict(zip(('spatial','global_input','legal','cell','prep','target'),map(np.stack,zip(*aux)))))
++ e.verify()
++ dump(out/'report.json',dict(source=identity(),base_sha=h(Path(model).read_bytes()),base_fingerprint=e.fingerprint,features=FEATURE_SCHEMA,source_witness_sha=h((inspect/'report.json').read_bytes()),source_tapes=facts,actual_local_labels=labels,aux_sha=h((out/'local-witness.npz').read_bytes()),geometry_scope=[0,1,2],scope='complete matched own intervention actual losses PVT + six separate immediate own-hit auxiliary targets, no enemy action targets or heldout labels'))
++def fit(dir,base,arm,out):
++ report=js(dir/'report.json');out.mkdir(exist_ok=False)
++ if report['base_sha']!=h(Path(base).read_bytes()):raise ValueError('base')
++ t=load_checkpoint(base);t.env['no_lr_warmup']=True;t.env['update_and_return_lr_and_wd']('never')
++ parts=[]
++ for z in report['source_tapes']:
++    f=dir/z['npz'];assert z['index'] in (0,1,2) and h(f.read_bytes())==z['npz_sha']
++    with np.load(f,allow_pickle=False) as q:parts.append({k:q[k] for k in COLS})
++ data={k:np.concatenate([x[k] for x in parts]) for k in COLS};data.update(schema='katatank-sparring-reanalysis-v1',source='replayed_native_opponent_hero_search')
++ with np.load(dir/'local-witness.npz',allow_pickle=False) as z:aux=[z[k] for k in ('spatial','global_input','legal','cell','prep','target')]
++ assert h((dir/'local-witness.npz').read_bytes())==report['aux_sha']
++ def probe():
++    t.model.eval()
++    with torch.inference_mode():
++        y=forward(t.model,*(torch.from_numpy(q) for q in aux[:5]))[0][:,0];p=torch.softmax(y,dim=1);ix=torch.tensor(aux[5]);target=y[torch.arange(len(ix)),ix];top=y.max(1).values
++        return dict(prob=p[torch.arange(len(ix)),ix].numpy().tolist(),target_margin=(target-top).numpy().tolist(),target_argmax=(ix==y.argmax(1)).int().numpy().tolist(),pure_masked_top=y.argmax(1).numpy().tolist())
++ before=probe();n=len(data['td']);batch=t.batch_size;steps=(n//(6*batch))*6;order=np.random.default_rng(SEED).permutation(n);arng=np.random.default_rng(SEED+1);aux_order=[];loss=[];hd=lambda:{k:head_digest(t.model,k) for k in ('policy_head','value_head')};heads0=hd()
++ # Direct input gradient check for cross entropy target before changing weights.
++ t.model.zero_grad(set_to_none=True);t.model.train();log=forward(t.model,*(torch.from_numpy(q) for q in aux[:5]))[0][:,0];F.cross_entropy(log,torch.from_numpy(aux[5]).long()).backward();grad=float(t.model.policy_head.conv2p.weight.grad.abs().sum());t.model.zero_grad(set_to_none=True)
++ for i in range(steps):
++    j=arng.choice(len(aux[5]),size=batch,replace=True);aux_order.append(j.tolist());loss.append(t.step(data,data['td'],order[i*batch:(i+1)*batch],legal_choice_batch=[q[j] for q in aux] if arm=='choice' else None)['loss_sum'])
++ after=probe();heads1=hd()
++ assert all(heads0[k]!=heads1[k] for k in heads0)
++ candidate=out/'candidate.ckpt';save_checkpoint(t,candidate,'b2c16');assert model_fingerprint(load_checkpoint(candidate).model)==model_fingerprint(t.model)
++ dump(out/'report.json',dict(source=identity(),arm=arm,base_sha=h(Path(base).read_bytes()),data_sha=h((dir/'report.json').read_bytes()),candidate_sha=h(candidate.read_bytes()),rows=n,steps=steps,consumed=steps*batch,order=order[:steps*batch].tolist(),aux_order=aux_order,local_ce_weight=1.0 if arm=='choice' else 0.0,local_input_policy_gradient_l1=grad,before=before,after=after,heads_before=heads0,heads_after=heads1,loss=loss,scope='own immediate local action CE ablation only, same actual PVT, not proof win or heldout improvement'))
++ print(arm,'updates',steps,'before/after',before,after,flush=True)
++if __name__=='__main__':
++ p=argparse.ArgumentParser();p.add_argument('command',choices=['prepare','fit']);p.add_argument('--plan');p.add_argument('--model',required=True);p.add_argument('--root');p.add_argument('--inspect');p.add_argument('--out',required=True);p.add_argument('--data');p.add_argument('--arm',choices=['pvt','choice']);a=p.parse_args();torch.set_num_threads(1)
++ if FEATURE_SCHEMA!='katatank-public-subcell-v2' or profile()!='locked-flight-2p-v3':raise ValueError('profile')
++ if a.command=='prepare':prepare(Path(a.plan),a.model,Path(a.root),Path(a.inspect),Path(a.out))
++ else:fit(Path(a.data),a.model,a.arm,Path(a.out))
+diff --git a/katatank/duel_v2_fire_repair.py b/katatank/duel_v2_fire_repair.py
+new file mode 100644
+index 00000000..57c6b571
+--- /dev/null
++++ b/katatank/duel_v2_fire_repair.py
+@@ -0,0 +1,125 @@
++"""Own-policy V2 legal-window intervention study in synthetic near curriculum.
++Independent native opponent each game. No enemy action targets. Baseline,
++one fire, matched one hold, repeat legal fire; arms differ only at own battle
++decisions. Full tape preserved; later opponent responses are actual.
++"""
++import argparse,hashlib,json,time,tempfile
++from pathlib import Path
++import numpy as np,torch
++from katatank.duel_2p_train import new_arena
++from katatank.duel_2p_pool import Baby
++from katatank.duel_provenance import identity,setup_id
++from katatank.checkpoint import load_checkpoint
++from katatank.trajectory import ModelPrior
++from katatank.nn_features import ACTIONS,FEATURE_SCHEMA,encode_public
++from katatank.duel_safe_fire import profile
++from katatank.duel_flight_oracle import compiler
++from katatank.duel_curriculum_bridge import audit
++from katatank.duel_fire_funnel import unrestricted,physics
++from katatank.duel_event_oracle import Oracle
++from katatank.nn_model import forward
++from katatank.native_arena import action
++from katatank.simultaneous_search import NetworkEvaluator,encode,search_decision
++from katatank.synchronous_training import GraphTable,WaveSearch,build_graph,build_node_stats,build_puct,build_fpu,build_selection,build_recompute
++from contextlib import contextmanager
++FIRE=np.array([bool(z.get('fire')) for z in ACTIONS])
++ARMS=('greedy','first-fire','matched-hold','repeat-fire')
++def sha(b):return hashlib.sha256(b).hexdigest()
++def js(p):return json.loads(p.read_bytes())
++def dump(p,z):p.write_text(json.dumps(z,indent=2)+'\n')
++def nsha(a):b,c=a.native_state_bytes();return sha(b+bytes(c))
++def play(mod,row,seat,opp,arm):
++ a=new_arena(row);p=ModelPrior(mod);b=Baby(opp);first=None;peak=[0.,0.];calls=[0,0];tape=[];tags=[];trace=hashlib.sha256()
++ f=dict(seat=seat,outcome='invalid',invalid=None,opponent=b.info,arm=arm)
++ try:
++  while not a.terminal:
++   acts=[None,None]
++   for s in (0,1):
++    o,c=a.observation(s);at=time.perf_counter()
++    if s==seat:
++        feat=encode_public(o,c);prob=p([feat])[0];ix=int(np.argmax(prob));choices=np.flatnonzero(feat[2]&FIRE);changed=False
++        if choices.size and o['phase']=='battle':
++            fi=int(choices[np.argmax(prob[choices])]);ho=ACTIONS.index(dict(ACTIONS[fi],fire=False));assert feat[2][ho]
++            oldfirst=first is None
++            if oldfirst:first=dict(tick=a.tick,greedy=ix,fire=fi,hold=ho,p_greedy=float(prob[ix]),p_fire=float(prob[fi]),p_hold=float(prob[ho]),public_state_sha=sha(json.dumps([o,c],sort_keys=True,separators=(',',':')).encode()))
++            if arm=='repeat-fire' or arm=='first-fire' and oldfirst:ix=fi;changed=True
++            if arm=='matched-hold' and oldfirst:ix=ho;changed=True
++            tags.append(dict(tick=a.tick,action=ix,intervention=changed,legal_fire=choices.tolist()))
++        acts[s]=dict(ACTIONS[ix])
++    else:acts[s]=b.call(o,c)
++    action(acts[s]);ms=(time.perf_counter()-at)*1000;peak[s]=max(ms,peak[s]);calls[s]+=1
++    if ms>100:raise TimeoutError('deadline')
++   trace.update(json.dumps(acts,sort_keys=True,separators=(',',':')).encode()+b'\n');tape.append([a.tick,acts]);a.advance(acts)
++  points,_=a.scores();f.update(outcome={0:'loss',50:'draw',100:'win'}[points[seat]],scores=[points[0],points[1]],terminal_state_sha256=nsha(a),trace_sha256=trace.hexdigest(),native_fallback_frames=0)
++ except Exception as ex:f['invalid']=dict(reason=type(ex).__name__,tick=a.tick)
++ finally:b.close()
++ f.update(tick=a.tick,peak_ms=peak,calls=calls,first=first,decision_tags=tags)
++ return f,tape
++def games(plan,model,opp,out,index,arms):
++ if index not in (0,1,2):raise ValueError('no heldout source')
++ t=load_checkpoint(model);compiler();src=identity()
++ if src['dirty']:raise ValueError('freeze')
++ manifest=js(plan/'manifest.json');item=next(x for x in manifest['levels'] if x['index']==index and x['level']=='near')
++ raw=(plan/item['file']).read_bytes();r=json.loads(raw);assert sha(raw)==item['sha256'] and setup_id(r)==item['setup']
++ for arm in arms:
++    d=out/f'{index}-{arm}';d.mkdir(exist_ok=False,parents=True);(d/'tapes').mkdir();rows=[]
++    for seat in (0,1):
++        f,tape=play(t.model,r,seat,opp,arm);b=json.dumps(tape,separators=(',',':')).encode();(d/'tapes'/f'{seat}.json').write_bytes(b)
++        f.update(index=index,level='near',scope='synthetic near course training; actual response of native opponent to own interventions',map_sha256=item['map'],setup_sha256=item['setup'],seed=item['seed'],model_sha256=sha(Path(model).read_bytes()),source=src,tape_file_sha256=sha(b))
++        rows.append(f);print(index,arm,seat,f['outcome'],flush=True)
++        with (d/'matches.jsonl').open('a') as fh:fh.write(json.dumps(f)+'\n')
++    dump(d/'report.json',dict(scope='synthetic near course intervention; not standard victories',planned=item,preregister_manifest_sha256=sha((plan/'manifest.json').read_bytes()),model_sha256=sha(Path(model).read_bytes()),results=rows))
++    audit(plan,d)
++def inspect(plan,model,root,out):
++ out.mkdir(exist_ok=False);t=load_checkpoint(model);e=NetworkEvaluator(t.model);native=out/'native';native.mkdir();gb=build_graph(native);libs=(build_node_stats(native),build_puct(native),build_fpu(native),build_selection(native),build_recompute(native));compiler()
++ @contextmanager
++ def factory():
++    with GraphTable(gb) as tab,WaveSearch(tab,*libs,e,e.fingerprint.encode(),4,leaf_batch=4) as search:yield search
++ results=[]
++ with tempfile.TemporaryDirectory() as tmp:
++  oracle=Oracle(tmp)
++  for i in (0,1,2):
++   d=root/f'{i}-greedy';r=js(plan/f'{i}-near.json')
++   for f in js(d/'report.json')['results']:
++    if f['outcome']=='invalid':continue
++    seat=f['seat'];a=new_arena(r);raw=(d/'tapes'/f'{seat}.json').read_bytes();assert sha(raw)==f['tape_file_sha256']
++    rec=None
++    for tick,acts in json.loads(raw):
++        assert a.tick==tick
++        if f['first'] is not None and tick==f['first']['tick']:
++            o,c=a.observation(seat);feat=encode_public(o,c);rawfeat=unrestricted(o,c)
++            with torch.inference_mode():
++                masklog=forward(t.model,*(torch.from_numpy(np.stack([v])) for v in feat))[0][0,0]
++                rawlog=forward(t.model,*(torch.from_numpy(np.stack([v])) for v in rawfeat))[0][0,0]
++            prob=torch.softmax(masklog,dim=0).numpy();rawprob=torch.softmax(rawlog,dim=0).numpy()
++            if sha(json.dumps([o,c],sort_keys=True,separators=(',',':')).encode())!=f['first']['public_state_sha']:raise ValueError('public observation drift')
++            results_action=[]
++            # Fixed opponent command from the original observed joint input is
++            # used only to compare the immediate next native decision state.
++            # It is never an action target; terminal responsive branches are
++            # actual independent native-opponent matches above.
++            for k in np.flatnonzero(feat[2]):
++                alt=list(acts);alt[seat]=dict(ACTIONS[k]);b=a.clone();probe=a.clone()
++                h0=[a.match.S.tanks[z].hp for z in (0,1)];tim,emit=physics(probe,alt,seat);ev=oracle.step(b,alt)
++                if b.native_state_bytes()!=probe.native_state_bytes():raise ValueError('counterfactual mismatch')
++                h1=[b.match.S.tanks[z].hp for z in (0,1)]
++                results_action.append(dict(action=int(k),raw_logit=float(rawlog[k]),raw_probability=float(rawprob[k]),masked_probability=float(prob[k]),own_emitted=emit,hp_delta=[x-y for x,y in zip(h1,h0)],own_hits=sum(z['owner']==seat and z['victim']!=seat for z in ev),own_self_hits=sum(z['owner']==seat and z['victim']==seat for z in ev),next_tick=b.tick,terminal=b.terminal,next_state_sha=nsha(b)))
++            budgets=[]
++            for n in (8,32):
++                roots=[];jt=[];rq=[];_,visits,_=search_decision(a,factory,n,np.random.default_rng(8181+i*2+seat),root_values=roots,root_trace=jt,expected_evaluator=e,root_q=rq)
++                rebuilt=np.zeros_like(visits)
++                for pair,cnt in jt[-1]:
++                    for j,k in enumerate(pair):rebuilt[j,k]+=cnt
++                if not np.array_equal(rebuilt,visits) or list(visits.sum(1))!=[n,n]:raise ValueError('visit mismatch')
++                budgets.append(dict(visits=n,joint=jt[-1],marginal=visits.tolist(),root_q=np.asarray(rq[-1]).tolist(),root_values=np.asarray(roots[-1]).tolist()))
++            rec=dict(index=i,seat=seat,tick=tick,source_tape_sha=f['tape_file_sha256'],state_sha=nsha(a),first=f['first'],legal_actions=np.flatnonzero(feat[2]).tolist(),counterfactuals=results_action,root_search=budgets)
++        a.advance(acts)
++    if not a.terminal or nsha(a)!=f['terminal_state_sha256']:raise ValueError('terminal replay')
++    if rec:results.append(rec)
++ dump(out/'report.json',dict(source=identity(),model_sha=sha(Path(model).read_bytes()),scope='same public V2 first-window native observations, exact one-decision immediate effects and original root search; taped enemy command offline diagnostic only, not policy supervision; full responsive comparisons in separate real matches',results=results))
++ print('first-window actual observations',len(results),flush=True)
++if __name__=='__main__':
++ p=argparse.ArgumentParser();p.add_argument('command',choices=['games','inspect']);p.add_argument('--plan',required=True);p.add_argument('--model',required=True);p.add_argument('--opponent');p.add_argument('--out',required=True);p.add_argument('--index',type=int);p.add_argument('--root');a=p.parse_args();torch.set_num_threads(1)
++ if FEATURE_SCHEMA!='katatank-public-subcell-v2' or profile()!='locked-flight-2p-v3':raise ValueError('profile')
++ if a.command=='games':games(Path(a.plan),a.model,a.opponent,Path(a.out),a.index,ARMS)
++ else:inspect(Path(a.plan),a.model,Path(a.root),Path(a.out))
+diff --git a/katatank/trainer_step.py b/katatank/trainer_step.py
+index 4b5c4f7d..0b9f5943 100644
+--- a/katatank/trainer_step.py
++++ b/katatank/trainer_step.py
+@@ -150,7 +150,7 @@ class TrainerStep:
+         exec(compile(init,SOURCE+":939","exec"),self.env)
+         self.swa_model=self.env["swa_model"]
+         self.swa_update=compile(update,SOURCE+":1920","exec")
+-    def step(self,data,td,rows,*,timing_batch=None):
++    def step(self,data,td,rows,*,timing_batch=None,legal_choice_batch=None):
+         import torch
+         from katago.train.trainloop_helpers import clip_gradients_and_record
+         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
+@@ -166,6 +166,15 @@ class TrainerStep:
+             timing_score,labels=timing_logits(self.model,timing_batch)
+             if len(labels)!=self.batch_size or not ((labels==0)|(labels==1)).all():raise ValueError("unverified timing target")
+             loss=loss+torch.nn.functional.binary_cross_entropy_with_logits(timing_score,labels,reduction="sum")
++        if legal_choice_batch is not None:
++            from katatank.nn_model import forward
++            sp,g,l,cell,prep,target=legal_choice_batch
++            device=next(self.model.parameters()).device
++            inputs=[torch.as_tensor(x,device=device) for x in (sp,g,l,cell,prep)]
++            ids=torch.as_tensor(target,device=device,dtype=torch.long)
++            if len(ids)!=self.batch_size or not bool(inputs[2][torch.arange(len(ids),device=device),ids].all()):raise ValueError("unverified or disabled own action target")
++            logits=forward(self.model,*inputs)[0][:,0]
++            loss=loss+torch.nn.functional.cross_entropy(logits,ids,reduction="sum")
+         if not torch.isfinite(loss):raise RuntimeError("nonfinite loss")
+         loss.backward()
+         if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in self.model.parameters()):raise RuntimeError("nonfinite gradient")

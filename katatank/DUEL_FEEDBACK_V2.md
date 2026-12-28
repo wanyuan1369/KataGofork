@@ -58,3 +58,8 @@ The fixed audit-control staging run is a separate scope: run 51934882000, SHA 27
 Executable receipts require a hashed steps.json and log for every predeclared phase. Missing, altered or timed-out phase blocks verification even if output files exist. Original failed match data remain for diagnosis.
 
 The assessment subject binds every result to code/weight/wrapper. A hybrid can close its own firing/window issues; a separate NN_ONLY_FIRE issue stays open.
+
+## Fourth vetted recipe, retrospective audit
+
+`subcell-root-own-transfer-v1` binds the real frozen own-data learning ablation, including initial parameters, 239 genuine root rows, 696 differently sourced auxiliary rows, two frozen checkpoints and both model-head changes. In S7Q4, `archive_ingest=true` reads the original normal-start 32 records, computes independent derived replay receipts, and must report zero new games and zero optimizer steps; it can never approve a strength promotion. The old matchup code and new verifier code remain distinct. Both arms' actual network selections and C terminals are rechecked.
+Only a new recipe held to the same exact development roster and backed by a fresh issue/evidence digest may enter the next execution. The current R59 planner also verifies specific staged S7Q4 diagnostics; fully paired observed outcome, closeness and absence/presence of a real pre-damage window determine the assigned experiment, not a memorized text recap. A checksum and owner-controlled review do not prove independent external verification. Do not interpret R58 CI failure or the one timed-out archived row as passing.

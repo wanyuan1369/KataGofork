@@ -450,23 +450,23 @@
     ],
     "failure_repaired": "First sparring save failed: tank_config_name is not retained in the trainer object. Fixed by reading the verified base checkpoint and preserving opponent map history in both player-specific and generic split fields. Reanalysed the four existing tapes rather than counting new matches.",
     "next_round_protocol": {
-      "entry": "python -m katatank.duel_cycle --recipe \"$PRIVATE/next-repair.json\" --store \"$PRIVATE/round-queue\"",
+      "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R57.json",
+      "immutable_round": "katatank/rounds/R59.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
-      "last_actual_private_round": "S6Q3",
-      "revision": 4,
-      "receipt_sha256": "cdf40f871ba22b2a4d061120123406acbff486d1f4a3ca94d0b18ac05a3b6a0d",
+      "last_actual_private_round": "S7Q4",
+      "revision": 5,
+      "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\""
     },
     "constraints": [
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "Standard 8-map development: root-only 15 losses plus 1 invalid; plus own demonstrations 16 losses. Zero shots both. Controlled practice had 3 offensive wins across 2 heldout geometries; separate custom native near wins depend on chassis.",
+    "round_end": "Verified genuine improvement in first firing opportunity only on a stage-local geometry; no ordinary-start wins. Fourth vetted feedback task rechecked 32 old games, not new games, and retained all eight blockers.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R57.json",
+    "latest_evidence_ledger": "katatank/rounds/R59.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,45 +578,41 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R57.json",
-      "source": "ed123545b4025f6b7c135a933e80d896c031462d",
-      "checkpoint_pair": {
-        "root-only": "9bb7ee2f1286d1fa014812d576e35e0d466b3ebf06631ce2089e3fe6a81c5971",
-        "root-plus-own": "4bdd0194f52cfad511fb1fae8147fda96701fb0c81261f676bfdd918e0af0763"
-      },
-      "normal_scope": "same eight registered standard development maps both seats for each arm",
-      "result": "Standard 8-map development: root-only 15 losses plus 1 invalid; plus own demonstrations 16 losses. Zero shots both. Controlled practice had 3 offensive wins across 2 heldout geometries; separate custom native near wins depend on chassis."
+      "ledger": "katatank/rounds/R59.json",
+      "replay_only_round": "S7Q4",
+      "actual_new_confirmed_development_result": "same-stage custom near 2/2 hit initially, 0/2 wins; not a standard start improvement",
+      "persistent_issue": "no before-injury certified normal window on 372 near decisions matched to actual logs"
     },
     "current_actionable_tasks": [
       {
-        "id": "MOVING_PUBLIC_WINDOW",
+        "id": "CREATE_BEFORE_DAMAGE_WINDOW",
         "status": "open",
-        "accept": "All 31 valid normal games entered <=175 before first HP loss. Diagnose current own-state relative headings, collision/geometry/cooldown windows with exact C projections; keep concurrent reasons and unknowns. Train on dynamic independently written legal partners and own actual trajectories. Reward must distinguish entering range from actual damage before receiving damage."
+        "accept": "Train relative movement with a moving independent in-game actor and verify that a physically certified opportunity is created before initial HP loss. Compare full original-start paired games and actual first hit; mere distance or static target hits are not success."
       },
       {
-        "id": "NATIVE_MIXED_TO_DEPLOYED_POLICY",
+        "id": "SECOND_WINDOW",
         "status": "open",
-        "accept": "Own new mixed genuine 6W/6L, four stage-heldout training metrics improved but deployed fresh/trained are 6 losses each and zero requests. Examine first miss under own learned chassis, continue original full search P/V/TD; independent counterfactual targets explicitly separate, never Baby action labels."
+        "accept": "Stage-near pure-network first window now works in both seats, but produces one hit then loses. Train response-conditioned subsequent opportunities on own lawful observations; verify second and third hits in complete games, not a better first-state logit."
       },
       {
         "id": "NATIVE_WINS",
         "status": "open",
-        "accept": "No standard start win; model must deliver genuine victories on multiple distinct original maps across seats with clean native execution and no own projectile damage before independent gate."
+        "accept": "Stage-local and static/moving practice cannot count. Need repeatable original-start native wins on multiple maps/seats, independent holdout still sealed."
       },
       {
         "id": "PERFORMANCE",
         "status": "open",
-        "accept": "Retain timeout and cold/resource qualifiers, enforce game server-equivalent constraints separately."
+        "accept": "Root-only preserved actual 107.803ms timeout in normal game; ensure all required source-bound trials valid and no dangerous self damage."
       },
       {
         "id": "INDEPENDENT",
         "status": "open",
-        "accept": "Latest verified R56 CI 1 success/5 failure/1 skipped; independent reviewer-controlled candidate authorization and live upstream drift remain unapproved. Never change pristine master or drop required jobs."
+        "accept": "Real R58 CI still failed upstream live drift and ancestry guards before independent candidate fixtures. No third-party approval or official server verification."
       },
       {
-        "id": "QUEUE_NEW_RECIPE",
+        "id": "NEXT_REVIEWED_TRAINING",
         "status": "open",
-        "accept": "Queue remains revision4 with eight open tasks; three old repair types were actually run. A proposed fourth outcome reader must bind true source and training, consume one actual unresolved issue, clearly distinguish retrospective checking from new competition and retain failures."
+        "accept": "The selector executed one previously unseen archived transfer review and recognized that there is no unrun approved recipe. Add a distinctly tested training recipe based on these genuine open issues; do not rename or replay old negative batches as new learning."
       }
     ]
   }
