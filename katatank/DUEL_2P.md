@@ -78,3 +78,37 @@ The offline diagnostic can also advance a shadow copy of the same calibrated
 referee one physics frame at a time. It requires identical native state bytes
 at every decision, then counts projectile IDs and zone-damage counters. These
 private diagnostic fields are never passed to the live policy.
+
+## Self-fire safety is mandatory, not a free win
+
+`KATATANK_FIRE_PROFILE=instant-contact-2p-v1` uses only public 2P observations.
+It is a deliberately narrow **training and inference** action subset, not a
+change to the official game. Only stationary, nonturning shots **before the
+first zone shrink** with guaranteed immediate enemy contact qualify in the local
+calibrated rules: regardless of unknown firing cooldown and enemy steering in
+the next four frames, the moving enemy remains within the muzzle contact radius,
+the stationary shooter cannot be pushed, and the barrel, first projectile step
+and opponent path have sufficient wall clearance. No certification if any own
+projectile is already active. All other shots abstain. The same mask is applied
+by both the self-play encoder and public deployed evaluator. Initial opponent
+traces may contain moves not in this restricted action set: they are recorded
+behavior, not action targets. Start from a fresh game. The guard does not erase
+preexisting projectiles and makes no claim about unverified server physics.
+If it avoids damage only by not firing, reject it as a strength improvement.
+
+Use `duel_rule_contract` to read the pinned calibration, `test_duel_self_damage`
+for the one-wall/no-wall pair, `test_duel_fire_certificate` for four hidden
+possible release frames, opponent move/turn/fire, and negative controls.
+`duel_safety_gate` replays each saved tape against unchanged C and a separately
+compiled event observer, verifying every decision's state, shot ID, owner,
+victim and bounce count. Any self-hit, own-shot death, invalid game or untracked
+projectile fails the gate; zero opponent hits can still pass this narrow safety
+component but are never considered promotion. Test and report both.
+
+`duel_curriculum` uses real W/D/L and original training losses, with separate
+sources for self-play, experimental idle and patrol practice, and replayed real
+Baby matches. Its split is private map index 3 self-play, 4 and 5 practice,
+1–2 real opponent training, 6+ development. No additional Baby matches are
+claimed when original tapes are reanalysed. The scripted actors are NOT
+competitive Baby substitutes. The mix itself is an explicit port adaptation,
+not an algorithm copied from KataGo.

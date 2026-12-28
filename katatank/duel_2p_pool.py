@@ -93,19 +93,23 @@ def main():
     for k in ('maps','opponent','checkpoint','out'):p.add_argument('--'+k,required=True)
     p.add_argument('--start',type=int,required=True);p.add_argument('--count',type=int,required=True)
     p.add_argument('--threads',type=int,default=1)
+    p.add_argument('--profile-ablation',action='store_true',help='Explicitly evaluate a checkpoint under a different public action mask; never an unchanged-policy result.')
     args=p.parse_args()
     if not 1<=args.threads<=8:raise ValueError("CPU budget")
     torch.set_num_threads(args.threads)
     t=load_checkpoint(args.checkpoint,allow_v17=True);model=t.model.eval();allrows=load_maps(args.maps)
     selected=allrows[args.start:args.start+args.count];used=set(t.state.get('tank_train_maps',[]))|set(t.state.get('tank_opponent_train_maps',[]))
     if args.start<0 or len(selected)!=args.count or args.count<1 or any(g in used for g,_ in selected):raise ValueError('evaluation map overlap or range')
-    code=identity();folder=Path(str(args.out)+'.tapes');folder.mkdir(exist_ok=False)
+    code=identity()
+    trained_profile=t.state.get('tank_fire_profile','unrestricted')
+    if trained_profile!=code['fire_profile'] and not args.profile_ablation:raise ValueError('profile mismatch; abstain or explicitly label ablation')
+    folder=Path(str(args.out)+'.tapes');folder.mkdir(exist_ok=False)
     with open(args.out,'x',buffering=1) as f:
         for g,row in selected:
             for seat in (0,1):
                 result,tape=play(model,row,seat,args.opponent,0,collect=True)
                 result.update(map_sha256=g,model_sha256=sha(args.checkpoint),seed=row['seed'])
-                result.update(source=code,setup_sha256=setup_id(row),trained_geometry=sorted(used))
+                result.update(source=code,training_profile=trained_profile,profile_ablation=trained_profile!=code['fire_profile'],setup_sha256=setup_id(row),trained_geometry=sorted(used))
                 if result['outcome']!='invalid':
                     tfile=folder/(g+'-'+str(seat)+'.json')
                     tfile.write_text(json.dumps(tape,separators=(',',':')));result['tape_file_sha256']=sha(tfile)

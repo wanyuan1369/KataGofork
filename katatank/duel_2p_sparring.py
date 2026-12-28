@@ -65,6 +65,7 @@ def main():
     t=load_checkpoint(args.base,allow_v17=True);maps=load_maps(args.maps);sel=maps[args.start:args.start+args.count];seen=set(t.state.get('tank_gate_maps',[]))
     if len(sel)!=args.count or any(g in seen for g,_ in sel) or t.auxiliary or t.trajectory_auxiliary or t.optimistic or t.model.config.get('predict_q_values'):raise ValueError('unsupported profile or split')
     code=identity();frozen=copy.deepcopy(t.model).eval();e=NetworkEvaluator(frozen)
+    t.state['tank_fire_profile']=code['fire_profile']
     d=out/'native';d.mkdir();g=build_graph(d);lib=(build_node_stats(d),build_puct(d),build_fpu(d),build_selection(d),build_recompute(d));td=build_td(d)
     @contextmanager
     def factory():

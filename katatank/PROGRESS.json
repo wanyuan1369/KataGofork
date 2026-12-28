@@ -240,6 +240,43 @@
         "fail": 5,
         "skip": 1,
         "controller_blocker": "Separate controller intentionally requires candidate to be ancestor of pristine/katatank. All three controller jobs rejected this experimental branch BEFORE their semantic fixtures ran. Do not weaken that guard. Live upstream check also red for two changed files. No proof of central CI pass."
+      },
+      "clean_s2": {
+        "experiment": "development_not_acceptance",
+        "baseline": {
+          "win": 0,
+          "draw": 0,
+          "loss": 16,
+          "invalid": 0
+        },
+        "candidate": {
+          "win": 0,
+          "draw": 0,
+          "loss": 16,
+          "invalid": 0
+        },
+        "paired_transitions": {
+          "loss->loss": 16
+        },
+        "decision": "not_promoted",
+        "next_action": "Diagnose terminal trajectories on training maps and improve the search budget/data coverage. Do not spend a 5000-match gate on a failing candidate.",
+        "evaluation_tree": "141e91b5cd11ed9a06ca4bfd6b659836c9aa2daa",
+        "baseline_sha256": "33ee10dfef87a6c6108c75ee3c8a96955843a30f18db13a0761cadd5ee6b0c99",
+        "candidate_sha256": "6e1fe72d7aca0bc7cd2d58307d6da66d50df5ea4d521726eaa3455496e98f949",
+        "baseline_log_sha256": "c7e5bb6e2546453f2668b7659f94815704b7ef466bbbf6f51459db0adc2abcf2",
+        "candidate_log_sha256": "0dfb10d7c5306b54f90b2ec2942441bd3d881ff4eb872a07d3743d76c2bbda54",
+        "tape_replayed": true,
+        "scope": "development only; timing and source provenance are local measurements"
+      },
+      "physics_oracle": {
+        "total_damage_contact_events": 18,
+        "hero_ricochet_self_hits": 9,
+        "opponent_direct_hits_on_hero": 9,
+        "one_already_lethal_same_frame_event": true,
+        "observed_total_hp_loss": 17,
+        "first_game_enemy_shots": 0,
+        "event_log_sha256": "a5c1c74136fd8f7dada48c7d49b7b62c3f97f2a11cefb5b02886a70dc6aac3ac",
+        "frame_state": "instrumented and canonical full bytes identical at every decision"
       }
     },
     "blockers": [
@@ -253,6 +290,11 @@
       "All 751 sparring return targets were loss. Search alone did not fix this. New development requires positive and negative ground truth from genuine games and multiple strength levels."
     ],
     "next": [
+      {
+        "id": "T47-hard-safety",
+        "state": "implemented_pending_broad_validation",
+        "task": "Require zero own-projectile damage, not just zero fatal selfshots; report actual fired shots and enemy hits alongside wins, and reject a no-offense abstainer. Compare clean public action mask and unchanged baseline."
+      },
       {
         "id": "T46-0",
         "state": "required",

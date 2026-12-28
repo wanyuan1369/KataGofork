@@ -39,6 +39,7 @@ def main():
     if not 1<=a.games<len(rows) or not 1<=a.threads<=8:raise ValueError('budget or missing holdout')
     torch.set_num_threads(a.threads);torch.manual_seed(a.seed)
     trainer=TrainerStep(build_model(a.model),8,swa_period=96);heads=('policy_head','value_head')
+    trainer.state['tank_fire_profile']=code['fire_profile']
     before={h:head_digest(trainer.model,h) for h in heads}
     def provider(cycle):
         for i,(geo,r) in enumerate(rows[:a.games]):yield new_arena(r),geo,a.seed+i

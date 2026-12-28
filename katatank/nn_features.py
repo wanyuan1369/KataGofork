@@ -109,7 +109,11 @@ def encode_public(obs,configuration):
     legal=np.zeros(ACTION_COUNT,dtype=bool)
     terminal=obs["tick"]>=configuration["maxSeconds"]*configuration["physicsHz"] or sum(bool(p["alive"]) for p in players)<=1
     if not terminal:
-        for a in legal_actions(obs):legal[ACTIONS.index(a)]=True
+        from katatank.duel_safe_fire import profile,contact,allowed
+        guarded=profile()!='unrestricted' and n==2 and not prep
+        cert=contact(obs,configuration) if guarded else False
+        for a in legal_actions(obs):
+            if not guarded or allowed(a,cert):legal[ACTIONS.index(a)]=True
     iy,ix=valid_cell(me["x"],me["y"])
     if not np.isfinite(glob).all() or not np.isfinite(sp).all():raise ValueError("nonfinite public features")
     return sp,glob,legal,iy*POS_LEN+ix,prep

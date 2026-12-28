@@ -231,7 +231,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "6b9c3e9462f0db73d6dd92269ae4a29bffe70b57"
+      "oid": "ab7c128f4e2f96c54cb3f4d4f13648ed0fa3dcfe"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
@@ -591,7 +591,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "eb42881d1d5743b7e463d1609331dcf767ab04ee"
+      "oid": "9c9fdfc1952615606aa09406f9cc686e54008983"
     }
   },
   "katatank/nn_model.py": {
@@ -741,7 +741,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "9faf2cd88dd44fbf5c9959d0681a5da772cf18e1"
+      "oid": "362d2715d3206d08dc0fc2b78f83332e51a4ecb7"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -771,7 +771,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "3483248d3308ce7e806056e467c2aa341eb0a8ff"
+      "oid": "4b37759bd2ab53f81167f1360a91e5cc0d0e3896"
     }
   },
   "katatank/checkpoint_smoke.py": {
@@ -1281,7 +1281,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "008452da11139ac572090f5eb539f5c50a31d1e2"
+      "oid": "73994bbacc4f09a9b6b0834fe47fb4c1b5c26b7a"
     }
   },
   "katatank/baby7_worker.py": {
@@ -1311,7 +1311,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "a4f4d937f4e171975607f99e2e8ba819dbed91b2"
+      "oid": "ed0e004f9d6cbfb6ab009f88c94c8dd808cb460e"
     }
   },
   "katatank/duel_2p_sparring.py": {
@@ -1321,7 +1321,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "a9339914a1f519e67613585d53fec7276e34a6b3"
+      "oid": "45b000445729379efd6e9f9a6d95b01de68fb627"
     }
   },
   "katatank/duel_2p_train.py": {
@@ -1331,7 +1331,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "85e3c0c834980e6c79e0bc2648314e71dc4b53df"
+      "oid": "2416afcac22bddf7a5bcc01ebb3ee476f364b14a"
     }
   },
   "katatank/duel_ledger.py": {
@@ -1381,7 +1381,77 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "5f9d505f45983761e47c7ebe555c9a3c8cf537c3"
+      "oid": "11746fb2456f94743a0d243ab3720b56ff550873"
+    }
+  },
+  "katatank/duel_curriculum.py": {
+    "status": "A",
+    "reason": "Strict public-only 2P self-fire action subset, offline event-verification or genuine terminal curriculum.",
+    "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ce19aff53ccf9483b7dbff794b1824b4b836d2bf"
+    }
+  },
+  "katatank/duel_event_oracle.py": {
+    "status": "A",
+    "reason": "Strict public-only 2P self-fire action subset, offline event-verification or genuine terminal curriculum.",
+    "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2114d71523e8aea3f8fb570f76e513aebe5e4ef7"
+    }
+  },
+  "katatank/duel_rule_contract.py": {
+    "status": "A",
+    "reason": "Strict public-only 2P self-fire action subset, offline event-verification or genuine terminal curriculum.",
+    "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e3bf0708adadfeb56692a0ee0c49a16b9370eb6d"
+    }
+  },
+  "katatank/duel_safe_fire.py": {
+    "status": "A",
+    "reason": "Strict public-only 2P self-fire action subset, offline event-verification or genuine terminal curriculum.",
+    "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1bf390b3f49af199537bb0fc0b5e5caf9dec6cd9"
+    }
+  },
+  "katatank/duel_safety_gate.py": {
+    "status": "A",
+    "reason": "Strict public-only 2P self-fire action subset, offline event-verification or genuine terminal curriculum.",
+    "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9136c6e702744f50996eef76a5270bb55d7fb6c3"
+    }
+  },
+  "katatank/test_duel_fire_certificate.py": {
+    "status": "A",
+    "reason": "Strict public-only 2P self-fire action subset, offline event-verification or genuine terminal curriculum.",
+    "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5884f6414dd7cc06b86d63da443b524bfa8f4da1"
+    }
+  },
+  "katatank/test_duel_self_damage.py": {
+    "status": "A",
+    "reason": "Strict public-only 2P self-fire action subset, offline event-verification or genuine terminal curriculum.",
+    "reference": "Original calibrated referee.c and rules; game-independent source retained at 7c2d949. See DUEL_2P.md.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b1f4bb2255f4388bf29c1628cf767353372b8ca6"
     }
   }
 }
