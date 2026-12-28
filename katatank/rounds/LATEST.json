@@ -1,7 +1,7 @@
 {
-  "round": "R64",
-  "path": "katatank/rounds/R64.json",
-  "sha256": "9a9a726a61c60fedabea3e678fc7c5b2ab8c3d461e2feacebabd6505b109675b",
+  "round": "R65",
+  "path": "katatank/rounds/R65.json",
+  "sha256": "99d100c4143d91a4aa609b9ec57547baf874c9ed2e36a514e0661585f8282d8a",
   "release": "BLOCKED",
   "open_task_ids": [
     "SEQUENCE_TRANSFER",
@@ -20,10 +20,17 @@
     "UPSTREAM_CI",
     "ORIGINAL_STACK_TRANSFER",
     "REAL_NATIVE_WINS",
-    "MULTISTEP_CREDIT"
+    "MULTISTEP_CREDIT",
+    "FIRST_COMBAT_DEADLINE",
+    "STEADY_COMBAT_DEADLINE",
+    "ORDINARY_GENERATION_TRANSFER",
+    "ORDINARY_WINDOW_CREATION",
+    "COURSE_TO_ACTION_MARGIN",
+    "FULL_TREE_ADMISSION",
+    "SOURCE_LR_AND_GRADIENTS"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "True original-style search/targets plus continued weights/optimizer/SWA generate next-game priors. R64 ordinary native paired outcomes (W/D/L/invalid): {'parent': {'win': 0, 'draw': 0, 'loss': 13, 'invalid': 3}, 'offspring': {'win': 0, 'draw': 0, 'loss': 14, 'invalid': 2}}. No promotion, no 5000."
+  "status": "Own responding teacher 6/8 active course wins but learner heldout 0/4 with identical actions. Same retained R64 weight in NumPy standalone ordinary native 10 losses and 6 invalid later deadlines; earlier 16 environment imports failed. Do not promote."
 }

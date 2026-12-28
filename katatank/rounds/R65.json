@@ -1,0 +1,906 @@
+{
+  "schema": "katatank-research-checkpoint-v1",
+  "round": "R65",
+  "previous": {
+    "round": "R64",
+    "path": "katatank/rounds/R64.json",
+    "sha256": "9a9a726a61c60fedabea3e678fc7c5b2ab8c3d461e2feacebabd6505b109675b",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "SEQUENCE_TRANSFER",
+      "ELIGIBLE_POLICY_FIRE",
+      "MOTION_REGRESSION",
+      "PREPARATION_NOT_SUFFICIENT",
+      "LEARN_FIRE_MASS",
+      "JOINT_MOVEMENT_FIRE",
+      "MATCHED_PROJECTION_EVAL",
+      "ACTIVE_ORIGINAL_METHOD",
+      "NATIVE_WINS",
+      "PERFORMANCE",
+      "NN_ONLY_FIRE",
+      "FIRST_DAMAGE",
+      "WARMSTART_TRANSFER",
+      "UPSTREAM_CI",
+      "ORIGINAL_STACK_TRANSFER",
+      "REAL_NATIVE_WINS",
+      "MULTISTEP_CREDIT"
+    ],
+    "private_verified_queue_seed": "S7Q4",
+    "private_queue_revision": 5,
+    "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "status": "True original-style search/targets plus continued weights/optimizer/SWA generate next-game priors. R64 ordinary native paired outcomes (W/D/L/invalid): {'parent': {'win': 0, 'draw': 0, 'loss': 13, 'invalid': 3}, 'offspring': {'win': 0, 'draw': 0, 'loss': 14, 'invalid': 2}}. No promotion, no 5000."
+  },
+  "release": "BLOCKED",
+  "scope": "Offline original referee for 2P, no website, no official or 5000 blind results. Original refactoring not complete.",
+  "fidelity_note": "katatank/R65_TEACHER_TRANSFER.zh.md",
+  "evidence_sha256": {
+    "r65-seven-observations.json": "f03a284da76f3246e973c733b0c48df4450f6838a78dfc2629ebc021dbac1f2d",
+    "r65-final-next.json": "9943834938ee55b1cc42864407f52f235bec69ba79dbe74c3bb3088c36466d91",
+    "research-observations/index.json": "36a9691d0507964d2a8001e21c8feeb35b90b4e25d1481b13bd339d0cbf1246e",
+    "r65-ordinary-next.json": "618ba2f1a6ef0fc75357facd8c235f566165873f9564175877f5d1102f610bc7",
+    "r65-native-27-original-terminals.json": "2572c2ee4db52ee6d4f61d2eb7d19709d455bfd3388046ce441a3b6c22cb6539",
+    "r65-native-negative-tests.log": "f85ffd90bc9060e95ce6188866c3d0adc24c102abab81a04565f0b99746ad0eb",
+    "r65-merged-tests.log": "a70092e266fa894c2c3bc8ed9271a7d8e50e0b50312c3ca07a13f6fac19a0df8",
+    "r65-standalone-conclusion.json": "045dc8eeb6d881e031ec0bcb731784061456934717906e2ef61ecf19bffc4084",
+    "r65-fullflight-local.py": "cbbbd6698bf48a8802de915b237ce94f5af5ac3f3f948aa222b6c3abff75316c",
+    "r65-fullflight-export.json": "b4c8b01fd2274859ef5b40d8565b298633c4a4d04d5118f78dd02d515dccea7c",
+    "r65-fullflight-export-corrected.json": "623f923f1b5c99e68de06f7aa6ca0a16bbfbf3659200b780cf185eb890eb57b2",
+    "r65-fullflight-samples-expanded.json": "e2e8a35c3aef4261b22a73f12650907c7f3dc9053bf3d52b4e6bd9dda646d4b9",
+    "r65-fullflight-samples.json": "0a3406cc9107085ea7db02b7e0eb86fff571b918ea5ca403d850fa3d151ccb2d",
+    "r65-fullflight-tape-audit.json": "410fdeff928cac6df6e5475ccf8a7f1b7e4778846867f8ee5452230113d96978",
+    "r65-fullflight-cold.json": "3c06c90583ba84fbb82ab0456e0c75a45aaa37114d05d24dcc1c9d46db946af1",
+    "r65-fullflight-shrink.json": "ae3bf188262e6cef49d43205b8128ad030ed3919b3afa9eda306a819a86b7d48",
+    "r65-beam-summary.json": "fc7240548a9997facbaa4741d3fe4a04b0eb57d192c4ffc0c4ac829e39cc0f95",
+    "r65-standalone-init-failure.log": "4f85e107ebafc7c7fed8327c565b043e76018e97873870164e760742fafaa0c9",
+    "r65-standalone-ordinary.log": "fff2cfb3c5092c40510a18464b7b6c79624a618e64f837bd55147f1d350e3be5",
+    "r65-standalone-ordinary-blas.log": "68ee66411437c90fc18e103bfeeb633c51e5af795aade964a4a1ffabff05b91d",
+    "r65-full-authority.log": "4f0c59948bbc03e7fa43438a7833daa7e9caf65510f7000194e0e89368db80bd",
+    "r65-full-authority-r2.log": "76a2f74dad906dd0f1bc96333fd5755483b5963598b20155b2e28c8fd34a234e",
+    "r65-beam-child-course.log": "1c8d93e5342609c36539e380fcfccc208cb0fad453df3b2f4b34c95114dcf718",
+    "r65-beam-fit.log": "596c0945d52be0edf0470afc769f73b3a9533845232a0c1e3236184a5770640a",
+    "r65-beam-holdout.log": "699a32a222b7b698ebe6448da80d6610afd83e3658e6507ecf04860b76b8470e",
+    "github-r64-final.json": "a3ba18a6ab47040f961ee157f99092c03fc45e0da090cc055d7df70cd3fd4580",
+    "round-queue/receipt-S7Q4.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "S7Q4/next.json": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "r64-generation/report.json": "a7b1b526876566a02962a088ccb5ac15723561ab8465f5acfd4e0418d9ac64a6",
+    "r64-generation/continued.ckpt": "d51017619704236a5b78a80ece8188a45e739625f1c0178852c9309317398b6a",
+    "r65-beam-child-course/0-0/baseline.json": "42e7f4b4baa363e52e2047a0d6b9f9bf3bd152991a2cc46178f96448a086b4d8",
+    "r65-beam-child-course/0-0/report.json": "29d4b68242aaca7e627dbd9f24b4370232acf238db067701ae84cee68c62b6f1",
+    "r65-beam-child-course/0-0/teacher.json": "3c3cf0ee3300a43ecbd60201987679ee00d31646b712739d67498c5c936fd56e",
+    "r65-beam-child-course/0-0/tree.json": "21ee9842c4d39e10141f45bfda42a6a7c587d90b3c4c7490c900849ebe6ed3ff",
+    "r65-beam-child-course/0-1/baseline.json": "39aeb70f33ba5495a60388a1a3987ca56cf24dccbb83c870eb7396ca072a32d3",
+    "r65-beam-child-course/0-1/report.json": "60c5ff6422f51be5323f1082a7e17757301feed7e33d7960ccfb38f3a0d3dc37",
+    "r65-beam-child-course/0-1/teacher.json": "652f177a148b6d5d553d9358c60edf49888091a27b31e9db66d5fde91b07bfc0",
+    "r65-beam-child-course/0-1/tree.json": "bc108614abcc251756ef8cc7e2d8a68416e64b781db4f0bcc2f8e568b6e1da2a",
+    "r65-beam-child-course/1-0/baseline.json": "1d0b46d64194525ab4661cd6ea4ceeaf52db69e23361e61b1fa79ca0391839a8",
+    "r65-beam-child-course/1-0/report.json": "2755b7060b47a1c3a718b189d3f479446be83f78a9ebe0a8f41ae2fe9e06be77",
+    "r65-beam-child-course/1-0/teacher.json": "51e962f8019eb35442cd3e2a4786a9d265b742fdb662b1fd91f5cdc0f9fe02bf",
+    "r65-beam-child-course/1-0/tree.json": "15b1b47b945c4f5d19ce05263ae535e747119ec2ee8b8a7b467434620eb5d6e0",
+    "r65-beam-child-course/1-1/baseline.json": "700567f6d05b255760b218e882385ee61581f27d8eebfdcdae2985a67e933b53",
+    "r65-beam-child-course/1-1/report.json": "15fbc6057781a60712d4a05ed7785cb37fa9d8cf1c03089437d861cb28715264",
+    "r65-beam-child-course/1-1/teacher.json": "d192135bfe990f1f6e28b5d25b8579eddf5f0d138ffec0bacb2d4b5d9d47b291",
+    "r65-beam-child-course/1-1/tree.json": "b2763629534e80e7e60249162c9d6e2397a5fee08ba02fd1ee7f8d6e450c0c14",
+    "r65-beam-child-course/2-0/baseline.json": "7478c2b0d2741cd122b60e3ff5f512e92e00975b102b60121fa53951b8a6224f",
+    "r65-beam-child-course/2-0/report.json": "8cf8e4fc9e4319993d08940e79a4d21eb2807a5ed5191f8b57031d0019ca9cbf",
+    "r65-beam-child-course/2-0/teacher.json": "400f143948bb560b8470f461ac7db80a6210926a5b59934f278b13328e7dfd3d",
+    "r65-beam-child-course/2-0/tree.json": "01806a5aa2d92348ca1c7ff1304e0b86374cbeae7707719610d845344663496a",
+    "r65-beam-child-course/2-1/baseline.json": "89c2a23bfc398373f49d8328bc4bfd2a58d83715c6fb155b21aef367afa322e3",
+    "r65-beam-child-course/2-1/report.json": "9f04b91fe3b94761d7df348392fcda97486b884ab778caebf49a916ec7278583",
+    "r65-beam-child-course/2-1/teacher.json": "11e814f98d95de56cae9763324a36bf906d52ad4be0311f572b1f9853f1ae91a",
+    "r65-beam-child-course/2-1/tree.json": "bc47a697a3502e6a906875643e8f8b57dbaa2a4a6a26ab97059b2b6739dea3f0",
+    "r65-beam-child-course/3-0/baseline.json": "572e303d044cbaeeba34cf4ca62255ffbb597b48cf8a4aa76451e9242811a6e0",
+    "r65-beam-child-course/3-0/report.json": "35a43e6d97a94ddfb0b36fc1255b676ad59cb43741f3bfb1f9cc8be1fc98beef",
+    "r65-beam-child-course/3-0/teacher.json": "08bf8a9fbd4555e240cb41abc95be71bb96d91cfe39ed3ab4fbe384af12a7ef9",
+    "r65-beam-child-course/3-0/tree.json": "7691e9b3b1dc459426f15c2fc82fefe4cc34e305bc04c0ff9b22ea1ad6ad6983",
+    "r65-beam-child-course/3-1/baseline.json": "8f71c6bd17762d4fb045ac407974f529c4346ea3fac042deed5bd7ce184721f7",
+    "r65-beam-child-course/3-1/report.json": "546f684cef9e416f822d42a87d9cd067e88d02291e3cc2eacbe3735bd5d88186",
+    "r65-beam-child-course/3-1/teacher.json": "35b68d0deb61a820b52d51bb832bbf160b86cbb2dcd5ce66e0bc42fa290e9839",
+    "r65-beam-child-course/3-1/tree.json": "3a088bad838c0f5ca02535bd0a4d6002965a231749050ed9213b877deade79c4",
+    "r65-beam-child-course/course.npz": "d0b96a2b34f330c82fe6722ed28cdc6bb4202061fbd94fd47a0cf21cfc704842",
+    "r65-beam-child-course/maps.json": "ac71b2a6e1deb64ff87677cc79402341b67da9d7e3de1bfc4f963bd450ce1c00",
+    "r65-beam-child-course/partial.json": "ab85d9827ce023958ab7cb03625a9dfcffe4d97015544013a2f0573193f3359a",
+    "r65-beam-child-course/registration.json": "6555de6101fff8d1cfa058a3313f5ad1e767c0604c75e19b3cc1327e55993443",
+    "r65-beam-child-course/report.json": "1522f2ed85fe7bba3f0b44a0b26af5309f0d2c8fc5bb7ba70f626d5b3b712c6d",
+    "r65-beam-fit/candidate.ckpt": "1646518b349bedcbd8d56680ae352455e473a23e97307f51c2b05abb32ba1084",
+    "r65-beam-fit/report.json": "4242d4b5a796eedc2df5d6d421af930baf4d9e31e56c4bb0ee22d01b51c24e40",
+    "r65-beam-fit/training-probe.json": "7c98fe0f1c0f53417b463df1c387c17aba6050312656fda1ddb4a4c58d4c446d",
+    "r65-beam-holdout/baseline-4-0.json": "049637b44db822ed3470098a13bfdb48b21d1d91d2e5594608a5bc1110183cc9",
+    "r65-beam-holdout/baseline-4-1.json": "de6de5156ed169722e302e8021bf68e803ee764ae899fbeadead29f5e73033eb",
+    "r65-beam-holdout/baseline-5-0.json": "da63e591f0e434417eb4ee74ace973a139ffd3fb93bef1f72d7d3f50276f6552",
+    "r65-beam-holdout/baseline-5-1.json": "ec80078d26b1c5573999286e2fbd98cf4baaec6a18964fe5391b56ce7eb6a1a9",
+    "r65-beam-holdout/candidate-4-0.json": "049637b44db822ed3470098a13bfdb48b21d1d91d2e5594608a5bc1110183cc9",
+    "r65-beam-holdout/candidate-4-1.json": "de6de5156ed169722e302e8021bf68e803ee764ae899fbeadead29f5e73033eb",
+    "r65-beam-holdout/candidate-5-0.json": "da63e591f0e434417eb4ee74ace973a139ffd3fb93bef1f72d7d3f50276f6552",
+    "r65-beam-holdout/candidate-5-1.json": "ec80078d26b1c5573999286e2fbd98cf4baaec6a18964fe5391b56ce7eb6a1a9",
+    "r65-beam-holdout/registration.json": "33fb5a24340ba65f398a7a0cc03e406634578fbd75658072a6be2dbf6049d8e4",
+    "r65-beam-holdout/report.json": "78d9beab201360a30c2a44e883798817aad7b142ec243447aa423ad43b4f5dd8",
+    "r65-full-authority-r2/authority-plan.json": "5c716edd119ccb8bd01c36daa6329c01e1adb1e38a0ecb502b7add6ab23acab1",
+    "r65-full-authority-r2/coordinated-tamper/learner-view.npz": "dd426bd75c94bd1f5c5d707ebac98258f9b2a12961d81f1eb18d07472e014470",
+    "r65-full-authority-r2/coordinated-tamper/trace.json": "95e3b90a1076c821ea40bc2eab0a65621ad29e5bc0d57a5e0398ca5f3390d4b5",
+    "r65-full-authority-r2/recomputed-0/learner-view.npz": "fc49b100c2dc4821e580fdad50258e60250eedb0e6707ff7f2013498d30c86a2",
+    "r65-full-authority-r2/recomputed-0/trace.json": "a964c313511320ce8fe665f7c634a73c8b7d5f38f0f402b4712fc2b7c2a38ec2",
+    "r65-full-authority-r2/recomputed-1/learner-view.npz": "185b7ff0a7917c5181e3a73def6a63eaaab7975eca34ac8325457c5ecec699c9",
+    "r65-full-authority-r2/recomputed-1/trace.json": "484ea8d6a880b7299f56ae1f8d475ac25945d4d2854471f74d8e7a2738528aaa",
+    "r65-full-authority-r2/recomputed-2/learner-view.npz": "f8c1377bd89f8d0e45ca65e1535fc217d29c2c6c7a0eb55d3dea520e9bf110dc",
+    "r65-full-authority-r2/recomputed-2/trace.json": "c60c02f844921c1df38065db778b4abe38297e7d39f636c5f4600887c871cd84",
+    "r65-full-authority-r2/report.json": "f4f489ca1b472ad26f53d3ebbcdcf9c27fddfb7926b030fa71433e2f723b87b6",
+    "r65-standalone-ordinary/ordinary.jsonl": "e5093a7e593277f53379bf96bb712f8abde431523a34dd32d58811d74e8da2e3",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "r65-standalone-ordinary/registration.json": "94ec54b0c986d8b280308518a0baf2e56d8bc885da0e7b300e38438488e5d06f",
+    "r65-standalone-ordinary/safety.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r65-standalone-ordinary/safety.json": "7fd68be4072735d7a3c8cb539fc0e7bd7a16cb1fafe6ad8755c4876db6b00843",
+    "r65-standalone-ordinary-blas/ordinary.jsonl": "81aaf091c4be9279ec49d29115768c8e9b6b9b8ad4cb5fbe7b530ea8e8d0b5cc",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-0.json": "3be9b444402a8ed47bfb51d2a76fb8e22c0f0f252a026bfa07e5d67f5b420fb0",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "d5242ce6f3b9dbcad2e9d6f51459e1fb479002922beb577d54ebb88ab37d89ce",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "32e3d226b314a335c1ed6390af08149303e5daaa0084deb0087bad6cd4352eec",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "4246c88a43623ee28157beb2c00e003a98926d98e31c28631b186962fc700af5",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "2e57d571e7022bf3d50f56d6af32287a5d5a634c11feeb5732a16bdb226f8c0f",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "f618a6cdb4cb0307dad90e91ac3387e2c80763186833ea7cfa3c1f6392cbcce8",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "5a03c95c14a91756f6b691613feb71851f34dce304a7f579452ca301fcbe8ee5",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "d6d4763e26ba1e9a3ade420a7e5ea9300e50491db5d52eafcc3fcd8b3be06ba4",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "8810461b6124f2110c7eb0bc42eebbc5e8eee99e4118b14731913190297d046f",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "972ba59faa287f1f1a9687bf5e70b9d72b968e2eb131869bccd0d5b58ac9e1c4",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "d49ebc81fe683f7c31ac89f9349ed76aac70dabac47761fe0c6558ec006f24e3",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "dd4003121e932246e7b7fd5427fdc8991349ce2c6e8e1b8267a34c2ccde5d4d3",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "27415be1672d7e1ce98b060a1aa33eb27cadc51ec565308f280a6fb4e2a70095",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "4c40a81943c2aa3fc866eb743170909d2ccfa89494afaef0afe989718bd495f4",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "7c1df584094b44955ef84a5dae836ca0c073e7892bdda6e088f21b33f658d502",
+    "r65-standalone-ordinary-blas/ordinary.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-1.json": "c95f100a8a4886255c16225890aeab82ddc906157d34452e6b45829f1f5a887c",
+    "r65-standalone-ordinary-blas/registration.json": "9e8bdce411b1cd4a5098927a94c81ca0b50465531330df29578856ac89e6bda9",
+    "r65-standalone-ordinary-blas/safety.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "r65-standalone-ordinary-blas/safety.json": "0579b8c70942bc7abe35b3ba8a197f91e316c031e3374d7f95f86fcfa4d12996",
+    "own-course-review-1.json": "1a790692150e0aec6dc82947277a40e19268df7ced17ce2e2ff3d725f317ff65",
+    "research-observations/receipt-OwnDynamicSequence1.json": "3090b6adf4b929a695baf6dbf6d3fca27b9d2f70766614564c6cd4ec7443d6b1",
+    "own-mass-review-1.json": "4bb2ab44ee5d4f214118727a877f4b026f87d070383c68f55fe16643fa3a2d56",
+    "research-observations/receipt-OwnDynamicFireMass1.json": "9ed46a42c8655a43b46af2457a90d5ae3689499f626f20e70f84a97bb4439e0b",
+    "own-processed-review-1.json": "98a0d5bd64e546e361bb66462e55bde3fefe6c95a8f39127e73e1d1906115e75",
+    "research-observations/receipt-OriginalPolicyTargets1.json": "9cb36e9452386f0444c24f65ff64036857e16592b3a5359019d5b48e6650e93b",
+    "r63-projection-match-observation.json": "d6d31ce39db07e915fb3b69cc30e18df738fabbd08563b4511267f9cbba1b8f0",
+    "research-observations/receipt-r63-projection-native-v2.json": "656da321b6e04817bc755e490df6d58797b49c162986296ed694a021167792b2",
+    "r64-learning-method-manifest.json": "b365ea51c35686b3ca178232cdf62b8ea687db16880d1e63b46dd8b418e70132",
+    "research-observations/receipt-OriginalMethodAndDynamics1.json": "f9a39de9bf4d30e993ce015cdb3c21ccf451e4488b1bf63fbfed73a22ef51966",
+    "r65-ordinary-generation-observation.json": "98d0fc93b33a1864ba82320cc926ee546211e292ebfc287eb2cd5631cf9874dc",
+    "research-observations/receipt-OriginalNativeGeneration1.json": "5fd0077510643941ad869daa49cee36785b23cfcc1a299b2125655d058ed5b67",
+    "r64-original-spawn-pair/registration.json": "81cce805c78e44b45f3af8cc570014701b38f661aaea46fcc39100fb0492f978",
+    "r64-original-spawn-pair/conclusion.json": "67900f3220ad2ec95d2ead4a6022c8df54e173bedb90f94bad7f50370e873c0e",
+    "dynamic-latency-trained-own-plus-latency/candidate.ckpt": "1e812127ef3e1f9f60d5e4a8b5f958da013d958a78569dc63102f7d44e2b2eeb",
+    "private-fixtures/extra-dev-maps.json": "707c71e590fac502dae5d45837f9b615f90d01c82f5fe36eb3101cf6b481e1dd",
+    "r64-original-spawn-pair/parent.jsonl": "d65da2388c02d836df2aca60ef97ae9499a9fe4380f204356bc79e4fc9008a23",
+    "r64-original-spawn-pair/parent-verdict.json": "c85df3a66cb50bbd62952819f79e4582630cde304d9c0e6f6541d9fc949c5b4b",
+    "r64-original-spawn-pair/parent.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "9c1f0d8bea1832679e3723e05d41b193698e6077dba7e9c6c03cb8c9029f4fe2",
+    "r64-original-spawn-pair/parent.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "d49ebc81fe683f7c31ac89f9349ed76aac70dabac47761fe0c6558ec006f24e3",
+    "r64-original-spawn-pair/parent.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "dd4003121e932246e7b7fd5427fdc8991349ce2c6e8e1b8267a34c2ccde5d4d3",
+    "r64-original-spawn-pair/parent.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "045d67e111ebdbdf583cf3076d2cdc896e62948c0948d5dd053c27403db6713e",
+    "r64-original-spawn-pair/parent.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "af27cd0ffd73333c310c7055e437403198e270e569f7e543f62483da0e4fc15d",
+    "r64-original-spawn-pair/parent.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "bd81441349e4223c8ab3c428ee7edffc26a869243b8acccbd5b4cf17bbd2ee00",
+    "r64-original-spawn-pair/parent.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "42c27257769ebd50ff4482c2df4137b3303ff559fd66d667ad4091f47f7b5c75",
+    "r64-original-spawn-pair/parent.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "13a80a4c3b521b604b145eb80b970a033cc4e678548d927a2ee3ee5851400a6b",
+    "r64-original-spawn-pair/parent.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "ff1fbb1a385c0a2063fb2b3d93dca91696a38b25284d647438354690437f2965",
+    "r64-original-spawn-pair/parent.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "4246c88a43623ee28157beb2c00e003a98926d98e31c28631b186962fc700af5",
+    "r64-original-spawn-pair/parent.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "d5414a822de9b4ada2c497060ff767b23224cbd0671653cfe3409c757e7b30ff",
+    "r64-original-spawn-pair/parent.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "2e57d571e7022bf3d50f56d6af32287a5d5a634c11feeb5732a16bdb226f8c0f",
+    "r64-original-spawn-pair/parent.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "f618a6cdb4cb0307dad90e91ac3387e2c80763186833ea7cfa3c1f6392cbcce8",
+    "r64-original-spawn-pair/offspring.jsonl": "68dc32892844b4de8879c69cf8ab28cbb411cc4f29febdd7357ad06c0947ccc3",
+    "r64-original-spawn-pair/offspring-verdict.json": "688467ecf1aeae5394e41b3b8f10c9504007169c708dda25cc9d49cfc5fddebf",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca-1.json": "d5242ce6f3b9dbcad2e9d6f51459e1fb479002922beb577d54ebb88ab37d89ce",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-0.json": "d49ebc81fe683f7c31ac89f9349ed76aac70dabac47761fe0c6558ec006f24e3",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/a58e3fea2d18f89ddd04d6279967184302b2d82551c5ac8fccb102aa44e4fc20-1.json": "dd4003121e932246e7b7fd5427fdc8991349ce2c6e8e1b8267a34c2ccde5d4d3",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-0.json": "3362d6cfdd1476823b92fb40d56f2200817d76de7c7936d3ebcc75b593a66e80",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b-1.json": "045d67e111ebdbdf583cf3076d2cdc896e62948c0948d5dd053c27403db6713e",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-0.json": "89daf9c7891d9aaf9c8df0dd908c8f86e0a16817e7d949bbcb08b1d79d09c2e9",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/5db12d4980aa48589286ff63c179b76043e721af5588c95e6a7ad6292abef5a8-1.json": "29cf5edb0f1af1236605159b9d20c388dce676f526dc22d81f4c451ec088314f",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-0.json": "db566e5600f4bbc4a60424f864a82bd90bc75f7a07cdc04848e0595c919dd117",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/af290af356c7b04a85df3bc9fe263921b522a9d91661332742da9e852a2305fc-1.json": "13a80a4c3b521b604b145eb80b970a033cc4e678548d927a2ee3ee5851400a6b",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-0.json": "ff1fbb1a385c0a2063fb2b3d93dca91696a38b25284d647438354690437f2965",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/3a5d2e4cba95250f9ddf985cb83b7f3cc286dcd33e1b21c4b3eed6b8802712ee-1.json": "64b28da52b562bacd36d3a5262576c2e67bbe4419f41dcb9ea9711c07ee16936",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a-0.json": "7c1df584094b44955ef84a5dae836ca0c073e7892bdda6e088f21b33f658d502",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-0.json": "2e57d571e7022bf3d50f56d6af32287a5d5a634c11feeb5732a16bdb226f8c0f",
+    "r64-original-spawn-pair/offspring.jsonl.tapes/46c073c4b3a212e88ead8e3ecebfe685119bda34910e3229da778e5790e0b198-1.json": "f618a6cdb4cb0307dad90e91ac3387e2c80763186833ea7cfa3c1f6392cbcce8",
+    "r65-multistep-transfer-manifest.json": "72a5f3a186ff518d8c4c9d07090f0c1c0f01c8aef5d79f9ef0258f80c8af147a",
+    "research-observations/receipt-MultistepBeamTransfer1.json": "5aa010ce0b84a07be4e6756d5eb983de36bba55c35411ea7db684c5e71dca823",
+    "r65-transfer/actual-action-probe.json": "62234fbfd1910c92b31a321e131b306ca2b8b3100aa00a0eecc006719e99188f",
+    "r65-transfer/balanced/candidate.ckpt": "0e29aa6714415f6ed5ce792eb9d1a35f417d0bec4d9f66efc788a68525ccbc84",
+    "r65-transfer/balanced/probes.json": "fc2780761701928a3c748a52aa23c95541b7ddb9a72a40c33dda9646643b470d",
+    "r65-transfer/balanced/report.json": "0d72eb11c4adbb2008d1d2b4a5b752db3f220fb3619ddcf319c51b5e6532428a",
+    "r65-transfer/balanced/steps.jsonl": "f11301dde313c5d97ad7c037018243e57f3b634d01cbe522d7ffae3d12579a54",
+    "r65-transfer/before.json": "a878900123b8b329c3036dd2991ca3109e3e64a55f45161a40e7626b66431649",
+    "r65-transfer/final-summary.json": "3a85043e28db64a384684c5cf04eda1c036f0488f100c1a5d5ad301634b85062",
+    "r65-transfer/fresh-holdout.json": "af7ff13ccf25808b049f447a4f81c2e91b7a0a2ceca5945f7ee0add3a258999d",
+    "r65-transfer/registration.json": "413f678131a7e2c3a94758f35efe0edc2529d434e4f4d34b3e9683c5f4d011f4",
+    "r65-transfer/report.json": "f6b46d37f1590dbef49c240864e5242174cc4bf015747773d4e25a43f42c6b7b",
+    "r65-transfer/uniform/candidate.ckpt": "c3dc1853df36eab94073150798cd66b405d50f94c5dec045709647ca5834eb3a",
+    "r65-transfer/uniform/probes.json": "96be865dff1ca4167a2af69896dc91f51d36a935c578166ae1d92171644c955b",
+    "r65-transfer/uniform/report.json": "6a0704ff6c25a46748ee710b7750e72e1b0b28069cb59e43da562458bee8239a",
+    "r65-transfer/uniform/steps.jsonl": "312b938b37ec503d6e8ab7c11921191069373c5e3256cfe667f5b79aa8c573a4",
+    "r65-transfer.log": "3119759ee3c7c482a8f6505f025eebf917270a2253a712ff351e89266d6ea2cc"
+  },
+  "original_training_authority": {
+    "facts": [
+      {
+        "i": 0,
+        "roots": 21,
+        "rows": 42,
+        "terminal_tick": 81,
+        "trace_sha": "75a3dcde110457802dd3f1357bdf01014110dfb51ab0ff355f47b50407164874",
+        "regen_trace_sha": "a964c313511320ce8fe665f7c634a73c8b7d5f38f0f402b4712fc2b7c2a38ec2",
+        "model": "68e202740d33c7a1e05813a240259288c2cc673a0c01d698bbbaf664b61217cb",
+        "checkpoint_sha": "1e812127ef3e1f9f60d5e4a8b5f958da013d958a78569dc63102f7d44e2b2eeb",
+        "root_library_sha_original": "7d16452f54d06f78563c55a919cbbf1f24a4d5aad8aa0888255509fd888b6e85",
+        "root_library_sha_recompiled": "1e82d564303636c9da026207d911cc642ef0d500e68a0caed18ac16cbf903b28"
+      },
+      {
+        "i": 1,
+        "roots": 21,
+        "rows": 42,
+        "terminal_tick": 81,
+        "trace_sha": "778a3f1e65ca8c110a1896891fdf5a6f5a26db5e83ea0087000957fc3e6b8501",
+        "regen_trace_sha": "484ea8d6a880b7299f56ae1f8d475ac25945d4d2854471f74d8e7a2738528aaa",
+        "model": "68e202740d33c7a1e05813a240259288c2cc673a0c01d698bbbaf664b61217cb",
+        "checkpoint_sha": "1e812127ef3e1f9f60d5e4a8b5f958da013d958a78569dc63102f7d44e2b2eeb",
+        "root_library_sha_original": "7d16452f54d06f78563c55a919cbbf1f24a4d5aad8aa0888255509fd888b6e85",
+        "root_library_sha_recompiled": "1e82d564303636c9da026207d911cc642ef0d500e68a0caed18ac16cbf903b28"
+      },
+      {
+        "i": 2,
+        "roots": 21,
+        "rows": 42,
+        "terminal_tick": 81,
+        "trace_sha": "e1f4a34d014b3436d51cdd397026a88e210633d8564ef8624163c3045ccffd53",
+        "regen_trace_sha": "c60c02f844921c1df38065db778b4abe38297e7d39f636c5f4600887c871cd84",
+        "model": "11e69a5006b0953d2e8a4611185aab5c2dcc6a7d0cb720181430079cef452912",
+        "checkpoint_sha": "d51017619704236a5b78a80ece8188a45e739625f1c0178852c9309317398b6a",
+        "root_library_sha_original": "b31d0f6160344eed6e00665cac73148cc7902a5e4117c214c68ae85daaca9e7e",
+        "root_library_sha_recompiled": "1e82d564303636c9da026207d911cc642ef0d500e68a0caed18ac16cbf903b28"
+      }
+    ],
+    "negative": {
+      "root": 5,
+      "seat": 0,
+      "internal_accepts": true,
+      "full_recompute_rejected": true,
+      "reason": "full tree array mismatch target_utilities",
+      "tampered_trace_sha": "95e3b90a1076c821ea40bc2eab0a65621ad29e5bc0d57a5e0398ca5f3390d4b5",
+      "actual_tree_trace_sha": "a964c313511320ce8fe665f7c634a73c8b7d5f38f0f402b4712fc2b7c2a38ec2"
+    },
+    "train": {
+      "before": "68e202740d33c7a1e05813a240259288c2cc673a0c01d698bbbaf664b61217cb",
+      "after": "552e4effb27f243a6bec7e46669ce3201a2e080ce392385554879d7f7ecdc6b3",
+      "metrics": {
+        "loss_sum": 8.794672012329102,
+        "samples": 5768,
+        "lookahead_counter": 1
+      },
+      "entry": "duel_integrated_authority only; generic loss_parts remains unprotected"
+    },
+    "scope": "full re-collection equality; only exact three known receipts, no external strength",
+    "all_real_trees": 63,
+    "all_seat_rows": 126
+  },
+  "new_ordinary_feedback": {
+    "results": {
+      "parent": {
+        "win": 0,
+        "draw": 0,
+        "loss": 13,
+        "invalid": 3
+      },
+      "offspring": {
+        "win": 0,
+        "draw": 0,
+        "loss": 14,
+        "invalid": 2
+      }
+    },
+    "shared_valid": 13,
+    "paired_outcomes": {
+      "loss/loss": 13
+    },
+    "native_terminal_replayed": {
+      "parent": 13,
+      "offspring": 14
+    },
+    "arm_diagnostics": {
+      "parent": {
+        "valid": 13,
+        "peak_valid_ms": 96.27707399886276,
+        "all_invalid": [
+          {
+            "map": "22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca",
+            "hero_seat": 0,
+            "seat": 0,
+            "reason": "deadline",
+            "ms": 781.1551280010463,
+            "tick": 60
+          },
+          {
+            "map": "7fee3c633f82df14a89f8b69ce0549e7b986ee8ad23acbac631508b9527d4f3b",
+            "hero_seat": 0,
+            "seat": 0,
+            "reason": "deadline",
+            "ms": 138.30606200099282,
+            "tick": 792
+          },
+          {
+            "map": "bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a",
+            "hero_seat": 1,
+            "seat": 1,
+            "reason": "deadline",
+            "ms": 117.19215500124847,
+            "tick": 620
+          }
+        ],
+        "own_timeouts": 3,
+        "other_timeouts": 0,
+        "native_fallback_frames_valid": 0,
+        "guard_evidence": {
+          "own_shots": 1,
+          "hits_on_opponent": 1,
+          "self_hits": 0,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 2,
+          "safety_gate": "failed"
+        },
+        "candidate_sha256": "1e812127ef3e1f9f60d5e4a8b5f958da013d958a78569dc63102f7d44e2b2eeb"
+      },
+      "offspring": {
+        "valid": 14,
+        "peak_valid_ms": 90.79831700000796,
+        "all_invalid": [
+          {
+            "map": "22ccfc116108b4ac43d7896021cb5801e6008d4267f941490ac7ed25c570c9ca",
+            "hero_seat": 0,
+            "seat": 0,
+            "reason": "deadline",
+            "ms": 615.7023790001404,
+            "tick": 60
+          },
+          {
+            "map": "bd3291687720952676538584697bbd80e68886660fbb8fe899d75c3f578b2f6a",
+            "hero_seat": 1,
+            "seat": 1,
+            "reason": "deadline",
+            "ms": 144.16816999982984,
+            "tick": 580
+          }
+        ],
+        "own_timeouts": 2,
+        "other_timeouts": 0,
+        "native_fallback_frames_valid": 0,
+        "guard_evidence": {
+          "own_shots": 1,
+          "hits_on_opponent": 1,
+          "self_hits": 0,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 1,
+          "safety_gate": "failed"
+        },
+        "candidate_sha256": "d51017619704236a5b78a80ece8188a45e739625f1c0178852c9309317398b6a"
+      }
+    },
+    "source": {
+      "fire_profile": "locked-flight-2p-v3",
+      "commit": "abe1c7e20aa947ccce7425f9186fb4e5b3d31038",
+      "tree": "585702858b4ad30f9ab809496afe3bcda29b996a",
+      "dirty": false,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "referee_archive": "3559de0ed936e3ff94bc11a3e3789a4fbd6447ce37cb6c4758c1b32b4cbeaa22",
+      "referee_c": "8aec1f3d28cf2a123e7eed224cb9555178bba1250bb5078435d832e46341f891"
+    },
+    "starts_per_arm": 16,
+    "frozen_round": "R64"
+  },
+  "own_beam_teacher_training": {
+    "train_pairs": 8,
+    "teacher_wins": 6,
+    "teacher_outgoing_distinct_hits": 18,
+    "qualifying_executed_actions": 122,
+    "teacher_roots": 194,
+    "tree_child_records": 28576,
+    "learned_samples": 48,
+    "heldout_score_by_arm": {
+      "baseline": {
+        "0.0": 4
+      },
+      "candidate": {
+        "0.0": 4
+      }
+    },
+    "heldout_identical_tapes": 4,
+    "train_argmax_changed": 0
+  },
+  "learner_train_probe": {
+    "base": {
+      "rows": 122,
+      "argmax_target": 0,
+      "target_mean": 0.03323490172624588,
+      "target_ce": 3.8909826278686523,
+      "target_top3": 8
+    },
+    "candidate": {
+      "rows": 122,
+      "argmax_target": 0,
+      "target_mean": 0.033476702868938446,
+      "target_ce": 3.876372814178467,
+      "target_top3": 8
+    },
+    "changed_argmax": 0
+  },
+  "standalone_actual_native": {
+    "scope": "Offline local Linux x86_64 with embedded own compiled game rule witness; no website authorization, equivalence, submission or 0.5 CPU proof.",
+    "implementation_weight": "d51017619704236a5b78a80ece8188a45e739625f1c0178852c9309317398b6a",
+    "actor_sha": "cbbbd6698bf48a8802de915b237ce94f5af5ac3f3f948aa222b6c3abff75316c",
+    "initial_loader_error": "libblas.so.3 unreachable in namespace; import fails before playing, not a loss",
+    "separate_schedules": {
+      "first_environment": {
+        "wdl_invalid": {
+          "invalid": 16
+        },
+        "valid": 0,
+        "invalid": [
+          {
+            "hero_seat": 0,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 0
+          },
+          {
+            "hero_seat": 1,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 1
+          },
+          {
+            "hero_seat": 0,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 0
+          },
+          {
+            "hero_seat": 1,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 1
+          },
+          {
+            "hero_seat": 0,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 0
+          },
+          {
+            "hero_seat": 1,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 1
+          },
+          {
+            "hero_seat": 0,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 0
+          },
+          {
+            "hero_seat": 1,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 1
+          },
+          {
+            "hero_seat": 0,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 0
+          },
+          {
+            "hero_seat": 1,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 1
+          },
+          {
+            "hero_seat": 0,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 0
+          },
+          {
+            "hero_seat": 1,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 1
+          },
+          {
+            "hero_seat": 0,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 0
+          },
+          {
+            "hero_seat": 1,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 1
+          },
+          {
+            "hero_seat": 0,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 0
+          },
+          {
+            "hero_seat": 1,
+            "reason": "RuntimeError",
+            "tick": 0,
+            "seat": 1
+          }
+        ],
+        "registered": {
+          "scope": "Baby-native-development",
+          "registered_original_starts": true,
+          "roster_sha256": "f39882bb25c14d6fa212510d7d969df24d96fab68c0bfb5d8dc27ee53c336791"
+        },
+        "guard": {
+          "own_shots": 0,
+          "hits_on_opponent": 0,
+          "self_hits": 0,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 0,
+          "safety_gate": "failed"
+        },
+        "first_request_max_ms": null,
+        "first_battle_count": 0,
+        "first_battle_max_ms": null,
+        "import_plus_start_max_ms": null,
+        "peak_valid_ms": null
+      },
+      "blas_declared": {
+        "wdl_invalid": {
+          "loss": 10,
+          "invalid": 6
+        },
+        "valid": 10,
+        "invalid": [
+          {
+            "hero_seat": 0,
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 108.79270900113625,
+            "tick": 92
+          },
+          {
+            "hero_seat": 0,
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 119.14933499974723,
+            "tick": 548
+          },
+          {
+            "hero_seat": 1,
+            "reason": "deadline",
+            "seat": 1,
+            "ms": 130.69577799979015,
+            "tick": 304
+          },
+          {
+            "hero_seat": 0,
+            "reason": "deadline",
+            "seat": 0,
+            "ms": 100.45619300035469,
+            "tick": 240
+          },
+          {
+            "hero_seat": 1,
+            "reason": "deadline",
+            "seat": 1,
+            "ms": 100.4308330011554,
+            "tick": 744
+          },
+          {
+            "hero_seat": 1,
+            "reason": "deadline",
+            "seat": 1,
+            "ms": 112.56661099832854,
+            "tick": 272
+          }
+        ],
+        "registered": {
+          "scope": "Baby-native-development",
+          "registered_original_starts": true,
+          "roster_sha256": "f39882bb25c14d6fa212510d7d969df24d96fab68c0bfb5d8dc27ee53c336791"
+        },
+        "guard": {
+          "own_shots": 0,
+          "hits_on_opponent": 0,
+          "self_hits": 0,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 1,
+          "safety_gate": "failed"
+        },
+        "first_request_max_ms": 34.91392700016149,
+        "first_battle_count": 16,
+        "first_battle_max_ms": 29.172589000154403,
+        "import_plus_start_max_ms": 676.0129139984201,
+        "peak_valid_ms": 99.92921800039767
+      }
+    },
+    "cold_processes": 27,
+    "cold_total_requests": 351,
+    "cold_over100": 2,
+    "trace_decisions": 2965,
+    "export_max_probability_error": 1.7881393432617188e-07,
+    "promote": false
+  },
+  "standalone_equivalence": {
+    "history": {
+      "first-prep": 14,
+      "decisions": 2965,
+      "first-battle": 14,
+      "near-wall": 2021,
+      "with-bullets": 59
+    },
+    "history_max_prob_error": 1.7881393432617188e-07,
+    "actual_shrink": 61,
+    "cold": {
+      "fresh_processes": 27,
+      "first_call_max_ms": 43.060847,
+      "startup_max_ms": 531.105562,
+      "rss_max_kib": 31700,
+      "address_space_limit_mib": 512,
+      "cpu_quota_0_5_applied": false,
+      "calls": 351,
+      "over_100": 2,
+      "peak_ipc_ms": 181.423078
+    }
+  },
+  "private_queue": {
+    "main_round": "S7Q4",
+    "revision": 5,
+    "old_receipt": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
+    "side_observations": 7,
+    "auto_rechecks_evidence": true,
+    "auto_deploy": false
+  },
+  "upstream": {
+    "last_verified_push": 52256382747,
+    "last_commit": "f68fdf541b3f59f2d56f42d6025459804d9e2c8e",
+    "pinned_compare": 0,
+    "live_compare": 1,
+    "remote_jobs": {
+      "success": 1,
+      "failure": 5,
+      "skipped": 1
+    },
+    "current_commit_requires_new_run": true
+  },
+  "next": [
+    {
+      "status": "open",
+      "id": "SEQUENCE_TRANSFER",
+      "diagnosis": "The teacher can obtain second hits; network imitation did not match autonomous heldout outcomes.",
+      "acceptance": "Require multiple independent generated maps and both seats with multiple distinct owned game hits on complete, valid pure-network games; teacher logits or its victories cannot count."
+    },
+    {
+      "status": "open",
+      "id": "ELIGIBLE_POLICY_FIRE",
+      "diagnosis": "PVT creates eligible actions but never requests them.",
+      "acceptance": "Compare fire mass on actual allowed action sets, with dynamic positive and wait controls. Preserve policy outside certified states. Require actual emissions and opponent damage; attempts alone do not count."
+    },
+    {
+      "status": "open",
+      "id": "MOTION_REGRESSION",
+      "diagnosis": "The sequence-trained network created fewer legal opportunities than its matched PVT control.",
+      "acceptance": "Keep the matched baseline. Check movement-only behavior in states that have no certified firing action before increasing imitation weight."
+    },
+    {
+      "status": "open",
+      "id": "PREPARATION_NOT_SUFFICIENT",
+      "diagnosis": "Changing only the initial chassis increased opportunities but did not produce a hit.",
+      "acceptance": "Separate actual autonomous chassis decisions, movement and conditional firing. Do not count forced-choice games as autonomous wins."
+    },
+    {
+      "status": "open",
+      "id": "LEARN_FIRE_MASS",
+      "diagnosis": "Even summed over legal fire actions the frozen policy assigns less than half its mass to that group on all measured windows.",
+      "acceptance": "Use genuine new training maps to learn a calibrated conditional firing preference; grouped argmax alone cannot repair these measurements."
+    },
+    {
+      "status": "open",
+      "id": "JOINT_MOVEMENT_FIRE",
+      "diagnosis": "Flipping just the fire bit would yield an uncertified action in every measured opportunity.",
+      "acceptance": "Train or compare entire allowed movement/turn/fire actions, and preserve the old baseline actions on no-window states. Do not weaken the public certificate."
+    },
+    {
+      "status": "open",
+      "id": "MATCHED_PROJECTION_EVAL",
+      "diagnosis": "Compare only common valid keys; independent invalids and recorded native results preserved.",
+      "acceptance": "Repeat both arms on registered ordinary maps with complete valid traces, no native fallback or deadline misses; do not substitute retries for failures."
+    },
+    {
+      "status": "open",
+      "id": "ACTIVE_ORIGINAL_METHOD",
+      "diagnosis": "Off-policy processed no-LCB profile is proven in this dataset. Raw visits/behavior still differ by design from original Go.",
+      "acceptance": "Isolate each optional root prior/LCB/behavior choice, quantify both-seat results, and retain the unsupported Go-specific features, auxiliaries, and original distributed training as explicit gaps."
+    },
+    {
+      "status": "open",
+      "id": "NATIVE_WINS",
+      "diagnosis": "Finite development evidence does not establish all-win or official strength.",
+      "acceptance": "Actual pure-network wins on multiple fresh maps both seats, zero self damage, no timeout."
+    },
+    {
+      "status": "open",
+      "id": "PERFORMANCE",
+      "diagnosis": "Registered processed/raw invalids remain separate from WDL; timing failures include actor seat.",
+      "acceptance": "Diagnose own vs opponent timing by exact original invalid prefix; reruns cannot replace original failure."
+    },
+    {
+      "status": "open",
+      "id": "NN_ONLY_FIRE",
+      "diagnosis": "Neither autonomous learner requested fire despite observed certified windows.",
+      "acceptance": "Train legal conditional requests and seek real emitted shots and enemy hits under unchanged safety and deadline gates."
+    },
+    {
+      "status": "open",
+      "id": "FIRST_DAMAGE",
+      "diagnosis": "First enemy injury precedes own hits in independently replayed valid games.",
+      "acceptance": "Use actual first-injury windows for public motion evaluation, never hidden referee fields at inference."
+    },
+    {
+      "status": "open",
+      "id": "WARMSTART_TRANSFER",
+      "diagnosis": "True continuation produced distinct weights but identical heldout action sequences and no emission.",
+      "acceptance": "Use independent practices that create pre-first-hit public opportunity without narrowing to selected terminal hits. Keep starting weights/context and in-distribution/off-distribution controls separated."
+    },
+    {
+      "id": "UPSTREAM_CI",
+      "status": "open",
+      "diagnosis": "Prior audit-only commit 93ab913f binds real pinned pass/live fail. Independent behavior controller guard does not allow experimental branch. No honest independent pass.",
+      "acceptance": "Approve original source migration and candidate under exact independent verifier+SHA in a trusted scope; do not change pristine master or accept skipped jobs."
+    },
+    {
+      "status": "open",
+      "id": "ORIGINAL_STACK_TRANSFER",
+      "diagnosis": "An actual bounded combined game-to-checkpoint path now runs, but two deliberately compact simultaneous game layouts measure integrity, not generalization.",
+      "acceptance": "Use the compatible pipeline on independent varied training maps and opponent courses, save model/teacher identity and exact root/behavior controls, then compare full heldout and ordinary native games."
+    },
+    {
+      "status": "open",
+      "id": "REAL_NATIVE_WINS",
+      "diagnosis": "No ordinary Baby match in this method-only observation.",
+      "acceptance": "A frozen deployed policy from a later training generation must face the unchanged native opponent under registered ordinary starts and deadlines."
+    },
+    {
+      "status": "open",
+      "id": "MULTISTEP_CREDIT",
+      "diagnosis": "Responsive self-authored beam teacher converted six old losses to active wins. Learner transfer still failed on both internal and full new-map heldout actions. A previous single-action - only course had no qualified labels.",
+      "acceptance": "Independently reproduce varied response/game geometry advantages and cause positive heldout pure-network action transitions. Require separate standard native confirmation. Never equate teacher wins with deployed wins."
+    },
+    {
+      "status": "open",
+      "id": "FIRST_COMBAT_DEADLINE",
+      "diagnosis": "16 new standalone ordinary first-combat calls <=29.18ms; earlier same-weight Torch first call was 615.7ms. Official runtime/ABI/half CPU still unverified, and six later deadlines veto this run.",
+      "acceptance": "Require first and mid-battle time limits under the actual supported contest runtime. Keep 16 initial environment failures and rerun as different cohorts; no missing attempts."
+    },
+    {
+      "status": "open",
+      "id": "STEADY_COMBAT_DEADLINE",
+      "diagnosis": "3 later own decisions exceeded 100 ms.",
+      "acceptance": "Recheck actual worst affected public observations, keep all processing and IPC included, preserve load configuration, then actually repeat the full normal roster. Never substitute a serial rerun for an invalid."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_GENERATION_TRANSFER",
+      "diagnosis": "Parent and offspring registered wins 0 and 0; shared valid pairs 13.",
+      "acceptance": "Prospective frozen candidate must create actual active advantage across both seats and multiple normal maps vs the unmodified native opponent, with all starts/timeouts listed. Training and heldout must stay disjoint."
+    },
+    {
+      "status": "open",
+      "id": "ORDINARY_WINDOW_CREATION",
+      "diagnosis": "Both checked generations rarely reached a certified usable game action window; do not infer a universal abstention or a firing defect from just zero wins.",
+      "acceptance": "Measure certified opportunities, actual emitted/hit projectiles and safety on matched starts; use independent own practice maps and responsive opponents for teacher updates, never train on these evaluation tapes."
+    },
+    {
+      "status": "open",
+      "id": "COURSE_TO_ACTION_MARGIN",
+      "diagnosis": "Actual teacher produced qualifying active wins, but the first learner did not change any training argmax and all 4 heldout action tapes are identical to baseline.",
+      "acceptance": "Preregister training/internal-evaluation whole geometry splits. Measure action margins, rare legal action classes, actual argmax and autonomous full-game emissions before opening entirely new heldout geometries. Keep training caps and failed candidates."
+    },
+    {
+      "status": "open",
+      "id": "FULL_TREE_ADMISSION",
+      "diagnosis": "Strict three-game full replay/learner inlet fixed a concrete coordinated falsification missed by generic validation, but other generic entry points remain unrestricted.",
+      "acceptance": "Bind formally claimed original training to externally fixed provenance plus full replay, or mark excluded fast-mode data explicitly. Do not elevate developer-controlled hashes to third-party sign-off."
+    },
+    {
+      "status": "open",
+      "id": "SOURCE_LR_AND_GRADIENTS",
+      "diagnosis": "Two further arms each made 192 real original-optimizer updates at 3e-6 main/1.5e-6 head; no training action changed, inner correct 0/61 and supervised fire 0/3 for both. The 4-map effective starting configurations are correlated. Fresh holdout remains unopened.",
+      "acceptance": "Check label and mask first; measure per-layer gradient versus real parameter update using matched batches. Compare documented upstream warmup, resume and LR-scale configuration only in predeclared controlled runs; no unsupported claim that low LR is the only cause. Do not use heldout or Baby to choose a training setting."
+    }
+  ],
+  "capped_whole_game_transfer": {
+    "source": {
+      "fire_profile": "locked-flight-2p-v3",
+      "commit": "af001f048bfc3402b81915098389eeac9ef53073",
+      "tree": "2f3e000cd09034f39a8160cc239ae5335fb3934d",
+      "dirty": false,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "referee_archive": "3559de0ed936e3ff94bc11a3e3789a4fbd6447ce37cb6c4758c1b32b4cbeaa22",
+      "referee_c": "8aec1f3d28cf2a123e7eed224cb9555178bba1250bb5078435d832e46341f891"
+    },
+    "total_steps": 384,
+    "new_holdout_opened": false,
+    "selected": null,
+    "actual_action_probe": {
+      "uniform": {
+        "changed_argmax_all": 0,
+        "changed_argmax_train": 0,
+        "changed_argmax_inner": 0,
+        "fire_argmax_all": 8,
+        "base_fire_argmax_all": 8,
+        "actual_steps": 192,
+        "samples_start": 5904,
+        "samples_end": 7440,
+        "first_lr": [
+          3e-06,
+          3e-06,
+          3e-06,
+          3e-06,
+          1.5e-06,
+          1.5e-06
+        ],
+        "last_lr": [
+          3e-06,
+          3e-06,
+          3e-06,
+          3e-06,
+          1.5e-06,
+          1.5e-06
+        ]
+      },
+      "balanced": {
+        "changed_argmax_all": 0,
+        "changed_argmax_train": 0,
+        "changed_argmax_inner": 0,
+        "fire_argmax_all": 8,
+        "base_fire_argmax_all": 8,
+        "actual_steps": 192,
+        "samples_start": 5904,
+        "samples_end": 7440,
+        "first_lr": [
+          3e-06,
+          3e-06,
+          3e-06,
+          3e-06,
+          1.5e-06,
+          1.5e-06
+        ],
+        "last_lr": [
+          3e-06,
+          3e-06,
+          3e-06,
+          3e-06,
+          1.5e-06,
+          1.5e-06
+        ]
+      }
+    },
+    "report_sha": "f6b46d37f1590dbef49c240864e5242174cc4bf015747773d4e25a43f42c6b7b",
+    "whole_summary": "r65-transfer/final-summary.json"
+  }
+}

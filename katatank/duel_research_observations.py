@@ -7,10 +7,12 @@ from pathlib import Path
 from katatank.duel_course_review import derive as six_arm_review,need,H,inside
 from katatank.duel_fire_mass_review import run as mass_review
 from katatank.duel_projection_match_review import run as match_review,SCHEMA as MATCH
+from katatank.duel_beam_transfer_review import run as beam_review,SCHEMA as BEAM
+from katatank.duel_generation_native_review import run as generation_review,SCHEMA as GENERATION
 from katatank.duel_learning_method_review import run as method_review,SCHEMA as METHOD
 from katatank.duel_processed_review import run as processed_review,SCHEMA as PROCESSED
 def derive(root,manifest,parent):
- schema=json.loads(Path(manifest).read_bytes()).get("schema");handlers={METHOD:method_review,MATCH:match_review,PROCESSED:processed_review,"katatank-own-course-six-arm-review-v1":six_arm_review,"katatank-own-course-fire-mass-v1":mass_review}
+ schema=json.loads(Path(manifest).read_bytes()).get("schema");handlers={BEAM:beam_review,GENERATION:generation_review,METHOD:method_review,MATCH:match_review,PROCESSED:processed_review,"katatank-own-course-six-arm-review-v1":six_arm_review,"katatank-own-course-fire-mass-v1":mass_review}
  if schema not in handlers:raise ValueError("unreviewed observation schema")
  return handlers[schema](root,manifest,parent)
 def canonical(z):return (json.dumps(z,sort_keys=True,separators=(',',':'),ensure_ascii=False)+'\n').encode()
