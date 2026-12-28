@@ -155,6 +155,8 @@ def validate_reflected_stored_targets(data):
 
 COURSE87_SCHEMA="katatank-r87-verified-egocentric-course16-pvt-v1"
 COURSE87_SOURCE="r79_verified_label_preserving_ego_reencoding"
+COURSE92_SCHEMA="katatank-r92-two-source-conditional-course16-pvt-v1"
+COURSE92_SOURCE="r79_r90_verified_own_conditional_marginal_search"
 def validate_targets(data):
     if data.get("schema")==COURSE87_SCHEMA:
         from katatank.course87_row_commitment import registry
@@ -164,7 +166,7 @@ def validate_targets(data):
         return validate_targets(dict(data,schema=COURSE80_SCHEMA,source=COURSE80_SOURCE))
 
     if data.get("schema")==REFLECTED_SCHEMA:return validate_reflected_stored_targets(data)
-    if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,COURSE80_SCHEMA) or data["target_profile"] not in (PROFILE,LCB_PROFILE) or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
+    if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,COURSE80_SCHEMA,COURSE92_SCHEMA) or data["target_profile"] not in (PROFILE,LCB_PROFILE) or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
     v=data["search_visits"];n=len(v)
     if data["schema"]==CONDITIONAL_SCHEMA:
         hero=data.get("hero_seat");mode=data.get("conditional_mode");receipt=data.get("corpus_receipt_sha")
@@ -187,6 +189,14 @@ def validate_targets(data):
             or data["target_profile"]!=LCB_PROFILE or data["target_cpuct"]!=1.1
             or (v<0).any() or (v[~data["legal"]]!=0).any() or not np.all(v.sum(1)==16)):
             raise ValueError("course16 exact receipt/one-seat processed PVT contract")
+    if data["schema"]==COURSE92_SCHEMA:
+        from katatank.course92_row_commitment import registry
+        g=next((x for x in registry()['games'] if x['label']==data.get('course_label_sha')),None)
+        if (g is None or data.get("source")!=COURSE92_SOURCE or data.get("conditional_mode")!="guide" or data.get("hero_seat")!=g['seat']
+            or data.get("course_map_sha")!=g['map'] or data.get("course_archive")!=g['archive'] or data.get("course_root_sha")!=g['root_sha'] or data.get("course_root_tick")!=g['root_tick']
+            or data.get("corpus_receipt_sha")!=g['receipt'] or data.get("course_batch_receipt_sha")!=g['batch_receipt'] or not np.array_equal(data["terminal_points"],g['points'])
+            or n<=0 or data["seat"].shape!=(n,) or not np.all(data["seat"]==g['seat']) or data["target_profile"]!=LCB_PROFILE or data["target_cpuct"]!=1.1 or (v<0).any() or (v[~data["legal"]]!=0).any() or not np.all(v.sum(1)==16)):
+            raise ValueError("course92 two-source exact receipt/one-seat processed PVT contract")
     for name in ("target_weights","target_utilities","target_priors","target_normalized","target_int16"):
         x=data[name]
         if x.shape!=v.shape or not np.isfinite(x).all() or x.dtype!=(np.int16 if name=="target_int16" else np.float64):raise ValueError("target field "+name)

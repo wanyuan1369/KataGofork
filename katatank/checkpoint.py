@@ -132,7 +132,7 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     s=ck["train_state"]
     binding_meta=s.get("tank_registered_binding")
     old_course=s.get("tank_course80_registry_sha")
-    if binding_meta is not None or old_course is not None or expected_registered_registry is not None:
+    if binding_meta is not None or old_course is not None or "tank_registered_groups_sha" in s or expected_registered_registry is not None:
         from katatank.registered_course import binding
         if not isinstance(binding_meta,dict) or expected_registered_registry is None or expected_file_sha256 is None:
             raise ValueError("registered checkpoint requires explicit bound metadata, expected registry and external file SHA256")

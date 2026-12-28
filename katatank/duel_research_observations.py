@@ -7,6 +7,11 @@ from pathlib import Path
 from katatank.duel_course_review import derive as six_arm_review,need,H,inside
 from katatank.duel_fire_mass_review import run as mass_review
 from katatank.duel_projection_match_review import run as match_review,SCHEMA as MATCH
+from katatank.duel_r95_motion_receipt import run as r95_motion,SCHEMA as R95_MOTION
+from katatank.duel_r92_mix_receipt import run as r92_mix,SCHEMA as R92_MIX
+from katatank.duel_r93_funnel_receipt import run as r93_funnel,SCHEMA as R93_FUNNEL
+from katatank.duel_r94_env_receipt import run as r94_env,SCHEMA as R94_ENV
+from katatank.duel_r90_continuation_receipt import run as r90_course,SCHEMA as R90_COURSE
 from katatank.duel_r87_ego_receipt import run as r87_ego,SCHEMA as R87_EGO
 from katatank.duel_r88_rank_receipt import run as r88_rank,SCHEMA as R88_RANK
 from katatank.duel_r91_mechanics_receipt import run as r91_mech,SCHEMA as R91_MECH
@@ -46,7 +51,7 @@ from katatank.duel_generation_native_review import run as generation_review,SCHE
 from katatank.duel_learning_method_review import run as method_review,SCHEMA as METHOD
 from katatank.duel_processed_review import run as processed_review,SCHEMA as PROCESSED
 def derive(root,manifest,parent):
- schema=json.loads(Path(manifest).read_bytes()).get("schema");handlers={R87_EGO:r87_ego,R88_RANK:r88_rank,R91_MECH:r91_mech,R81_PERF:r81_perf,R83_WARMUP:r83_warmup,R84_ROWS:r84_rows,R85_EGO:r85_ego,R86_REG:r86_registered,R80_CAP:r80_cap,R82_LOCAL:r82_local,R79_COURSE:r79_course,R78_AUG:r78_aug,R77_MATCHED:r77_matched,R76_MATCHED:r76_matched,R75_STUDENT:r75_student,R75_GUIDE:r75_guide,R74_MATCHED:r74_matched,R73_FINDINGS:r73_findings,MOTION_PAIR:motion_pair,RECOVERY:evidence_recovery,OWN_GEN:own_gen_receipt,FRESH_SEARCH:fresh_search_receipt,ISOLATED:isolated_receipt,FORK_PVT:fork_receipt,RAY_DIAG:ray_diag,FIRE_COVERAGE:fire_coverage,OWN_BRIDGE:own_bridge,FIXED_MOTION:fixed_motion,ORIGINAL_CF:original_cf,NATIVE_WINDOW:native_window_review,NATIVE_MULTI:native_multi_review,COLLAPSE:collapse_review,RESET:reset_review,OPT_FEATURE:optimizer_feature_review,BEAM:beam_review,GENERATION:generation_review,METHOD:method_review,MATCH:match_review,PROCESSED:processed_review,"katatank-own-course-six-arm-review-v1":six_arm_review,"katatank-own-course-fire-mass-v1":mass_review}
+ schema=json.loads(Path(manifest).read_bytes()).get("schema");handlers={R95_MOTION:r95_motion,R92_MIX:r92_mix,R93_FUNNEL:r93_funnel,R94_ENV:r94_env,R90_COURSE:r90_course,R87_EGO:r87_ego,R88_RANK:r88_rank,R91_MECH:r91_mech,R81_PERF:r81_perf,R83_WARMUP:r83_warmup,R84_ROWS:r84_rows,R85_EGO:r85_ego,R86_REG:r86_registered,R80_CAP:r80_cap,R82_LOCAL:r82_local,R79_COURSE:r79_course,R78_AUG:r78_aug,R77_MATCHED:r77_matched,R76_MATCHED:r76_matched,R75_STUDENT:r75_student,R75_GUIDE:r75_guide,R74_MATCHED:r74_matched,R73_FINDINGS:r73_findings,MOTION_PAIR:motion_pair,RECOVERY:evidence_recovery,OWN_GEN:own_gen_receipt,FRESH_SEARCH:fresh_search_receipt,ISOLATED:isolated_receipt,FORK_PVT:fork_receipt,RAY_DIAG:ray_diag,FIRE_COVERAGE:fire_coverage,OWN_BRIDGE:own_bridge,FIXED_MOTION:fixed_motion,ORIGINAL_CF:original_cf,NATIVE_WINDOW:native_window_review,NATIVE_MULTI:native_multi_review,COLLAPSE:collapse_review,RESET:reset_review,OPT_FEATURE:optimizer_feature_review,BEAM:beam_review,GENERATION:generation_review,METHOD:method_review,MATCH:match_review,PROCESSED:processed_review,"katatank-own-course-six-arm-review-v1":six_arm_review,"katatank-own-course-fire-mass-v1":mass_review}
  if schema not in handlers:raise ValueError("unreviewed observation schema")
  return handlers[schema](root,manifest,parent)
 def canonical(z):return (json.dumps(z,sort_keys=True,separators=(',',':'),ensure_ascii=False)+'\n').encode()

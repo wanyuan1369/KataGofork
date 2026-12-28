@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R91.json",
+      "immutable_round": "katatank/rounds/R95.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -466,7 +466,7 @@
     ],
     "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R91.json",
+    "latest_evidence_ledger": "katatank/rounds/R95.json",
     "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
     "r55_open_tasks": [
       {
@@ -578,19 +578,25 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R91.json",
+      "ledger": "katatank/rounds/R95.json",
       "release": "BLOCKED",
       "new_responsive_Baby_matches": 0,
-      "side_receipts": 41,
-      "actual_pvt_rows": 580,
-      "R87_dev_attempts": 32,
-      "R87_strict_losses": 31,
-      "R87_dev_invalid": 1,
-      "R87_standard_Baby_wins": 0,
-      "offline_rank_speedup": 1.1659751299683905,
-      "actual_registered_negative_controls": 29,
-      "original_gradient_norm_parity_steps": 6,
-      "baby_role_latest": "not_present",
+      "side_receipts": 46,
+      "actual_mixed_pvt_rows": 857,
+      "R92_new_attempts": 32,
+      "R92_strict_losses": 30,
+      "R92_passive_win_enemy_selfhit": 1,
+      "R92_invalid": 1,
+      "R92_active_wins": 0,
+      "R93_new_safe_windows": 0,
+      "R94_actual_registered_negative_controls": 37,
+      "original_recorded_gradient_norm_parity_steps": 6,
+      "R95_original_frames": 1450,
+      "R95_wall_run_frames": [
+        192,
+        199
+      ],
+      "baby_role_latest": "historical-evaluation-only",
       "remote_controller_approved": false,
       "live": "BLOCKED"
     },
@@ -982,8 +988,32 @@
       {
         "status": "open",
         "id": "REGISTERED_OPTIMIZER_STATE_AND_TELEMETRY",
-        "diagnosis": "Restored original all-processed unadapted auxiliary-loss rejection accidentally narrowed during earlier source-gate insertion. Explicit registered source now checks actual named parameters, momentum/decay and live state; 29 real negatives and 6 original PVT metrics+gradient norm positives. R87 new per-step actual component telemetry now implemented and one real step checked, previous complete training did not store these separate fields.",
-        "acceptance": "Every future registered corpus must use fixed trusted externally authenticated model/checkpoint and complete row/state/source protection; retained generic historical paths not approved for new course. Independent external controller approval and genuine actual opponent strength still required."
+        "diagnosis": "R94 additionally checks actual original registered raw/model/environment identity, schedule sample-count relations and third metadata marker; 37 real negatives, same previous authentic six-step checkpoint. Trusted execution and independent external SHA only. No arbitrary-process adversarial security claim.",
+        "acceptance": "Use audited explicit registered checkpoint and source row binding on each future registered run, preserve original requested training details and actual telemetry. Independent external controller, strength and remaining original architecture fidelity gates stay separate."
+      },
+      {
+        "status": "open",
+        "id": "MIXED_FAILURE_STATE_PVT_COURSE",
+        "diagnosis": "Actual offline soft-guided teacher recovered 7 of 16 registered prior failure roots, 5 pure active; 21 hits, no self damage. Control all 16 lose. Teacher clocks still unsuitable. This supplies 277 new actual guide rows from old student visited states, all losses retained.",
+        "acceptance": "Combine all 580 original R79 guide and 277 R90 failure-state guide rows with separate exact independent source/role/row/TD bindings, fixed same original B4 fresh seed, identical sample dose/optimizer/warmup and explicit registered mechanics. Distinct source registry and true new holdout maps excluding both old corpora. Do not count curriculum continuation wins as standard Baby."
+      },
+      {
+        "status": "open",
+        "id": "ORIGINAL_STUDENT_WINDOW_AND_ACTIVE_STRENGTH",
+        "diagnosis": "More true pre-damage recovery data did not deliver active wins. New 8 geometry sixteen valid games 1 opponent self-damage-only victory, 15 losses, no shots or preinjury legal fire. Previous 15 valid losses and timeout. Need original physical legal window and motion cause, not another unsupported NN score claim.",
+        "acceptance": "Use real standard Baby evaluation-only diagnosis and source-derived worst-case safety/motion evidence to identify legal active windows. Change only independently reviewed physically valid source and preserve registered real target provenance. Re-evaluate actual full independent active games, strict timeouts and real external Baby before promotion."
+      },
+      {
+        "status": "open",
+        "id": "NATIVE_NO_FIRE_WINDOW_FUNDAMENTAL",
+        "diagnosis": "R93 proves zero approved windows over 2715 historical candidates. 4058/10860 isolated delayed releases actually self-hit; 1224 candidates safe across four releases only under isolation. Exact near-wall candidate still no actual new safe windows despite synthetic positive, rejected.",
+        "acceptance": "Do not weaken physical certificate on guessed safety. Obtain safe opportunities via independently evaluated motion/opening curriculum and strictly unchanged V3; actual early windows, original C no self-hit, legitimate hits and valid ordinary opponent outcome."
+      },
+      {
+        "status": "open",
+        "id": "WALL_ROUTE_BEFORE_FIRST_WINDOW",
+        "diagnosis": "Two actual standard historical seats had 258/263 wall projection frames and 192/199 consecutive wall runs; equal tank parameters and no pushes. Own previous hint tracks wall delays. Candidate short path improvement exists only finite sample. R95 cannot promote.",
+        "acceptance": "Matched budget and actual new independent own opponent maps, complete original C wall motion and early certified-window/actual hit/health/self-injury/terminal data; only own legal public states and original search targets, no recorded Baby actions as training. Require empirical multi-map benefit before wider standard native trial."
       }
     ]
   }

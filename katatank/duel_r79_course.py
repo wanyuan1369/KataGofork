@@ -68,7 +68,7 @@ def game(ar,seat,e,g,libs,lib,orc,tdlib,mode,stage,seeds,folder):
     with RootPriorContext(lib,seeds[:2],RootPriorConfig(1.1,True,10.83,.25)) as ctx:
         for _ in range(limit):
             if a.terminal:break
-            tick=a.tick;enc=encode(a,seat);fireids=np.flatnonzero(enc[2]&FIRE).tolist();ts=time.perf_counter_ns();hint=None;gs=None;gt=None;gtr=None
+            tick=a.tick;ts=time.perf_counter_ns();enc=encode(a,seat);fireids=np.flatnonzero(enc[2]&FIRE).tolist();hint=None;gs=None;gt=None;gtr=None
             if mode!='control':
                 gs,gtr,gt,_=beamroll(a,seat,orc);hint=gtr[0]['chosen'];assert enc[2][hint]
                 guides.append(dict(tick=tick,root_sha=native(a),hint=hint,report=gs,selected=gtr,tree=gt))
