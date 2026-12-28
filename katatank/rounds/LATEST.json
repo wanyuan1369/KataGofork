@@ -1,17 +1,17 @@
 {
-  "round": "R49",
-  "path": "katatank/rounds/R49.json",
-  "sha256": "3659140d604d7c16b30a162bdf4bbfcb774bbc03912285cf426d6aab0f874554",
+  "round": "R51",
+  "path": "katatank/rounds/R51.json",
+  "sha256": "f8549361b6ab02dbbe0a7f4866c8a43c269baf538faab841f4502e48f3a0ea44",
   "release": "BLOCKED",
   "open_task_ids": [
-    "SELF_HIT",
-    "NO_FIRE",
-    "NO_WINDOW",
+    "FIRE_LABELS",
+    "PERFORMANCE",
     "NATIVE_WINS",
-    "UPSTREAM"
+    "INDEPENDENT",
+    "NN_ONLY_FIRE"
   ],
-  "private_verified_queue_seed": "S4Q1",
-  "private_queue_revision": 2,
-  "private_receipt_sha256": "10364fa08ce1272dad4160ab720cb93039487aa0d88840c34f490bed81926622",
-  "status": "One real automatic repair attempt, no model promotion."
+  "private_verified_queue_seed": "S5Q2",
+  "private_queue_revision": 3,
+  "private_receipt_sha256": "18ab43413ec54ba3fb54d7c53bc287b9605038dc4d536877eddfe1ba7a45a8ab",
+  "status": "Two bounded repairs were executed; second rejected at hard runtime gate. No wins."
 }

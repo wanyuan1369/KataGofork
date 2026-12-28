@@ -1,0 +1,297 @@
+{
+  "schema": "katatank-2p-evidence-public-summary-v2",
+  "round": "R51",
+  "previous": {
+    "round": "R49",
+    "path": "katatank/rounds/R49.json",
+    "sha256": "3659140d604d7c16b30a162bdf4bbfcb774bbc03912285cf426d6aab0f874554",
+    "release": "BLOCKED",
+    "open_task_ids": [
+      "SELF_HIT",
+      "NO_FIRE",
+      "NO_WINDOW",
+      "NATIVE_WINS",
+      "UPSTREAM"
+    ],
+    "private_verified_queue_seed": "S4Q1",
+    "private_queue_revision": 2,
+    "private_receipt_sha256": "10364fa08ce1272dad4160ab720cb93039487aa0d88840c34f490bed81926622",
+    "status": "One real automatic repair attempt, no model promotion."
+  },
+  "release": "BLOCKED",
+  "scope": "calibrated virtual 2P offline development only",
+  "evidence_sha256": {
+    "S5Q2-manifest.json": "56ece1371570f4d37e2ded79f0c52a018bbdac4d11cf7fc6cd0835102d2bfd45",
+    "repair-S5Q2.json": "65f42652a6276ecc4eb016e9199a0d58e3dbd57cefea227b9a33caef61e4a653",
+    "S5Q2/claim.json": "876e60f004c2952ccfa1c1e5d0389af3005992b97b682c0cc6ff3793fafc40d5",
+    "S5Q2/frozen-weight-origin.json": "8c16214227c27887af20dfd421e2848cb508b2a0c9ef47430f593642505a295a",
+    "S5Q2/matches.jsonl": "a855acbefa330c993b9562532839e575fd7f5268709cce51d6a6f1ede797ea18",
+    "S5Q2/safety.json": "642444652d36ea00b1ed0ad534859226c66838c659c5394f6a584a3a732bc212",
+    "S5Q2/funnel/report.json": "776648fa604f1745ef70f0b780707224f50551651465a0f1f914231da3ebc8b1",
+    "S5Q2/funnel/decisions.jsonl": "42d046e0761d652a36ea528c574bafdf8f3b280d67c8ea0c6897cb75ae9acdde",
+    "S5Q2/steps.json": "5bfcf578fb4030c38c1215bf2a54f3074d528399220f2a49aba54780824d19b0",
+    "round-queue/receipt-S5Q2.json": "18ab43413ec54ba3fb54d7c53bc287b9605038dc4d536877eddfe1ba7a45a8ab",
+    "ed-flight-pressure.json": "fe8c714d4c4e3657a9f6b1b1889fe3cd170fa865a54848698d96c9553bb548b0",
+    "learn-gated-pressure.json": "d60e3349af7bad5f9ce0dc10fb17a884b59eea81a4b5d93f1fdeb6a4983aab97",
+    "backbone-b2/report.json": "44a3ddff8a53ee1451b43f9e4bb1582c6b60156253d1a2ec93820e3cabb0f27d",
+    "backbone-v17/report.json": "8bbb29dd38da4b0337d16b9fb274012134ab798dbe64c2d32f3c25c9cabf9723",
+    "backbone-b2-verdict.json": "e8c22b116f1d49c68365eb2060f9d6985347526179b03b1e597ff09ffec08b9b",
+    "backbone-v17-verdict.json": "fff329b15da499f173d267ebb85d0fa6e1f6a2b878c21e24a4c103b2751731ce",
+    "backbone-v17-serial-verdict.json": "001fb13c1da0159999d31ac9d9aac173ff7255a4b1c69936e2f2ec1a46f5cb06",
+    "box-v4-r2-same-observation.json": "017c741e08b7df89c72aa8d5b463ff560b8078752be8a886ba462b10d704aa24",
+    "crossing-ed-coverage.json": "9566b3e82d8a29bcef81968ce3010f6d703cf1a93805d5a0d872f60198e35421",
+    "pulse-summary.json": "8cc2cd22ebb7118a0a777faccfe3eeccd22d2b806a57a246c8e43b24a40a57da",
+    "learn-stage1-summary.json": "0c65b62766c4d73d53479df9b534a8e0fe8c0de9317c4e00259ef1163a703ab3",
+    "learn-gated-verdict.json": "42f7abce75ef574fbe79ab26204761a2daac7e3627d2a8c191c225117c0db154",
+    "learn-threat-verdict.json": "83ccac15bc327c758c25e88634adbaff1a44cae78523cab3a3524f2b3b72224a",
+    "github-r50-actual.json": "cedc16b7557e8a4d8d5d3f9a543f2d6778d9e51008f8b23506410071869ffedd",
+    "github-r49-separate.json": "7b0d649e9c1b5a02f3b4f9d119e5be996436b7c2dcc468ee30ca119256012369",
+    "firelabels-census/report.json": "f206feb288626957098bf1c8aac96f0b729181d4d7d803d4810ed9f6b109e61a",
+    "r50-tests-complete.log": "a1be8b14d76f7148f60a863849c7f6283759ca936425f93b97fcad0e10c0e064",
+    "KataTank_2P_三种学习走位_失败证据.zip": "d151fe0edbbc25a85433d182adeda1b18c897d8e1dfdb1cb28438183b982e0d2",
+    "github-r50-final.json": "cc2aa2e08ded337a434ef923da932eccec5894322ed796443532d58fc364a2b8",
+    "S5Q2-diagnosis-v2.json": "fc088e53c61218428e98ef82bdd511cc888bfb2432654940c89bc39ad9cddd45",
+    "qa-stage-tests.log": "52c81af89fc7b7700be243a3afae66fa8d55a5b5ef3d0067d1ee47b18db22c31"
+  },
+  "queue": {
+    "revision": 3,
+    "round_id": "S5Q2",
+    "receipt_sha256": "18ab43413ec54ba3fb54d7c53bc287b9605038dc4d536877eddfe1ba7a45a8ab",
+    "complete": false,
+    "stages": [
+      [
+        "paired",
+        0
+      ],
+      [
+        "safety",
+        1
+      ],
+      [
+        "diagnosis",
+        0
+      ]
+    ],
+    "next": [
+      "EVIDENCE",
+      "PERFORMANCE",
+      "SELF_HIT",
+      "NO_FIRE",
+      "NO_WINDOW",
+      "NATIVE_WINS",
+      "UPSTREAM"
+    ],
+    "why": "nonzero stage/timeout: safety 1"
+  },
+  "hybrid_repair": {
+    "weight_updates": 0,
+    "code": "c17d9e06061fadad44c4c77c8af822a5142405cd",
+    "native": {
+      "valid": 15,
+      "games": 16,
+      "WDL": {
+        "loss": 15
+      },
+      "own_shots": 8,
+      "hits_on_opponent": 8,
+      "self_hits": 0,
+      "selfshot_deaths": 0,
+      "eligible_decisions": 14
+    },
+    "active": 3690,
+    "verified_actions": 3915,
+    "attribution": {
+      "no_public_certificate": 3676,
+      "certified": 14
+    },
+    "cause": "One 119.64ms candidate timeout at tick 224, invalid retained. Scope-specific safety step nonzero blocks promotion despite zero own-damage in valid games; evidence output is not success."
+  },
+  "pure_backbone_ablation": {
+    "b2": {
+      "train": {
+        "version": 15,
+        "model_config": "b2c16",
+        "steps": 48,
+        "samples": 384,
+        "sampled_sources": {
+          "actual_baby_reanalysis_not_new_match": 96,
+          "practice_idle": 96,
+          "practice_patrol": 96,
+          "selfplay": 96
+        },
+        "sampled_visits_with_fire": 0,
+        "index_sha256": "be3c6634e971e8c35cdd7599fa841ffa5c2369fecff7346820b76c04be783304",
+        "params": 21845,
+        "checkpoint_sha256": "64b981c1d25925c49d51fdf8809783fdd1d96df87d4675ff9f238c38f61cf81a",
+        "checkpoint_bytes": 309107,
+        "training_seconds": 0.9847187569998823
+      },
+      "development": {
+        "valid": 16,
+        "games": 16,
+        "WDL": {
+          "loss": 16
+        },
+        "own_shots": 0,
+        "hits_on_opponent": 0,
+        "self_hits": 0,
+        "selfshot_deaths": 0,
+        "eligible_decisions": 0
+      }
+    },
+    "v17": {
+      "train": {
+        "version": 17,
+        "model_config": "b7c96h3tfrs-fson-silu",
+        "steps": 48,
+        "samples": 384,
+        "sampled_sources": {
+          "actual_baby_reanalysis_not_new_match": 96,
+          "practice_idle": 96,
+          "practice_patrol": 96,
+          "selfplay": 96
+        },
+        "sampled_visits_with_fire": 0,
+        "index_sha256": "be3c6634e971e8c35cdd7599fa841ffa5c2369fecff7346820b76c04be783304",
+        "params": 867213,
+        "checkpoint_sha256": "bccafbdf7f81d97a783f8d58ea8bc56c4390dbcd416f06b1f9fb82b395b04b41",
+        "checkpoint_bytes": 10487300,
+        "training_seconds": 21.881267687000218
+      },
+      "development": {
+        "valid": 14,
+        "games": 16,
+        "WDL": {
+          "loss": 14
+        },
+        "own_shots": 0,
+        "hits_on_opponent": 0,
+        "self_hits": 0,
+        "selfshot_deaths": 0,
+        "eligible_decisions": 0
+      }
+    }
+  },
+  "serial_v17": {
+    "note": "The original two invalid rows remain invalid. Separate serial same-seat/time repeats are diagnostics, not replacements or independent games.",
+    "outcomes": {
+      "valid": 2,
+      "games": 2,
+      "WDL": {
+        "loss": 2
+      },
+      "own_shots": 0,
+      "hits_on_opponent": 0,
+      "self_hits": 0,
+      "selfshot_deaths": 0,
+      "eligible_decisions": 0
+    }
+  },
+  "experimental_motion": {
+    "risk_gated": {
+      "valid": 16,
+      "games": 16,
+      "WDL": {
+        "loss": 16
+      },
+      "own_shots": 17,
+      "hits_on_opponent": 17,
+      "self_hits": 0,
+      "selfshot_deaths": 0,
+      "eligible_decisions": 28
+    },
+    "risk_gated_pressure": {
+      "valid": 16,
+      "wins": 0,
+      "direct_enemy_hits": 56,
+      "bounced_enemy_hits": 0,
+      "incoming_hit_events": 56,
+      "offense_hit_events": 17,
+      "own_storm_hits": 8,
+      "deaths_credited_enemy": 14,
+      "own_scored_first": 0,
+      "received_before_first_shot_or_no_request": 14,
+      "alive_enemy_hp_hist": {
+        "4": 1,
+        "3": 11,
+        "2": 4
+      }
+    },
+    "same_family_control_pressure": {
+      "valid": 16,
+      "wins": 0,
+      "direct_enemy_hits": 56,
+      "bounced_enemy_hits": 0,
+      "incoming_hit_events": 56,
+      "offense_hit_events": 11,
+      "own_storm_hits": 8,
+      "deaths_credited_enemy": 14,
+      "own_scored_first": 0,
+      "received_before_first_shot_or_no_request": 14,
+      "alive_enemy_hp_hist": {
+        "4": 4,
+        "3": 11,
+        "2": 1
+      }
+    }
+  },
+  "source_limits": [
+    "No new upstream/fork merge. Experimental branch and independently pinned controller in same account do not provide a third-party guarantee.",
+    "The source S5Q2 CI snapshot was taken while in progress, with real failures. No proof of green CI.",
+    "Conditional firing certificates are sufficient only within their stated calibrated game assumptions. More synthetic positive cases did not necessarily add any real coverage.",
+    "Pure V17 training from scratch used the original transformer config/SGD/P-V-TD and two original auxiliary terms; fixed previous search targets generated by a smaller backbone. Not a full original system or 100% port. V15/V17 received zero root policy firing visits in these 384 samples."
+  ],
+  "next": [
+    {
+      "id": "FIRE_LABELS",
+      "status": "working",
+      "accept": "Account for confirmed own shot/projectile ID/hit in full C games, source class and disjoint geometry split. Train with explicitly separated own physical/synthetic labels alongside upstream policy/value/TD. Real data need not support a positive claim."
+    },
+    {
+      "id": "PERFORMANCE",
+      "status": "open",
+      "accept": "Fix redundant evaluation while retaining exact per-step actions, source-bound clocks and complete coverage. Keep original timeout; fresh complete paired run required."
+    },
+    {
+      "id": "NATIVE_WINS",
+      "status": "open",
+      "accept": "At least multiple predeclared maps and both seats, real full-strength native Baby, zero self damage and invalids. No wins yet."
+    },
+    {
+      "id": "INDEPENDENT",
+      "status": "blocked",
+      "accept": "Current upstream drift reviewed and three candidate semantic checks actually executed by separately controlled reviewer. A staged verifier check cannot approve its candidate."
+    },
+    {
+      "id": "NN_ONLY_FIRE",
+      "status": "open",
+      "accept": "Measured nonzero real offense by trained network without public scripted motion wrapper. Do not promote a strong wrapper as NN gain."
+    }
+  ],
+  "ci_final": {
+    "run": 52237764599,
+    "conclusion": "failure",
+    "executed_jobs": 6,
+    "jobs": {
+      "evidence-contract": "success",
+      "separate-controller/semantic-probes": "failure",
+      "compare": "failure",
+      "separate-controller/independent": "failure",
+      "separate-controller/optimizer-probes": "failure",
+      "separate-controller/controller-staging": "skipped",
+      "required-verdict": "failure"
+    },
+    "controller_staging": {
+      "valid": true,
+      "run": 51934882000,
+      "job": 160572084587,
+      "commit": "27fd3badfe90f3f8547c5b0dbf6e188c4461839b",
+      "scope": "controller-staging-only",
+      "html_url": "https://github.com/wanyuan1369/KataGofork/actions/runs/51934882000/job/160572084587",
+      "step": "Validate staged controller objects (not candidate approval)"
+    },
+    "live_three_way_pass": false,
+    "independent_semantics_executed": false
+  },
+  "nonmutating_failure_review": "The original revision-3 receipt remains immutable. New read-only diagnose validates genuine artifacts, distinguishes evidence integrity from nonzero safety stage, ties the candidate 119.64ms limit failure to map/seat, and never promotes a partial result."
+}

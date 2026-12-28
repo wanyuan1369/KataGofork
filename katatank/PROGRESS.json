@@ -452,17 +452,41 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_cycle --recipe \"$PRIVATE/next-repair.json\" --store \"$PRIVATE/round-queue\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R49.json",
+      "immutable_round": "katatank/rounds/R51.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
-      "last_actual_private_round": "S4Q1",
-      "revision": 2,
-      "receipt_sha256": "10364fa08ce1272dad4160ab720cb93039487aa0d88840c34f490bed81926622"
+      "last_actual_private_round": "S5Q2",
+      "revision": 3,
+      "receipt_sha256": "18ab43413ec54ba3fb54d7c53bc287b9605038dc4d536877eddfe1ba7a45a8ab"
     },
     "constraints": [
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "S4Q1 actually consumed S3 NO_FIRE, 96 training updates and 16 valid clean real Baby losses, zero emissions across 3236 battle decisions (all outside contact range). Separate clean public motion/certification hybrid: 16 valid real losses, 11 shots and 11 hits across 6 maps, 0 own damage, at most 2 hits/game. Do not mix models, call either a win or count zero shots as strength."
+    "round_end": "S4Q1 actually consumed S3 NO_FIRE, 96 training updates and 16 valid clean real Baby losses, zero emissions across 3236 battle decisions (all outside contact range). Separate clean public motion/certification hybrid: 16 valid real losses, 11 shots and 11 hits across 6 maps, 0 own damage, at most 2 hits/game. Do not mix models, call either a win or count zero shots as strength.",
+    "current_evidence": {
+      "weight_updates": 0,
+      "code": "c17d9e06061fadad44c4c77c8af822a5142405cd",
+      "native": {
+        "valid": 15,
+        "games": 16,
+        "WDL": {
+          "loss": 15
+        },
+        "own_shots": 8,
+        "hits_on_opponent": 8,
+        "self_hits": 0,
+        "selfshot_deaths": 0,
+        "eligible_decisions": 14
+      },
+      "active": 3690,
+      "verified_actions": 3915,
+      "attribution": {
+        "no_public_certificate": 3676,
+        "certified": 14
+      },
+      "cause": "One 119.64ms candidate timeout at tick 224, invalid retained. Scope-specific safety step nonzero blocks promotion despite zero own-damage in valid games; evidence output is not success."
+    },
+    "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support."
   }
 }

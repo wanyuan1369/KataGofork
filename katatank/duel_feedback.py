@@ -135,10 +135,13 @@ def verified_tapes(manifest,base,proof,a,b,f):
 def check_stages(stagepath,stages,repair):
     expected=['paired','safety','diagnosis'] if repair==REPAIR else ['training','paired','safety','diagnosis']
     if [x['stage'] for x in stages]!=expected:raise ValueError('required stage missing, duplicated or out of sequence')
+    failed=[]
     for row in stages:
         log=stagepath.parent/(row['stage']+'.log')
         if log.is_symlink() or not log.is_file() or digest(log.read_bytes())!=row['log_sha256']:raise ValueError('bound stage log not verified: '+row['stage'])
-        if row['exit']!=0 or row['reason']!='exit':raise ValueError('nonzero stage/timeout: '+row['stage']+' '+str(row['exit']))
+        if type(row['exit']) is not int or row['reason'] not in ('exit','timeout','launch_failure'):raise ValueError('invalid stage termination record')
+        if row['exit']!=0 or row['reason']!='exit':failed.append(dict(stage=row['stage'],exit=row['exit'],reason=row['reason'],log_sha256=row['log_sha256']))
+    return failed
 def derive(manifest,base):
     req=('baseline','candidate','safety','funnel','ci','training')+ (('controls',) if 'controls' in manifest.get('files',{}) else ())
     if manifest.get('repair') in ('timing-physics-v1',REPAIR):req+=('stages',)
@@ -154,9 +157,9 @@ def derive(manifest,base):
             obj[k]=rows(b) if k in ('baseline','candidate') else json.loads(b)
         except (OSError,KeyError,ValueError) as failure:err.append(k+': '+str(failure))
     scope=manifest.get('scope','2p-development')
-    if err:return {'EVIDENCE':issue('EVIDENCE','open','; '.join(err),proof,scope)},proof,False
+    if err:return {'EVIDENCE':dict(issue('EVIDENCE','open','; '.join(err),proof,scope),integrity='unverified',execution='unknown')},proof,False
     try:
-        if 'stages' in obj:check_stages((base/proof['stages']['file']).resolve(),obj['stages'],manifest['repair'])
+        failed_stages=check_stages((base/proof['stages']['file']).resolve(),obj['stages'],manifest['repair']) if 'stages' in obj else []
         a,aa=check_rows(obj['baseline'],manifest['baseline_sha']);b,bb=check_rows(obj['candidate'],manifest['candidate_sha'])
         if len(a)!=manifest['expected_games'] or set(a)!=set(b) or len(b)<2:raise ValueError('unpaired/predeclared count')
         summ=obj['safety'];f=obj['funnel'];train=obj['training'];ci=obj['ci']
@@ -185,7 +188,15 @@ def derive(manifest,base):
         hybrid_windows=verified_tapes(manifest,base,proof,a,b,f)
         if manifest.get('repair')==REPAIR and (f.get('verified_action_decisions')!=sum(z['calls'][z['seat']] for z in b.values() if z['outcome']!='invalid') or f.get('metrics',{}).get('actual_emitted',0)!=shots):raise ValueError('hybrid action or actual spawn coverage mismatch')
         ci_ok,ci_why=verify_ci(ci,b);controls_ok=verify_controls(obj.get('controls',{}),b,base)
-        timed=aa+bb;strict=len(b)>=16 and not timed and all(z['valid'] and not z.get('unknown_projectiles') for z in details)
+        timed=aa+bb
+        failure_rows=[]
+        for arm,records in [('baseline',a),('candidate',b)]:
+            for key,z in records.items():
+                peaks=z.get('peak_ms',[])
+                over=[dict(seat=i,actor='own' if i==key[-1] else 'opponent',peak_ms=float(ms)) for i,ms in enumerate(peaks) if ms>100]
+                if z['outcome']=='invalid' or over or z.get('native_fallback_frames',0):
+                    failure_rows.append(dict(arm=arm,map_sha256=key[0],setup_sha256=key[1],seed=key[2],candidate_seat=key[-1],tick=z.get('tick'),invalid=z.get('invalid'),peak_ms=peaks,over_deadline=over,deadline_ms=100,native_fallback_frames=z.get('native_fallback_frames'),tape_file_sha256=z.get('tape_file_sha256')))
+        strict=len(b)>=16 and not timed and all(z['valid'] and not z.get('unknown_projectiles') for z in details)
         hitmaps={z['map'] for z in details if z['valid'] and z['own_shots'] and z['hit_opponent_events']};windows={z['map'] for z in details if z['valid'] and z['contact_certificate_frames']};wins=[k for k,z in b.items() if z['outcome']=='win']
         if manifest.get('repair')==REPAIR:windows=hybrid_windows
         clean=strict and self_n==0 and death==0;off=clean and len(hitmaps)>=2
@@ -193,9 +204,24 @@ def derive(manifest,base):
         is_hybrid=manifest.get('repair')==REPAIR
         if is_hybrid or manifest.get('repair')=='timing-physics-v1':states['NN_ONLY_FIRE']=(not is_hybrid and off,'Frozen-weight movement wrapper cannot prove pure-network progress.' if is_hybrid else f'Pure trained deployment: {hits} enemy hits across {len(hitmaps)} maps.')
         out={k:issue(k,'verified' if passed else 'open',why,proof,scope) for k,(passed,why) in states.items()}
+        if failed_stages:
+            # Stage logs have verified hashes, but nonzero execution is not a
+            # complete pass. All computed positives are withheld; actual
+            # failures remain visible and any earlier green gets demoted.
+            for z in out.values():
+                if z['state']=='verified':z['state']='unknown'
+            out['EVIDENCE'].update(state='open',diagnosis='Verified artifact linkage; recorded stage failure: '+json.dumps(failed_stages,sort_keys=True),integrity='verified',execution='failed')
+            if not self_n and not death:out['SELF_HIT']['state']='unknown'
+        else:out['EVIDENCE'].update(integrity='verified',execution='completed')
+        out['PERFORMANCE']['observed_failures']=failure_rows
+        if failure_rows:
+            out['PERFORMANCE']['diagnosis']+=' Recorded failure locations: '+json.dumps(failure_rows,sort_keys=True)
+            out['PERFORMANCE']['next_repair_intent']='Not implemented: profile exact candidate and opponent decisions separately around recorded map/setup/seed/seat/tick; if original partial tape exists replay only that prefix with same frozen source and parameters. Without tape, label any new serial same-map rerun as a diagnostic, not reproduction. Preserve original failure and 100 ms gate; do not substitute retry for official result.'
+        observed=dict(valid=valid,expected_games=manifest['expected_games'],WDL=dict(w),own_shots=shots,hits_on_opponent=hits,self_hits=self_n,selfshot_deaths=death,failed_stages=failed_stages)
+        for z in out.values():z['observed']=observed
         for z in out.values():z['assessment_subject']=dict(kind='frozen-own-hybrid' if is_hybrid else 'tested-network',weight=manifest['candidate_sha'],code=next(iter(b.values()))['source'].get('commit'),policy_sha256=f.get('policy_binding',{}).get('policy_sha256'))
-        return out,proof,True
-    except (ValueError,KeyError,TypeError,IndexError,OSError) as ex:return {'EVIDENCE':issue('EVIDENCE','open',str(ex),proof,scope)},proof,False
+        return out,proof,not failed_stages
+    except (ValueError,KeyError,TypeError,IndexError,OSError) as ex:return {'EVIDENCE':dict(issue('EVIDENCE','open',str(ex),proof,scope),integrity='unverified',execution='unknown')},proof,False
 def finalize(store,manifest):
     mp=Path(manifest).resolve();m=json.loads(mp.read_bytes());base=mp.parent
     rid=m.get('round_id','')
@@ -258,7 +284,13 @@ def claim(store,issue_id=None,*,scope,repair,round_id,recipe_sha256):
         v=dict(**binding,claimed_utc=stamp(),module=q['issues'][pick]['module'],acceptance=q['issues'][pick]['acceptance'])
         v['claim_id']=digest(json.dumps(v,sort_keys=True).encode());q['claims'].append(v);q['lease']=v;atomic(s/'queue.json',q);return v
 def main():
-    p=argparse.ArgumentParser();p.add_argument('action',choices=('finalize','claim','status'));p.add_argument('--store',required=True);p.add_argument('--manifest');p.add_argument('--issue');p.add_argument('--scope');p.add_argument('--repair');p.add_argument('--round-id');p.add_argument('--recipe-sha256');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=('finalize','claim','status','diagnose'));p.add_argument('--store');p.add_argument('--manifest');p.add_argument('--issue');p.add_argument('--scope');p.add_argument('--repair');p.add_argument('--round-id');p.add_argument('--recipe-sha256');a=p.parse_args()
+    if a.action=='diagnose':
+        path=Path(a.manifest).resolve();raw=path.read_bytes();m=json.loads(raw)
+        issues,proof,complete=derive(m,path.parent)
+        print(json.dumps(dict(round_id=m['round_id'],manifest_sha256=digest(raw),diagnostic_only=True,complete=complete,issues=issues,evidence=proof),ensure_ascii=False,indent=2))
+        raise SystemExit(0 if complete else 2)
+    if not a.store:p.error('--store required except for read-only diagnose')
     r=finalize(a.store,a.manifest) if a.action=='finalize' else claim(a.store,a.issue,scope=a.scope,repair=a.repair,round_id=a.round_id,recipe_sha256=a.recipe_sha256) if a.action=='claim' else meta(Path(a.store))
     print(json.dumps(r,ensure_ascii=False,indent=2))
     if a.action=='finalize' and not r['complete']:raise SystemExit(2)

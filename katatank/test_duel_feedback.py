@@ -178,3 +178,29 @@ class Feedback(unittest.TestCase):
     self.assertFalse(receipt['complete'])
     self.assertEqual([c.args[0][2] for c in run.call_args_list],['katatank.duel_public_guide','katatank.duel_safety_gate','katatank.duel_hybrid_funnel'])
     self.assertEqual(json.loads((self.d/'hybrid'/'frozen-weight-origin.json').read_bytes())['optimizer_steps'],0)
+
+ def test_stage_failure_preserves_observed_and_withholds_positive(self):
+    self.hybrid_fixture('stage_error');r=finalize(self.s,self.p)
+    self.assertFalse(r['complete']);self.assertEqual(r['issues']['EVIDENCE']['integrity'],'verified')
+    self.assertEqual(r['issues']['EVIDENCE']['execution'],'failed')
+    self.assertEqual(r['issues']['PERFORMANCE']['state'],'unknown')
+    self.assertEqual(r['issues']['SELF_HIT']['state'],'unknown')
+    self.assertEqual(r['issues']['NATIVE_WINS']['observed']['WDL'],{'win':16})
+    self.assertFalse(r['closed'])
+ def test_stage_integrity_failure_not_execution_failure(self):
+    self.hybrid_fixture('log_mismatch');r=finalize(self.s,self.p)
+    self.assertEqual(r['issues']['EVIDENCE']['integrity'],'unverified')
+    self.assertEqual(r['issues']['EVIDENCE']['execution'],'unknown')
+    self.assertNotIn('observed',r['issues']['EVIDENCE'])
+ def test_nonzero_stage_dry_run_does_not_change_receipt(self):
+    m=self.hybrid_fixture('stage_error');r=finalize(self.s,self.p)
+    before=(self.s/'receipt-a.json').read_bytes();queue=(self.s/'queue.json').read_bytes()
+    issues,proof,complete=derive(m,self.d)
+    self.assertFalse(complete);self.assertEqual(issues['EVIDENCE']['execution'],'failed')
+    self.assertEqual(before,(self.s/'receipt-a.json').read_bytes());self.assertEqual(queue,(self.s/'queue.json').read_bytes())
+ def test_stage_failure_keeps_observed_self_hit(self):
+    m=self.hybrid_fixture('stage_error')
+    safety=json.loads((self.d/'safety').read_bytes());safety['details'][0]['self_hit_events']=[{}];safety['self_hits']=1
+    raw=enc(safety);(self.d/'safety').write_bytes(raw);m['files']['safety']['sha256']=H(raw);atomic(self.p,m)
+    r=finalize(self.s,self.p)
+    self.assertEqual(r['issues']['SELF_HIT']['state'],'open');self.assertEqual(r['issues']['SELF_HIT']['observed']['self_hits'],1)
