@@ -277,6 +277,116 @@
         "first_game_enemy_shots": 0,
         "event_log_sha256": "a5c1c74136fd8f7dada48c7d49b7b62c3f97f2a11cefb5b02886a70dc6aac3ac",
         "frame_state": "instrumented and canonical full bytes identical at every decision"
+      },
+      "timing_funnel": {
+        "active_decisions": 3218,
+        "raw": {
+          "raw_prefers_fire": 0,
+          "certified": 0,
+          "masked_prefers_fire": 0,
+          "actual_requested": 0,
+          "spawned": 0,
+          "certified_but_not_requested": 0,
+          "certified_ready_but_not_requested": 0,
+          "would_be_ready_if_requested": 3218
+        },
+        "causes": {
+          "outside_contact_distance_even_if_aimed": 3218
+        },
+        "trace_sha256": "7aae26adf09a260e07999943b0a117d73797657aaf84776926f88afd091d1ba1",
+        "training_root_fire_visits": 0
+      },
+      "stronger_coverage": {
+        "v1_no_fire": {
+          "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+          "safety_gate": "sample_pass",
+          "games": 16,
+          "valid": 16,
+          "WDL": {
+            "loss": 16
+          },
+          "own_shots": 0,
+          "self_hits": 0,
+          "hits_on_opponent": 0,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 0
+        },
+        "unprotected_s2": {
+          "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+          "safety_gate": "failed",
+          "games": 16,
+          "valid": 16,
+          "WDL": {
+            "loss": 16
+          },
+          "own_shots": 182,
+          "self_hits": 60,
+          "hits_on_opponent": 0,
+          "selfshot_deaths": 10,
+          "eligible_decisions": 0
+        },
+        "v2_partial": {
+          "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+          "safety_gate": "failed",
+          "games": 16,
+          "valid": 15,
+          "WDL": {
+            "loss": 15
+          },
+          "own_shots": 3,
+          "self_hits": 0,
+          "hits_on_opponent": 3,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 5
+        },
+        "v2_learned_head": {
+          "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+          "safety_gate": "sample_pass",
+          "games": 16,
+          "valid": 16,
+          "WDL": {
+            "loss": 16
+          },
+          "own_shots": 1,
+          "self_hits": 0,
+          "hits_on_opponent": 1,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 3
+        },
+        "complete_flight": {
+          "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+          "safety_gate": "sample_pass",
+          "games": 16,
+          "valid": 16,
+          "WDL": {
+            "loss": 16
+          },
+          "own_shots": 9,
+          "self_hits": 0,
+          "hits_on_opponent": 9,
+          "selfshot_deaths": 0,
+          "eligible_decisions": 15
+        }
+      },
+      "head_fixture": {
+        "before": {
+          "rows": 96,
+          "safe_prefer_fire": 0,
+          "unsafe_prefer_hold": 0,
+          "mean_safe": 0.5,
+          "mean_unsafe": 0.5,
+          "brier": 0.25
+        },
+        "after": {
+          "rows": 96,
+          "safe_prefer_fire": 48,
+          "unsafe_prefer_hold": 48,
+          "mean_safe": 0.9733329922578543,
+          "mean_unsafe": 0.03374589444943318,
+          "brier": 0.0009250992666045545
+        },
+        "train_rows": 128,
+        "fixture_only": true
       }
     },
     "blockers": [
@@ -290,6 +400,12 @@
       "All 751 sparring return targets were loss. Search alone did not fix this. New development requires positive and negative ground truth from genuine games and multiple strength levels."
     ],
     "next": [
+      {
+        "id": "NO_FIRE",
+        "state": "open",
+        "target": "duel_fire_funnel, duel_timing, duel_forward_cert, duel_flight_oracle",
+        "acceptance": "Cause missing shots from unmasked intent through proven geometry to emitted events. Obtain repeatable native Baby hits and wins without own damage or invalid games. Passing paired synthetic examples is insufficient."
+      },
       {
         "id": "T47-hard-safety",
         "state": "implemented_pending_broad_validation",
@@ -332,6 +448,17 @@
         "task": "Independent authority must approve a scope-specific ref/SHA for controller review. Keep current controller intact and avoid claiming third-party certification."
       }
     ],
-    "failure_repaired": "First sparring save failed: tank_config_name is not retained in the trainer object. Fixed by reading the verified base checkpoint and preserving opponent map history in both player-specific and generic split fields. Reanalysed the four existing tapes rather than counting new matches."
+    "failure_repaired": "First sparring save failed: tank_config_name is not retained in the trainer object. Fixed by reading the verified base checkpoint and preserving opponent map history in both player-specific and generic split fields. Reanalysed the four existing tapes rather than counting new matches.",
+    "next_round_protocol": {
+      "entry": "python -m katatank.duel_cycle --recipe \"$PRIVATE/next-repair.json\" --store \"$PRIVATE/round-queue\"",
+      "latest": "katatank/rounds/LATEST.json",
+      "immutable_round": "katatank/rounds/R48.json",
+      "queue": "private/round-queue/queue.json",
+      "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes."
+    },
+    "constraints": [
+      "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
+      "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
+    ]
   }
 }

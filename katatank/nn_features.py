@@ -111,9 +111,19 @@ def encode_public(obs,configuration):
     if not terminal:
         from katatank.duel_safe_fire import profile,contact,allowed
         guarded=profile()!='unrestricted' and n==2 and not prep
-        cert=contact(obs,configuration) if guarded else False
+        use_wide=guarded and profile() in ('forward-contact-2p-v2','locked-flight-2p-v3')
+        locked=guarded and profile()=='locked-flight-2p-v3';live_own=locked and any(b['ownerId']==me['id'] for b in obs['bullets'])
+        if use_wide:
+            from katatank.duel_forward_cert import certifier
+            gate=certifier(obs,configuration)
+        if locked and not live_own:
+            from katatank.duel_flight_oracle import full_flight
+            extra=full_flight(obs,configuration)[0]
+        else:extra=False
+        cert=contact(obs,configuration) if guarded and not use_wide else False
         for a in legal_actions(obs):
-            if not guarded or allowed(a,cert):legal[ACTIONS.index(a)]=True
+            if live_own and (a.get('move',0)!=0 or a.get('fire',False)):continue
+            if not guarded or not a.get("fire",False) or (gate(a) if use_wide else allowed(a,cert)) or (extra and not a['move'] and not a['turn']):legal[ACTIONS.index(a)]=True
     iy,ix=valid_cell(me["x"],me["y"])
     if not np.isfinite(glob).all() or not np.isfinite(sp).all():raise ValueError("nonfinite public features")
     return sp,glob,legal,iy*POS_LEN+ix,prep

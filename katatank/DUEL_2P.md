@@ -112,3 +112,44 @@ Baby matches. Its split is private map index 3 self-play, 4 and 5 practice,
 claimed when original tapes are reanalysed. The scripted actors are NOT
 competitive Baby substitutes. The mix itself is an explicit port adaptation,
 not an algorithm copied from KataGo.
+
+## Executable next-round protocol
+
+The project owner allows reference to public high-level play and selected
+initial parameters only with attribution, referee verification and independent
+testing. This round used no Baby parameters or weights. Its taped actions
+merely reproduce already played games; learner labels come from our search,
+actual terminal scores, or isolated physics counterfactuals.
+
+From the repository root, run the following with absolute private paths:
+```sh
+python -m katatank.duel_feedback status --store "$PRIVATE/round-queue"
+python -m katatank.duel_cycle --recipe "$PRIVATE/next-repair.json" --store "$PRIVATE/round-queue"
+```
+The reviewed `timing-physics-v1` recipe consumes an open NO_FIRE claim, trains
+the fire/hold contrast, runs native paired games, verifies own-shot events,
+derives per-decision attribution, hashes each artifact, then finishes its
+receipt even if a gate is red. It never modifies source, remote repos or
+rankings by itself. Run files use exclusive directories. When a new repair
+requires code, use a separately reviewed development branch and negative tests,
+then bind that source to the new queue receipt. Claims alone do not close issues.
+Independent scope authorization and live-source divergence may still block release.
+
+- `duel_fire_funnel`: raw, unmasked network intent vs effective actions,
+  ordered mutually exclusive window failures, actual requests and emitted
+  projectiles. Cooldown/available slots are **offline diagnostics only**.
+  Deployment has no root searches in an NN-only run: those visit counts are
+  **absent**, not made up. Training NPZ root visits are summarized separately.
+- `duel_timing`: a new, explicitly port-specific binary timing objective on
+  the existing head along with the actual KataGo policy/value/TD and optimizer.
+  `duel_timing_head` separately fits own public geometric features. Isolated
+  synthetic tests are not native-opponent wins.
+- `forward-contact-2p-v2` bounds all possible four release frames and
+  short-flight opponent reach before any bounce. `locked-flight-2p-v3`
+  also allows stationary releases verified for the complete possible life
+  for every release frame on a synthetic world rebuilt exclusively from public
+  observations and the pinned calibrated game's C rules. It requires the
+  shooter not to move until that own projectile disappears. Enemy reach after
+  each frame includes all four wall projection passes; uncertain paths abstain.
+  Unsupported, unverified server rules are excluded. Both profiles are
+  experiments and cannot be promoted on safety alone.

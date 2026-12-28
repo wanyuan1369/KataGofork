@@ -1,0 +1,14 @@
+{
+  "round": "R48",
+  "path": "katatank/rounds/R48.json",
+  "sha256": "558faa80560ad302334abdae44af19e017f5a0ce332bf0a5119adca1dd4ea92b",
+  "release": "BLOCKED",
+  "open_task_ids": [
+    "never_fired",
+    "real_offense",
+    "not_blind",
+    "independent"
+  ],
+  "private_verified_queue_seed": "S3-frozen-2P",
+  "status": "research only; not an online win"
+}

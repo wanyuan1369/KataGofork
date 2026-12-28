@@ -7,7 +7,7 @@ import math,os
 PROFILE='instant-contact-2p-v1'
 def profile():
     mode=os.environ.get('KATATANK_FIRE_PROFILE','unrestricted')
-    if mode not in ('unrestricted',PROFILE):raise ValueError('unknown fire profile')
+    if mode not in ('unrestricted',PROFILE,'forward-contact-2p-v2','locked-flight-2p-v3'):raise ValueError('unknown fire profile')
     return mode
 def point_segment(x,y,ax,ay,bx,by):
     dx,dy=bx-ax,by-ay;n=dx*dx+dy*dy

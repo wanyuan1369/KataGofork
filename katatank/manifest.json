@@ -231,7 +231,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "ab7c128f4e2f96c54cb3f4d4f13648ed0fa3dcfe"
+      "oid": "7cf4124a1321cfc0936a0bb95492a718401df3c9"
     }
   },
   "katatank/INDEPENDENT_AUDIT.md": {
@@ -291,7 +291,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "bc12539a6daf09ccd02793200db63c1791337d7d"
+      "oid": "b9b906a890e82229ca0747a0af3a0b5987ca7cfe"
     }
   },
   "katatank/FPU_PORT.md": {
@@ -591,7 +591,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "9c9fdfc1952615606aa09406f9cc686e54008983"
+      "oid": "ae7f0ecc40c449e9302fa721828fb2e719a7bd35"
     }
   },
   "katatank/nn_model.py": {
@@ -741,7 +741,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "362d2715d3206d08dc0fc2b78f83332e51a4ecb7"
+      "oid": "4b5c4f7dbf65775b0f1484e3f1816520422df8d5"
     }
   },
   "katatank/trainer_smoke.py": {
@@ -771,7 +771,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "4b37759bd2ab53f81167f1360a91e5cc0d0e3896"
+      "oid": "027d91aa48dda098153c925907284c1327429c53"
     }
   },
   "katatank/checkpoint_smoke.py": {
@@ -1271,7 +1271,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "22ab9c89cb453a1f1463003d01880990ff6fc65f"
+      "oid": "5ef5963f482e7f94dd66e36f0fcb64ec3ab521da"
     }
   },
   "katatank/DUEL_2P.md": {
@@ -1281,7 +1281,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "73994bbacc4f09a9b6b0834fe47fb4c1b5c26b7a"
+      "oid": "1500823435c65988e4e5ae20bfe8c359123c802f"
     }
   },
   "katatank/baby7_worker.py": {
@@ -1421,7 +1421,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "1bf390b3f49af199537bb0fc0b5e5caf9dec6cd9"
+      "oid": "e8d6e733f061943275f806dcf4f949b3dcf63a75"
     }
   },
   "katatank/duel_safety_gate.py": {
@@ -1431,7 +1431,7 @@
     "object": {
       "mode": "100644",
       "type": "blob",
-      "oid": "9136c6e702744f50996eef76a5270bb55d7fb6c3"
+      "oid": "a070370e679583c88af5ad1ebb80c8631d3f02e3"
     }
   },
   "katatank/test_duel_fire_certificate.py": {
@@ -1452,6 +1452,156 @@
       "mode": "100644",
       "type": "blob",
       "oid": "b1f4bb2255f4388bf29c1628cf767353372b8ca6"
+    }
+  },
+  "katatank/duel_cycle.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6b6ae0c1cf8d83654076883572656e162dc96a5a"
+    }
+  },
+  "katatank/duel_feedback.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7be37439729e437596f679e9c55858005f303c57"
+    }
+  },
+  "katatank/duel_fire_funnel.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d60ed56c914248851a446dc7055040a52028c82b"
+    }
+  },
+  "katatank/duel_flight_oracle.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5a2c077b2139cfa495cbccf50da9e1afc18a2fa5"
+    }
+  },
+  "katatank/duel_forward_cert.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6905beb25e90eecad6f958dd8ead3e74a0dd3da7"
+    }
+  },
+  "katatank/duel_public_guide.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "21ea091d866d04d3d144a646aa79381898c3697f"
+    }
+  },
+  "katatank/duel_round.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c39629d76b3f5c32c6c1f75ad361879e76f8976a"
+    }
+  },
+  "katatank/duel_timing.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7f4742dd754c4161e76311a8a6055d7624b64d63"
+    }
+  },
+  "katatank/duel_timing_head.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2ec83146bf1dac9ec265f6da8938c86aca60a043"
+    }
+  },
+  "katatank/rounds/LATEST.json": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4d0079c93fab95dfd3902069b39258239674f061"
+    }
+  },
+  "katatank/rounds/R48.json": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "2c92063b43d7931b6ce22e57f7ed17622c65ea5c"
+    }
+  },
+  "katatank/test_duel_feedback.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5aba812fa871f9ec43aa5f339284c76e83f467ec"
+    }
+  },
+  "katatank/test_duel_flight_oracle.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "3723357108d9666a4b024686b61fad7aa7ef5430"
+    }
+  },
+  "katatank/test_duel_forward_cert.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7ae493e00048f94a7f15f9d0ed9ba05a8fb1787d"
+    }
+  },
+  "katatank/test_duel_round.py": {
+    "status": "A",
+    "reason": "2P timing and self-fire evidence, provenance checks or executable follow-up.",
+    "reference": "Upstream KataGo, calibrated Tank Arena rules and private corpus. See DUEL_2P.md and rounds/R48.json.",
+    "object": {
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4aedfe797211ba70276d1102934dd70d8fdddf93"
     }
   }
 }

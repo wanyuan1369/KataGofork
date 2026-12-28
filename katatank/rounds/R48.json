@@ -1,0 +1,196 @@
+{
+  "schema": "katatank-round-evidence-v1",
+  "scope": "2P offline, practical scope only; numeric fixture and true-match metrics kept separate",
+  "release": "BLOCKED",
+  "evidence": {
+    "s3": {
+      "file": "mixed-s3/report.json",
+      "sha256": "82bc32690d17b839ec5d4882b2639fca0a96214b1a872dd5c7cd3daaa6b748e7"
+    },
+    "s3_per_decision": {
+      "file": "funnel-s3/report.json",
+      "sha256": "3d2af5fd3ad413590da8b35d8f5f6ffd6ec47d57dbad3d4c47019ea7245e4a52"
+    },
+    "timing_backbone": {
+      "file": "timing-s4/report.json",
+      "sha256": "62857bb3299b4dcbdb408df95157df5e5050a609fff86ade8798d8ca812d6e89"
+    },
+    "timing_shape": {
+      "file": "timing-head/head.json",
+      "sha256": "ac15839720b2e4d71e3f776086018c5b15b7703f725ea4140095823178f33118"
+    },
+    "s3_native": {
+      "file": "mixed-s3-verdict.json",
+      "sha256": "e971898f9e76f4e0fd14889202926ca2893362532285011fbee01a6ba13e74b0"
+    },
+    "timing_native": {
+      "file": "timing-s4-verdict.json",
+      "sha256": "e971898f9e76f4e0fd14889202926ca2893362532285011fbee01a6ba13e74b0"
+    },
+    "timing_hybrid": {
+      "file": "timing-guide-verdict.json",
+      "sha256": "108ad34406e6ef8508e0838a2cd65bfd7dec4c1d8b7a6a2eb79a1c6b3f2c644e"
+    },
+    "full_flight": {
+      "file": "flight-sniper-verdict.json",
+      "sha256": "1b6afbdc3080290cde8df9cf40bd2b80f80fe17a16302470c9572f47f9fb438e"
+    }
+  },
+  "results": {
+    "s3_nn": {
+      "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+      "safety_gate": "sample_pass",
+      "games": 16,
+      "valid": 16,
+      "WDL": {
+        "loss": 16
+      },
+      "own_shots": 0,
+      "self_hits": 0,
+      "hits_on_opponent": 0,
+      "selfshot_deaths": 0,
+      "eligible_decisions": 0
+    },
+    "s4_nn": {
+      "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+      "safety_gate": "sample_pass",
+      "games": 16,
+      "valid": 16,
+      "WDL": {
+        "loss": 16
+      },
+      "own_shots": 0,
+      "self_hits": 0,
+      "hits_on_opponent": 0,
+      "selfshot_deaths": 0,
+      "eligible_decisions": 0
+    },
+    "s4_plus_public_guide_plus_timing_head": {
+      "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+      "safety_gate": "sample_pass",
+      "games": 16,
+      "valid": 16,
+      "WDL": {
+        "loss": 16
+      },
+      "own_shots": 1,
+      "self_hits": 0,
+      "hits_on_opponent": 1,
+      "selfshot_deaths": 0,
+      "eligible_decisions": 3
+    },
+    "full_flight_sniper_hybrid": {
+      "scope": "finite offline development only. Hard safety alone does not establish useful offense.",
+      "safety_gate": "sample_pass",
+      "games": 16,
+      "valid": 16,
+      "WDL": {
+        "loss": 16
+      },
+      "own_shots": 9,
+      "self_hits": 0,
+      "hits_on_opponent": 9,
+      "selfshot_deaths": 0,
+      "eligible_decisions": 15
+    }
+  },
+  "real_mixture": {
+    "selfplay": {
+      "count": 240,
+      "points_hist": {
+        "0.0": 120,
+        "100.0": 120
+      }
+    },
+    "practice": {
+      "count": 240,
+      "points_hist": {
+        "0.0": 137,
+        "100.0": 103
+      }
+    },
+    "baby": {
+      "count": 240,
+      "points_hist": {
+        "0.0": 240
+      }
+    }
+  },
+  "reasons": {
+    "outside_contact_distance_even_if_aimed": 3218
+  },
+  "raw_fire_metrics": {
+    "raw_prefers_fire": 0,
+    "certified": 0,
+    "masked_prefers_fire": 0,
+    "actual_requested": 0,
+    "spawned": 0,
+    "certified_but_not_requested": 0,
+    "certified_ready_but_not_requested": 0,
+    "would_be_ready_if_requested": 3218
+  },
+  "raw_fire_probability": 0.46793172425591034,
+  "timing_backbone_holdout": {
+    "before": {
+      "n": 80,
+      "mean_safe": 0.5745362028479576,
+      "mean_selfhit": 0.5739556655287743,
+      "brier": 0.2552254060979027,
+      "safe_prefer_fire": 40,
+      "selfhit_prefer_hold": 0
+    },
+    "after": {
+      "n": 80,
+      "mean_safe": 0.5712169468402862,
+      "mean_selfhit": 0.5700939282774925,
+      "brier": 0.25445897470802514,
+      "safe_prefer_fire": 40,
+      "selfhit_prefer_hold": 0
+    }
+  },
+  "timing_geometry_holdout": {
+    "before": {
+      "rows": 96,
+      "safe_prefer_fire": 0,
+      "unsafe_prefer_hold": 0,
+      "mean_safe": 0.5,
+      "mean_unsafe": 0.5,
+      "brier": 0.25
+    },
+    "after": {
+      "rows": 96,
+      "safe_prefer_fire": 48,
+      "unsafe_prefer_hold": 48,
+      "mean_safe": 0.9733329922578543,
+      "mean_unsafe": 0.03374589444943318,
+      "brier": 0.0009250992666045545
+    }
+  },
+  "next": [
+    {
+      "id": "never_fired",
+      "state": "open",
+      "task": "Run duel_fire_funnel: rank raw prior, quantify safe-window coverage, action selection, cooldown/slots and actual emitted projectiles; train positive physical timing windows."
+    },
+    {
+      "id": "real_offense",
+      "state": "open",
+      "task": "Generate safe attacking/approach experience and train on own native referee outcomes, mixed real self-play + graduated practice + unmodified Baby. Re-run frozen mirrored development and timing; never count fixtures or a different policy as a real win."
+    },
+    {
+      "id": "not_blind",
+      "state": "open",
+      "task": "Keep formal holdout unopened until every development gate and source reviewer clears."
+    },
+    {
+      "id": "independent",
+      "state": "blocked",
+      "task": "Separate pinned controller rejects experimental ref before semantic tests. Require an independently approved exact ref/SHA. Keep live upstream drift red; do not weaken guard or modify pristine master."
+    }
+  ],
+  "constraints": [
+    "Use only cloud CPU, no official games or submissions.",
+    "Do not copy, rename or tune Baby source, architecture, policy, model weights or action outputs into own strategy. Public high-level references and selected initial parameters are allowed if separately cited, independently justified against referee physics and compared with an independently trained/held-out version. No Baby parameter was used for this round.",
+    "No hidden referee data in actor. No issue, timing loss or source drift may be silently dropped or relabelled."
+  ]
+}

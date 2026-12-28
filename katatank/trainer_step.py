@@ -150,7 +150,7 @@ class TrainerStep:
         exec(compile(init,SOURCE+":939","exec"),self.env)
         self.swa_model=self.env["swa_model"]
         self.swa_update=compile(update,SOURCE+":1920","exec")
-    def step(self,data,td,rows):
+    def step(self,data,td,rows,*,timing_batch=None):
         import torch
         from katago.train.trainloop_helpers import clip_gradients_and_record
         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
@@ -161,6 +161,11 @@ class TrainerStep:
             from katago.train.metrics_logging import accumulate_metrics
             norm_metrics=Metrics.get_model_norm_metrics(self.model)
         loss=.930*parts[0]+.6*parts[1]+.6*parts[2]+sum(parts[3:])
+        if timing_batch is not None:
+            from katatank.duel_timing import timing_logits
+            timing_score,labels=timing_logits(self.model,timing_batch)
+            if len(labels)!=self.batch_size or not ((labels==0)|(labels==1)).all():raise ValueError("unverified timing target")
+            loss=loss+torch.nn.functional.binary_cross_entropy_with_logits(timing_score,labels,reduction="sum")
         if not torch.isfinite(loss):raise RuntimeError("nonfinite loss")
         loss.backward()
         if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in self.model.parameters()):raise RuntimeError("nonfinite gradient")

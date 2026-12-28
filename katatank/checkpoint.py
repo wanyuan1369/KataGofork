@@ -169,7 +169,7 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
                 raise ValueError("invalid map history")
             t.state[key]=ids
     if "tank_fire_profile" in s:
-        if s["tank_fire_profile"] not in ("unrestricted","instant-contact-2p-v1"):raise ValueError("invalid action profile")
+        if s["tank_fire_profile"] not in ("unrestricted","instant-contact-2p-v1","forward-contact-2p-v2","locked-flight-2p-v3"):raise ValueError("invalid action profile")
         t.state["tank_fire_profile"]=s["tank_fire_profile"]
     if s.get("tank_unknown_history") or (legacy and samples):t.state["tank_unknown_history"]=True
     t.state["global_step_samples"]=samples
