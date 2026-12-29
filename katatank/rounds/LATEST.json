@@ -1,7 +1,7 @@
 {
-  "round": "R133",
-  "path": "katatank/rounds/R133.json",
-  "sha256": "246c5db3ea759c9cc8f335c17b43e6562d7ceff9b4a800b90f43c522523c56e3",
+  "round": "R134",
+  "path": "katatank/rounds/R134.json",
+  "sha256": "c4dad02c296fbcf6820390a4cc3897d840a0553d71dec3e499d391d03a6b18ce",
   "release": "BLOCKED",
   "open_task_ids": [
     "ORDINARY_LONG_RANGE_TRANSFER",

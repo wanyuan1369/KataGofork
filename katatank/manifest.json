@@ -492,7 +492,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "dcc58a2ce1989b74aa8c07bce5fc40e5ec1ad39b",
+      "oid": "2e3d44e7ff7bb75b2ea5c0b6bd9288a5528a3705",
       "type": "blob"
     },
     "previous_reviews": [
@@ -729,10 +729,19 @@
         },
         "reason": "Expose true small active improvement distinct from Baby and failed data transfer",
         "reference": "R124 and R125 independent evidence"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "dcc58a2ce1989b74aa8c07bce5fc40e5ec1ad39b",
+          "type": "blob"
+        },
+        "reason": "Accurate blocked stage and next-round pointer to 64 actual observations and failed full native tests",
+        "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting"
       }
     ],
-    "reason": "Accurate blocked stage and next-round pointer to 64 actual observations and failed full native tests",
-    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "reason": "Expose verified historical first-window asymmetry, no new win, current feedback anchor",
+    "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -833,6 +842,16 @@
     },
     "reason": "Full actual natural own-rival results and independently confirmed event attribution, no promotion",
     "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/R134_ACTUAL_FIRST_WINDOW_ASYMMETRY.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "d5f1e0472c38427d3d61b9433f5dae875b8ea8c9",
+      "type": "blob"
+    },
+    "reason": "Record independent exact original virtual-game first-window replay and limited scope",
+    "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -3031,6 +3050,36 @@
     "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
     "status": "A"
   },
+  "katatank/duel_r134_asymmetry_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "8449bdd675e2ebbcccec0adf76fefe185ac7d51a",
+      "type": "blob"
+    },
+    "reason": "Check actual 14 prior complete tapes, both-seat first-window reports, 720 independent candidate predicates",
+    "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
+    "status": "A"
+  },
+  "katatank/duel_r134_causal.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "1649e66c2c65a44107e605a436c25621a2b1a66c",
+      "type": "blob"
+    },
+    "reason": "Reproduce actual exact prior source public short-cert first refusal reasons and historical same-state divergence",
+    "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
+    "status": "A"
+  },
+  "katatank/duel_r134_dual_gate.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "2da5d6046139aecf5bed0c6ba2aceb8c63e4fc2c",
+      "type": "blob"
+    },
+    "reason": "Recompute both seats public legality on actual selected prior original-C observed first windows",
+    "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
+    "status": "A"
+  },
   "katatank/duel_r63_diagnose.py": {
     "object": {
       "mode": "100644",
@@ -4151,7 +4200,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "3a2fbd144e6052040ba5d4a5a1da3926a1aa9f8c",
+      "oid": "bc0a151ba23c77c81ce8249323bacd4bbafdd6b4",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4388,10 +4437,19 @@
         },
         "reason": "Enroll actual original schedule and temperature course nonpromoting receipt",
         "reference": "R125 planner actual 59 observations"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "3a2fbd144e6052040ba5d4a5a1da3926a1aa9f8c",
+          "type": "blob"
+        },
+        "reason": "Register five new typed nonpromoting actual evidence validators",
+        "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting"
       }
     ],
-    "reason": "Register five new typed nonpromoting actual evidence validators",
-    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "reason": "Enroll independently validated R134 nonpromoting observation into actual feedback planner",
+    "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -5547,7 +5605,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "d9053f934bd83388681280c058601092c7ca7248",
+      "oid": "e54656ad0e1d79cdac58bb1de7908934a498c17e",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5793,10 +5851,19 @@
         },
         "reason": "Point immutable blocked R125 without changing accepted main queue",
         "reference": "Actual duel_resume_evidence verification"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "d9053f934bd83388681280c058601092c7ca7248",
+          "type": "blob"
+        },
+        "reason": "Immutable R133 chain link to R132 and exact main-queue anchor",
+        "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting"
       }
     ],
-    "reason": "Immutable R133 chain link to R132 and exact main-queue anchor",
-    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "reason": "Link immutable R134 evidence to correct prior and preserved private queue",
+    "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -5878,6 +5945,16 @@
     },
     "reason": "Content-addressed full natural R133 traces, independent original-C audit and actual next plan",
     "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/rounds/R134.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "b9f0f867c03ef46fd0e61b4dd332ceea60ad49cf",
+      "type": "blob"
+    },
+    "reason": "Bind all actual exact first-window replay, independent evidence and 65-observation plan by content hash",
+    "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
