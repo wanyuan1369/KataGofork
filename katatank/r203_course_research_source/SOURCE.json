@@ -1,0 +1,18 @@
+{
+  "schema": "katatank-r203-course-stage-research-source-v1",
+  "source_sha": "33bfeeadc035d42a9ec781ed8248eb3b91d6f2d5ad4308fbe8bbb2cfb30a2062",
+  "registration_sha": "462be8876a74fd2d9386d8e86b2951080ffa4ba2dc2aea10d649c506463d5ba8",
+  "fixture_sha": "2b1a6f8126743f6aae1de300897dd951ae24a0f96054de94090c33a2767f5dea",
+  "independent_technical_review_sha": "3e8a49292529e7169832ebccd60cd3751ffcf93caedf7111dfdbd430c08141b9",
+  "gate_detail_sha": "9ba008aaf1c0f0100fdb5d2f2497062e4d797ca0b3c00a75855be000b20ed32b",
+  "course_authorization_sha": "96cf55527992ac29f714d3e4c2992b9d415ed6983ac85053a7c587c340605607",
+  "files": {
+    "generate.py": "33bfeeadc035d42a9ec781ed8248eb3b91d6f2d5ad4308fbe8bbb2cfb30a2062",
+    "schedule-only.diff": "33b270fb2454bf0917ec46b7b2ff6c8350337661122c913730950e4e4cc2b4bd",
+    "schedule_patch.py": "bd8c9df9e734acdc758f2253e2b3c0f1c1375472b42eca2ac9df07d7c11a9da6",
+    "source-plan.md": "9ff83d5fc7b61177dc742553366fc132b67745a7eae6a94ceca504d7395956d2",
+    "gate.json": "877c4d16aa002d813fe844523bd3e5dc50e09cd49e62e2fa2dc93acef1e7aba2",
+    "gate-detail.json": "9ba008aaf1c0f0100fdb5d2f2497062e4d797ca0b3c00a75855be000b20ed32b"
+  },
+  "scope": "Exact isolated teacher-only generator, registered six batches of eight fixed complete games. Path and prefix libfile_fixture_not_real are literal fixture placeholders, no private identifiers or held geometry. Guide soft prior treatment only; original cap/PUCT/target preserved, no held/Baby data. Actual stage results separately audited and gate before training."
+}

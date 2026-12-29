@@ -400,15 +400,15 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R201.json",
+      "immutable_round": "katatank/rounds/R202.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
       "revision": 5,
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
-      "side_observations": 117,
-      "next_review": "r201-onehundredseventeen-next.json (actual 78 open tasks, no deployment)",
+      "side_observations": 120,
+      "next_review": "r202-onehundredtwenty-next.json (actual 78 open tasks, no deployment)",
       "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md"
     },
     "constraints": [
@@ -417,7 +417,7 @@
     ],
     "round_end": "R159 actual paired original terminal training and independently disclosed new ordinary assessment still completely fail. No default action-grid or experimental execution adoption; R160+ separate real ongoing stronger raw-response research remains pending independent complete admission.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R201.json",
+    "latest_evidence_ledger": "katatank/rounds/R202.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -565,7 +565,7 @@
         0
       ],
       "R158共同严格有效": 0,
-      "side_receipts": 117,
+      "side_receipts": 120,
       "research_open": 78,
       "external_controller_approved": false,
       "live": "BLOCKED",
@@ -861,7 +861,42 @@
       "R203_actual24_no_exclusion": true,
       "R203_actual_current_scalar_same": true,
       "R203_actual_reader_full_recovery_integrated": false,
-      "R201_direction": "No more blind retention/dose variants. Review actual owned effective fire/PVT/value sign and terminal TD/optimizer evidence without held data. Root-approved conditional prereg6 new authored training-course maps×both×two actual own responders×guide/control 48 full natural; enforce true source and writer-pure-active gates before training, retain all failed/late keys; standard and Baby independent validation only with genuine evidence."
+      "R201_direction": "No more blind retention/dose variants. Review actual owned effective fire/PVT/value sign and terminal TD/optimizer evidence without held data. Root-approved conditional prereg6 new authored training-course maps×both×two actual own responders×guide/control 48 full natural; enforce true source and writer-pure-active gates before training, retain all failed/late keys; standard and Baby independent validation only with genuine evidence.",
+      "R201_training_rows": 10024,
+      "R201_training_battle_rows": 9544,
+      "R201_training_legal_fire_rows": 71,
+      "R201_training_fire_visit_rows": 36,
+      "R201_training_fire_visits": 94,
+      "R201_training_actual_emitted": 18,
+      "R201_training_actual_hits": 18,
+      "R201_training_cooldown_unemitted": 9,
+      "R201_training_strict_preinjury_hits": 10,
+      "R201_training_selfhits": 0,
+      "R201_training_fire_clean_positive_rows": 22,
+      "R201_training_fire_clean_positive_games": 3,
+      "R201_training_strong_clean_positive_games": 1,
+      "R201_training_fit_fire_rows": [
+        11,
+        3,
+        3
+      ],
+      "R204_value_same_actual_rows": 10024,
+      "R204_value_models": 7,
+      "R204_value_true_wins": 3500,
+      "R204_value_true_loss": 6524,
+      "R204_value_brier_constant": 0.22724790112668145,
+      "R204_value_td_negative": [
+        2565,
+        892,
+        302
+      ],
+      "R204_value_self_pairs": 3353,
+      "R204_value_report": "4f48ea5c408ea9dca32388d21b4ef91920ba5bdc2a5d065bf345bf8f0b919c2e",
+      "R203_course_registration": "462be8876a74fd2d9386d8e86b2951080ffa4ba2dc2aea10d649c506463d5ba8",
+      "R203_course_independent_technical": "3e8a49292529e7169832ebccd60cd3751ffcf93caedf7111dfdbd430c08141b9",
+      "R203_course_registered": 48,
+      "R203_course_stage0_only_approval": "e870a78133fe544beaf33512ef420318c34ddf49b00a0697de74a3a1a9daffc8",
+      "R202_direction": "All six natural course batches sequential only after actual verified archive/retrieval and per-stage original-C independent review, teacher true clean-active/fire/strict-before-injury/no-self gates and original all48 writer-selected guide useful-fire coverage before training. Retain every failed/partial/unstarted key and no original safety relax. No held map access or Baby copying. Separate optional value projection causal experiment only later, not current guide."
     },
     "current_actionable_tasks": [
       {
@@ -1377,8 +1412,8 @@
       {
         "status": "open",
         "id": "ORIGINAL_LIVE_GENERATION_LEARNING",
-        "diagnosis": "True same-parent equal-exposure 2492 retention restores one old active fire label and actual ordinary windows/hits versus P2, but P2R 0/12 valid wins, P2 0/13, nine common pairs all lose; P1 3/14 one true clean and two nonclean, remains only research parent. Nine original timeouts (two own). Expanded window does not fix active strength.",
-        "acceptance": "Stop repeating window/dose variants. First inspect actual owned-source effective fire/PVT/value/TD, pre/post injury and real terminal sign labels from original training books without held geometry or labels. Address genuinely new data/learning mechanism with pre-registered own responsive full games and actual active success coverage, no copied Baby, then new frozen distinct ordinary and only if sufficient independent true native Baby evidence. Retain existing failed P2/P2R and mismatch/late data. No release."
+        "diagnosis": "Actual independent technical guide/control source and true fixtures registered after verified sparse attack/value findings, no full new course outcome yet.",
+        "acceptance": "Execute all six fixed batches only sequential actual archive+retrieval and independent per-stage verification. All48 must finish and pass predeclared actual net clean-active across layouts/strong, real positive fire/strict-preinjury hit and zero own reflected injury gates; writer selected genuine guide clean-fire coverage before any training. Stop failed/unstarted explicitly without adjusting thresholds or copying opponent."
       }
     ],
     "constraint_migration": "Root AGENTS.md restored exact independent original frozen object; ten additive 2P lines preserved verbatim in required_resume_constraints, still apply along with original AGENTS. New document needs independent path review."

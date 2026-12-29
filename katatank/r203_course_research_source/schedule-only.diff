@@ -1,0 +1,120 @@
+--- r203-course-gzip/generate.py	2026-12-29 12:06:58.289582179 +0100
++++ r203-course-batched/generate.py	2026-12-29 12:09:34.661975033 +0100
+@@ -1,5 +1,5 @@
+ """R203 private authored COURSE generation: full natural 2P, true variable-cap search, no raw opponent labels."""
+-import pathlib,json,os,sys,math,time,hashlib,subprocess,ctypes,tempfile,collections,itertools,gzip
++import pathlib,json,os,sys,math,time,hashlib,subprocess,ctypes,tempfile,collections,itertools,gzip,zipfile
+ import numpy as np,torch
+ torch.set_num_threads(1);torch.set_num_interop_threads(1)
+ os.environ.update(KATATANK_ACTION_PROFILE='grid97-v1',KATATANK_FIRE_PROFILE='locked-flight-2p-v3',KATATANK_FEATURE_PROFILE='subcell-v2')
+@@ -312,18 +312,65 @@
+   except ValueError:neg.append(name)
+   else:raise AssertionError(name)
+  dump(P/'fixture/report.json',dict(source=source,producer=producer,cases=cases,negatives=neg,cap_build=rproof,scope='32 actual one-root prep/battle cases on opened historical own map, actual C cold replay; no full natural, no new training labels.'))
+- dump(P/'registration.json',dict(source=source,map_registration_sha=H(P/'map-registration.json'),maps_sha=H(P/'maps.json'),gate_sha=H(P/'gate.json'),fixture_sha=H(P/'fixture/report.json'),keys=mreg['keys'],transport=dict(codec='gzip',canonical_raw='json.dumps indent2 UTF8',sidecar='raw_sha/compressed_sha/raw_bytes/compressed_bytes',roundtrip=True),initial_parent=dict(path=str(P1.relative_to(W)),sha=P1SHA,kind='swa',fp=P1FP),schedule=dict(cheap_prob=.75,cheap_visits=2,full_visits=12,depth=1,guide_mix=.2,guide_only='full battle',guide_width=2,guide_depth=12,guide_cap=690,cheap_weight=0,full_weight=1,area=361),scope='All 48 natural, no run before separate independent source fixture geometry approval and fixed SHA authorization. Offline teacher; no Baby/official/held geometry.'))
++ dump(P/'registration.json',dict(source=source,map_registration_sha=H(P/'map-registration.json'),maps_sha=H(P/'maps.json'),gate_sha=H(P/'gate.json'),fixture_sha=H(P/'fixture/report.json'),keys=mreg['keys'],stages=[dict(index=i,keys=[q['key']for q in mreg['keys']if q['index']==i],parts=[[q['key']for q in mreg['keys']if q['index']==i and q['ordinal']%4==j]for j in range(4)])for i in range(6)],transport=dict(codec='gzip',canonical_raw='json.dumps indent2 UTF8',sidecar='raw_sha/compressed_sha/raw_bytes/compressed_bytes',roundtrip=True),initial_parent=dict(path=str(P1.relative_to(W)),sha=P1SHA,kind='swa',fp=P1FP),schedule=dict(cheap_prob=.75,cheap_visits=2,full_visits=12,depth=1,guide_mix=.2,guide_only='full battle',guide_width=2,guide_depth=12,guide_cap=690,cheap_weight=0,full_weight=1,area=361),scope='All 48 natural, no run before separate independent source fixture geometry approval and fixed SHA authorization. Offline teacher; no Baby/official/held geometry.'))
+  print('REG',H(P/'registration.json'),H(P/'fixture/report.json'),flush=True)
+ def root_files(folder,j):return folder/f'{j:04d}.npz',folder/f'{j:04d}.json.gz'
+-def run(gen,part):
++def stage_roster(reg,stage):
++ if type(stage)!=int or not 0<=stage<6:raise ValueError('invalid stage')
++ keys=[q for q in reg['keys']if q['index']==stage]
++ assert len(keys)==8 and len({q['key']for q in keys})==8
++ expected=dict(index=stage,keys=[q['key']for q in keys],parts=[[q['key']for q in keys if q['ordinal']%4==j]for j in range(4)])
++ assert reg['stages'][stage]==expected and all(len(z)==2 for z in expected['parts'])
++ return expected
++def stage_gate(reg,stage,part,approval,previous,reg_sha,auth_sha,previous_sha=None):
++ roster=stage_roster(reg,stage)
++ if type(part)!=int or not 0<=part<4:raise ValueError('invalid worker')
++ assert approval['approved'] is True and approval['stage']==stage and approval['registration_sha']==reg_sha and approval['authorization_sha']==auth_sha and approval['roster']==roster
++ if stage==0:assert previous is None and previous_sha is None and approval['previous_archive_receipt_sha'] is None
++ else:
++  assert isinstance(previous,dict) and previous_sha==approval['previous_archive_receipt_sha'] and previous['stage']==stage-1 and previous['registration_sha']==reg_sha and previous['authorization_sha']==auth_sha and previous['roster']==stage_roster(reg,stage-1)
++  assert previous['complete'] is True and previous['library_verified'] is True and isinstance(previous['library_id'],str) and previous['library_id'].startswith('libfile_') and previous['zip_sha']==previous['library_download_sha'] and previous['manifest_sha']==approval['previous_manifest_sha']
++ return roster['parts'][part]
++def verify_zip(p,m):
++ with zipfile.ZipFile(p)as z:
++  expected={q['path']:q['sha']for q in m['files']};mn='batch-manifest.json'
++  assert len(z.namelist())==len(expected)+1 and set(z.namelist())==set(expected)|{mn}
++  assert z.testzip() is None and json.loads(z.read(mn))==m
++  for n,h in expected.items():assert sha(z.read(n))==h
++ return H(p)
++def previous_archive(reg,stage,approval):
++ ap=P/'archives'/f'stage-{stage}-verified.json';receipt=read(ap);assert H(ap)==approval['previous_archive_receipt_sha']
++ mp=P/'archives'/f'stage-{stage}-manifest.json';zp=P/'archives'/f'stage-{stage}.zip';m=read(mp)
++ assert H(mp)==receipt['manifest_sha'] and m['complete']is True and m['stage']==stage and m['roster']==stage_roster(reg,stage) and m['registration_sha']==H(P/'registration.json') and m['authorization_sha']==H(P/'authorization-g0.json') and len(m['games'])==8
++ assert verify_zip(zp,m)==receipt['zip_sha']==receipt['library_download_sha']
++ return receipt,H(ap)
++def stage_fixture():
++ # Gate tests only, synthetic prior receipts, no actual game/Library claims.
++ reg=read(P/'registration.json');rs=H(P/'registration.json');aus='a'*64
++ zero=dict(approved=True,stage=0,registration_sha=rs,authorization_sha=aus,roster=stage_roster(reg,0),previous_archive_receipt_sha=None)
++ one=dict(approved=True,stage=1,registration_sha=rs,authorization_sha=aus,roster=stage_roster(reg,1),previous_archive_receipt_sha='b'*64,previous_manifest_sha='c'*64)
++ prev=dict(stage=0,registration_sha=rs,authorization_sha=aus,roster=stage_roster(reg,0),complete=True,library_verified=True,library_id='libfile_fixture_not_real',zip_sha='d'*64,library_download_sha='d'*64,manifest_sha='c'*64)
++ assert len(stage_gate(reg,0,0,zero,None,rs,aus))==2
++ assert len(stage_gate(reg,1,3,one,prev,rs,aus,'b'*64))==2
++ rejects=[]
++ for name,st,pa,ap,pr,ps in [('cross_stage',2,0,one,prev,'b'*64),('wrong_previous_hash',1,0,one,prev,'a'*64),('partial',1,0,one,dict(prev,complete=False),'b'*64),('reuse',1,0,one,dict(prev,stage=1),'b'*64),('unverified_library',1,0,one,dict(prev,library_verified=False),'b'*64),('different_download',1,0,one,dict(prev,library_download_sha='f'*64),'b'*64),('wrong_roster',1,0,dict(one,roster=stage_roster(reg,0)),prev,'b'*64),('wrong_auth',1,0,dict(one,authorization_sha='f'*64),prev,'b'*64),('wrong_manifest',1,0,one,dict(prev,manifest_sha='f'*64),'b'*64),('bad_part',1,4,one,prev,'b'*64),('zero_replay',0,0,zero,prev,'b'*64)]:
++  try:stage_gate(reg,st,pa,ap,pr,rs,aus,ps)
++  except (AssertionError,ValueError):rejects.append(name)
++  else:raise AssertionError(name)
++ dump(P/'stage-fixture.json',dict(registration_sha=rs,positive=2,negatives=rejects,scope='synthetic gate fixtures only; no true stage, Library upload or natural game.'))
++ print('STAGE-FIXTURE',H(P/'stage-fixture.json'),flush=True)
++def run(gen,part,stage):
+  reg=read(P/'registration.json');authpath=P/f'authorization-g{gen}.json';auth=read(authpath);assert reg['source']==source and reg['maps_sha']==H(P/'maps.json')and reg['fixture_sha']==H(P/'fixture/report.json')and auth['approved']and auth['registration_sha']==H(P/'registration.json')and auth['generation']==gen and auth['independent_sha']==H(W/auth['independent_path'])
++ assert not (P/'archives'/f'stage-{stage}-verified.json').exists(),'stage already archived; cannot replay'
++ approval=read(P/f'approval-stage-{stage}.json');previous,previous_sha=(None,None)if stage==0 else previous_archive(reg,stage-1,approval)
++ allowed=stage_gate(reg,stage,part,approval,previous,H(P/'registration.json'),H(authpath),previous_sha)
+  parent=auth['producer'];cp=W/parent['path'];e,producer=open_producer(cp,parent['sha'],parent['kind'],parent['fp']);assert producer==parent['identity']
+  assert gen==0 and parent['sha']==P1SHA and parent['fp']==P1FP and auth['scope']=='R203-all48' and auth['gate_sha']==reg['gate_sha'] and H(P/'gate.json')==reg['gate_sha']
+  maps={(q['generation'],q['index']):q for q in read(P/'maps.json')};compiler();out=P/f'g{gen}';out.mkdir(exist_ok=True)
+  with tempfile.TemporaryDirectory() as tmp:
+   d=pathlib.Path(tmp);ls=libs(d);orc=Oracle(tmp);tdlib=build_td(d/'td');rlib,rproof=build_rand(d/'rand')
+   for key in reg['keys']:
+-   if key['generation']!=gen or key['ordinal']%4!=part:continue
++   if key['generation']!=gen or key['key']not in allowed:continue
+    row=maps[gen,key['index']];folder=out/key['key'];folder.mkdir(exist_ok=True)
+    if (folder/'receipt.json').exists():continue
+    rng=stream(rlib,key);a=arena(row);assert native(a)==row['initial_state_sha'];rows=[];trs=[];rp=CourseResponse(key['opponent']);ap=CourseResponse(key['opponent'])
+@@ -353,6 +400,32 @@
+    os.replace(tmp_tape,tape)
+    receipt=dict(key=key,game_key=key['key'],producer=producer,registration_sha=H(P/'registration.json'),authorization_sha=H(authpath),source=source,terminal=True,terminal_tick=a.tick,terminal_sha=native(a),terminal_points=points,points=points,tape_file=tape.name,tape_sha=H(tape),initial_sha=row['initial_state_sha'],board_area=row['board_area'],effective_area=AREA,roots=len(rows),rows=len(td),full_rows=int((~dd['cheap']).sum()),cheap_rows=int(dd['cheap'].sum()),visits=int(dd['search_visits'].sum()),root_visits=sum(t['config']['budget']for t in trs),learner_sha=H(folder/'learner.npz'),td_sha=H(folder/'td.npy'),root_files=[dict(npz=root_files(folder,j)[0].name,json=root_files(folder,j)[1].name,npz_sha=H(root_files(folder,j)[0]),json_sha=H(root_files(folder,j)[1]),trace_transport=transport_proof(root_files(folder,j)[1]))for j in range(len(rows))],row_ids=dd['row_id'].tolist(),cap_stream_sha=sha(rng[0].tobytes()),behavior_stream_sha=[sha(x.tobytes())for x in rng[1:]],cap_build=rproof,events=events,shots=[sum(t['emitted'][s]for t in trs)for s in (0,1)],hits=[sum(z['owner']==s!=z['victim']for z in events)for s in (0,1)],selfhits=[sum(z['owner']==z['victim']==s for z in events)for s in (0,1)],search_over100=sum(t['search_ms']>100 for t in trs),response_over100=sum(t['response_ms']>100 for t in trs),strict_deployment_valid=False,learner_admission=False)
+    dump(folder/'receipt.json',receipt);print('NATURAL',key['key'],len(rows),len(td),points,flush=True)
++def archive_stage(stage):
++ reg=read(P/'registration.json');authpath=P/'authorization-g0.json';auth=read(authpath);roster=stage_roster(reg,stage)
++ assert reg['source']==source and auth['approved']and auth['registration_sha']==H(P/'registration.json')
++ approval=read(P/f'approval-stage-{stage}.json');prev,ps=(None,None)if stage==0 else previous_archive(reg,stage-1,approval)
++ stage_gate(reg,stage,0,approval,prev,H(P/'registration.json'),H(authpath),ps)
++ out=P/'archives';out.mkdir(exist_ok=True);zp=out/f'stage-{stage}.zip';mp=out/f'stage-{stage}-manifest.json'
++ assert not zp.exists()and not mp.exists()
++ games=[];files=[]
++ for k in roster['keys']:
++  folder=P/'g0'/k;r=read(folder/'receipt.json')
++  assert r['terminal']and r['game_key']==k and r['registration_sha']==H(P/'registration.json')and r['authorization_sha']==H(authpath)and r['producer']==auth['producer']['identity']
++  for rec in r['root_files']:
++   p0=folder/rec['npz'];q=folder/rec['json'];assert H(p0)==rec['npz_sha']and H(q)==rec['json_sha']and transport_proof(q)==rec['trace_transport']
++  assert len(r['root_files'])==r['roots']and H(folder/'learner.npz')==r['learner_sha']and H(folder/'td.npy')==r['td_sha']and H(folder/r['tape_file'])==r['tape_sha']
++  games.append(dict(key=k,receipt_sha=H(folder/'receipt.json'),terminal_tick=r['terminal_tick'],roots=r['roots'],points=r['points']))
++  for f in sorted(folder.iterdir()):
++   assert f.is_file() and '.tmp'not in f.name
++   files.append(dict(path=str(f.relative_to(P)),sha=H(f),bytes=f.stat().st_size))
++ assert len(games)==8
++ m=dict(complete=True,stage=stage,roster=roster,registration_sha=H(P/'registration.json'),authorization_sha=H(authpath),games=games,files=files)
++ dump(mp,m);t=zp.with_suffix('.tmp')
++ with zipfile.ZipFile(t,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6)as z:
++  z.write(mp,'batch-manifest.json')
++  for f in files:z.write(P/f['path'],f['path'])
++ assert verify_zip(t,m)==H(t);os.replace(t,zp)
++ print('ARCHIVE',stage,H(mp),H(zp),zp.stat().st_size,flush=True)
+ def manifest(gen):
+  reg=read(P/'registration.json');ap=P/f'authorization-g{gen}.json';auth=read(ap);facts=[]
+  for k in reg['keys']:
+@@ -366,5 +439,7 @@
+  mode=sys.argv[1]
+  if mode=='register-maps':register()
+  elif mode=='fixture':fixture()
+- elif mode=='run':run(int(sys.argv[2]),int(sys.argv[3]))
++ elif mode=='run':run(int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]))
++ elif mode=='stage-fixture':stage_fixture()
++ elif mode=='archive-stage':archive_stage(int(sys.argv[2]))
+  elif mode=='manifest':manifest(int(sys.argv[2]))

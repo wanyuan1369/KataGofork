@@ -1,0 +1,13 @@
+{
+  "net_extra_clean_active": 4,
+  "layouts": 3,
+  "strong_extra_clean_active": 1,
+  "positive_clean_fire_rows": 32,
+  "positive_games": 4,
+  "strict_preinjury_hits": 8,
+  "own_reflection_injury": 0,
+  "selected_unique_clean_fire_rows": 16,
+  "selected_games": 4,
+  "selected_strong_rows": 4,
+  "selected_true_hit_roots": 4
+}

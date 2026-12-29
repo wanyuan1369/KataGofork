@@ -513,7 +513,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "e3b990d70eaac2b6e4cf55718c00069daf46abbe",
+      "oid": "c94f60fe286f78bd5a66adfe6a63b6d079c9d08e",
       "type": "blob"
     },
     "previous_reviews": [
@@ -876,10 +876,19 @@
         },
         "reason": "Actual final strict24 outcome, actual same-dose retention fit P2R and pending independent 48 evaluation, no promotion.",
         "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "e3b990d70eaac2b6e4cf55718c00069daf46abbe",
+          "type": "blob"
+        },
+        "reason": "Actual fixed48 same-dose retention failure strict denominators, original-reader gap and next course conditions, no release.",
+        "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval"
       }
     ],
-    "reason": "Actual fixed48 same-dose retention failure strict denominators, original-reader gap and next course conditions, no release.",
-    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
+    "reason": "Actual source attack/value audits, predeclared next course gate, no stage outcome or strength claim.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -1130,6 +1139,16 @@
     },
     "reason": "Actual official original AST readable-exclude and missing-offset fixture, old source hashes and current complete24 no-op.",
     "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
+    "status": "A"
+  },
+  "katatank/R202_ATTACK_SOURCE_AND_VALUE_ACTUAL_AUDIT.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "8de3da06f9f8eae0de948c6bca043f5120f3fac6",
+      "type": "blob"
+    },
+    "reason": "Actual quantitative training-source scarcity/real physical and value calibration findings and noncausal scope, technical course prereg.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -4019,6 +4038,26 @@
     "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
     "status": "A"
   },
+  "katatank/duel_r201_actual_attack_coverage_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "0f812f2ac4692dec72fba55f33bb57b37cb3271f",
+      "type": "blob"
+    },
+    "reason": "Typed double independent all24 genuine historical owned-source fire/visit/cooldown/terminal/sampled evidence and real scarcity.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "status": "A"
+  },
+  "katatank/duel_r203_course_stage_prereg_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "358bafe176ba73c9e4965f0c4e22e99e4cc52841",
+      "type": "blob"
+    },
+    "reason": "Typed final course prereg six distinct layouts/fixed48, true independent 32 single-root/gzip stage technical gates, stage0 only authorization.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "status": "A"
+  },
   "katatank/duel_r203_shuffle_restore_receipt.py": {
     "object": {
       "mode": "100644",
@@ -4027,6 +4066,16 @@
     },
     "reason": "Actual independent original official shuffle reader exclusion/offset evidence, preserved older R114/R152 and no effect on current no-exclusion trial.",
     "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
+    "status": "A"
+  },
+  "katatank/duel_r204_value_calibration_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "a421eec5be9c3509eb24e48c366a0ca54411a892",
+      "type": "blob"
+    },
+    "reason": "Typed actual seven frozen same training input probability and own terminal/TD/gradient calibration/per-pair projection, no gameplay benefit claim.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
     "status": "A"
   },
   "katatank/duel_r63_diagnose.py": {
@@ -5149,7 +5198,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "a8500f1628eafa293914b77a302c351b44b53ef1",
+      "oid": "265a85d4c0d22227dbd6f35e2c93003aaa60522f",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5512,10 +5561,19 @@
         },
         "reason": "Register three independent typed nonpromotion receipts and retain immutable queue.",
         "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a8500f1628eafa293914b77a302c351b44b53ef1",
+          "type": "blob"
+        },
+        "reason": "Add two typed nonpromotion receipt handlers, retain immutable queue.",
+        "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval"
       }
     ],
-    "reason": "Add two typed nonpromotion receipt handlers, retain immutable queue.",
-    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
+    "reason": "Add three typed nonpromotion handlers; retain immutable queue.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -6837,6 +6895,76 @@
     "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
     "status": "A"
   },
+  "katatank/r203_course_research_source/SOURCE.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "2c5666ed07d820f8cf8b7eb1ff6126dbb1355dbb",
+      "type": "blob"
+    },
+    "reason": "Exact independently audited staged isolated generator source and final technical source hashes, no private geometry or real Library IDs.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r203_course_research_source/gate-detail.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "f540aaa890f1c8e880b282ec0a2364df6a0e8cf9",
+      "type": "blob"
+    },
+    "reason": "Exact prelaunch clarified real teacher/writer qualifying gate, no after-result thresholds.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r203_course_research_source/gate.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "fb87befb2b21d81669d0bbbeaeac029e0df33eec",
+      "type": "blob"
+    },
+    "reason": "Immutable numeric teacher/writer admission thresholds before any full course match.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r203_course_research_source/generate.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "49f0d5eb677fc75925d7d707ae19f93a1d4a8a22",
+      "type": "blob"
+    },
+    "reason": "Exact final isolated own virtual training generator source, .20 guide and original cap, gzip per-root preservation and stage gate. Synthetic literal libfile_fixture_not_real is explicit placeholder, no private ID.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r203_course_research_source/schedule-only.diff": {
+    "object": {
+      "mode": "100644",
+      "oid": "7996e4454ed1d7387f359bd9f3e5d6e9eb9f4361",
+      "type": "blob"
+    },
+    "reason": "Exact final stage-only change from transport version, no strategy/physics/label edits.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r203_course_research_source/schedule_patch.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "4223e293b91c539fe171a1442cd942396d689f0f",
+      "type": "blob"
+    },
+    "reason": "Exact reversible original orchestration entry gate patch program for reproducibility.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r203_course_research_source/source-plan.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "e98a9e322a31b0fe94149fccf07100a8e05c739d",
+      "type": "blob"
+    },
+    "reason": "Source-only earlier cause and guide/own response design, explicitly no natural result.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "status": "A"
+  },
   "katatank/recompute_bridge.py": {
     "object": {
       "mode": "100644",
@@ -6940,7 +7068,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "a0afe5b88bad62f27eee0da8c8e3e0c72c1bc0ee",
+      "oid": "65af0fe36bc855c4d60f08ee92165deb1c8a0a9b",
       "type": "blob"
     },
     "previous_reviews": [
@@ -7312,10 +7440,19 @@
         },
         "reason": "Point to actual R200 blocked research checkpoint and unchanged private accepted queue.",
         "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a0afe5b88bad62f27eee0da8c8e3e0c72c1bc0ee",
+          "type": "blob"
+        },
+        "reason": "Point at actual R201 blocked checkpoint.",
+        "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval"
       }
     ],
-    "reason": "Point at actual R201 blocked checkpoint.",
-    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
+    "reason": "Point at actual R202 blocked checkpoint.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -7537,6 +7674,16 @@
     },
     "reason": "Independently verified actual strict48 and upstream-reader open gap, exact prior workflow still red; next work factual prerequisites.",
     "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
+    "status": "A"
+  },
+  "katatank/rounds/R202.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "97c54a34cd171a19684b58932ec10a49ae0d9f21",
+      "type": "blob"
+    },
+    "reason": "Immutable independent real data/value/technical prereg evidence ledger and prior exact red workflow.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -8515,7 +8662,7 @@
   "katatank/test_duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "36495ac9dffd5832f691769ad16b397a8b4cdb6d",
+      "oid": "160fbc0bff4e66ffcf03be721aa4844ce67462cd",
       "type": "blob"
     },
     "previous_reviews": [
@@ -8626,10 +8773,19 @@
         },
         "reason": "Wrong-parent, changed evidence SHA and path traversal negative controls for added typed receipts.",
         "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "36495ac9dffd5832f691769ad16b397a8b4cdb6d",
+          "type": "blob"
+        },
+        "reason": "Changed SHA/wrong parent/path-traversal negative controls for added typed receipts.",
+        "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval"
       }
     ],
-    "reason": "Changed SHA/wrong parent/path-traversal negative controls for added typed receipts.",
-    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
+    "reason": "Wrong parent/hash/path-traversal negative controls for three added typed receipt types.",
+    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
     "status": "A"
   },
   "katatank/test_duel_round.py": {
