@@ -1,0 +1,473 @@
+name: KataTank frozen experiment independent audit
+on:
+  push:
+    branches: [audit-control-katatank-2p-r134]
+permissions:
+  contents: read
+env:
+  CANDIDATE: 'f7fb4703fbbe216c178ad6367b9c7d4ce3dc43c8'
+  CANDIDATE_TREE: '8eb24896c7372175e7dbb32d3832148f9350f103'
+  CANDIDATE_REF: 'refs/heads/katatank-2p-baby7-20261228'
+  CONTROL_REF: 'refs/heads/audit-control-katatank-2p-r134'
+jobs:
+  controller-staging:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Gate exact reviewer-registered candidate and controller scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = wanyuan1369/KataGofork
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = "$CONTROL_REF"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 27fd3badfe90f3f8547c5b0dbf6e188c4461839b "$GITHUB_SHA"
+          python - <<'PY'
+          import json,os
+          p=json.load(open("audit_control/EXPERIMENT_TARGET.json"))
+          for key,env in (("candidate_sha","CANDIDATE"),("candidate_tree","CANDIDATE_TREE"),("candidate_ref","CANDIDATE_REF")):
+              if p[key]!=os.environ[env]:raise SystemExit("reviewer registration mismatch: "+key)
+          if "refs/heads/"+p["controller_branch"]!=os.environ["CONTROL_REF"]:raise SystemExit("controller ref mismatch")
+          PY
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank-2p-baby7-20261228:refs/audit/experiment
+          target="$CANDIDATE"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse refs/audit/experiment)" = "$target"
+          test "$(git rev-parse "$target^{tree}")" = "$CANDIDATE_TREE"
+          git merge-base --is-ancestor c25a35f81f6c2991c5018f7f5f8e523bb6e50bda "$target"
+          printf '{"controller":"%s","candidate":"%s","tree":"%s","ref":"%s"}\n' "$GITHUB_SHA" "$target" "$CANDIDATE_TREE" "$CANDIDATE_REF"
+      - name: Validate staged controller objects (not candidate approval)
+        run: |
+          set -euo pipefail
+          python -m compileall -q audit_control
+          python -m json.tool audit_control/FIDELITY_GAPS.json >/dev/null
+          python -m json.tool audit_control/ACTION_RUNTIME_LOCK.json >/dev/null
+          for oid in $(grep -oE 'git cat-file blob [a-f0-9]{40}' .github/workflows/katatank-independent.yml | awk '{print $4}'); do
+            test "$(git cat-file -t "$oid")" = blob
+          done
+          python audit_control/test_live_watch.py
+          python - <<'PY'
+          import re,subprocess
+          from pathlib import Path
+          source=Path(".github/workflows/katatank-independent.yml").read_text()
+          names={"$script":"verify.py","$mutation":"mutation_test.py","fidelity-gaps.json":"FIDELITY_GAPS.json",
+                 "action-runtime-lock.json":"ACTION_RUNTIME_LOCK.json"}
+          found=set()
+          for oid,target in re.findall(r"git cat-file blob ([a-f0-9]{40}) > (.*)",source):
+              filename=target.strip('"').split("/")[-1]
+              name=names.get(filename,filename)
+              actual=subprocess.check_output(["git","rev-parse","HEAD:audit_control/"+name],text=True).strip()
+              if actual!=oid:raise SystemExit("stale controller input "+name)
+              found.add(name)
+          expected={p.name for p in Path("audit_control").glob("*_probes.py")}|set(names.values())|{"function_inventory.py"}
+          if expected!=found:raise SystemExit("unbound controller inputs "+str(expected^found))
+          print("Verified controller bindings",len(found))
+          PY
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          def blobs(path):
+              return sorted(re.findall(r"git cat-file blob ([a-f0-9]{40}) > (.*)",Path(path).read_text()))
+          assert blobs(".github/workflows/katatank-independent.yml")==blobs(".github/workflows/katatank-experiment-independent.yml"),"experimental workflow changed pinned objects"
+          PY
+          echo 'Controller staging only; candidate approval requires separate complete jobs.'
+
+  independent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Gate exact reviewer-registered candidate and controller scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = wanyuan1369/KataGofork
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = "$CONTROL_REF"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 27fd3badfe90f3f8547c5b0dbf6e188c4461839b "$GITHUB_SHA"
+          python - <<'PY'
+          import json,os
+          p=json.load(open("audit_control/EXPERIMENT_TARGET.json"))
+          for key,env in (("candidate_sha","CANDIDATE"),("candidate_tree","CANDIDATE_TREE"),("candidate_ref","CANDIDATE_REF")):
+              if p[key]!=os.environ[env]:raise SystemExit("reviewer registration mismatch: "+key)
+          if "refs/heads/"+p["controller_branch"]!=os.environ["CONTROL_REF"]:raise SystemExit("controller ref mismatch")
+          PY
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank-2p-baby7-20261228:refs/audit/experiment
+          target="$CANDIDATE"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse refs/audit/experiment)" = "$target"
+          test "$(git rev-parse "$target^{tree}")" = "$CANDIDATE_TREE"
+          git merge-base --is-ancestor c25a35f81f6c2991c5018f7f5f8e523bb6e50bda "$target"
+          printf '{"controller":"%s","candidate":"%s","tree":"%s","ref":"%s"}\n' "$GITHUB_SHA" "$target" "$CANDIDATE_TREE" "$CANDIDATE_REF"
+      - name: Fetch independent sources
+        run: |
+          git fetch --no-tags https://github.com/lightvector/KataGo.git +master:refs/remotes/official/master
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +master:refs/remotes/pristine/master +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
+      - name: Check both workflow definitions with checksum-pinned actionlint
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          curl -fsSL --retry 3 --max-time 90 https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$tmp/actionlint.tar.gz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $tmp/actionlint.tar.gz" | sha256sum -c -
+          tar -xzf "$tmp/actionlint.tar.gz" -C "$tmp" actionlint
+          git show refs/remotes/control/audit-control:.github/workflows/katatank-independent.yml > "$tmp/controller.yml"
+          git show "$CANDIDATE":.github/workflows/katatank-audit.yml > "$tmp/katatank-audit.yml"
+          git show "$CANDIDATE":.github/workflows/katatank-2p-evidence.yml > "$tmp/katatank-2p-evidence.yml"
+          "$tmp/actionlint" -shellcheck= -pyflakes= "$tmp/katatank-audit.yml" "$tmp/katatank-2p-evidence.yml" "$tmp/controller.yml" .github/workflows/katatank-experiment-independent.yml
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install checksum-pinned C++ syntax parser
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r /dev/stdin <<'WHEELS'
+          tree-sitter==0.25.2 --hash=sha256:b43a9e4c89d4d0839de27cd4d6902d33396de700e9ff4c5ab7631f277a85ead9
+          tree-sitter-cpp==0.23.4 --hash=sha256:773d2cafc08bbc0f998687fa33f42f378c1a371cdb582870c4d13abb06092706
+          WHEELS
+      - name: Verify candidate with pinned controller object
+        run: |
+          set -euo pipefail
+          target="$CANDIDATE"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$target^{commit}"
+          test "$(git rev-parse refs/audit/experiment)" = "$target"
+          test "$(git rev-parse "$target^{tree}")" = "$CANDIDATE_TREE"
+          git merge-base --is-ancestor c25a35f81f6c2991c5018f7f5f8e523bb6e50bda "$target"
+          LIVE_CONTROL=$(git rev-parse refs/remotes/control/audit-control)
+          export LIVE_CONTROL
+          script="$(mktemp)"
+          git cat-file blob 5f36d24d3d04197e6de9e1835aec6594cfc78d44 > "$script"
+          test "$(git hash-object "$script")" = "5f36d24d3d04197e6de9e1835aec6594cfc78d44"
+          verifier_status=0
+          mutation_status=0
+          inventory_status=0
+          python "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee independent-audit.json || verifier_status=$?
+          mutation="$(mktemp)"
+          git cat-file blob 362545e4a4a00af0a774707c5e4bb943539e217f > "$mutation"
+          test "$(git hash-object "$mutation")" = "362545e4a4a00af0a774707c5e4bb943539e217f"
+          python "$mutation" "$script" refs/remotes/official/master refs/remotes/pristine/master "$target" | tee mutation-audit.json || mutation_status=$?
+          git cat-file blob 7ae2a09c0fce864b4d52a83460cd5b9af7b97b9f > "$RUNNER_TEMP/function_inventory.py"
+          python "$RUNNER_TEMP/function_inventory.py" refs/remotes/official/master refs/remotes/pristine/master "$target" upstream-inventory.json | tee inventory-summary.json || inventory_status=$?
+          printf '{"verifier_exit":%s,"mutation_exit":%s,"inventory_exit":%s}\n' "$verifier_status" "$mutation_status" "$inventory_status" > independent-stage-status.json
+          test "$verifier_status" = 0 && test "$mutation_status" = 0 && test "$inventory_status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: independent-audit
+          path: |
+            independent-audit.json
+            mutation-audit.json
+            upstream-inventory.json
+            inventory-summary.json
+            independent-stage-status.json
+
+  semantic-probes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Gate exact reviewer-registered candidate and controller scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = wanyuan1369/KataGofork
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = "$CONTROL_REF"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 27fd3badfe90f3f8547c5b0dbf6e188c4461839b "$GITHUB_SHA"
+          python - <<'PY'
+          import json,os
+          p=json.load(open("audit_control/EXPERIMENT_TARGET.json"))
+          for key,env in (("candidate_sha","CANDIDATE"),("candidate_tree","CANDIDATE_TREE"),("candidate_ref","CANDIDATE_REF")):
+              if p[key]!=os.environ[env]:raise SystemExit("reviewer registration mismatch: "+key)
+          if "refs/heads/"+p["controller_branch"]!=os.environ["CONTROL_REF"]:raise SystemExit("controller ref mismatch")
+          PY
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank-2p-baby7-20261228:refs/audit/experiment
+          target="$CANDIDATE"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse refs/audit/experiment)" = "$target"
+          test "$(git rev-parse "$target^{tree}")" = "$CANDIDATE_TREE"
+          git merge-base --is-ancestor c25a35f81f6c2991c5018f7f5f8e523bb6e50bda "$target"
+          printf '{"controller":"%s","candidate":"%s","tree":"%s","ref":"%s"}\n' "$GITHUB_SHA" "$target" "$CANDIDATE_TREE" "$CANDIDATE_REF"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.2.6
+      - name: Obtain immutable independent probe and gap ledger
+        run: |
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
+          git cat-file blob d89b4cdd98662152b663406af0d62ae41dc8e803 > "$RUNNER_TEMP/semantic_probes.py"
+          git cat-file blob eb67fd544a017bb202da70153de423a8b871276e > fidelity-gaps.json
+      - name: Reproduce eight undetected counterexamples on checkpoint 20
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/vulnerable" 25264b961b631bc3dc705f22563261742e3a4435
+          cd "$RUNNER_TEMP/vulnerable"
+          python "$RUNNER_TEMP/semantic_probes.py" vulnerable | tee "$GITHUB_WORKSPACE/before-probes.json"
+      - name: Require corrected candidate to reject all eight counterexamples
+        run: |
+          set -euo pipefail
+          target="$CANDIDATE"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$target^{commit}"
+          test "$(git rev-parse refs/audit/experiment)" = "$target"
+          test "$(git rev-parse "$target^{tree}")" = "$CANDIDATE_TREE"
+          git merge-base --is-ancestor c25a35f81f6c2991c5018f7f5f8e523bb6e50bda "$target"
+          git worktree add --detach "$RUNNER_TEMP/candidate" "$target"
+          git cat-file blob f78ede587421e06693d8f3d72abd128dc6f42dc5 > "$RUNNER_TEMP/simultaneous_probes.py"
+          git cat-file blob c1386fb99fa760eefd32666ca875e072e85f57e4 > "$RUNNER_TEMP/td_probes.py"
+          git cat-file blob 99a864aef75b83d555b5f8002af38c0c9ab4afa1 > action-runtime-lock.json
+          cd "$RUNNER_TEMP/candidate"
+          failed=0
+          rc=0
+          python "$RUNNER_TEMP/semantic_probes.py" fixed | tee "$GITHUB_WORKSPACE/after-probes.json" || rc=$?
+          printf 'semantic after-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/simultaneous_probes.py" | tee "$GITHUB_WORKSPACE/simultaneous-probes.json" || rc=$?
+          printf 'semantic simultaneous-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/td_probes.py" | tee "$GITHUB_WORKSPACE/td-probes.json" || rc=$?
+          printf 'semantic td-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          git cat-file blob f916f25a133ff02eea7237b5ad538c4c44c6c91f > "$RUNNER_TEMP/persistent_probes.py"
+          git worktree add --detach "$RUNNER_TEMP/backup-reference" ab6e70ae7d392567f075e96dd363989468a528bb
+          cd "$RUNNER_TEMP/backup-reference"
+          rc=0
+          python "$RUNNER_TEMP/persistent_probes.py" snapshot > "$GITHUB_WORKSPACE/backup-before.json" || rc=$?
+          printf 'semantic backup-before.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          cd "$RUNNER_TEMP/candidate"
+          rc=0
+          python "$RUNNER_TEMP/persistent_probes.py" snapshot > "$GITHUB_WORKSPACE/backup-after.json" || rc=$?
+          printf 'semantic backup-after.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/persistent_probes.py" compare "$GITHUB_WORKSPACE/backup-before.json" "$GITHUB_WORKSPACE/backup-after.json" | tee "$GITHUB_WORKSPACE/backup-comparison.json" || rc=$?
+          printf 'semantic backup-comparison.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          test "$failed" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: semantic-probes-and-open-gaps
+          path: |
+            fidelity-gaps.json
+            before-probes.json
+            after-probes.json
+            simultaneous-probes.json
+            td-probes.json
+            backup-before.json
+            backup-after.json
+            backup-comparison.json
+            action-runtime-lock.json
+
+  optimizer-probes:
+    runs-on: ubuntu-latest
+    env:
+      KATAGO_FUSED_SWIGLU_KERNEL: '0'
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Gate exact reviewer-registered candidate and controller scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = wanyuan1369/KataGofork
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = "$CONTROL_REF"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 27fd3badfe90f3f8547c5b0dbf6e188c4461839b "$GITHUB_SHA"
+          python - <<'PY'
+          import json,os
+          p=json.load(open("audit_control/EXPERIMENT_TARGET.json"))
+          for key,env in (("candidate_sha","CANDIDATE"),("candidate_tree","CANDIDATE_TREE"),("candidate_ref","CANDIDATE_REF")):
+              if p[key]!=os.environ[env]:raise SystemExit("reviewer registration mismatch: "+key)
+          if "refs/heads/"+p["controller_branch"]!=os.environ["CONTROL_REF"]:raise SystemExit("controller ref mismatch")
+          PY
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank-2p-baby7-20261228:refs/audit/experiment
+          target="$CANDIDATE"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse refs/audit/experiment)" = "$target"
+          test "$(git rev-parse "$target^{tree}")" = "$CANDIDATE_TREE"
+          git merge-base --is-ancestor c25a35f81f6c2991c5018f7f5f8e523bb6e50bda "$target"
+          printf '{"controller":"%s","candidate":"%s","tree":"%s","ref":"%s"}\n' "$GITHUB_SHA" "$target" "$CANDIDATE_TREE" "$CANDIDATE_REF"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install numpy==2.2.6 packaging==25.0 pytest==8.4.2
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Independent optimizer reference
+        run: |
+          set -euo pipefail
+          git fetch --no-tags https://github.com/wanyuan1369/KataGofork.git +katatank:refs/remotes/pristine/katatank +audit-control:refs/remotes/control/audit-control
+          git cat-file blob 32aba473affa82d9808cad064eb72ee10e63b192 > "$RUNNER_TEMP/optimizer_probes.py"
+          git cat-file blob 7de4e784c0beedc0b500d44446521a5365e3de3a > "$RUNNER_TEMP/checkpoint_probes.py"
+          git cat-file blob f22def534522cc8bda2978ddc2d65ed069db53a9 > "$RUNNER_TEMP/search_data_probes.py"
+          git cat-file blob bdebe021d3fea3d8af83190dd541bec0864aed93 > "$RUNNER_TEMP/window_probes.py"
+          git cat-file blob 2e87e5dd36baf4381bdb44038b193d99d1111282 > "$RUNNER_TEMP/transformer_probes.py"
+          git cat-file blob 43304700ed02d850e50ae5cfa0db489e66f42c34 > "$RUNNER_TEMP/v17_optimizer_probes.py"
+          git cat-file blob c2846c40266de3043d016c33e1049db5adfe365d > "$RUNNER_TEMP/cache_probes.py"
+          git cat-file blob 8d9e51bbf87fa865169ab7e238513cee47e199cd > "$RUNNER_TEMP/wave_probes.py"
+          git cat-file blob 9982c47aa6d8a2ead9c713a8aba4aa1bb2cfcf6b > "$RUNNER_TEMP/cycle_probes.py"
+          git cat-file blob 9a8a7af68815d287422859c75e417972944a6f9b > "$RUNNER_TEMP/gate_probes.py"
+          git cat-file blob e216d1a1024b0969b0c00173e0c5fca37eb9690b > "$RUNNER_TEMP/q_probes.py"
+          git cat-file blob bdeaaa70de59a63fd54f2f76648fd0c88b60a1bc > "$RUNNER_TEMP/public_probes.py"
+          git cat-file blob 73d0b618f8e082a1b575ef59f8097b0af4bdcb8d > "$RUNNER_TEMP/retained_loss_probes.py"
+          git cat-file blob 31f378dc5ebb17315fc5907f5effbbcaef7835ca > "$RUNNER_TEMP/auxiliary_probes.py"
+          git cat-file blob 5625a48fd89f7d62dc6028d9277de785b98d1c7a > "$RUNNER_TEMP/trajectory_aux_probes.py"
+          git cat-file blob 2cda6302e01503ac509b820a92b2ef9b617cdd8a > "$RUNNER_TEMP/optimistic_probes.py"
+          git cat-file blob ceb55a8491f4f51d550463bdcaa1125de656ef43 > "$RUNNER_TEMP/feedback_probes.py"
+          git cat-file blob 6b410f3bb3951548dafdaff835717d5f0229cd0b > "$RUNNER_TEMP/shuffle_probes.py"
+          git cat-file blob d6cddd68cfc22a2a31e41d0f24a50f74bbef9b7f > "$RUNNER_TEMP/disk_probes.py"
+          target="$CANDIDATE"
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$target^{commit}"
+          test "$(git rev-parse refs/audit/experiment)" = "$target"
+          test "$(git rev-parse "$target^{tree}")" = "$CANDIDATE_TREE"
+          git merge-base --is-ancestor c25a35f81f6c2991c5018f7f5f8e523bb6e50bda "$target"
+          git worktree add --detach "$RUNNER_TEMP/optimizer-candidate" "$target"
+          cd "$RUNNER_TEMP/optimizer-candidate"
+          git diff --exit-code 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb "$target" -- python
+          failed=0
+          rc=0
+          (cd python && env -u KATAGO_FUSED_SWIGLU_KERNEL KATAGO_MUON_BATCHED_NS=0 python -m pytest -p no:cacheprovider -q tests/test_{board_zobrist,startposrules,training_data_generator,perf_config,muon_state_loading,floored_weight_decay}.py) | tee "$GITHUB_WORKSPACE/retained-tests.txt" || rc=$?
+          printf 'optimizer retained-tests.txt exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/shuffle_probes.py" | tee "$GITHUB_WORKSPACE/shuffle-probes.json" || rc=$?
+          printf 'optimizer shuffle-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/optimizer_probes.py" | tee "$GITHUB_WORKSPACE/optimizer-probes.json" || rc=$?
+          printf 'optimizer optimizer-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/checkpoint_probes.py" | tee "$GITHUB_WORKSPACE/checkpoint-probes.json" || rc=$?
+          printf 'optimizer checkpoint-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/search_data_probes.py" | tee "$GITHUB_WORKSPACE/search-data-probes.json" || rc=$?
+          printf 'optimizer search-data-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/window_probes.py" | tee "$GITHUB_WORKSPACE/window-probes.json" || rc=$?
+          printf 'optimizer window-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/transformer_probes.py" | tee "$GITHUB_WORKSPACE/transformer-probes.json" || rc=$?
+          printf 'optimizer transformer-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/v17_optimizer_probes.py" | tee "$GITHUB_WORKSPACE/v17-optimizer-probes.json" || rc=$?
+          printf 'optimizer v17-optimizer-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/cache_probes.py" | tee "$GITHUB_WORKSPACE/cache-probes.json" || rc=$?
+          printf 'optimizer cache-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/wave_probes.py" | tee "$GITHUB_WORKSPACE/wave-probes.json" || rc=$?
+          printf 'optimizer wave-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/cycle_probes.py" | tee "$GITHUB_WORKSPACE/cycle-probes.json" || rc=$?
+          printf 'optimizer cycle-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/gate_probes.py" | tee "$GITHUB_WORKSPACE/gate-probes.json" || rc=$?
+          printf 'optimizer gate-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/q_probes.py" | tee "$GITHUB_WORKSPACE/q-probes.json" || rc=$?
+          printf 'optimizer q-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/public_probes.py" | tee "$GITHUB_WORKSPACE/public-probes.json" || rc=$?
+          printf 'optimizer public-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/retained_loss_probes.py" | tee "$GITHUB_WORKSPACE/retained-loss-probes.json" || rc=$?
+          printf 'optimizer retained-loss-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/auxiliary_probes.py" | tee "$GITHUB_WORKSPACE/auxiliary-probes.json" || rc=$?
+          printf 'optimizer auxiliary-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/trajectory_aux_probes.py" | tee "$GITHUB_WORKSPACE/trajectory-aux-probes.json" || rc=$?
+          printf 'optimizer trajectory-aux-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/optimistic_probes.py" | tee "$GITHUB_WORKSPACE/optimistic-probes.json" || rc=$?
+          printf 'optimizer optimistic-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          KATAGO_MUON_BATCHED_NS=0 python "$RUNNER_TEMP/feedback_probes.py" | tee "$GITHUB_WORKSPACE/feedback-probes.json" || rc=$?
+          printf 'optimizer feedback-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          rc=0
+          python "$RUNNER_TEMP/disk_probes.py" | tee "$GITHUB_WORKSPACE/disk-probes.json" || rc=$?
+          printf 'optimizer disk-probes.json exit=%s\n' "$rc"
+          if [ "$rc" != 0 ]; then failed=1; fi
+          test "$failed" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: independent-optimizer-probes
+          path: |
+            optimizer-probes.json
+            checkpoint-probes.json
+            search-data-probes.json
+            window-probes.json
+            transformer-probes.json
+            v17-optimizer-probes.json
+            cache-probes.json
+            wave-probes.json
+            cycle-probes.json
+            gate-probes.json
+            q-probes.json
+            public-probes.json
+            retained-loss-probes.json
+            auxiliary-probes.json
+            trajectory-aux-probes.json
+            optimistic-probes.json
+            disk-probes.json
+            feedback-probes.json
+            retained-tests.txt
+            shuffle-probes.json
+
+  required-verdict:
+    needs: [controller-staging, independent, semantic-probes, optimizer-probes]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all distinct jobs and recheck frozen source tip
+        env:
+          STAGING: ${{ needs.controller-staging.result }}
+          INDEPENDENT: ${{ needs.independent.result }}
+          SEMANTIC: ${{ needs.semantic-probes.result }}
+          OPTIMIZER: ${{ needs.optimizer-probes.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = wanyuan1369/KataGofork
+          test "$GITHUB_REF" = "$CONTROL_REF"
+          live=$(git ls-remote --exit-code https://github.com/wanyuan1369/KataGofork.git "$CANDIDATE_REF" | cut -f1)
+          test "$live" = "$CANDIDATE"
+          printf 'staging=%s independent=%s semantic=%s optimizer=%s\n' "$STAGING" "$INDEPENDENT" "$SEMANTIC" "$OPTIMIZER"
+          test "$STAGING" = success && test "$INDEPENDENT" = success && test "$SEMANTIC" = success && test "$OPTIMIZER" = success
