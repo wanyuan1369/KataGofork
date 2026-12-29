@@ -1,0 +1,5 @@
+# Exact executed source snapshots and unified diff have original whitespace.
+# Do not reformat: SHA-256 must match independent source receipts.
+generate.py -whitespace
+generate-map-v1.py -whitespace
+writer-learner.patch -whitespace

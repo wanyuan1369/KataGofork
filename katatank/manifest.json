@@ -513,7 +513,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "8c2b555c84267c034689c5462d3cefe23e52b50c",
+      "oid": "2202736627a21cce533dffe0a866bcf5bedcd518",
       "type": "blob"
     },
     "previous_reviews": [
@@ -840,10 +840,19 @@
         },
         "reason": "Record actual native failure and seen diagnostic geometry, original stopped16/latch6 and R187/R188 scopes; no promotion.",
         "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "8c2b555c84267c034689c5462d3cefe23e52b50c",
+          "type": "blob"
+        },
+        "reason": "Record true seen-native pre-injury failure, independently compared limited wall/rank and isolated safety candidate failure, redirect actual original training.",
+        "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md"
       }
     ],
-    "reason": "Record true seen-native pre-injury failure, independently compared limited wall/rank and isolated safety candidate failure, redirect actual original training.",
-    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
+    "reason": "Actual 110 side receipts/78 open unresolved queue, original learning continuation and failed-release status.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -1044,6 +1053,16 @@
     },
     "reason": "Describe actual physics motion losses and failed finite geometry/safety, local suffix proof limits and unchanged hard gate; no copied opponent.",
     "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
+    "status": "A"
+  },
+  "katatank/R198_ACTUAL_GENERATION_WRITER_LEARNER.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "eacef6b8ea8a7336685e2a7d80c155748b4b86b2",
+      "type": "blob"
+    },
+    "reason": "Chinese causal evidence, original Go source references, real counts and explicit incomplete scope.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -3843,6 +3862,16 @@
     "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
     "status": "A"
   },
+  "katatank/duel_r194_evasion_short_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "0e4f3e234b053593c3a413e70e1d342cdab35819",
+      "type": "blob"
+    },
+    "reason": "Original eight-visit fixed short paired evasion receipt; no full-game TD or win claim.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
   "katatank/duel_r195_suffix_receipt.py": {
     "object": {
       "mode": "100644",
@@ -3851,6 +3880,26 @@
     },
     "reason": "Verify precommitted public open-loop finite synthetic suffix and actual self-harm contrast, zero attacks, preserve failed summary and separate cold observation.",
     "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
+    "status": "A"
+  },
+  "katatank/duel_r197_generation_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "b0d9fced4028f2ab53dfadc0550d46962d6b1676",
+      "type": "blob"
+    },
+    "reason": "Verify real 12 registered natural game receipts, raw owned-side labels and full unique row identities, root visit masks, original cap, tape/physics audit.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/duel_r197_learner_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "2a9b14abaab9594e415a89713d2cf4acc12057d7",
+      "type": "blob"
+    },
+    "reason": "Verify actual unique probability-written rows, whole-file window, copy exposure sequence, original SGD/loss/Lookahead/SWA continuity and external first-gradient/checkpoint review.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
     "status": "A"
   },
   "katatank/duel_r63_diagnose.py": {
@@ -4973,7 +5022,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "47610222d7cfc5b3c6837f2860aea0fe24c43196",
+      "oid": "1b97b1332cceb963d6689f16839e6a7900e031ee",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5300,10 +5349,19 @@
         },
         "reason": "Only add three typed nonpromoting handlers, preserve old registered planners and actual parent.",
         "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "47610222d7cfc5b3c6837f2860aea0fe24c43196",
+          "type": "blob"
+        },
+        "reason": "Register these four typed nonpromoting evidence schemas, original main queue and previous receipts unchanged.",
+        "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md"
       }
     ],
-    "reason": "Register these four typed nonpromoting evidence schemas, original main queue and previous receipts unchanged.",
-    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
+    "reason": "Add three typed nonpromotion handlers; immutable enrollment and existing queue unchanged.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -6395,6 +6453,106 @@
     "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
+  "katatank/r197_research_source/.gitattributes": {
+    "object": {
+      "mode": "100644",
+      "oid": "3759e38e5ed4f4f8a6425a34421c788d938bc4c5",
+      "type": "blob"
+    },
+    "reason": "Local exact-source archival whitespace exception only for three immutable whole-file snapshots; retain all bytes of executed code and patch.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/SOURCE.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "114e26c58932fdce4d35b484ece77d41caa8844e",
+      "type": "blob"
+    },
+    "reason": "Exact executed isolated source path SHA and baseline tree identifiers, no private maps or credentials.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/duel_r197_learner.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "4558ca75cbff6772f08bdd3e0558a64614d44236",
+      "type": "blob"
+    },
+    "reason": "Byte-for-byte isolated real learner file executed at 17810267; reference, not replacing active generic trainer module.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/duel_r197_preflight.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "05697c9527dcdac4e6941d4871f0384d80714dbc",
+      "type": "blob"
+    },
+    "reason": "Byte-for-byte actual preflight source; old-fixture verification explicitly not strength or candidate.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/duel_r197_writer.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "67ec08ff2e5abf4c449abaf5917437a3771cd47b",
+      "type": "blob"
+    },
+    "reason": "Byte-for-byte actual original CPP selection/value KL writer and exact pinned/live Python window/shuffle blocks; reference isolated source.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/generate-map-v1.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "f7acee2397da3d07ae38349fa67597ecd7653782",
+      "type": "blob"
+    },
+    "reason": "Exact first-generation mapping/source prereg development geometry program, no actual private/held map geometry.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/generate.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "7fe4e8c5a4fdaa1577a43aa619e85e9243baa254",
+      "type": "blob"
+    },
+    "reason": "Exact executed original-C true variable cap own-game generator 63f1422; explicit actual frozen prerequisites and source scope.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/scope_summary.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "1b72a681774235e756be3eec61dcd51a83b899cd",
+      "type": "blob"
+    },
+    "reason": "Exact executed additive natural-game causal summary (original complete data only).",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/writer-learner-contract.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "6e6ea93810d3d5de4d64f1b5f6a77c8b6adf7b88",
+      "type": "blob"
+    },
+    "reason": "Exact isolated trusted CLI and source/optimizer scope note; no general anti-tamper or release.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/writer-learner.patch": {
+    "object": {
+      "mode": "100644",
+      "oid": "f6beafd773e2a70b0befd092f629121615549c8f",
+      "type": "blob"
+    },
+    "reason": "Exact original isolated base-to-17810267 adaptation diff for reconstruction without overwriting current generic port.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
   "katatank/recompute_bridge.py": {
     "object": {
       "mode": "100644",
@@ -6498,7 +6656,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "60089fcc4bfaf6805878cabbc12881fa20b04727",
+      "oid": "865765c32c0b47f86557ba49c7489127cbb6c8e4",
       "type": "blob"
     },
     "previous_reviews": [
@@ -6834,10 +6992,19 @@
         },
         "reason": "Immutable pointer to verified R192 without changing earlier receipts or main queue revision.",
         "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "60089fcc4bfaf6805878cabbc12881fa20b04727",
+          "type": "blob"
+        },
+        "reason": "Immutable pointer to verified R196; preserve old receipt and release blocked.",
+        "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md"
       }
     ],
-    "reason": "Immutable pointer to verified R196; preserve old receipt and release blocked.",
-    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
+    "reason": "Point at actual R198 nonpromotion checkpoint, retain unresolved accepted queue revision five.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -7019,6 +7186,16 @@
     },
     "reason": "Actual 67 private evidence file hashes and typed results, exact old CI and open issues; no new model.",
     "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
+    "status": "A"
+  },
+  "katatank/rounds/R198.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "eac548c4628177eb9947801305b01a8cc98dcd74",
+      "type": "blob"
+    },
+    "reason": "Actual source/hash and immutable evidence ledger, prior live red and all remaining tasks, no claims current CI run before push.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -7997,7 +8174,7 @@
   "katatank/test_duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "0efdf94e523b2be4826fe133e857093031fbe1fc",
+      "oid": "de7dd016ca28ea3660a4c4edacb692927d94d59a",
       "type": "blob"
     },
     "previous_reviews": [
@@ -8072,10 +8249,19 @@
         },
         "reason": "Add three typed schemas to wrong-parent, hash mutation and unsafe-path negative controls.",
         "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "0efdf94e523b2be4826fe133e857093031fbe1fc",
+          "type": "blob"
+        },
+        "reason": "Cover four new typed schemas wrong parent/hash/path negative controls.",
+        "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md"
       }
     ],
-    "reason": "Cover four new typed schemas wrong parent/hash/path negative controls.",
-    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
+    "reason": "Independent changed hash/wrong parent/path-traversal rejection cases for each new typed receipt.",
+    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
     "status": "A"
   },
   "katatank/test_duel_round.py": {

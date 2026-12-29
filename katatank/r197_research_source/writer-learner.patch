@@ -1,0 +1,561 @@
+diff --git a/katatank/checkpoint.py b/katatank/checkpoint.py
+index d4be563e..3ca26337 100644
+--- a/katatank/checkpoint.py
++++ b/katatank/checkpoint.py
+@@ -220,6 +220,9 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
+     if s.get("tank_unknown_history") or (legacy and samples):t.state["tank_unknown_history"]=True
+     if registered_course is not None:
+         if batch!=8 or not 0<=samples<=16320:raise ValueError("checkpoint registered dose mismatch")
++    if "tank_r197_binding" in s:
++        if not isinstance(s["tank_r197_binding"],dict):raise ValueError("R197 checkpoint binding")
++        t.state["tank_r197_binding"]=s["tank_r197_binding"]
+     t.state["global_step_samples"]=samples
+     if registered_course is not None:t._registered_step_cursor=samples
+     if not t.adaptive:t.running.update(ck["running_metrics"])
+diff --git a/katatank/duel_r197_learner.py b/katatank/duel_r197_learner.py
+new file mode 100644
+index 00000000..4558ca75
+--- /dev/null
++++ b/katatank/duel_r197_learner.py
+@@ -0,0 +1,201 @@
++"""R197 independent reviewed natural-generation writer/learner; no default entry.
++CLI always requires external exact admission file. No online games, no synthetic
++terminal labels, no unofficial automatic model promotion. Research scale only."""
++import argparse,hashlib,json,time,math
++from pathlib import Path
++import numpy as np
++from katatank.duel_r197_writer import *
++from katatank.policy_target_schema import SCHEMA,LCB_PROFILE,validate_targets,policy_target
++from katatank.nn_features import ACTION_SCHEMA,ACTION_COUNT,SPATIAL,GLOBAL,POS_LEN
++from katatank.play_selection_lcb import ChildStats
++from katatank.td_targets import build_td,mixture,factors
++from katatank.checkpoint import load_checkpoint,save_checkpoint,optimizer_digest
++from katatank.trajectory import model_fingerprint
++from katatank.registered_mechanics import group_spec,environment_contract,live_digest
++EXPECTED_PARENT='c212175219b3769b181ccf1b26562aaec9b3a4e496ea9c1b39451d74e8699ed9'
++REQUIRED=('spatial','global_input','legal','cell','prep','search_visits','target_weights','target_utilities','target_priors','target_scales','target_int16','target_normalized','target_weight_sq','target_utility_sq','seat','tick','chosen','behavior_weights','raw_policy','raw_value_prob','root_value_wl','root_value_nr','budget','base_weight','cheap','row_id','target_coverage_profile','target_cpuct','row_terminal_points')
++FIELDS=('spatial','global_input','legal','cell','prep','search_visits','target_weights','target_utilities','target_priors','target_scales','target_int16','target_normalized','target_weight_sq','target_utility_sq','seat','chosen','row_terminal_points')
++TOKEN=object()
++def read(p):return json.loads(Path(p).read_text())
++def put(p,x):
++ p=Path(p);tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_bytes(canonical(x));tmp.replace(p)
++def npz(p):
++ with np.load(p,allow_pickle=False) as q:return {k:q[k] for k in q.files}
++def data_digest(x):
++ h=hashlib.sha256()
++ for k,v in sorted(x.items()):
++  if isinstance(v,np.ndarray):
++   v=np.ascontiguousarray(v);h.update(canonical([k,str(v.dtype),list(v.shape)]));h.update(v.tobytes())
++  else:h.update(canonical([k,v]))
++ return h.hexdigest()
++def exact(a,b):return a.shape==b.shape and a.dtype==b.dtype and a.tobytes()==b.tobytes()
++def path_in(base,name):
++ p=(base/name).resolve();need(p.is_relative_to(base.resolve()),'manifest path outside scope');return p
++def fingerprints(t):
++ return dict(raw=model_fingerprint(t.model),swa=model_fingerprint(t.swa_model),swa_module=model_fingerprint(t.swa_model.module),swa_n=int(t.swa_model.n_averaged),optimizer=optimizer_digest(t.optimizer.state_dict()),samples=t.state['global_step_samples'],swa_accum=t.state['swa_sample_accum'],mechanics=live_digest(t))
++def producer(t):
++ return model_fingerprint(t.swa_model.module if int(t.swa_model.n_averaged)>0 else t.model)
++def validate_row(d,i):
++ # Each row has its genuine cap and root coverage metadata; do not flatten it
++ # to a false common profile. The established original policy validator checks
++ # processed target from true moments before this row is admitted.
++ one={k:d[k][i:i+1] for k in FIELDS}
++ one.update(schema=SCHEMA,source='simultaneous_marginal_search',action_schema=ACTION_SCHEMA,target_profile=LCB_PROFILE,target_cpuct=float(d['target_cpuct'][i]),target_coverage_profile=str(d['target_coverage_profile'][i]))
++ validate_targets(one)
++ v=d['search_visits'][i];m=d['legal'][i];w=d['target_weights'][i];p=d['target_priors'][i];u=d['target_utilities'][i];scale=d['target_scales'][i]
++ children=[ChildStats(int(v[a]),int(v[a]),float(w[a]),float(d['target_weight_sq'][i,a]),float(u[a]),float(d['target_utility_sq'][i,a]),0.,0.) for a in np.flatnonzero(v)]
++ continuous=policy_target(v,w,p,u,m,scale,lcb=True,lcb_children=children,seat=int(d['seat'][i]),continuous_selection=True)
++ raw=policy_target(v,w,p,u,m,scale,behavior_weights=True)
++ need(np.array_equal(raw,d['behavior_weights'][i]),'actual nonLCB behavior selection mismatch')
++ return continuous
++def validate_game(folder,item,r,td,d,dll,tdlib,gen):
++ n=len(d['row_id']);need(n>0 and set(REQUIRED)<=set(d) and all(v.ndim>0 and len(v)==n for v in d.values()),'learner row schema')
++ need(d['spatial'].shape==(n,SPATIAL,POS_LEN,POS_LEN) and d['global_input'].shape==(n,GLOBAL) and d['legal'].shape==(n,ACTION_COUNT) and d['legal'].dtype==bool and d['search_visits'].shape==d['legal'].shape and np.isfinite(d['spatial']).all() and np.isfinite(d['global_input']).all(),'input shape')
++ need(td.shape==(n,3,3) and td.dtype==np.float32 and prob(td),'TD shape')
++ need(len(set(d['row_id'].tolist()))==n and all(len(x)==64 and all(c in '0123456789abcdef' for c in x) for x in d['row_id']),'unique original IDs')
++ need(len(set(zip(d['tick'].tolist(),d['seat'].tolist())))==n and np.isin(d['seat'],[0,1]).all() and np.isin(d['budget'],[2,12]).all() and np.array_equal(d['cheap'],d['budget']==2) and np.array_equal(d['base_weight'],(~d['cheap'].astype(bool)).astype(d['base_weight'].dtype)) and np.array_equal(d['search_visits'].sum(1),d['budget']),'raw budget and cap')
++ need(np.all(d['target_cpuct']==1.1) and np.array_equal(d['target_coverage_profile'],np.where(d['cheap'],'baseline','upstream-selfplay1-coverage-diagnostic')),'per-row actual coverage')
++ need(prob(d['raw_policy']) and prob(d['raw_value_prob']) and not np.any(d['raw_policy'][~d['legal']]) and not np.any(d['target_priors'][~d['legal']]),'raw public distribution support')
++ need(np.all(d['search_visits']>=0) and not np.any(d['search_visits'][~d['legal']]) and np.all(d['legal'][np.arange(n),d['chosen']]),'visits/chosen support')
++ points=np.asarray(r['points'],np.float64);need(points.shape==(2,) and np.isin(points,[0.,50.,100.]).all() and points.sum()==100. and np.array_equal(d['row_terminal_points'],points[d['seat']]),'true row terminal points')
++ rf=r['root_files'];need(r['terminal'] is True and len(rf)==r['roots'] and len(rf)>0,'full terminal/root manifest')
++ at=0
++ for root in rf:
++  npzpath=path_in(folder,root['npz']);jpath=path_in(folder,root['json'])
++  need(sha(npzpath)==root['npz_sha'] and sha(jpath)==root['json_sha'],'root archive hash')
++  one=npz(npzpath);trace=read(jpath);k=len(one['row_id'])
++  need(k>0 and set(one)==set(d)-{'row_terminal_points'} and all((np.array_equal(one[name],d[name][at:at+k]) if one[name].dtype.kind==d[name].dtype.kind=='U' else exact(one[name],d[name][at:at+k])) for name in one),'root rows must equal exact learner concatenation (Unicode width may widen)')
++  need(trace['producer']==r['producer'] and trace['tick']==int(one['tick'][0]) and trace['row_sha']==root['npz_sha'],'actual root producer/row hash')
++  budget=int(trace['config']['budget'])
++  need(sum(int(count) for pair,count in trace['joint'])==budget and int(sum(one['search_visits'].sum(1)))==k*budget and trace['real_seats']==one['seat'].tolist() and all(int(x)==budget for x in one['budget']),'true common root cap')
++  for j in range(k):
++   seat=int(one['seat'][j]);v=np.zeros(ACTION_COUNT,np.int64)
++   for pair,count in trace['joint']:
++    need(type(count)==int and count>0 and 0<=pair[seat]<ACTION_COUNT,'actual joint edge')
++    v[pair[seat]]+=count
++   need(np.array_equal(v,one['search_visits'][j]) and trace['behavior'][str(seat)]['chosen']==int(one['chosen'][j]) and np.array_equal(trace['behavior'][str(seat)]['weights'],one['behavior_weights'][j]),'root joint marginal and actual choice')
++  need(bool(trace['config']['cheap'])==bool(one['cheap'][0]) and bool(trace['config']['noise'])!=bool(one['cheap'][0]),'actual cheap/noise config')
++  for j in range(k):
++   ident=dict(scope='R197-generation-row-v1',generation=gen,game=item['game_key'],map=item['map_sha'],seed=item['seed'],seat=int(one['seat'][j]),tick=int(one['tick'][j]),producer=r['producer'],root=trace['before_sha'])
++   need(hashlib.sha256(canonical(ident)).hexdigest()==str(one['row_id'][j]),'canonical original row identity')
++  at+=k
++ need(at==n,'no omitted raw roots')
++ seats=sorted(set(d['seat'].tolist()));need(seats==([0,1] if item['role']=='self' else [item['hero_seat']]),'own real seat only')
++ continuous=np.stack([validate_row(d,i) for i in range(n)])
++ records=[];copies=np.zeros(n,np.int32)
++ for s in seats:
++  ix=np.flatnonzero(d['seat']==s);need(np.array_equal(d['tick'][ix],np.arange(len(ix))*4),'contiguous real seat history from prep')
++  # Independent original TD recomputation for every row, including cheap.
++  vals=value_seq(d['root_value_wl'][ix],d['root_value_nr'][ix],points[s])
++  verified=np.asarray([[mixture(tdlib,vals,j,f) for f in factors(361)] for j in range(len(ix))],np.float32)
++  need(np.array_equal(verified,td[ix]),'exact original TD recomputation')
++  seed=int.from_bytes(hashlib.sha256(canonical(['r197-writer',gen,item['game_key'],s,item['receipt_sha']])).digest()[:8],'little')
++  out=write_seat(dll,d['base_weight'][ix],continuous[ix],d['target_priors'][ix],d['legal'][ix],d['raw_value_prob'][ix],d['root_value_wl'][ix],d['root_value_nr'][ix],points[s],seed)
++  copies[ix]=out['copies']
++  for k,j in enumerate(ix):
++   records.append(dict(row_id=str(d['row_id'][j]),row=int(j),seat=int(s),tick=int(d['tick'][j]),copy_count=int(out['copies'][k]),base=float(out['base'][k]),policy_kl=float(out['policy_kl'][k]),value_kl=float(out['value_kl'][k]),unrounded=float(out['unrounded'][k]),draw=float(out['draws'][k]),seed=seed,continuous_sha=data_digest({'selection':continuous[j]}),row_sha=data_digest({**{name:d[name][j:j+1] for name in d},'td':td[j:j+1]})))
++ return records,copies
++class Corpus:
++ def __init__(self,base,admission,expected,out,dll,tdlib):
++  self.base=base.resolve();self.admission=admission.resolve();self.expected=expected;a=read(admission)
++  need(not git('status','--porcelain','--untracked-files=normal').strip() and sha(admission)==expected and a['approved'] is True and a['scope']=='R197-natural-pvt-writer-v1' and a['learner_source']==source_check()['head'],'exact external training scope')
++  self.gen=a['generation'];need(self.gen in (0,1) and len(a['generations'])==self.gen+1,'two fixed actual generations')
++  self.a=a;self.rows={};self.files=[];all_ids=set();self.gen_manifest=[]
++  for generation,auth in enumerate(a['generations']):
++   mf=path_in(self.base,auth['manifest']);review=path_in(self.base,auth['independent_review'])
++   need(sha(mf)==auth['manifest_sha'] and sha(review)==auth['review_sha'] and auth['independent_pass'] is True,'fixed external audit receipt')
++   m=read(mf);need(m['schema']=='r197-generation-manifest-v1' and m['all_natural'] is True and m['generation']==generation and len(m['games'])==12 and len({x['game_key'] for x in m['games']})==12 and auth['approved_receipts']=={x['game_key']:x['receipt_sha'] for x in m['games']},'complete registered twelve-game audited roster')
++   self.gen_manifest.append(m)
++   for item in m['games']:
++    folder=path_in(self.base,item['path']);r=read(folder/'receipt.json')
++    need(r['row_ids']==npz(folder/'learner.npz')['row_id'].tolist() and sha(folder/'receipt.json')==item['receipt_sha'] and sha(folder/'learner.npz')==item['learner_sha'] and sha(folder/'td.npy')==item['td_sha'] and sha(path_in(folder,r['tape_file']))==r['tape_sha'],'audited actual archive')
++    d=npz(folder/'learner.npz');td=np.load(folder/'td.npy',allow_pickle=False)
++    need(item['effective_area']==361 and r['producer']==m['producer'] and r['key']==item['key'] and r['terminal_sha']==item['terminal_sha'],'fixed Tank effective area and roster source')
++    records,copies=validate_game(folder,item,r,td,d,dll,tdlib,generation)
++    ids=set(d['row_id'].tolist());need(not all_ids&ids,'cross-game duplicated raw identity');all_ids|=ids
++    key=f'{generation}:{item["game_key"]}';records_path=out/('writer-'+key.replace(':','-')+'.json')
++    put(records_path,dict(generation=generation,game_key=item['game_key'],source_receipt=item['receipt_sha'],records=records))
++    self.rows[key]=(d,td);self.files.append(dict(key=key,generation=generation,writer_sha=sha(records_path),raw_rows=len(records),copies=int(copies.sum()),unique_written=int((copies>0).sum()),refs=[(key,j,rep) for j,n in enumerate(copies.tolist()) for rep in range(n)]))
++  need(len(self.files)==12*(self.gen+1),'all reviewed files')
++  self.current=[x for x in self.files if x['generation']==self.gen]
++  total=sum(x['copies'] for x in self.files);new=sum(x['copies'] for x in self.current)
++  target=window_size(total)
++  picked=[];used=0
++  # Deterministic registered generation and ordinal order replaces filesystem
++  # mtime; newest whole-file inclusion, keeping fractional copies as exposure.
++  for f in reversed(self.files):
++   picked.append(f);used+=f['copies']
++   if used>=target:break
++  refs=[ref for f in picked for ref in f['refs']]
++  seed=197320+ self.gen;perm=original_shuffle(seed,np.arange(len(refs)),len(refs))
++  self.order=[refs[i] for i in perm];self.all_window_order=list(self.order)
++  self.full_stats=dict(raw_rows=sum(x['raw_rows'] for x in self.files),written_copies=total,unique_written=sum(x['unique_written'] for x in self.files),new_copies=new,new_unique=sum(x['unique_written'] for x in self.current),target_window=target,actual_whole_file_window=used,window_minimum=192,window_taper_scale=96,picked_files=[x['key'] for x in picked],shuffle_seed=seed,all_writers={x['key']:x['writer_sha'] for x in self.files})
++ def schedule(self,t):
++  old=t.state.get('tank_r197_binding')
++  # 48 samples (=6 optimizer steps) per scaled epoch; original credit 8x
++  # new actual written rows, capped at scaled 1536 samples/iteration; keep
++  # credit across generations, no re-reading same COPY during a window epoch.
++  epoch=48;cap=1536
++  if self.gen==0:
++   need(old is None and model_fingerprint(t.model)==EXPECTED_PARENT and t.state['global_step_samples']==48,'fixed R148 initial learned parent')
++   prior_credit=0;prior_rows=0
++  else:
++   need(isinstance(old,dict) and old['generation']==self.gen-1 and old['samples']==t.state['global_step_samples'] and old['writers']=={x['key']:x['writer_sha'] for x in self.files if x['generation']<self.gen},'previous writer/checkpoint binding')
++   prior_credit=old['remaining_credit'];prior_rows=old['total_written_copies']
++  need(prior_rows+self.full_stats['new_copies']==self.full_stats['written_copies'],'monotone written row count')
++  credit=min(cap,max(0,prior_credit)+8*self.full_stats['new_copies'])
++  used=(min(len(self.order),cap,credit)//epoch)*epoch
++  need(used>=epoch,'insufficient written natural rows/credit for synchronized step')
++  self.order=self.order[:used]
++  def rowids(refs):return {(k,str(self.rows[k][0]['row_id'][j])) for k,j,rep in refs}
++  self.full_stats.update(window_unique=len(rowids(self.all_window_order)),selected_copies=used,selected_unique=len(rowids(self.order)),unselected_window_copies=len(self.all_window_order)-used,unselected_window_unique=len(rowids(self.all_window_order[used:])),outside_window_copies=self.full_stats['written_copies']-len(self.all_window_order))
++  self.binding=dict(generation=self.gen,authorization_sha=self.expected,writers=self.full_stats['all_writers'],total_written_copies=self.full_stats['written_copies'],unique_written=self.full_stats['unique_written'],credit_before=credit,remaining_credit=credit-used,epoch_samples=epoch,scale_cap=cap,planned_samples=used,order_sha=hashlib.sha256(canonical(self.order)).hexdigest())
++  self.start=t.state['global_step_samples'];self.binding['samples']=self.start+used
++  return self.binding
++ def batch(self,i):
++  refs=self.order[8*i:8*i+8];need(len(refs)==8,'scheduled batch')
++  out={}
++  for field in FIELDS:out[field]=np.stack([self.rows[k][0][field][j] for k,j,c in refs])
++  out.update(schema=SCHEMA,source='r197_verified_mixed_self_and_conditioned',action_schema=ACTION_SCHEMA,r197_refs=[list(x) for x in refs])
++  return out,np.stack([self.rows[k][1][j] for k,j,c in refs])
++class Scope:
++ def __init__(self,c,t,token):
++  need(token is TOKEN and t.registered_course is None and t.optimizer_name=='SGD' and t.batch_size==8 and t.swa_period==96 and not any([t.adaptive,t.auxiliary,t.trajectory_auxiliary,t.optimistic,t.processed_player_soft,t.processed_joint_opponent,t.research_no_lr_warmup]),'explicit R197 original PVT scope')
++  self.c=c;self.t=t;self.original=live_digest(t);self.refs=environment_contract(t);self.groups=group_spec(t);self.cursor=0;self.pending=False
++ def begin(self,t,data,td,rows,timing):
++  need(t is self.t and timing is None and not self.pending and sha(self.c.admission)==self.c.expected and self.cursor*8+self.c.start==t.state['global_step_samples'],'R197 scope cursor')
++  need(all(x is y for x,y in zip(environment_contract(t),self.refs)) and group_spec(t)==self.groups and live_digest(t)==self.original,'R197 original live mechanics')
++  wanted,expected=self.c.batch(self.cursor)
++  need(data_digest(data)==data_digest(wanted) and exact(td,expected) and np.array_equal(rows,np.arange(8)),'R197 exact audited batch/TD/order')
++  self.pending=True
++ def verify_loss(self,data,td,rows):
++  need(self.pending,'R197 scope not verified')
++  wanted,expected=self.c.batch(self.cursor)
++  need(data_digest(data)==data_digest(wanted) and exact(td,expected) and np.array_equal(rows,np.arange(8)),'R197 loss binding')
++ def finish(self,t):
++  need(self.pending and t is self.t and t.state['global_step_samples']==self.c.start+8*(self.cursor+1) and group_spec(t)==self.groups,'R197 step mechanics')
++  self.cursor+=1;self.pending=False;self.original=live_digest(t)
++def fit(c,out):
++ import torch
++ a=c.a;p=path_in(c.base,a['parent_checkpoint']);need(sha(p)==a['parent_sha'],'parent file SHA')
++ t=load_checkpoint(p,expected_file_sha256=a['parent_sha'],expected_config='b2c16',expected_batch=8,expected_optimizer='SGD',expected_no_lr_warmup=False)
++ m=c.gen_manifest[-1];need(m['producer_checkpoint_sha']==a['parent_sha'] and m['producer_fp']==producer(t),'actual generation from this producer')
++ before=fingerprints(t);binding=c.schedule(t);put(out/'plan.json',dict(binding=binding,window=c.full_stats,order=c.order,whole_window_order=c.all_window_order,parent=before,scope='one epoch=48, cap1536, newest whole-game writer files, exact upstream shuffle AST; original no-repeat copy within this window, no global row independence claim'))
++ s=Scope(c,t,TOKEN);count=len(c.order)//8
++ for i in range(count):
++  d,td=c.batch(i);start=time.perf_counter();lr=[float(g['lr']) for g in t.optimizer.param_groups];wd=[float(g['weight_decay']) for g in t.optimizer.param_groups]
++  metric=t.step(d,td,np.arange(8),r197_scope=s)
++  norms={k:None if v.grad is None else float(v.grad.norm()) for k,v in t.model.named_parameters()}
++  with (out/'steps.jsonl').open('a') as f:f.write(json.dumps(dict(step=i,refs=d['r197_refs'],metrics=metric,gradient_norms=norms,lr=lr,weight_decay=wd,seconds=time.perf_counter()-start),allow_nan=False)+'\n')
++ need(s.cursor==count and t.state['global_step_samples']==binding['samples'],'complete optimizer step schedule')
++ t.state['tank_r197_binding']=binding
++ ck=out/'candidate.ckpt';save_checkpoint(t,ck,'b2c16');again=load_checkpoint(ck,expected_file_sha256=sha(ck),expected_no_lr_warmup=False)
++ after=fingerprints(t);need(fingerprints(again)==after and again.state['tank_r197_binding']==binding and before['raw']!=after['raw'],'actual checkpoint restore')
++ put(out/'report.json',dict(parent_sha=a['parent_sha'],candidate_sha=sha(ck),before=before,after=after,next_producer_fp=producer(again),binding=binding,steps=count,steps_sha=sha(out/'steps.jsonl'),plan_sha=sha(out/'plan.json'),status='RESEARCH_CHECKPOINT_NOT_STRENGTH_ACCEPTED'))
++if __name__=='__main__':
++ import sys,torch
++ sys.modules['katatank.duel_r197_learner']=sys.modules[__name__]
++ p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--admission',type=Path,required=True);p.add_argument('--expected-sha',required=True);p.add_argument('--out',type=Path,required=True)
++ a=p.parse_args();torch.set_num_threads(1);torch.set_num_interop_threads(1)
++ a.out.mkdir(exist_ok=False);d=load(build(a.out/'writer-native'));td=build_td(a.out/'td-native')
++ c=Corpus(a.base,a.admission,a.expected_sha,a.out,d,td);fit(c,a.out)
+diff --git a/katatank/duel_r197_preflight.py b/katatank/duel_r197_preflight.py
+new file mode 100644
+index 00000000..05697c95
+--- /dev/null
++++ b/katatank/duel_r197_preflight.py
+@@ -0,0 +1,92 @@
++"""Non-promotable test harness: original arithmetic and R148 already completed
++own synthetic natural course, not R197 generation, no real R197 data allowed."""
++import json,math,hashlib,torch
++from pathlib import Path
++import numpy as np
++from katatank.duel_r197_writer import *
++from katatank.duel_r197_learner import Corpus,Scope,TOKEN,FIELDS,data_digest,fingerprints,producer,validate_row,npz,put
++from katatank.checkpoint import load_checkpoint,save_checkpoint
++from katatank.policy_target_schema import LCB_PROFILE
++B=ROOT.parent;OUT=B/'r197-learner-preflight';torch.set_num_threads(1);torch.set_num_interop_threads(1)
++dll=load(OUT/'native/writer.so')
++def independent(w,p):
++ q=w/w.sum(axis=1,keepdims=True);p=p.astype(np.float32).astype(np.float64)
++ return np.maximum(0,np.array([sum(x*math.log(x/max(y,1e-100)) for x,y in zip(a,b) if x>1e-100) for a,b in zip(q,p)]))
++w=np.array([[9,1],[1,9],[3,7],[1,1]],float);p=np.array([[.5,.5],[.999,.001],[.3,.7],[.5,.5]],float)
++mask=np.ones_like(w,bool);raw=np.tile([.5,.5,0],(4,1));wl=np.zeros(4);nr=wl.copy()
++a=write_seat(dll,[1,0,0,0],w,p,mask,raw,wl,nr,100,7);b=write_seat(dll,[1,0,0,0],w,p,mask,raw,wl,nr,50,7)
++need(np.allclose(a['policy_kl'],independent(w,p),atol=2e-15,rtol=0),'independent policy KL')
++expected=[];v=np.array([1.,0.,0.]);factor=1/(1+361*.016)
++for i in reversed(range(4)):
++ v=v+factor*(np.array([.5,.5,0.])-v)
++ expected.insert(0,min(1.,max(0.,sum(x*math.log(x/max(y,1e-100)) for x,y in zip(v,raw[i]) if x>1e-100))))
++need(np.allclose(expected,a['value_kl'],atol=1e-14,rtol=0) and np.allclose(b['value_kl'],0,atol=1e-15,rtol=0),'independent actual terminal mathematics')
++# Original ValueTargets has FLOAT fields, even though its reverse accumulator
++# and ReportedSearchValues are double. Nonrepresentable root values distinguish.
++xwl=np.array([.3333333333333,-.99999991,.987654321987,-.1234567891])
++xraw=np.array([[.999999,.000001,0],[.99999,.00001,0],[.1,.9,0],[.00001,.99999,0]])
++edge=write_seat(dll,[1,0,1,0],w,p,mask,xraw,xwl,nr,100,17)
++def calc(v,cast):
++ seq=(edge['values'].astype(np.float32).astype(np.float64) if cast else edge['values'])
++ v=seq[-1].copy();out=[]
++ for i in reversed(range(4)):
++  v=v+factor*(seq[i]-v)
++  out.insert(0,min(1,max(0,sum(x*math.log(x/max(y,1e-100)) for x,y in zip(v,xraw[i]) if x>1e-100))))
++ return np.array(out)
++# Additional not-capped extreme rows to surface tiny but genuine float difference.
++xraw[:]=[[.6,.4,0],[.4,.6,0],[.8,.2,0],[.3,.7,0]]
++edge=write_seat(dll,[1,0,1,0],w,p,mask,xraw,xwl,nr,100,17)
++cast=calc(None,True);wrong=calc(None,False)
++need(np.allclose(edge['value_kl'],cast,atol=2e-15,rtol=0) and np.max(abs(cast-wrong))>1e-9,'upstream cast-before-mixture, double negative')
++def surprise_weights(initial,policy,value):
++ w=np.asarray(initial,np.float32);s=sum(float(x) for x in w)
++ ap=sum(float(x)*y for x,y in zip(w,policy))/s;av=sum(float(x)*y for x,y in zip(w,value))/s
++ vw=.1*min(1.,av/.01);pp=[x*y+(1-x)*max(0.,y-1.5*ap) for x,y in zip(w,policy)];vv=[x*y for x,y in zip(w,value)]
++ return np.array([(1-.5-vw)*x+.5*y*s/max(sum(pp),1e-10)+vw*z*s/max(sum(vv),1e-10) for x,y,z in zip(w,pp,vv)],np.float32)
++need(np.array_equal(a['unrounded'],surprise_weights(a['base'],a['policy_kl'],a['value_kl'])) and a['unrounded'][1]>0,'cheap surplus actual original block')
++allcheap=write_seat(dll,[0]*4,w,p,mask,raw,wl,nr,100,7);need(np.array_equal(allcheap['copies'],np.zeros(4)),'full base absent')
++rep=write_seat(dll,[1]*4,w,p,mask,raw,wl,nr,100,7);need(rep['unrounded'].max()>1 and rep['copies'].max()>1,'fractional repeat real')
++negative=[]
++def reject(name,fn):
++ try:fn()
++ except ValueError as e:negative.append(dict(case=name,reason=str(e)))
++ else:raise AssertionError(name)
++bad=mask.copy();bad[0,0]=False;reject('illegal support',lambda:write_seat(dll,[1]*4,w,p,bad,raw,wl,nr,100,7))
++reject('bad points',lambda:write_seat(dll,[1]*4,w,p,mask,raw,wl,nr,22,7))
++reject('bad raw probability',lambda:write_seat(dll,[1]*4,w,p,mask,raw*2,wl,nr,100,7))
++reject('wrong base',lambda:write_seat(dll,[1,.25,0,1],w,p,mask,raw,wl,nr,100,7))
++state=np.random.get_state();perm=original_shuffle(197320,np.arange(234),50);state2=np.random.get_state();need(all(np.array_equal(x,y) for x,y in zip(state,state2)),'isolated RNG')
++fixture_rows=[]
++for f in sorted((B/'r197-generation/fixture').glob('*.npz')):
++ d=npz(f);d['row_terminal_points']=np.zeros(len(d['row_id']),np.float32)
++ continuous=np.stack([validate_row(d,j) for j in range(len(d['row_id']))])
++ fixture_rows.append(dict(file=f.name,file_sha=sha(f),rows=len(continuous),lcb_changes=int(np.sum(np.any(continuous!=d['behavior_weights'],axis=1)))))
++# Actual R148 independently recorded natural fixture, no fabricated TD. Reuse
++# the old real 46 rows ONLY for small optimizer mechanics, no R197 admission.
++p=B/'r148-grid97/course/learner-view.npz';tdpath=B/'r148-grid97/td.npy';d=npz(p);td=np.load(tdpath,allow_pickle=False)
++need(sha(p)==read_report['learner_sha'] if (read_report:=json.loads((B/'r148-grid97/report.json').read_text())) else False,'old natural fixture recorded SHA')
++need(sha(tdpath)==read_report['td_sha'],'old real TD')
++d['row_terminal_points']=d['terminal_points'][d['seat']]
++for k in ('target_cpuct','target_coverage_profile'):d[k]=np.repeat(d[k],len(td))
++# R148 source is old verified full PVT, not the new R197 sampler. Validate
++# original rows via its original scalar profile before test-only batch.
++from katatank.policy_target_schema import validate_targets
++z=npz(p);z={k:(v.item() if v.ndim==0 else v) for k,v in z.items()};validate_targets(z)
++c=object.__new__(Corpus);c.rows={'old-nonpromotable-fixture':(d,td)}
++c.order=[('old-nonpromotable-fixture',i%46,i//46) for i in range(48)]
++c.admission=OUT/'nonpromotable-fixture.json';put(c.admission,dict(scope='test-only-no-R197-admission',source_sha=sha(p),td_sha=sha(tdpath)));c.expected=sha(c.admission)
++parent=B/'r148-grid97/trained.ckpt';t=load_checkpoint(parent,expected_file_sha256=sha(parent),expected_no_lr_warmup=False);c.start=t.state['global_step_samples']
++before=fingerprints(t);scope=Scope(c,t,TOKEN);batch,targets=c.batch(0);rows=np.arange(8)
++for name,fn in [('missing scope',lambda:t.step(batch,targets,rows)),('row permutation',lambda:t.step(batch,targets,rows[::-1],r197_scope=scope)),('wrong TD',lambda:t.step(batch,targets[::-1].copy(),rows,r197_scope=scope)),('feature mutation',lambda:t.step(dict(batch,spatial=batch['spatial']+1),targets,rows,r197_scope=scope)),('fake ref',lambda:t.step(dict(batch,r197_refs=[]),targets,rows,r197_scope=scope))]:
++ reject(name,fn);need(fingerprints(t)==before,'negative state changed')
++hist=[]
++for j in range(6):
++ batch,targets=c.batch(j);m=t.step(batch,targets,rows,r197_scope=scope)
++ hist.append(dict(metrics=m,grad_norms={k:None if v.grad is None else float(v.grad.norm()) for k,v in t.model.named_parameters()}))
++# Marked as fixture-only, not an authentic generation binding and never parent.
++t.state['tank_r197_binding']={'scope':'negative-fixture-only'}
++ck=OUT/'fixture-not-candidate.ckpt';save_checkpoint(t,ck,'b2c16');again=load_checkpoint(ck,expected_file_sha256=sha(ck),expected_no_lr_warmup=False)
++after=fingerprints(t);need(after==fingerprints(again) and after['samples']==96 and after['swa_n']==1 and after['optimizer']!=before['optimizer'] and after['raw']!=before['raw'],'actual inherited optimizer/SWA reload')
++reject('fixture checkpoint generic unscoped step',lambda:again.step(batch,targets,rows))
++put(OUT/'report.json',dict(scope='numerical+old-real-course fixture only; no R197 natural generation admitted',source=source_check(),mathematics=dict(surprises=a['policy_kl'].tolist(),value_win=a['value_kl'].tolist(),value_draw=b['value_kl'].tolist(),weights=a['unrounded'].tolist(),repeated_weights=rep['unrounded'].tolist(),repeated_copies=rep['copies'].tolist(),float_cast_value=edge['value_kl'].tolist(),forbidden_double_value=wrong.tolist(),cast_negative_max_error=float(np.max(abs(cast-wrong))),allcheap=allcheap['copies'].tolist(),window=window_size(234),perm=perm.tolist()),negative=negative,generation_single_root_fixtures=fixture_rows,old_learner_sha=sha(p),old_td_sha=sha(tdpath),parent_sha=sha(parent),before=before,after=after,fixture_ckpt_sha=sha(ck),steps=hist,not_candidate=True))
++print('R197 PREFLIGHT',len(fixture_rows),sum(x['rows'] for x in fixture_rows),len(negative),'SAMPLES',before['samples'],after['samples'],'SWA',after['swa_n'],flush=True)
+diff --git a/katatank/duel_r197_writer.py b/katatank/duel_r197_writer.py
+new file mode 100644
+index 00000000..67ec08ff
+--- /dev/null
++++ b/katatank/duel_r197_writer.py
+@@ -0,0 +1,144 @@
++"""R197 research-only postgame writer. Upstream C++ numeric blocks are run directly.
++No Go outcome-derived position/lead, reanalysis, asymmetric, reduceVisits or tree carry.
++Own two-player arcade seats use effective_area=361, one seat sequence per joint root."""
++from pathlib import Path
++import ctypes as C
++import ast, hashlib, json, subprocess, math
++import numpy as np
++ROOT=Path(__file__).resolve().parents[1]
++BASE='7c2d949c89872bcb040e8ee1189cd3193ee4a3bb'
++LIVE='16c74994afef323d2de715f671547410fe948504'
++PINS={'cpp/program/play.cpp':'0cf3f02e5c6cdfec4a1d42574006e51169e41010','cpp/search/searchresults.cpp':'645e4e32102078e41ebde6698de0f2b54110070f','cpp/dataio/trainingwrite.cpp':'8a77a7efc101252bf66ae3f16a36f65fc0d71294','cpp/configs/training/selfplay1.cfg':'100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb'}
++PINS.update({'cpp/dataio/trainingwrite.h':'7a250f4fe5ad4f966205cf3d827222e8f01fee92','cpp/program/playsettings.cpp':'b20cd826c8e66c132c24b1d2e2112000eaa0e10d','cpp/core/rand.h':'37c1e7ea6b975f2c7725b0b88287a7d37bcbc10e','cpp/core/rand.cpp':'16ebce2f0426cd9112a8c60ce44bad00f9417c7e','cpp/core/rand_helpers.cpp':'1d97fbc236e38775296e98783b8685832d655749','python/selfplay/shuffle.sh':'e1039f767cf0d10b00f529b4d828cf0f475ead95','python/selfplay/synchronous_loop.sh':'2120a2abd04517811b1b66db2436533359ea0c19'})
++SHUFFLE={BASE:'25c11680e0a61f47c3863e8ebf67464505d30cd1',LIVE:'d5b9bb32db97719e0fb189c193bda89efbb05dc8'}
++D=C.POINTER(C.c_double); F=C.POINTER(C.c_float)
++def need(ok,msg):
++ if not ok:raise ValueError(msg)
++def sha(p):return hashlib.file_digest(Path(p).open('rb'),'sha256').hexdigest()
++def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
++def git(*args):return subprocess.check_output(['git','-C',str(ROOT),*args],text=True)
++def source_check():
++ for path,oid in PINS.items():
++  need(all(git('rev-parse',f'{ref}:{path}').strip()==oid for ref in (BASE,LIVE,'HEAD')) and git('hash-object',path).strip()==oid,'source drift '+path)
++ for ref,oid in SHUFFLE.items():need(git('rev-parse',ref+':python/shuffle.py').strip()==oid,'shuffle pin')
++ return dict(base=BASE,live=LIVE,head=git('rev-parse','HEAD').strip(),pins=PINS,shuffle=SHUFFLE)
++def block(text,start,end):
++ a=text.index(start);b=text.index(end,a);return text[a:b]
++def build(out):
++ source_check();out=Path(out);out.mkdir(parents=True,exist_ok=True)
++ play=(ROOT/'cpp/program/play.cpp').read_text();sr=(ROOT/'cpp/search/searchresults.cpp').read_text()
++ # Reuse exact KL/forward-looking backward mixture, and exact postgame
++ # reweighting block with explicitly disabled Go reanalysis.
++ vk=block(play,'static double valueSurpriseKL(', '//After a game finishes, select some')
++ weights=block(play,'    if(playSettings.policySurpriseDataWeight > 0 || playSettings.valueSurpriseDataWeight > 0) {','    //Also evaluate all the side positions')
++ policy=block(sr,'  double sumPlaySelectionValues = 0.0;','  double policyEntropy = 0.0;')
++ src='''#include "core/rand.h"
++#include <cmath>
++#include <algorithm>
++#include <vector>
++#include <cassert>
++using std::vector;using std::log;
++#undef testAssert
++#define testAssert(x) assert(x)
++struct ReportedSearchValues {double winValue,lossValue,noResultValue;};
++struct ValueTargets {float win,loss,noResult;};
++struct Settings {double policySurpriseDataWeight=.5,valueSurpriseDataWeight=.1;bool useReanalyze=false;};
++struct Reanalysis {bool wasReanalyzed=false;};
++struct Game {vector<float> targetWeightByTurn;vector<double> policySurpriseByTurn;vector<Reanalysis> reanalysisByTurn;};
++'''+vk+'''
++extern "C" __attribute__((visibility("default"))) double policy_kl(int n,const double* weights,const float* policyProbsFromNNBuf){
++ vector<int> locs(n);vector<double> playSelectionValues(weights,weights+n);
++ for(int i=0;i<n;i++)locs[i]=i;
++ auto getPos=[](int x){return x;};
++'''+policy+'''
++return std::max(0.0,surprise);
++}
++extern "C" __attribute__((visibility("default"))) void value_kl(int n,const double* values,const double* raw,int area,double* output){
++ vector<ValueTargets> v;vector<ReportedSearchValues> r;vector<double> out;
++ for(int i=0;i<=n;i++)v.push_back({(float)values[3*i],(float)values[3*i+1],(float)values[3*i+2]});
++ for(int i=0;i<n;i++)r.push_back({raw[3*i],raw[3*i+1],raw[3*i+2]});
++ computeValueSurpriseByTurn(out,v,r,area,false);
++ std::copy(out.begin(),out.end(),output);
++}
++extern "C" __attribute__((visibility("default"))) void weight(int n,const float* initial,const double* p,const double* v,float* output){
++ Game game;Game* gameData=&game;Settings playSettings;
++ game.targetWeightByTurn=vector<float>(initial,initial+n);
++ game.policySurpriseByTurn=vector<double>(p,p+n);
++ game.reanalysisByTurn.resize(n);
++ vector<bool> wasCheapSearchByTurn(n,false);vector<double> valueSurpriseByTurn(v,v+n);
++'''+weights+'''
++std::copy(game.targetWeightByTurn.begin(),game.targetWeightByTurn.end(),output);
++}
++extern "C" __attribute__((visibility("default"))) void resolve(int n,const float* weights,uint64_t seed,int* rows,double* draws){
++ Rand gameRand(seed);
++ for(int i=0;i<n;i++){
++ float w=std::max(weights[i],0.0f), floored=floor(w), excess=w-floored;
++ // Exact upstream Rand::nextBool is nextDouble()<prob; keep draw in receipt.
++ double u=gameRand.nextDouble();draws[i]=u;
++ rows[i]=(int)(u<excess?floored+1:floored);
++ }
++}
++'''
++ cpp=out/'writer.cpp';cpp.write_text(src); so=out/'writer.so'
++ inp=[ROOT/'cpp/core'/x for x in ('rand.cpp','rand_helpers.cpp','global.cpp','hash.cpp','sha2.cpp','md5.cpp','timer.cpp','datetime.cpp')]
++ cmd=['g++','-std=c++17','-O2','-fPIC','-fvisibility=hidden','-ffunction-sections','-fdata-sections','-shared','-Wl,--gc-sections','-Wl,-z,defs','-I',str(ROOT/'cpp'),str(cpp),*map(str,inp),'-o',str(so)]
++ subprocess.run(cmd,check=True)
++ return so
++def load(path):
++ dll=C.CDLL(str(Path(path).resolve()))
++ dll.policy_kl.argtypes=[C.c_int,D,F];dll.policy_kl.restype=C.c_double
++ dll.value_kl.argtypes=[C.c_int,D,D,C.c_int,D];dll.value_kl.restype=None
++ dll.weight.argtypes=[C.c_int,F,D,D,F];dll.weight.restype=None
++ dll.resolve.argtypes=[C.c_int,F,C.c_uint64,C.POINTER(C.c_int),D];dll.resolve.restype=None
++ return dll
++def prob(v):return np.isfinite(v).all() and np.all(v>=0) and np.allclose(np.sum(v,axis=-1),1,rtol=0,atol=2e-6)
++def arr(x,dtype):return np.ascontiguousarray(x,dtype=dtype)
++def dp(x):return x.ctypes.data_as(D)
++def fp(x):return x.ctypes.data_as(F)
++def value_seq(wl,nr,points):
++ wl,nr=map(lambda x:arr(x,np.float64),(wl,nr));need(wl.shape==nr.shape and wl.ndim==1 and np.isfinite(wl).all() and np.isfinite(nr).all() and np.all(abs(wl)<=1+1e-6) and np.all(abs(nr)<=1e-7) and points in (0,50,100),'2P value sequence')
++ w=(np.clip(wl,-1,1)+1)/2
++ return arr(np.vstack([np.column_stack([w,1-w,np.zeros_like(w)]),[points/100,1-points/100,0]]),np.float64)
++def write_seat(dll,base,behavior,prior,legal,raw_value,wl,nr,points,seed):
++ b=arr(base,np.float32);w=arr(behavior,np.float64);p=arr(prior,np.float32);m=np.asarray(legal);raw=arr(raw_value,np.float64);n=len(b)
++ need(b.shape==(n,) and n>0 and np.isin(b,[0,1]).all() and w.shape==p.shape==m.shape and w.ndim==2 and len(w)==n and m.dtype==bool and np.isfinite(w).all() and np.all(w>=0) and np.all(w.sum(axis=1)>0) and not np.any(w[~m]) and not np.any(p[~m]) and prob(p) and raw.shape==(n,3) and prob(raw),'writer input support')
++ need(type(seed)==int and 0<=seed<2**64,'explicit writer seed')
++ vals=value_seq(wl,nr,points);need(len(vals)==n+1,'seat trajectory length')
++ pol=arr([dll.policy_kl(w.shape[1],dp(w[i]),fp(p[i])) for i in range(n)],np.float64)
++ value=np.zeros(n,np.float64);dll.value_kl(n,dp(vals),dp(raw),361,dp(value))
++ weight=np.zeros(n,np.float32);dll.weight(n,fp(b),dp(pol),dp(value),fp(weight))
++ need(np.isfinite(weight).all() and np.all(weight>=0),'weights')
++ resolved=np.zeros(n,np.int32);draws=np.zeros(n,np.float64);dll.resolve(n,fp(weight),seed,resolved.ctypes.data_as(C.POINTER(C.c_int)),dp(draws))
++ need(np.array_equal(resolved,np.floor(weight).astype(np.int32)+(draws<weight-np.floor(weight))) and not np.any(draws>=1) and not np.any(draws<0),'original fractional resolution')
++ return dict(policy_kl=pol,value_kl=value,base=b,unrounded=weight,draws=draws,copies=resolved,values=vals)
++def original_shuffle(seed,ids,keep):
++ # Exact function bodies in both versions; separate scoped RandomState,
++ # versus production OS-entropy reseeding. Same permutation math.
++ fn=['assert_batch_dim_matches','joint_shuffle_take_first_n','compute_desired_num_rows']
++ envs=[]
++ for ref in (BASE,LIVE):
++  text=git('show',ref+':python/shuffle.py');tree=ast.parse(text);lines=text.splitlines(keepends=True)
++  from typing import Sequence
++  env={'np':np,'Sequence':Sequence}
++  for name in fn:
++   nodes=[x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name==name];need(len(nodes)==1,'shuffle AST')
++   node=nodes[0];exec(compile(''.join(lines[node.lineno-1:node.end_lineno]),ref+':shuffle.py','exec'),env)
++  envs.append(env)
++ # Replace module-level RNG with independent RandomState, no global perturbation.
++ from types import SimpleNamespace
++ result=[]
++ for e in envs:
++  rng=np.random.RandomState(seed);e['np']=SimpleNamespace(random=rng)
++  result.append(e['joint_shuffle_take_first_n'](keep,[np.asarray(ids,dtype=np.int64)])[0])
++ need(np.array_equal(*result),'upstream shuffle numerical drift')
++ return result[0]
++def window_size(total,minimum=192,scale=96):
++ need(total>=minimum,'insufficient actual written rows')
++ # exact function, twice and compare; newest files whole inclusion at caller.
++ out=[]
++ for ref in (BASE,LIVE):
++  text=git('show',ref+':python/shuffle.py');node=next(x for x in ast.parse(text).body if isinstance(x,ast.FunctionDef) and x.name=='compute_desired_num_rows')
++  env={};exec(compile(''.join(text.splitlines(keepends=True)[node.lineno-1:node.end_lineno]),ref+':shuffle.py','exec'),env)
++  out.append(env['compute_desired_num_rows'](total,minimum,0,.65,.4,scale,None))
++ need(out[0]==out[1],'window drift')
++ return out[0]
+diff --git a/katatank/policy_target_schema.py b/katatank/policy_target_schema.py
+index 545e0d4c..f3ab33a1 100644
+--- a/katatank/policy_target_schema.py
++++ b/katatank/policy_target_schema.py
+@@ -50,7 +50,7 @@ def verify_source():
+         ("cpp/configs/training/selfplay1.cfg","100a60d9cd5a4c43bc3cd4f47f2521cfad4013fb")):
+         got=subprocess.check_output(["git","-C",str(ROOT),"hash-object",str(ROOT/path)],text=True).strip()
+         if got!=oid:raise RuntimeError("policy source drift "+path)
+-def policy_target(visits,weights,prior,utility,legal,scale,*,is_root=True,lcb=False,noise=False,go=False,subtract=0.,prune=1.,dll=None,lcb_children=None,seat=None,lcb_diagnostics=None,behavior_weights=False):
++def policy_target(visits,weights,prior,utility,legal,scale,*,is_root=True,lcb=False,noise=False,go=False,subtract=0.,prune=1.,dll=None,lcb_children=None,seat=None,lcb_diagnostics=None,behavior_weights=False,continuous_selection=False):
+     """Scale and quantize exactly the bounded no-LCB subset.
+     Each arm's backed weight is supplied, not an invented joint successor.
+     Unsupported options throw; an all-zero/illegal root cannot enter learner.
+@@ -91,6 +91,7 @@ def policy_target(visits,weights,prior,utility,legal,scale,*,is_root=True,lcb=Fa
+     if behavior_weights:
+         if lcb:raise ValueError("LCB forbidden in behavior weights")
+         return out
++    if continuous_selection:return out
+     if maximum<10:out*=10/maximum
+     if out.max()>30000:out*=30000/out.max()
+     q=np.floor(out+.5).astype(np.int16) # C++ round, nonnegative
+diff --git a/katatank/trainer_step.py b/katatank/trainer_step.py
+index 86d23d21..d645ed72 100644
+--- a/katatank/trainer_step.py
++++ b/katatank/trainer_step.py
+@@ -50,12 +50,15 @@ def upstream_functions(env):
+         raise RuntimeError("lookahead boundary")
+     return compile(body,SOURCE+":1905","exec")
+ 
+-def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,optimistic=False,processed_player_soft=False,processed_joint_opponent=False):
++def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,optimistic=False,processed_player_soft=False,processed_joint_opponent=False,r197_scope=None):
+     import torch
+     from katago.train.metrics_pytorch import Metrics
+     source=(data["schema"],data["source"])
+     from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE,REFLECTED_SCHEMA,REFLECTED_SOURCE,COURSE80_SCHEMA,COURSE80_SOURCE,COURSE87_SCHEMA,COURSE87_SOURCE,COURSE92_SCHEMA,COURSE92_SOURCE,COURSE97_SCHEMA,COURSE97_SOURCE,validate_targets
+     processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE),(INTEGRATED_SCHEMA,"simultaneous_marginal_search"),(CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE),(REFLECTED_SCHEMA,REFLECTED_SOURCE),(COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE),(COURSE97_SCHEMA,COURSE97_SOURCE))
++    if r197_scope is not None:
++        if source!=(V2,"r197_verified_mixed_self_and_conditioned"):raise ValueError("R197 explicit mixed PVT source")
++        processed=True
+     # Soft-head evidence is scoped to the previous verified v2 profile; the
+     # unified root collector may use it only after a separately tracked test.
+     if type(processed_player_soft)!=bool or (processed_player_soft and (source[0] in (INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,REFLECTED_SCHEMA,COURSE80_SCHEMA,COURSE87_SCHEMA,COURSE92_SCHEMA) or not processed or auxiliary or trajectory_auxiliary or optimistic)):
+@@ -67,7 +70,8 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
+     from katatank.registered_course import source_metadata as course_payload,binding
+     if course_payload(data) and source not in ((COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE),(COURSE97_SCHEMA,COURSE97_SOURCE)):raise ValueError("course80 source relabeling")
+     if processed:
+-        validate_targets(data)
++        if r197_scope is None:validate_targets(data)
++        else:r197_scope.verify_loss(data,td,rows)
+         if auxiliary or trajectory_auxiliary or optimistic:raise ValueError("v2 auxiliary/optimistic targets not yet adapted")
+     if source in ((COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE),(COURSE97_SCHEMA,COURSE97_SOURCE)):
+         module,_=binding(source[0])
+@@ -82,7 +86,7 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
+     target=visits.float()/visits.sum(1,keepdim=True)
+     if processed:
+         target=torch.from_numpy(data["target_normalized"][rows]).to(device=device,dtype=target.dtype)
+-    points=data["row_terminal_points"][rows] if source[0] in ("katatank-shuffled-rows-v1","katatank-sparring-reanalysis-v1","katatank-curriculum-v1") else data["terminal_points"][data["seat"][rows]]
++    points=data["row_terminal_points"][rows] if r197_scope is not None or source[0] in ("katatank-shuffled-rows-v1","katatank-sparring-reanalysis-v1","katatank-curriculum-v1") else data["terminal_points"][data["seat"][rows]]
+     pts=torch.from_numpy(points/100).to(device)
+     v=torch.stack((pts,1-pts,torch.zeros_like(pts)),1)
+     t=torch.as_tensor(td[rows],dtype=value.dtype,device=device)
+@@ -206,7 +210,7 @@ class TrainerStep:
+         self.env["no_lr_warmup"]=enabled
+         self.env["update_and_return_lr_and_wd"]("never")
+         establish(self)
+-    def step(self,data,td,rows,*,timing_batch=None):
++    def step(self,data,td,rows,*,timing_batch=None,r197_scope=None):
+         import torch
+         from katago.train.trainloop_helpers import clip_gradients_and_record
+         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
+@@ -238,8 +242,12 @@ class TrainerStep:
+             m.validate_schedule(data,rows,self.state["global_step_samples"],self.batch_size)
+         elif recorded is not None or self.state.get("tank_course80_registry_sha") is not None:
+             raise ValueError("registered course missing explicit optimizer authorization")
++        if r197_scope is not None or self.state.get("tank_r197_binding") is not None or "r197_refs" in data:
++            from katatank.duel_r197_learner import Scope as R197Scope
++            if type(r197_scope) is not R197Scope:raise ValueError("R197 checked scope required")
++            r197_scope.begin(self,data,td,rows,timing_batch)
+         self.model.train();self.optimizer.zero_grad(set_to_none=True)
+-        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary,optimistic=self.optimistic,processed_player_soft=self.processed_player_soft,processed_joint_opponent=self.processed_joint_opponent)
++        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary,optimistic=self.optimistic,processed_player_soft=self.processed_player_soft,processed_joint_opponent=self.processed_joint_opponent,r197_scope=r197_scope)
+         if self.adaptive:
+             from katago.train.metrics_pytorch import Metrics
+             from katago.train.metrics_logging import accumulate_metrics
+@@ -288,4 +296,7 @@ class TrainerStep:
+             result.update(policy_loss_sum=float(parts[0].detach()),value_loss_sum=float(parts[1].detach()),td_loss_sum=float(parts[2].detach()),player_soft_weighted_loss_sum=float(parts[3].detach()),opponent_loss_sum=float(parts[4].detach()),opponent_soft_weighted_loss_sum=float(parts[5].detach()))
+         if self.research_no_lr_warmup:
+             result.update(research_lr=research_pre_lr,research_wd=research_pre_wd,research_clip_cap=cap,research_preclip_norm=research_gnorm)
++        if r197_scope is not None:
++            result.update(r197_preclip_norm=float(metrics["gnorm_batch"]),r197_clip_cap=cap)
++            r197_scope.finish(self)
+         return result

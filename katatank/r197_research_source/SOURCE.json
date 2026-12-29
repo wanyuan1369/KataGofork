@@ -1,0 +1,19 @@
+{
+  "schema": "katatank-r197-frozen-research-source-v1",
+  "generation_base": "c3e343fcc13ecf7ef29aaa11aa3cc06452e04866",
+  "generation_base_tree": "e3ae178d230f45445fad310596f68cade57378cd",
+  "learner_base": "95299edb8d0084a12b8645c93620d947f2209efd",
+  "learner_head": "17810267bb82dec0c580d4af6b5eda0dda47989f",
+  "learner_tree": "e98ab516b80f46357d78951a1c127b5d71214718",
+  "files": {
+    "generate.py": "63f1422f5e6c5408f998b972bbf297e4b6dea367a03ee26d9120ca92cd531922",
+    "generate-map-v1.py": "2b7596a57233ab0d7442ea5089272d273a2966e215e1a386f6a1f77772e7cf01",
+    "scope_summary.py": "2147affa68e220584263589e416bc3c4d5caf75b2abd50499003fc527d603465",
+    "writer-learner.patch": "d02387a736170f062a57d427b8e5207c51ac30c28a1c8d9adc339b40ecb4b8fb",
+    "writer-learner-contract.md": "40c65160154e5616ab1d660e772125df113179784f38cd3cc5732f84c1c6a732",
+    "duel_r197_writer.py": "9f54e5c0b7e74a2802159577ed961cfa2cb417b0e241c5381b93df4641641706",
+    "duel_r197_learner.py": "ef9b51a9695a35717aa5e8f7bc9b8d14f7c85322416caa3c4db9abe75d4038cd",
+    "duel_r197_preflight.py": "cefc52a4e712e00fbd28e3a655713ebd15f28dda0792a0d4830e84e616b08a30"
+  },
+  "scope": "Byte-for-byte executed frozen research files/reference delta. Not the current generic 37-action package; its isolated 97-action and native-library references are intentionally explicit. For actual replay recover exact prerequisite source snapshot and external admission, then run in an isolated tree. No private map geometry, weight, opponent source, or credential is published."
+}
