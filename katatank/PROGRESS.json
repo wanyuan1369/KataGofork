@@ -400,15 +400,15 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R175.json",
+      "immutable_round": "katatank/rounds/R179.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
       "revision": 5,
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
-      "side_observations": 89,
-      "next_review": "r175-eightynine-next.json (actual 75 open research tasks, no auto deployment)",
+      "side_observations": 92,
+      "next_review": "r179-ninetytwo-next.json (actual 75 open research tasks, no auto deployment)",
       "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md"
     },
     "constraints": [
@@ -417,7 +417,7 @@
     ],
     "round_end": "R159 actual paired original terminal training and independently disclosed new ordinary assessment still completely fail. No default action-grid or experimental execution adoption; R160+ separate real ongoing stronger raw-response research remains pending independent complete admission.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R175.json",
+    "latest_evidence_ledger": "katatank/rounds/R179.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -565,7 +565,7 @@
         0
       ],
       "R158共同严格有效": 0,
-      "side_receipts": 89,
+      "side_receipts": 92,
       "research_open": 75,
       "external_controller_approved": false,
       "live": "BLOCKED",
@@ -588,7 +588,37 @@
       ],
       "R162_new_proof_certificates": 0,
       "R173_mismatched_unique_states": 98,
-      "R175_exact_archive_roots": 7120
+      "R175_exact_archive_roots": 7120,
+      "R174_new_ordinary_complete": 48,
+      "R174_strict_valid_losses": 8,
+      "R174_strict_invalid": 40,
+      "R174_strict_valid_wins": 0,
+      "R174_common_valid_triples": 0,
+      "R174_natural_wins": [
+        2,
+        1,
+        0
+      ],
+      "R174_own_timeout_roots": 98,
+      "R174_enemy_timeout_roots": 86,
+      "R174_invalid_only_own": 12,
+      "R174_invalid_only_opponent": 13,
+      "R174_invalid_both": 15,
+      "R175_actual_value_pair_positive": [
+        0,
+        25,
+        25
+      ],
+      "R175_actual_policy_collapse_peer": 1129,
+      "R171_actual_natural_wins": 0,
+      "R176_actual_full_related_suffixes": 10,
+      "R176_actual_new_active_offline_wins": 2,
+      "R176_distinct_winning_old_maps": 1,
+      "R176_actual_teacher_timeout_roots": 92,
+      "R176_strict_valid": 0,
+      "R177_real_registered_keys": 48,
+      "R178_real_registered_terminal_visits": 64,
+      "R177_R178_result_status": "not included in this checkpoint"
     },
     "current_actionable_tasks": [
       {
@@ -612,8 +642,8 @@
       {
         "status": "open",
         "id": "STATE_CONDITIONED_POLICY_FEATURES",
-        "diagnosis": "R174 corrected literal old37 finite reenactment verifies four new root windows by pure distance and 11 clean hits total; pose route 3 new windows and five clean hits, no improvement; limited one-window physical probes only.",
-        "acceptance": "Preregister all actual positive root paths and complete paired original true-visit natural games, compare against original actor under exact same old37 dynamic response; retain same-action true policy labels separate from forced execution and all strict-invalid clocks. No direct train admission from probe or overlap with held ordinary map geometry."
+        "diagnosis": "R171 local existing contact exchange reduces enemy terminal HP but still loss. R176 corrected four A/six path B actual natural results: two new genuine active survivor wins, all other paths/controls lose. New wins same historical map and both teacher-invalid; original sampled policy can disagree with true path execution.",
+        "acceptance": "Use all four frozen roots and predeclared candidate first-action/path subset, real complete natural terminal rollout backup vs matched actual short-NN Q, original visited support/PUCT-LCB labels kept distinct from forced execution and terminal outcome. Actual 16 visits per root rather than artificial chosen-path counts, retain complete failed branches, route mismatch, clocks, and correlations. Only after independent rederivation and diverse actual held ordinary transfer consider new original learner."
       },
       {
         "status": "open",
@@ -624,8 +654,8 @@
       {
         "status": "open",
         "id": "FIRST_COMBAT_DEADLINE",
-        "diagnosis": "Exact old37-mask-only raw response and own static cache separately preserve all7120 archived decisions; masks/commands/full5 features unchanged. Raw archive cross-environment62 vs79 >100, controlled encoder A/B1 vs1 >100, cold build remains. No new competitive timings.",
-        "acceptance": "Only opt-in combined exact frozen evaluator; use new fixed ordinary all-key full natural runs, retain every timeout, independent C replay and actual first/step clocks, no retroactive reclassification."
+        "diagnosis": "All48 complete; 40 actual wall-clock invalid (12 only own,13 only opponent,15 both); 98 own and86 enemy over100 roots, 3 natural active wins invalid, none all-strict paired triads. Opt-in exact dual cache insufficient under current concurrency; actual thread CPU not recorded, cannot attribute scheduler vs code.",
+        "acceptance": "Pre-register all same48 serial fixed single-core resources and actual thread CPU/process CPU/wall clocks per invocation; retain previous independent original result and all invalids, compare exact unchanged tape/action/state and actual clock distributions, no cherry-picking the 3 natural wins or retroactively replacing failures. No official resource equivalence claim."
       },
       {
         "status": "open",

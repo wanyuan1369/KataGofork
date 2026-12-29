@@ -513,7 +513,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "b49a90a17044d4d425f5a3d23130b18cc87ba2d3",
+      "oid": "06ae9c190ee482a6089d39e80766c1c3471ce43c",
       "type": "blob"
     },
     "previous_reviews": [
@@ -795,10 +795,19 @@
         },
         "reason": "Bind actual immutable original value-learner failure, paired raw data and independent complete new ordinary results; preserve previous exact releases and open queue",
         "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "b49a90a17044d4d425f5a3d23130b18cc87ba2d3",
+          "type": "blob"
+        },
+        "reason": "Advance verified pointer and exact unresolved queue; no auto model promotion",
+        "reference": "89 actual receipts/75 open research tasks, S7Q4 revision5 exact"
       }
     ],
-    "reason": "Advance verified pointer and exact unresolved queue; no auto model promotion",
-    "reference": "89 actual receipts/75 open research tasks, S7Q4 revision5 exact",
+    "reason": "Bind actual side-observation queue and preserve all unresolved tasks",
+    "reference": "92 side receipts and 75 true open tasks; old private exact S7Q4 revision5",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -949,6 +958,16 @@
     },
     "reason": "Evidence scope, actual failures and provenance; independent audit boundaries",
     "reference": "R160/R166/R167/R158/R161/R164/R168/R170/R162/R165/R173/R174 actual reports",
+    "status": "A"
+  },
+  "katatank/R179_REAL_HELD_FAILURE_AND_TERMINAL_SEARCH.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "ad36df51dfed86efebaf08127c8ba60484d5802c",
+      "type": "blob"
+    },
+    "reason": "Describe actual independently verified strength failure, fixed local value direction, correlated natural path wins, future registered test limits",
+    "reference": "R174/R175/R171/R176 real results; R177/R178 registration only",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -3558,6 +3577,16 @@
     "reference": "R167 actual dual fits, independent row replay and checkpoint audit",
     "status": "A"
   },
+  "katatank/duel_r174_eval_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "d0492a5958c8ea6b0d11efd69e7ca319acda1e73",
+      "type": "blob"
+    },
+    "reason": "Recompute all48 actual natural runs, strict clocks and independent原C replay proof; no retroactive substitutions",
+    "reference": "R174 complete independent evidence: 58725 frames,14704 decisions,8 strict loss",
+    "status": "A"
+  },
   "katatank/duel_r174_motion_receipt.py": {
     "object": {
       "mode": "100644",
@@ -3576,6 +3605,26 @@
     },
     "reason": "Validate actual exact archived two optimization paths, movement collapse, zero-gain proof and response mismatch",
     "reference": "R158 archive 7120 roots / 6760 battle actions and actual R173 255 states",
+    "status": "A"
+  },
+  "katatank/duel_r175_value_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "57d4002ab341fa29e53d2b45b68d46d41774a5ce",
+      "type": "blob"
+    },
+    "reason": "Recompute all25 fixed old physical paired logits direction and actual training corpus action collapse",
+    "reference": "R175 independent actual 81 child value forwards and 1369 roots, local-only",
+    "status": "A"
+  },
+  "katatank/duel_r176_paths_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "d7f54a44327c8bd5d75ad19f43f6fd1b42fe97aa",
+      "type": "blob"
+    },
+    "reason": "Recompute 12 actual paired natural suffixes, policy visits and behavior/actual path separation",
+    "reference": "R171 existing trade and R176 two true old-map active wins, all teacher-invalid",
     "status": "A"
   },
   "katatank/duel_r63_diagnose.py": {
@@ -4698,7 +4747,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "83d4db738b07cebc784b1635ef4c2c7866ecf1d4",
+      "oid": "dfc324c77e5ac28b3c4c6c778813aced80c941e0",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4980,10 +5029,19 @@
         },
         "reason": "Validate exact archived actual original-C and source evidence with independent values, actual learner and full natural opponent games; explicit nonpromotion",
         "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "83d4db738b07cebc784b1635ef4c2c7866ecf1d4",
+          "type": "blob"
+        },
+        "reason": "Register five typed non-promoting evidence handlers in existing queue",
+        "reference": "Exact SHA and actual raw derivation, no auto promotion"
       }
     ],
-    "reason": "Register five typed non-promoting evidence handlers in existing queue",
-    "reference": "Exact SHA and actual raw derivation, no auto promotion",
+    "reason": "Type three new actual nonpromoting review schemas and current queue integration",
+    "reference": "No promotion; source-bound actual nonpromotion evidence",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -6178,7 +6236,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "d97b71e8200c00ab3daaaa275babeed772dba1af",
+      "oid": "61830ed5470d0e68254ba395b72f166784ed6fcc",
       "type": "blob"
     },
     "previous_reviews": [
@@ -6469,10 +6527,19 @@
         },
         "reason": "Bind actual immutable original value-learner failure, paired raw data and independent complete new ordinary results; preserve previous exact releases and open queue",
         "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "d97b71e8200c00ab3daaaa275babeed772dba1af",
+          "type": "blob"
+        },
+        "reason": "Point to immutable exact R175 round while preserving original S7Q4 queue receipt",
+        "reference": "R175 resume and all-round hash checks"
       }
     ],
-    "reason": "Point to immutable exact R175 round while preserving original S7Q4 queue receipt",
-    "reference": "R175 resume and all-round hash checks",
+    "reason": "Advance verified exact immutable public round R179 pointer",
+    "reference": "Resume and full historical hash audit",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -6604,6 +6671,16 @@
     },
     "reason": "Add immutable actual evidence hashes, exact latest-known candidate CI, and all unresolved tasks",
     "reference": "R175 current 3457 evidence refs; actual R159 CI red/live drift red",
+    "status": "A"
+  },
+  "katatank/rounds/R179.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "9681f0f63694dbac961ff7927156d8fa7cceadc0",
+      "type": "blob"
+    },
+    "reason": "Add actual private evidence digests and prior precise CI red/live drift; immutable running registrations",
+    "reference": "715 actual referenced artifacts, no new strength statement from pending results",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -7582,7 +7659,7 @@
   "katatank/test_duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "530a29f7981ff6a438ae245b7295fa62c19a78d0",
+      "oid": "a12810ba1df87730301c45ff013974f253270e62",
       "type": "blob"
     },
     "previous_reviews": [
@@ -7612,10 +7689,19 @@
         },
         "reason": "Fail closed on wrong basis and missing/changed/escaped proof for all newly reviewed exact observations",
         "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "530a29f7981ff6a438ae245b7295fa62c19a78d0",
+          "type": "blob"
+        },
+        "reason": "Negative controls wrong parent and artifact mutation for five new handlers",
+        "reference": "Actual full 291 local workflow unit tests successful"
       }
     ],
-    "reason": "Negative controls wrong parent and artifact mutation for five new handlers",
-    "reference": "Actual full 291 local workflow unit tests successful",
+    "reason": "Extend wrong-parent/artifact mutation negative checks for actual new handlers",
+    "reference": "Exact CI unit command 291 passed",
     "status": "A"
   },
   "katatank/test_duel_round.py": {
