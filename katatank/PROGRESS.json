@@ -400,15 +400,15 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R189.json",
+      "immutable_round": "katatank/rounds/R192.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
       "revision": 5,
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
-      "side_observations": 100,
-      "next_review": "r189-onehundred-next.json (actual 76 open research tasks, no auto deployment)",
+      "side_observations": 103,
+      "next_review": "r192-onehundredthree-next.json (actual 76 open research tasks, no auto deployment)",
       "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md"
     },
     "constraints": [
@@ -417,7 +417,7 @@
     ],
     "round_end": "R159 actual paired original terminal training and independently disclosed new ordinary assessment still completely fail. No default action-grid or experimental execution adoption; R160+ separate real ongoing stronger raw-response research remains pending independent complete admission.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R189.json",
+    "latest_evidence_ledger": "katatank/rounds/R192.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -565,7 +565,7 @@
         0
       ],
       "R158共同严格有效": 0,
-      "side_receipts": 100,
+      "side_receipts": 103,
       "research_open": 76,
       "external_controller_approved": false,
       "live": "BLOCKED",
@@ -653,7 +653,30 @@
       "R181_v3_first4_strict_valid": 0,
       "R181_v3_first4_own_shots": 0,
       "R181_v3_first4_distinct_tracks": 2,
-      "R181_v3_snapshot_pending": 28
+      "R181_v3_snapshot_pending": 28,
+      "R181_v3_stopped_natural": 16,
+      "R181_v3_unstarted": 16,
+      "R181_v3_stopped_losses": 16,
+      "R181_latch_six_natural": 6,
+      "R181_latch_restored_triggers": 3,
+      "R187_complete_four_modes": 4,
+      "R187_actual_callbacks": 315,
+      "R187_independent_fresh": 106,
+      "R187_independent_fixtures": 69,
+      "R188_actual_edges": 8460,
+      "R188_unique_parents": 52,
+      "R188_fire_pairs": 0,
+      "R191_native_registered": 16,
+      "R191_native_valid": 15,
+      "R191_native_losses": 15,
+      "R191_native_invalid": 1,
+      "R191_native_wins": 0,
+      "R191_native_own_fire_windows": 0,
+      "R191_native_own_shots": 0,
+      "R191_native_opponent_shots": 66,
+      "R191_native_opponent_hits": 60,
+      "R191_native_native_successes": 3332,
+      "R191_native_geometry_policy": "8 previously independent sealed ordinary maps now marked seen-development diagnostic after completed evaluation; exact geometry digest 9926d6da209dac12cda7fbf47b75fd2b9c4ab9c280dae6def0292952fe180244 excluded from future fresh tests, never present as a new blind cohort. No opponent actions as training labels, no copying source or weights."
     },
     "current_actionable_tasks": [
       {
@@ -827,8 +850,8 @@
       {
         "status": "open",
         "id": "NATIVE_WINS",
-        "diagnosis": "R89 partial frozen16 roster: three complete original-C losses, all own clock-invalid, third neither fired and own died three zone damage ticks. No actual valid win. Remaining13 unknown, never count as losses or wins.",
-        "acceptance": "Preserve fixed complete denominator and opponent native/clock/fallback, continue or preregister source-defined resource failure only. Future batches must durable heartbeat/partial traces, no target-label copying. Actual valid independent ordinary wins required."
+        "diagnosis": "Actual new standard local native Baby fixed16: 15 valid losses, 1 own deadline invalid not applied; 0 own legal windows or shots. Opponent66 shots60 hits. No evidence candidate wins or strongest.",
+        "acceptance": "Do not reuse heldout as fresh. Explicitly mark this exact roster seen for any offline development diagnostics, only own public features/true physical branch and own search PVT/TD, opponent remains black-box legal response/evaluation, no copied source/weights/actions. Independent newly sealed ordinary dual-seat test after verified active course transfer, all strict deadlines/native identity/actual fire/zero self-harm and complete denominator; retain invalid."
       },
       {
         "status": "open",
@@ -1157,8 +1180,8 @@
       {
         "status": "open",
         "id": "COURSE_REACH_BEFORE_INJURY",
-        "diagnosis": "Four actual losses/zero shots; original once at tick696/60 consumed without short-cert witness, no macro and paired policies identical. No general reachability theorem. Two other independent trajectories, not four independent games.",
-        "acceptance": "Complete fixed32 denominator without midrun rule changes; separately registered R188 finite first preinjury 288/178/112 thresholds, explicit missing triggers and budget, actual full original C candidate/mask/geometry diagnostics. Only later new complete active course outcomes and independently admitted meaningful nonduplicate PVT/TD, strict evaluation."
+        "diagnosis": "216×45 actual first failures 7020 range and2700 first-release reachable disk not fully covered; 19 unique parents within112 still no shot. More distance crossings alone failed.",
+        "acceptance": "Separate fixed finite ranking comparison using first-release necessary coverage margin, preserve exact all four release geometry/full V3 and raw opponent; keep actual all edge/candidate/positive/negative. Do not interpret negative margin as sufficient. No natural follow-up unless actual gate and real C hit."
       }
     ],
     "constraint_migration": "Root AGENTS.md restored exact independent original frozen object; ten additive 2P lines preserved verbatim in required_resume_constraints, still apply along with original AGENTS. New document needs independent path review."
