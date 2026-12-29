@@ -513,7 +513,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "71b3d76038178ed42a504354a83f52fa5eb0ba4c",
+      "oid": "e9590af168b10334d700766f800c79d06ba74f9c",
       "type": "blob"
     },
     "previous_reviews": [
@@ -858,10 +858,19 @@
         },
         "reason": "Actual 110 side receipts/78 open unresolved queue, original learning continuation and failed-release status.",
         "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "71b3d76038178ed42a504354a83f52fa5eb0ba4c",
+          "type": "blob"
+        },
+        "reason": "Update actual two-generation P2 evidence, remaining open tasks and independent evaluation blocker.",
+        "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval"
       }
     ],
-    "reason": "Update actual two-generation P2 evidence, remaining open tasks and independent evaluation blocker.",
-    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
+    "reason": "Actual final strict24 outcome, actual same-dose retention fit P2R and pending independent 48 evaluation, no promotion.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -1082,6 +1091,16 @@
     },
     "reason": "Document real fixed second-generation source, failure to win, original training continuation and raw score serialization error; no evaluation result yet.",
     "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
+    "status": "A"
+  },
+  "katatank/R200_STRICT_EVAL_AND_RETENTION.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "f61941595262e1b13e55c27ab0d1fb5c4ec42a74",
+      "type": "blob"
+    },
+    "reason": "Real two independent strict result summary and actual retention-only preflight/learning facts, explicit no held training or Baby win.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -3901,6 +3920,16 @@
     "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
     "status": "A"
   },
+  "katatank/duel_r197_final_strict_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "0a4379d6e03c8c3af9dfedb9a35cb1082cd24c06",
+      "type": "blob"
+    },
+    "reason": "Typed final strict24 hash-only two independent original C audits, actual causes/pairs, all deadlines, frozen score serialization error preserved.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
   "katatank/duel_r197_generation_receipt.py": {
     "object": {
       "mode": "100644",
@@ -3929,6 +3958,26 @@
     },
     "reason": "Typed independent real 24 source receipt, G0 writer continuity, G1 new stochastic writes, original window/credit/SGD/Lookahead/SWA, exact P2 nonpromotion.",
     "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
+    "status": "A"
+  },
+  "katatank/duel_r200_retention_actual_fit_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "d0ceec76d05c1c4e2634d8fb34cfd5c1257626d1",
+      "type": "blob"
+    },
+    "reason": "Actual immutable 24 writer byte comparison, exact same P1 and fixed window/dose/step/tensor independent P2R evidence.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/duel_r200_retention_prereg_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "1e6cf135f0bc1575f813bf6478369ef30bf3b225",
+      "type": "blob"
+    },
+    "reason": "Typed actual single-variable all-written window prereg covariance and functional exposure check, no optimizer/strength.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
     "status": "A"
   },
   "katatank/duel_r63_diagnose.py": {
@@ -5051,7 +5100,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "3fa6335c128dc0b85eef367b6b62f01f7de5557e",
+      "oid": "c92948c02120b4696849b54e858a68148a5e48ea",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5396,10 +5445,19 @@
         },
         "reason": "Add three typed nonpromotion handlers; immutable enrollment and existing queue unchanged.",
         "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "3fa6335c128dc0b85eef367b6b62f01f7de5557e",
+          "type": "blob"
+        },
+        "reason": "Add one typed second-learning receipt handler, retaining original immutable queue and no promotion.",
+        "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval"
       }
     ],
-    "reason": "Add one typed second-learning receipt handler, retaining original immutable queue and no promotion.",
-    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
+    "reason": "Register three independent typed nonpromotion receipts and retain immutable queue.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -6631,6 +6689,96 @@
     "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
     "status": "A"
   },
+  "katatank/r200_research_source/SOURCE.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "75d2a975e012f7994f722cc6649dd9ee6e864882",
+      "type": "blob"
+    },
+    "reason": "Exact archived isolated retention source and correction evaluator hashes, public commitment only.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r200_research_source/aggregate.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "117ef3a31ce41f715a7ecc0b100fdffe5786ac1f",
+      "type": "blob"
+    },
+    "reason": "Exact new independently validated points and genuine valid paired aggregation source, no actual future scores.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r200_research_source/duel_r200_retention_preflight.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "afb26f72b00282571a0de6909369c7f8a775cae7",
+      "type": "blob"
+    },
+    "reason": "Exact actual independently cross-checked preflight source, no training/game or held geometry.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r200_research_source/eval-contract.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "70f567b39357043e753a712b38c54f57179d90d0",
+      "type": "blob"
+    },
+    "reason": "Independent prospective evaluator contract and scope/no tuning on held maps.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r200_research_source/evaluator.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "3192b6ebd666d006e7385b3243cf050835d53dd0",
+      "type": "blob"
+    },
+    "reason": "Exact newly pre-registered score value extraction fix and model lineage for 48 keys, no tactic change.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r200_research_source/retention-learner.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "d64a177324fddf30693d266dc2f4cdadbc024343",
+      "type": "blob"
+    },
+    "reason": "Actual byte-identical isolated f395066e retention learner reference; no generic trainer replacement.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r200_research_source/retention-source-independent.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "7ad34c6f3ef0e0037671e45053d731fc1b023f2f",
+      "type": "blob"
+    },
+    "reason": "Exact independent audit of source and baseline, no generic approval claim.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r200_research_source/retention-source.patch": {
+    "object": {
+      "mode": "100644",
+      "oid": "c63b73b3219dc2824aa570343bbb33c4ac5fdd7b",
+      "type": "blob"
+    },
+    "reason": "Exact new research branch difference showing all-window/fixed-dose and external admission guards.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r200_research_source/run-serial.sh": {
+    "object": {
+      "mode": "100644",
+      "oid": "8ff0d5880694bc6cd1dcbdf714189536286ea797",
+      "type": "blob"
+    },
+    "reason": "Exact future fixed 48 key no replacement serial execution wrapper.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
   "katatank/recompute_bridge.py": {
     "object": {
       "mode": "100644",
@@ -6734,7 +6882,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "24277c447da1963cbb5ed0c2095c8cb1bd1edaf3",
+      "oid": "b11dfb5cc0d9f2cdc81d5603dc7ccd6983d038d9",
       "type": "blob"
     },
     "previous_reviews": [
@@ -7088,10 +7236,19 @@
         },
         "reason": "Point at actual R198 nonpromotion checkpoint, retain unresolved accepted queue revision five.",
         "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "24277c447da1963cbb5ed0c2095c8cb1bd1edaf3",
+          "type": "blob"
+        },
+        "reason": "Reference R199 actual immutable report, no promotion.",
+        "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval"
       }
     ],
-    "reason": "Reference R199 actual immutable report, no promotion.",
-    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
+    "reason": "Point to actual R200 blocked research checkpoint and unchanged private accepted queue.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -7293,6 +7450,16 @@
     },
     "reason": "New independent actual G1/P2 typed evidence, exact predecessor workflow red and unresolved release.",
     "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
+    "status": "A"
+  },
+  "katatank/rounds/R200.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "ea53b043145afdbc2810e3a268b15f9cfb59249d",
+      "type": "blob"
+    },
+    "reason": "Immutable actual 24 strict-result, retention prereg and trained P2R evidence, prior exact red CI.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -8271,7 +8438,7 @@
   "katatank/test_duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "9abd3494305dd9b91aa6388ae43fc9c983a249f1",
+      "oid": "48a3d744e45209c39a7d0bb0b504e556a2402a81",
       "type": "blob"
     },
     "previous_reviews": [
@@ -8364,10 +8531,19 @@
         },
         "reason": "Independent changed hash/wrong parent/path-traversal rejection cases for each new typed receipt.",
         "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "9abd3494305dd9b91aa6388ae43fc9c983a249f1",
+          "type": "blob"
+        },
+        "reason": "Add new typed second-learner wrong-parent/hash/path negative controls.",
+        "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval"
       }
     ],
-    "reason": "Add new typed second-learner wrong-parent/hash/path negative controls.",
-    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
+    "reason": "Wrong-parent, changed evidence SHA and path traversal negative controls for added typed receipts.",
+    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
     "status": "A"
   },
   "katatank/test_duel_round.py": {

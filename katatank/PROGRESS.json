@@ -400,15 +400,15 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R199.json",
+      "immutable_round": "katatank/rounds/R200.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
       "revision": 5,
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
-      "side_observations": 112,
-      "next_review": "r199-onehundredtwelve-next.json (78 actual open research tasks, no deployment)",
+      "side_observations": 115,
+      "next_review": "r200-onehundredfifteen-next.json (78 actual open research tasks, no deployment)",
       "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md"
     },
     "constraints": [
@@ -417,7 +417,7 @@
     ],
     "round_end": "R159 actual paired original terminal training and independently disclosed new ordinary assessment still completely fail. No default action-grid or experimental execution adoption; R160+ separate real ongoing stronger raw-response research remains pending independent complete admission.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R199.json",
+    "latest_evidence_ledger": "katatank/rounds/R200.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -565,7 +565,7 @@
         0
       ],
       "R158共同严格有效": 0,
-      "side_receipts": 112,
+      "side_receipts": 115,
       "research_open": 78,
       "external_controller_approved": false,
       "live": "BLOCKED",
@@ -744,7 +744,64 @@
       "R197_G1_next_SWA": "29fe2be577ed6fa6d2f20188adb9de8aade299e3334806260685906ca3ae4aa8",
       "R197_G1_independent": "7d005912e1ab1a13773638d9846e0fbef113148e0e183496b531838943a24617",
       "R197_final_freeze": "f6fd20c84c05f8025f652562e2e3229045c49bbe20cd2588a3c0478dc3fa0b8a",
-      "R199_direction": "Await true full fixed24 no-training held-out same ordinary geometry, exact three frozen producers and actual strict100ms. Preserve original point-key serialization failure, correct result only from independent original C action replay, no repeat/replacement, no geometry provided to developer. Reject if no valid active strength, no Baby/official until separate genuine evidence."
+      "R199_direction": "Await true full fixed24 no-training held-out same ordinary geometry, exact three frozen producers and actual strict100ms. Preserve original point-key serialization failure, correct result only from independent original C action replay, no repeat/replacement, no geometry provided to developer. Reject if no valid active strength, no Baby/official until separate genuine evidence.",
+      "R197_final_actual_keys": 24,
+      "R197_final_strict": 20,
+      "R197_final_invalid": 4,
+      "R197_final_P0_WDL": [
+        1,
+        0,
+        6
+      ],
+      "R197_final_P1_WDL": [
+        3,
+        0,
+        4
+      ],
+      "R197_final_P2_WDL": [
+        1,
+        0,
+        5
+      ],
+      "R197_final_active_clean": [
+        1,
+        1,
+        0
+      ],
+      "R197_final_shots": [
+        3,
+        5,
+        2
+      ],
+      "R197_final_hits": [
+        3,
+        5,
+        2
+      ],
+      "R197_final_selfhits": [
+        0,
+        0,
+        0
+      ],
+      "R197_final_preinjury_windows": [
+        7,
+        18,
+        0
+      ],
+      "R197_final_corrected_score_scope": "Display-only dict-key original fail, dual independent all24 original C replay corrected indexed values; no new games/selector.",
+      "R200_old_whole_window": 616,
+      "R200_retention_window": 2492,
+      "R200_same_dose": 576,
+      "R200_original_optimizer_steps": 72,
+      "R200_training_unique": 576,
+      "R200_P1_P2R_total_unique": 1042,
+      "R200_retention_old_active_rows": 12,
+      "R200_retention_restored_fire_rows": 1,
+      "R200_retention_candidate_sha": "034ed028a7ac2b069bc2ab01e80815ff70ad8494e70646f1ee940f8748a69a6c",
+      "R200_retention_SWA": "c8cf9d5a28ecb13de9e61e0c39de6cfa6131af8ba4f9ba739c5c4c80d7397acc",
+      "R200_retention_independent": "65a95edecfe2856c4f9865e5b8fff3c9790fe0b297377d456253653ca53edd21",
+      "R200_new_eval_freeze": "bc7927e96e3f3e87da56db1fe1509044487ac91ed0ccf64246efc8b02c9536be",
+      "R200_direction": "Complete fixed48 fresh independent ordinary P1/P2/P2R exact actual serial strict local evaluation and independent original C replay; no held map geometry to developer/training. Retention causal hypothesis not strength: selected true fire rows3→3 only old one restored. No promotion/Baby unless verified strict active net benefit."
     },
     "current_actionable_tasks": [
       {
@@ -1260,8 +1317,8 @@
       {
         "status": "open",
         "id": "ORIGINAL_LIVE_GENERATION_LEARNING",
-        "diagnosis": "Actual two-generation variable-cap original writer and continuing PVT learner achieved verified P2. G1 own raw 0/8, with zero own shots; maps/seeds differ by generation. Only 3 actual fire-visit rows in second-generation learning selection. Cannot infer improvement from optimizer or curriculum.",
-        "acceptance": "Freeze P0/P1/P2 exact evaluated raw/SWA identities and pre-registered sealed ordinary cohort, use independent evaluator serial strict100ms/20s, report all 24 keys and timing/invalids, original C and ownership of damage. Do not train on held cohort; no promotion without genuine valid net active evidence or claim of Baby strength."
+        "diagnosis": "Actual P2R learned same 576/72 dose with all-writer window and recovered one older active fire row; current total true fire visit rows 3, still very sparse. No causal gameplay result yet.",
+        "acceptance": "Only after actual independently audited candidate, freeze P1/P2/P2R on separate prior opaque new eight ordinary maps × two seats × three models 48 fixed serial strict local100ms/20s, all invalids retained. No training on either held set. Compare strictly common pairs and true clean active wins, not just WDL or timeouts. No promotion/Baby without genuine evidence."
       }
     ],
     "constraint_migration": "Root AGENTS.md restored exact independent original frozen object; ten additive 2P lines preserved verbatim in required_resume_constraints, still apply along with original AGENTS. New document needs independent path review."

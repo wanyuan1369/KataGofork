@@ -1,0 +1,20 @@
+{
+  "schema": "katatank-r200-frozen-research-source-v1",
+  "learner_base": "17810267bb82dec0c580d4af6b5eda0dda47989f",
+  "learner_head": "f395066e7aaa1671db270dcac34c8c5316f964cc",
+  "learner_tree": "8d53d9571675b747df2a24fd4abd141368db53da",
+  "selected_order_sha": "5c64d18af2f5485ec4b45843de953a1a7c38f94dd5cab1352307221f1100bfb0",
+  "public_prospective_registration_sha": "b2c4fb922d59bf4805a2b653f355f4fa8799f25df050c08932ba5ec8f2e06c99",
+  "public_commitment_sha": "d430e5e8e0d75d631da0ab6bb5ab562f7334d08c9b19fb0404b140d80f296470",
+  "files": {
+    "retention-learner.py": "c7a556b3728ea46b6542391c1b890890e3e6a906e4b93916ea98e93707ec1dd4",
+    "duel_r200_retention_preflight.py": "d752c1cd648e5871234419cf7b4814cec4f0413551ca20740d05668c654a0f90",
+    "retention-source.patch": "ea42d077ca4e6ea37ffc09978dccbbd4990cd06c29481cd40939fd85f3aed337",
+    "retention-source-independent.py": "b2b9b5b5a8314050dcc78a9a1228d796c600e32f98b1ff51876ab70752db7e5e",
+    "evaluator.py": "6677e5c2b63d4875fb07f1cfc134987c1617fb6d99c5e610f408f84ef696f5c4",
+    "aggregate.py": "ae8e2264d3549866fe2e8ee5ba4396ea2e257fde95159da3c29a05c3c1a8cc1b",
+    "run-serial.sh": "31d070f6404011531a1f0555510fc1f0f7f9cf13fc36fb1329ce44cc8bd0763f",
+    "eval-contract.zh.md": "20721870f18b9b08078c484e6b5e090e0be06a3b326db475159e18d36c7ed88e"
+  },
+  "scope": "Exact isolated retention source; same old P1 and original 24 true writable data, same 576 dose, window-only treatment + explicit admission. New evaluator fixed before any new held geometry reveal, correct indexing score output, no policy change. Archive only, not generic public production replacement. No held geometry, opponent source, weights or private records."
+}
