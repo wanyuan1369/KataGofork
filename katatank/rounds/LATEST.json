@@ -1,16 +1,17 @@
 {
-  "round": "R122",
-  "path": "katatank/rounds/R122.json",
-  "sha256": "4e097b93f9a468fd4178e114e3abdfb461a7916b586cc4269cfd296fa2d9755a",
+  "round": "R125",
+  "path": "katatank/rounds/R125.json",
+  "sha256": "abcaf8cbbae677864395e0a264f013947f1c85e50b851381d37f5660de719d17",
   "release": "BLOCKED",
   "open_task_ids": [
+    "REAL_NATIVE_WINS",
     "PREINJURY_POLICY_ARGMAX",
     "ORIGINAL_STUDENT_WINDOW_AND_ACTIVE_STRENGTH",
+    "RECOVERABLE_BATCH_EVIDENCE",
+    "UPSTREAM_CI",
     "ACTION_RESOLUTION_PREINJURY",
     "PREINJURY_ACTIVE_WINDOW",
     "GUIDE_ACTION_DISTRIBUTION",
-    "UPSTREAM_CI",
-    "RECOVERABLE_BATCH_EVIDENCE",
     "RESPONSIVE_ACTIVE_COURSE",
     "FULL_PREPARATION_AND_JOINT_TARGETS",
     "SEQUENCE_TRANSFER",
@@ -27,7 +28,6 @@
     "FIRST_DAMAGE",
     "WARMSTART_TRANSFER",
     "ORIGINAL_STACK_TRANSFER",
-    "REAL_NATIVE_WINS",
     "MULTISTEP_CREDIT",
     "FIRST_COMBAT_DEADLINE",
     "STEADY_COMBAT_DEADLINE",
@@ -86,5 +86,5 @@
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "R119 24/24 valid local losses; original PVT 5 hits but no win, four-head 2 hits. R121 fine action grid no new safe asymmetry; R122 all528 argmax equal, 168 battle action33. New R123/R124 registered studies; no native Baby or submission."
+  "status": "R123 prior effective hits 1→5 in real own teacher; R124 one strict new active surviving win but seven losses; R125 all24 valid losses and identical low/high tapes. R126/R127 independently registered; no official or Baby win claim."
 }

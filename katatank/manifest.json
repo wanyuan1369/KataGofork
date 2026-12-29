@@ -492,7 +492,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "655f073283ee1300c05703a889194fec64afa432",
+      "oid": "7f49f8ef08e150ad66dbba8b8cce0003021cce1f",
       "type": "blob"
     },
     "previous_reviews": [
@@ -711,10 +711,19 @@
         },
         "reason": "Record live three-source drift and new real failed teacher observations",
         "reference": "Actual recovered Git refs and R115/R116 typed receipts"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "655f073283ee1300c05703a889194fec64afa432",
+          "type": "blob"
+        },
+        "reason": "Expose actual current action collapse and no native win",
+        "reference": "R119 timed local results and R121–R122 matched causal diagnostics"
       }
     ],
-    "reason": "Expose actual current action collapse and no native win",
-    "reference": "R119 timed local results and R121–R122 matched causal diagnostics",
+    "reason": "Expose true small active improvement distinct from Baby and failed data transfer",
+    "reference": "R124 and R125 independent evidence",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -785,6 +794,16 @@
     },
     "reason": "Record precise actual experimental failure and original architecture scope",
     "reference": "R117 through R122 independent raw artifacts, not qualification",
+    "status": "A"
+  },
+  "katatank/R125_REAL_TEMPERATURE_SCHEDULE.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "b5f1d0573650382508a96213a5264be018a15ed5",
+      "type": "blob"
+    },
+    "reason": "Record verified empirical early-temperature and original warmup option evidence",
+    "reference": "R123 through R125 actual independent results, no promotion",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -1280,7 +1299,7 @@
   "katatank/checkpoint.py": {
     "object": {
       "mode": "100644",
-      "oid": "ad2f855bedbd28f6f5bf563685b2f7110fee8141",
+      "oid": "f1d5f3f54d001ce05a03e4461fd97645d6a65fff",
       "type": "blob"
     },
     "previous_reviews": [
@@ -1346,10 +1365,19 @@
         },
         "reason": "Require explicit processed-player-soft authorization for only R97 registered checkpoint.",
         "reference": "Actual R97 36 negative gates and checkpoint restore; old schema unchanged."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "ad2f855bedbd28f6f5bf563685b2f7110fee8141",
+          "type": "blob"
+        },
+        "reason": "Persist explicit opt-in joint opponent-loss profile and reject incompatible restores",
+        "reference": "R115 exact checkpoint and six steps; original train.py remains unchanged"
       }
     ],
-    "reason": "Persist explicit opt-in joint opponent-loss profile and reject incompatible restores",
-    "reference": "R115 exact checkpoint and six steps; original train.py remains unchanged",
+    "reason": "Persist explicit original no-lr-warmup research mode and reject incompatible restore",
+    "reference": "R124 actual checkpoint, three negative restores and default legacy compatibility",
     "status": "A"
   },
   "katatank/checkpoint_smoke.py": {
@@ -2792,6 +2820,56 @@
     "reference": "R121 independent grid replay and R122 actual legal logits/matrix audits",
     "status": "A"
   },
+  "katatank/duel_r123_joint.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "ee85f046ac01f0d50a209fc174d8ed5bf5632b5d",
+      "type": "blob"
+    },
+    "reason": "Opt-in measured early temperature adaptation with full actual joint labels",
+    "reference": "R123 eight natural original C games, independent temperature replay",
+    "status": "A"
+  },
+  "katatank/duel_r123_r125_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "9d581105d0d7ab077fe04a20faf9797d0db586e3",
+      "type": "blob"
+    },
+    "reason": "Verify actual original learner source schedules, double death ranking and single new active win",
+    "reference": "R123–125 full actual source archives and public actor tapes",
+    "status": "A"
+  },
+  "katatank/duel_r124_schedule.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "67af469f46951382450c4768c1816f15311ac664",
+      "type": "blob"
+    },
+    "reason": "Single official no-warmup option matched research source",
+    "reference": "R124 exact same data and original weights, independent actual original AST",
+    "status": "A"
+  },
+  "katatank/duel_r124_transfer.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "e758188a87bda30a96668d37c52347533ae23157",
+      "type": "blob"
+    },
+    "reason": "Reproduce new independently fixed matched timed public actor transfer games",
+    "reference": "R124 unique actual surviving active 3-1 and seven losses",
+    "status": "A"
+  },
+  "katatank/duel_r125.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "194048f47ea594ad541acc5676574bfdbc9af6f3",
+      "type": "blob"
+    },
+    "reason": "Reproduce same game order true low/high source training ablation",
+    "reference": "R125 24 all-loss actual public evaluation and true optimizer updates",
+    "status": "A"
+  },
   "katatank/duel_r63_diagnose.py": {
     "object": {
       "mode": "100644",
@@ -3912,7 +3990,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "3a554902e8056502505ae51e6ad734f87c5725d9",
+      "oid": "a8a0917d92b60c088f2e98dfe72f64a54224a9c5",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4131,10 +4209,19 @@
         },
         "reason": "Enroll new typed nonpromoting recovered and actual learner observations",
         "reference": "Existing immutable receipt planner contract, R114 and R115R116"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "3a554902e8056502505ae51e6ad734f87c5725d9",
+          "type": "blob"
+        },
+        "reason": "Enroll three new typed nonpromoting studies into immutable planner",
+        "reference": "R117–R122 actual 58 receipt plan"
       }
     ],
-    "reason": "Enroll three new typed nonpromoting studies into immutable planner",
-    "reference": "R117–R122 actual 58 receipt plan",
+    "reason": "Enroll actual original schedule and temperature course nonpromoting receipt",
+    "reference": "R125 planner actual 59 observations",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -5281,7 +5368,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "e190af08f478ab12dca960c470dfdc3fa4cbd401",
+      "oid": "cd3641f77c8115fcb0224ec389844cb01aa2ab8b",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5509,9 +5596,18 @@
         },
         "reason": "Public ledger contains artifact SHA only, not private Library identifiers",
         "reference": "Verified R116 immutable receipt and private manifest retention boundary"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "e190af08f478ab12dca960c470dfdc3fa4cbd401",
+          "type": "blob"
+        },
+        "reason": "Link current blocked checkpoint and immutable main receipt",
+        "reference": "Actual duel_resume_evidence verification"
       }
     ],
-    "reason": "Link current blocked checkpoint and immutable main receipt",
+    "reason": "Point immutable blocked R125 without changing accepted main queue",
     "reference": "Actual duel_resume_evidence verification",
     "status": "A"
   },
@@ -5564,6 +5660,16 @@
     },
     "reason": "Freeze actual current immutable research facts and open acceptance tasks",
     "reference": "R122 private manifest and 58 receipt plan",
+    "status": "A"
+  },
+  "katatank/rounds/R125.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "0f4bc1d090660e400e412d8bacf428dc3f77d8e8",
+      "type": "blob"
+    },
+    "reason": "Immutable new round and exact artifacts with next tasks",
+    "reference": "Actual R125 59 receipt plan and full original C evidence",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -6811,7 +6917,7 @@
   "katatank/trainer_step.py": {
     "object": {
       "mode": "100644",
-      "oid": "c9be6092042a504ae737805c5768837d5be99df2",
+      "oid": "86d23d210418f346bdd657a88afad708e65b5df3",
       "type": "blob"
     },
     "previous_reviews": [
@@ -6904,10 +7010,19 @@
         },
         "reason": "Route real joint opponent hard and soft labels through unchanged original Metrics",
         "reference": "Original metrics_pytorch.py:84,667,689 and actual R115 six update steps"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "c9be6092042a504ae737805c5768837d5be99df2",
+          "type": "blob"
+        },
+        "reason": "Record original PVT components for intact V2 outside extra-head profile",
+        "reference": "Actual R119 equal-data 576-step telemetry, no loss algorithm change"
       }
     ],
-    "reason": "Record original PVT components for intact V2 outside extra-head profile",
-    "reference": "Actual R119 equal-data 576-step telemetry, no loss algorithm change",
+    "reason": "Use original no_lr_warmup boolean in isolated original-PVT test and measure actual clip LR WD",
+    "reference": "Original train.py exact warmup schedule; R124 actual 576 steps and independent AST",
     "status": "A"
   },
   "katatank/training_window.py": {

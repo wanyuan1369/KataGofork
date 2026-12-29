@@ -120,7 +120,7 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     return parts
 
 class TrainerStep:
-    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False,trajectory_auxiliary=False,optimistic=False,optimizer_name="SGD",processed_player_soft=False,registered_course=None,registered_no_lr_warmup=False,processed_joint_opponent=False):
+    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False,trajectory_auxiliary=False,optimistic=False,optimizer_name="SGD",processed_player_soft=False,registered_course=None,registered_no_lr_warmup=False,processed_joint_opponent=False,research_no_lr_warmup=False):
         import torch
         verify()
         from katago.train.metrics_pytorch import Metrics
@@ -148,6 +148,9 @@ class TrainerStep:
         self.model=model;self.batch_size=batch_size
         self.state={"global_step_samples":0};self.running={}
         if type(registered_no_lr_warmup)!=bool or (registered_course is None and registered_no_lr_warmup):raise ValueError("explicit registered warmup mode")
+        if type(research_no_lr_warmup)!=bool or (research_no_lr_warmup and (registered_course is not None or registered_no_lr_warmup or not v15 or optimizer_name!="SGD" or auxiliary or trajectory_auxiliary or optimistic or processed_player_soft or processed_joint_opponent or lr_scale!=1.0 or batch_size!=8 or swa_period!=96)):
+            raise ValueError("R124 explicit PVT-only research no-lr-warmup profile")
+        self.research_no_lr_warmup=research_no_lr_warmup
         self.registered_course=registered_course
         self._registered_step_cursor=0
         if registered_course is not None:
@@ -165,7 +168,7 @@ class TrainerStep:
         self.env=dict(torch=torch,math=math,logging=logging,Dict=Dict,List=List,raw_model=model,train_state=self.state,running_metrics=self.running,
             use_adamw=optimizer_name=="AdamW",use_muon=optimizer_name=="Muon",muon_adam_lr_factor=1.,
             world_size=1,batch_size=batch_size,input_wd_factor=1.,normal_wd_factor=1.,
-            normal_attn_wd_factor=1.,get_effective_lr_scale=lambda state:lr_scale,no_lr_warmup=registered_no_lr_warmup,
+            normal_attn_wd_factor=1.,get_effective_lr_scale=lambda state:lr_scale,no_lr_warmup=registered_no_lr_warmup or research_no_lr_warmup,
             noreg_lr_factor=1.,head_lr_factor=.5,lookahead_alpha=.5,lookahead_k=6,lookahead_counter=0)
         self.lookahead=upstream_functions(self.env)
         self.optimizer=self.env["optimizer"]
@@ -254,6 +257,11 @@ class TrainerStep:
         cap=(2500. if self.optimizer_name=="SGD" else 11000.)*math.sqrt(self.batch_size/256.)/math.sqrt(max(1e-7,self.lr_scale))
         metrics={}
         clip_gradients_and_record(self.model,cap,metrics,self.batch_size)
+        if self.research_no_lr_warmup:
+            research_pre_lr=[float(g["lr"]) for g in self.optimizer.param_groups]
+            research_pre_wd=[float(g["weight_decay"]) for g in self.optimizer.param_groups]
+            research_gnorm=float(metrics["gnorm_batch"])
+            if not math.isfinite(research_gnorm):raise ValueError("nonfinite clip norm")
         self.optimizer.step()
         self.state["global_step_samples"]+=self.batch_size
         if self.registered_course is not None:self._registered_step_cursor=self.state["global_step_samples"]
@@ -278,4 +286,6 @@ class TrainerStep:
         if self.processed_joint_opponent:
             if len(parts)!=6:raise ValueError("R115 six objective terms")
             result.update(policy_loss_sum=float(parts[0].detach()),value_loss_sum=float(parts[1].detach()),td_loss_sum=float(parts[2].detach()),player_soft_weighted_loss_sum=float(parts[3].detach()),opponent_loss_sum=float(parts[4].detach()),opponent_soft_weighted_loss_sum=float(parts[5].detach()))
+        if self.research_no_lr_warmup:
+            result.update(research_lr=research_pre_lr,research_wd=research_pre_wd,research_clip_cap=cap,research_preclip_norm=research_gnorm)
         return result

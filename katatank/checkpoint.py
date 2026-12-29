@@ -107,6 +107,9 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
                tank_lr_scale=trainer.lr_scale,tank_source=OID,tank_model_fingerprint=model_fingerprint(trainer.model))
     if trainer.env["no_lr_warmup"]:
         state["tank_no_lr_warmup"]=True
+    if trainer.research_no_lr_warmup:
+        if not trainer.env["no_lr_warmup"] or trainer.registered_course is not None:raise ValueError("R124 profile mismatch")
+        state["tank_research_no_lr_warmup"]=True
     if trainer.swa_model is not None:
         state.update(tank_swa_period=trainer.swa_period,tank_swa_fingerprint=model_fingerprint(trainer.swa_model))
     if state["global_step_samples"]%(6*trainer.batch_size):raise ValueError("sample count is not synchronized")
@@ -147,6 +150,9 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     no_warmup=s.get("tank_no_lr_warmup",False)
     if type(no_warmup)!=bool or (no_warmup and expected_no_lr_warmup is not True) or (expected_no_lr_warmup is not None and (type(expected_no_lr_warmup)!=bool or expected_no_lr_warmup!=no_warmup)):
         raise ValueError("explicit checkpoint no-lr-warmup mode mismatch")
+    research_no_warmup=s.get("tank_research_no_lr_warmup",False)
+    if type(research_no_warmup)!=bool or (research_no_warmup and (registered_course is not None or not no_warmup)) or (registered_course is None and no_warmup!=research_no_warmup):
+        raise ValueError("checkpoint R124 explicit research no-lr-warmup marker mismatch")
     opt=s.get("optimizer_name")
     legacy=s.get("tank_schema")=="katatank-checkpoint-v1" and opt=="SGD" and "tank_optimizer_digest" not in s
     if not (legacy or s.get("tank_schema")==SCHEMA) or s.get("tank_source")!=OID or opt not in OPTIMIZERS or s.get("tank_io")!=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT] or s.get("tank_feature_schema")!=FEATURE_SCHEMA:
@@ -179,7 +185,7 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     processed_joint_opponent=s.get("tank_processed_joint_opponent",False)
     if type(processed_joint_opponent)!=bool or (expected_processed_joint_opponent is not None and (type(expected_processed_joint_opponent)!=bool or expected_processed_joint_opponent!=processed_joint_opponent)):
         raise ValueError("requested processed joint opponent profile mismatch")
-    t=TrainerStep(model,batch,lr,swa_period=period,auxiliary=auxiliary,trajectory_auxiliary=trajectory_auxiliary,optimistic=optimistic,optimizer_name=opt,processed_player_soft=processed_player_soft,registered_course=registered_course,registered_no_lr_warmup=no_warmup if registered_course is not None else False,processed_joint_opponent=processed_joint_opponent)
+    t=TrainerStep(model,batch,lr,swa_period=period,auxiliary=auxiliary,trajectory_auxiliary=trajectory_auxiliary,optimistic=optimistic,optimizer_name=opt,processed_player_soft=processed_player_soft,registered_course=registered_course,registered_no_lr_warmup=no_warmup if registered_course is not None else False,processed_joint_opponent=processed_joint_opponent,research_no_lr_warmup=research_no_warmup)
     if registered_course is not None and t.state["tank_registered_binding"]!=binding_meta:raise ValueError("checkpoint registered optimizer/profile mismatch")
     if t.adaptive:
         for k in ("modelnorm_normal_baseline","modelnorm_input_baseline"):
