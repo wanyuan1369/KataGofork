@@ -1,7 +1,7 @@
 {
-  "round": "R200",
-  "path": "katatank/rounds/R200.json",
-  "sha256": "eedd896e954dfbd489c1dd4b7eb3292412d3455e95d24a3304f2df33b806a6aa",
+  "round": "R201",
+  "path": "katatank/rounds/R201.json",
+  "sha256": "caf53db1f6c6662b5394db5b6c64e404ad0cc6e1afea2676ce5b22b766f024ba",
   "release": "BLOCKED",
   "open_task_ids": [
     "ACTION_RESOLUTION_PREINJURY",
@@ -94,5 +94,5 @@
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "Actual precommitted strict24 double independent C replay: P0 1W6L1invalid active1, P1 3W4L1invalid active1, P2 1W5L2invalid active0, four timeouts unapplied, score display bug retained. Independent actual retention same P1 576/72 original dose full2492 versus short616 produces true P2R; one restored old real active fire label, actual optimizer verified. New strict48 fixed cohort underway, no strength promotion or Baby win."
+  "status": "True fixed48 new ordinary same-parent retention causal test failed: P1 3W11L2invalid clean1, P2 0W13L3invalid clean0, P2R 0W12L4invalid clean0, nine strict common P2/P2R all lose. Both independent original C audits same 55105 physical frames/13796 applied; correct score fields; no release. Original readable exclude/offset actual independent fixture and current complete24 no effect, reader integration gap open. Stop retention/dose repeats; true attack-source scarcity and value calibration first, then new fully pre-registered course only if admission conditions."
 }

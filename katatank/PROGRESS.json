@@ -400,15 +400,15 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R200.json",
+      "immutable_round": "katatank/rounds/R201.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
       "revision": 5,
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
-      "side_observations": 115,
-      "next_review": "r200-onehundredfifteen-next.json (78 actual open research tasks, no deployment)",
+      "side_observations": 117,
+      "next_review": "r201-onehundredseventeen-next.json (actual 78 open tasks, no deployment)",
       "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md"
     },
     "constraints": [
@@ -417,7 +417,7 @@
     ],
     "round_end": "R159 actual paired original terminal training and independently disclosed new ordinary assessment still completely fail. No default action-grid or experimental execution adoption; R160+ separate real ongoing stronger raw-response research remains pending independent complete admission.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R200.json",
+    "latest_evidence_ledger": "katatank/rounds/R201.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -565,7 +565,7 @@
         0
       ],
       "R158共同严格有效": 0,
-      "side_receipts": 115,
+      "side_receipts": 117,
       "research_open": 78,
       "external_controller_approved": false,
       "live": "BLOCKED",
@@ -801,7 +801,67 @@
       "R200_retention_SWA": "c8cf9d5a28ecb13de9e61e0c39de6cfa6131af8ba4f9ba739c5c4c80d7397acc",
       "R200_retention_independent": "65a95edecfe2856c4f9865e5b8fff3c9790fe0b297377d456253653ca53edd21",
       "R200_new_eval_freeze": "bc7927e96e3f3e87da56db1fe1509044487ac91ed0ccf64246efc8b02c9536be",
-      "R200_direction": "Complete fixed48 fresh independent ordinary P1/P2/P2R exact actual serial strict local evaluation and independent original C replay; no held map geometry to developer/training. Retention causal hypothesis not strength: selected true fire rows3→3 only old one restored. No promotion/Baby unless verified strict active net benefit."
+      "R200_direction": "Complete fixed48 fresh independent ordinary P1/P2/P2R exact actual serial strict local evaluation and independent original C replay; no held map geometry to developer/training. Retention causal hypothesis not strength: selected true fire rows3→3 only old one restored. No promotion/Baby unless verified strict active net benefit.",
+      "R200_final_actual_keys": 48,
+      "R200_final_strict_valid": 39,
+      "R200_final_invalid": 9,
+      "R200_final_P1_WDL": [
+        3,
+        0,
+        11
+      ],
+      "R200_final_P2_WDL": [
+        0,
+        0,
+        13
+      ],
+      "R200_final_P2R_WDL": [
+        0,
+        0,
+        12
+      ],
+      "R200_final_clean_active": [
+        1,
+        0,
+        0
+      ],
+      "R200_final_preinjury_windows": [
+        11,
+        5,
+        7
+      ],
+      "R200_final_shots": [
+        5,
+        1,
+        4
+      ],
+      "R200_final_hits": [
+        5,
+        1,
+        4
+      ],
+      "R200_final_selfhits": [
+        0,
+        0,
+        0
+      ],
+      "R200_final_own_timeouts": [
+        1,
+        0,
+        1
+      ],
+      "R200_final_opponent_timeouts": [
+        1,
+        3,
+        3
+      ],
+      "R200_final_P2_P2R_common": 9,
+      "R200_final_P2R_common_improvements": 0,
+      "R203_upstream_readable_exclude": 60,
+      "R203_actual24_no_exclusion": true,
+      "R203_actual_current_scalar_same": true,
+      "R203_actual_reader_full_recovery_integrated": false,
+      "R201_direction": "No more blind retention/dose variants. Review actual owned effective fire/PVT/value sign and terminal TD/optimizer evidence without held data. Root-approved conditional prereg6 new authored training-course maps×both×two actual own responders×guide/control 48 full natural; enforce true source and writer-pure-active gates before training, retain all failed/late keys; standard and Baby independent validation only with genuine evidence."
     },
     "current_actionable_tasks": [
       {
@@ -903,8 +963,8 @@
       {
         "status": "open",
         "id": "RECOVERABLE_BATCH_EVIDENCE",
-        "diagnosis": "R181 first fixed A/B keys actually failed before first physical decision by connecting original MCTS graph library as public clearance evaluator. Initial preflight tick0 only did not check main entrypoint after setup. Zero completed natural and zero recorded root rows.",
-        "acceptance": "Preserve failed initial source/registration/logs and original 32 fixed keys. Isolate actual public graph vs original compiled search graph interfaces, test main actual tick0+one legal preparation transition with real16 visits, PVT and native hashes as a clearly separate integration fixture, then explicitly register corrected source and fixed full order. No relabeling incomplete prior attempts, no incidental geometry/pose/value changes."
+        "diagnosis": "Original upstream readable-exclude accounting differs from prior archive/skip implementation. Current Tank actual complete24 no exclusion/order same but full history exclusion not wired into production reader.",
+        "acceptance": "When adding recovery path, preserve real identity of readable physical excluded rows (history/window count, no samples/credit) vs archived physically missing offset, reject double counting, bind original complete writer manifests, old/new actual NPZ fixture and no-exclusion exact produced order. Do not change current evaluated dose/source or presume this changes strength."
       },
       {
         "status": "open",
@@ -1317,8 +1377,8 @@
       {
         "status": "open",
         "id": "ORIGINAL_LIVE_GENERATION_LEARNING",
-        "diagnosis": "Actual P2R learned same 576/72 dose with all-writer window and recovered one older active fire row; current total true fire visit rows 3, still very sparse. No causal gameplay result yet.",
-        "acceptance": "Only after actual independently audited candidate, freeze P1/P2/P2R on separate prior opaque new eight ordinary maps × two seats × three models 48 fixed serial strict local100ms/20s, all invalids retained. No training on either held set. Compare strictly common pairs and true clean active wins, not just WDL or timeouts. No promotion/Baby without genuine evidence."
+        "diagnosis": "True same-parent equal-exposure 2492 retention restores one old active fire label and actual ordinary windows/hits versus P2, but P2R 0/12 valid wins, P2 0/13, nine common pairs all lose; P1 3/14 one true clean and two nonclean, remains only research parent. Nine original timeouts (two own). Expanded window does not fix active strength.",
+        "acceptance": "Stop repeating window/dose variants. First inspect actual owned-source effective fire/PVT/value/TD, pre/post injury and real terminal sign labels from original training books without held geometry or labels. Address genuinely new data/learning mechanism with pre-registered own responsive full games and actual active success coverage, no copied Baby, then new frozen distinct ordinary and only if sufficient independent true native Baby evidence. Retain existing failed P2/P2R and mismatch/late data. No release."
       }
     ],
     "constraint_migration": "Root AGENTS.md restored exact independent original frozen object; ten additive 2P lines preserved verbatim in required_resume_constraints, still apply along with original AGENTS. New document needs independent path review."

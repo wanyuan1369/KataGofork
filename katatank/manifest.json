@@ -513,7 +513,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "e9590af168b10334d700766f800c79d06ba74f9c",
+      "oid": "e3b990d70eaac2b6e4cf55718c00069daf46abbe",
       "type": "blob"
     },
     "previous_reviews": [
@@ -867,10 +867,19 @@
         },
         "reason": "Update actual two-generation P2 evidence, remaining open tasks and independent evaluation blocker.",
         "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "e9590af168b10334d700766f800c79d06ba74f9c",
+          "type": "blob"
+        },
+        "reason": "Actual final strict24 outcome, actual same-dose retention fit P2R and pending independent 48 evaluation, no promotion.",
+        "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval"
       }
     ],
-    "reason": "Actual final strict24 outcome, actual same-dose retention fit P2R and pending independent 48 evaluation, no promotion.",
-    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "reason": "Actual fixed48 same-dose retention failure strict denominators, original-reader gap and next course conditions, no release.",
+    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -1101,6 +1110,26 @@
     },
     "reason": "Real two independent strict result summary and actual retention-only preflight/learning facts, explicit no held training or Baby win.",
     "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/R201_FIXED48_RETENTION_FAILED.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "aac8663b63666b3c77023043eb75a4f9a997da83",
+      "type": "blob"
+    },
+    "reason": "True independent fixed48 points, active/partial causes, strict timing and explicit failed causal window test, no held geometry.",
+    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
+    "status": "A"
+  },
+  "katatank/R201_READER_EXCLUSION_ACTUAL_AUDIT.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "8b15eece0a0400cf610db8e8cb5161141070b735",
+      "type": "blob"
+    },
+    "reason": "Actual official original AST readable-exclude and missing-offset fixture, old source hashes and current complete24 no-op.",
+    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -3960,6 +3989,16 @@
     "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
     "status": "A"
   },
+  "katatank/duel_r200_fixed48_strict_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "fbe5e90f0e1c05d5aa3e65b843ee8145791fed46",
+      "type": "blob"
+    },
+    "reason": "Typed dual independent original-C actual fixed48 hash-only complete strict no-promotion receipt, compare same-parent P2/P2R values and real timeout roles.",
+    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
+    "status": "A"
+  },
   "katatank/duel_r200_retention_actual_fit_receipt.py": {
     "object": {
       "mode": "100644",
@@ -3978,6 +4017,16 @@
     },
     "reason": "Typed actual single-variable all-written window prereg covariance and functional exposure check, no optimizer/strength.",
     "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/duel_r203_shuffle_restore_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "9bcbb1d5dc49aeb86949fdec8d1d36a50212561d",
+      "type": "blob"
+    },
+    "reason": "Actual independent original official shuffle reader exclusion/offset evidence, preserved older R114/R152 and no effect on current no-exclusion trial.",
+    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
     "status": "A"
   },
   "katatank/duel_r63_diagnose.py": {
@@ -5100,7 +5149,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "c92948c02120b4696849b54e858a68148a5e48ea",
+      "oid": "a8500f1628eafa293914b77a302c351b44b53ef1",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5454,10 +5503,19 @@
         },
         "reason": "Add one typed second-learning receipt handler, retaining original immutable queue and no promotion.",
         "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "c92948c02120b4696849b54e858a68148a5e48ea",
+          "type": "blob"
+        },
+        "reason": "Register three independent typed nonpromotion receipts and retain immutable queue.",
+        "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval"
       }
     ],
-    "reason": "Register three independent typed nonpromotion receipts and retain immutable queue.",
-    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "reason": "Add two typed nonpromotion receipt handlers, retain immutable queue.",
+    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -6882,7 +6940,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "b11dfb5cc0d9f2cdc81d5603dc7ccd6983d038d9",
+      "oid": "a0afe5b88bad62f27eee0da8c8e3e0c72c1bc0ee",
       "type": "blob"
     },
     "previous_reviews": [
@@ -7245,10 +7303,19 @@
         },
         "reason": "Reference R199 actual immutable report, no promotion.",
         "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "b11dfb5cc0d9f2cdc81d5603dc7ccd6983d038d9",
+          "type": "blob"
+        },
+        "reason": "Point to actual R200 blocked research checkpoint and unchanged private accepted queue.",
+        "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval"
       }
     ],
-    "reason": "Point to actual R200 blocked research checkpoint and unchanged private accepted queue.",
-    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "reason": "Point at actual R201 blocked checkpoint.",
+    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -7460,6 +7527,16 @@
     },
     "reason": "Immutable actual 24 strict-result, retention prereg and trained P2R evidence, prior exact red CI.",
     "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "status": "A"
+  },
+  "katatank/rounds/R201.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "665f2a7830b9330ded6b4d550df8d09f8fa792d0",
+      "type": "blob"
+    },
+    "reason": "Independently verified actual strict48 and upstream-reader open gap, exact prior workflow still red; next work factual prerequisites.",
+    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -8438,7 +8515,7 @@
   "katatank/test_duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "48a3d744e45209c39a7d0bb0b504e556a2402a81",
+      "oid": "36495ac9dffd5832f691769ad16b397a8b4cdb6d",
       "type": "blob"
     },
     "previous_reviews": [
@@ -8540,10 +8617,19 @@
         },
         "reason": "Add new typed second-learner wrong-parent/hash/path negative controls.",
         "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "48a3d744e45209c39a7d0bb0b504e556a2402a81",
+          "type": "blob"
+        },
+        "reason": "Wrong-parent, changed evidence SHA and path traversal negative controls for added typed receipts.",
+        "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval"
       }
     ],
-    "reason": "Wrong-parent, changed evidence SHA and path traversal negative controls for added typed receipts.",
-    "reference": "R200 actual independent strict ordinary evaluation, fixed equal-exposure retention treatment and true P2R; not external controller approval",
+    "reason": "Changed SHA/wrong parent/path-traversal negative controls for added typed receipts.",
+    "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval",
     "status": "A"
   },
   "katatank/test_duel_round.py": {
