@@ -513,7 +513,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "2202736627a21cce533dffe0a866bcf5bedcd518",
+      "oid": "71b3d76038178ed42a504354a83f52fa5eb0ba4c",
       "type": "blob"
     },
     "previous_reviews": [
@@ -849,10 +849,19 @@
         },
         "reason": "Record true seen-native pre-injury failure, independently compared limited wall/rank and isolated safety candidate failure, redirect actual original training.",
         "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "2202736627a21cce533dffe0a866bcf5bedcd518",
+          "type": "blob"
+        },
+        "reason": "Actual 110 side receipts/78 open unresolved queue, original learning continuation and failed-release status.",
+        "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval"
       }
     ],
-    "reason": "Actual 110 side receipts/78 open unresolved queue, original learning continuation and failed-release status.",
-    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "reason": "Update actual two-generation P2 evidence, remaining open tasks and independent evaluation blocker.",
+    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -1063,6 +1072,16 @@
     },
     "reason": "Chinese causal evidence, original Go source references, real counts and explicit incomplete scope.",
     "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/R199_TRUE_CONTINUING_GENERATIONS.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "8ce494d6b690aa48698c04ac4ea7d6e7ea3c6e8b",
+      "type": "blob"
+    },
+    "reason": "Document real fixed second-generation source, failure to win, original training continuation and raw score serialization error; no evaluation result yet.",
+    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -3902,6 +3921,16 @@
     "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
     "status": "A"
   },
+  "katatank/duel_r197_second_learner_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "8a04b5f0478405ca678daf8465cadec6b7dc61cd",
+      "type": "blob"
+    },
+    "reason": "Typed independent real 24 source receipt, G0 writer continuity, G1 new stochastic writes, original window/credit/SGD/Lookahead/SWA, exact P2 nonpromotion.",
+    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
+    "status": "A"
+  },
   "katatank/duel_r63_diagnose.py": {
     "object": {
       "mode": "100644",
@@ -5022,7 +5051,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "1b97b1332cceb963d6689f16839e6a7900e031ee",
+      "oid": "3fa6335c128dc0b85eef367b6b62f01f7de5557e",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5358,10 +5387,19 @@
         },
         "reason": "Register these four typed nonpromoting evidence schemas, original main queue and previous receipts unchanged.",
         "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "1b97b1332cceb963d6689f16839e6a7900e031ee",
+          "type": "blob"
+        },
+        "reason": "Add three typed nonpromotion handlers; immutable enrollment and existing queue unchanged.",
+        "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval"
       }
     ],
-    "reason": "Add three typed nonpromotion handlers; immutable enrollment and existing queue unchanged.",
-    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "reason": "Add one typed second-learning receipt handler, retaining original immutable queue and no promotion.",
+    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -6463,6 +6501,16 @@
     "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
     "status": "A"
   },
+  "katatank/r197_research_source/FINAL_EVALUATOR_SOURCE.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "f9fbaa29a3a86d0cdcd5bd2fae1a9b90ee3b7fb3",
+      "type": "blob"
+    },
+    "reason": "Exact frozen evaluator source hashes, sealed map commitment and report-only serialization bug, no geometry.",
+    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
+    "status": "A"
+  },
   "katatank/r197_research_source/SOURCE.json": {
     "object": {
       "mode": "100644",
@@ -6501,6 +6549,36 @@
     },
     "reason": "Byte-for-byte actual original CPP selection/value KL writer and exact pinned/live Python window/shuffle blocks; reference isolated source.",
     "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/final-evaluator.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "c64a7eb3f0adb19212198409ce98134a4d75f5d9",
+      "type": "blob"
+    },
+    "reason": "Byte-for-byte fixed three-model pure public evaluator before map reveal; known wrong terminal display field retained as factual original.",
+    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/final-raw-aggregate.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "1897fa643069ac4ee664415ce3a1e6788a1a508a",
+      "type": "blob"
+    },
+    "reason": "Byte-for-byte original aggregator to preserve actual failure, not a corrected result or new game.",
+    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
+    "status": "A"
+  },
+  "katatank/r197_research_source/final-run-serial.sh": {
+    "object": {
+      "mode": "100644",
+      "oid": "e7d848ce8523b584815ef02ffb0c1be130fef2d2",
+      "type": "blob"
+    },
+    "reason": "Byte-for-byte frozen fixed 24-key original execution wrapper, no map values or secrets.",
+    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
     "status": "A"
   },
   "katatank/r197_research_source/generate-map-v1.py": {
@@ -6656,7 +6734,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "865765c32c0b47f86557ba49c7489127cbb6c8e4",
+      "oid": "24277c447da1963cbb5ed0c2095c8cb1bd1edaf3",
       "type": "blob"
     },
     "previous_reviews": [
@@ -7001,10 +7079,19 @@
         },
         "reason": "Immutable pointer to verified R196; preserve old receipt and release blocked.",
         "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "865765c32c0b47f86557ba49c7489127cbb6c8e4",
+          "type": "blob"
+        },
+        "reason": "Point at actual R198 nonpromotion checkpoint, retain unresolved accepted queue revision five.",
+        "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval"
       }
     ],
-    "reason": "Point at actual R198 nonpromotion checkpoint, retain unresolved accepted queue revision five.",
-    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "reason": "Reference R199 actual immutable report, no promotion.",
+    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -7196,6 +7283,16 @@
     },
     "reason": "Actual source/hash and immutable evidence ledger, prior live red and all remaining tasks, no claims current CI run before push.",
     "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "status": "A"
+  },
+  "katatank/rounds/R199.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "0a975be9caf9ba9c3a66a41e423bd9699453256f",
+      "type": "blob"
+    },
+    "reason": "New independent actual G1/P2 typed evidence, exact predecessor workflow red and unresolved release.",
+    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -8174,7 +8271,7 @@
   "katatank/test_duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "de7dd016ca28ea3660a4c4edacb692927d94d59a",
+      "oid": "9abd3494305dd9b91aa6388ae43fc9c983a249f1",
       "type": "blob"
     },
     "previous_reviews": [
@@ -8258,10 +8355,19 @@
         },
         "reason": "Cover four new typed schemas wrong parent/hash/path negative controls.",
         "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "de7dd016ca28ea3660a4c4edacb692927d94d59a",
+          "type": "blob"
+        },
+        "reason": "Independent changed hash/wrong parent/path-traversal rejection cases for each new typed receipt.",
+        "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval"
       }
     ],
-    "reason": "Independent changed hash/wrong parent/path-traversal rejection cases for each new typed receipt.",
-    "reference": "R198 actual frozen research source and independent P0→P1 evidence; not external controller approval",
+    "reason": "Add new typed second-learner wrong-parent/hash/path negative controls.",
+    "reference": "R199 actual independently verified G1/P2 and precommitted evaluation source, not external controller approval",
     "status": "A"
   },
   "katatank/test_duel_round.py": {

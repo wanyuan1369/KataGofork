@@ -1,0 +1,12 @@
+{
+  "schema": "katatank-r197-frozen-final-evaluator-source-v1",
+  "evaluator_sha": "aab33c2e0c2c3252d97c2f3d66589bb11a7ccfe768c1d86834e656e95139e70f",
+  "execution_freeze_sha": "f6fd20c84c05f8025f652562e2e3229045c49bbe20cd2588a3c0478dc3fa0b8a",
+  "public_holdout_commitment_sha": "85ad4291f926f2e365017a6ad8b8fd600a2cc6c7be551823275a2c3bd2bbfe73",
+  "files": {
+    "final-evaluator.py": "aab33c2e0c2c3252d97c2f3d66589bb11a7ccfe768c1d86834e656e95139e70f",
+    "final-raw-aggregate.py": "58700c9d7ea6721036c534edd223048ffb4a59056bfdddcc7b32309ffd129fd8",
+    "final-run-serial.sh": "1243bb35b95fbcf86c8fd566db928e2d6586fdd11aec8606dce6a54db69b723f"
+  },
+  "scope": "Exact evaluator source frozen before sealed geometry access. Known raw score dictionary key serialization bug versus original values only happens after play. Keep unchanged original and derive separate independent original C replay report; not proof of game outcome. No sealed geometry published."
+}
