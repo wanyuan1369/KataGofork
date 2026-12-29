@@ -513,7 +513,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "2b58e55aea0f47d5edad96b1f39a63774bfb5eb2",
+      "oid": "8c2b555c84267c034689c5462d3cefe23e52b50c",
       "type": "blob"
     },
     "previous_reviews": [
@@ -831,10 +831,19 @@
         },
         "reason": "Record actual R184/R186 complete historical scope and R181 first-four failures; preserved queue revision and no promotion.",
         "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "2b58e55aea0f47d5edad96b1f39a63774bfb5eb2",
+          "type": "blob"
+        },
+        "reason": "Record actual native failure and seen diagnostic geometry, original stopped16/latch6 and R187/R188 scopes; no promotion.",
+        "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md"
       }
     ],
-    "reason": "Record actual native failure and seen diagnostic geometry, original stopped16/latch6 and R187/R188 scopes; no promotion.",
-    "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md",
+    "reason": "Record true seen-native pre-injury failure, independently compared limited wall/rank and isolated safety candidate failure, redirect actual original training.",
+    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -1025,6 +1034,16 @@
     },
     "reason": "Human-readable true native and latch failure facts, independent original physical evidence, no copied opponent or revised scores.",
     "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md",
+    "status": "A"
+  },
+  "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "37326d486d85a997ceb3a38101b9340be00f997d",
+      "type": "blob"
+    },
+    "reason": "Describe actual physics motion losses and failed finite geometry/safety, local suffix proof limits and unchanged hard gate; no copied opponent.",
+    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -3794,6 +3813,46 @@
     "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md",
     "status": "A"
   },
+  "katatank/duel_r191_rank_r192_prefire_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "18b220f19babb520e442348c8be91e5962f3f97f",
+      "type": "blob"
+    },
+    "reason": "Verify fixed old/new necessary rank all finite raw branches and actual original-C/native preinjury diagnostic, not infer causal victory.",
+    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
+    "status": "A"
+  },
+  "katatank/duel_r193_r194_moving_flight_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "edae72594bc2cb307f327d49226265b4f9ddd082",
+      "type": "blob"
+    },
+    "reason": "Verify actual independent fixtures and full2520/12600 branch failure, corrected2004 isolated harm including105 simultaneous push, no dynamic-probe claim.",
+    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
+    "status": "A"
+  },
+  "katatank/duel_r193_wall_short_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "93550178e96bb68e5de80209acc5ea35bc29fdce",
+      "type": "blob"
+    },
+    "reason": "Verify 16 bounded actual old/new public wall route interventions, wall loss and true damage, no natural match or promotion.",
+    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
+    "status": "A"
+  },
+  "katatank/duel_r195_suffix_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "420027dc6f62622598cc669438485f6edce3c755",
+      "type": "blob"
+    },
+    "reason": "Verify precommitted public open-loop finite synthetic suffix and actual self-harm contrast, zero attacks, preserve failed summary and separate cold observation.",
+    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
+    "status": "A"
+  },
   "katatank/duel_r63_diagnose.py": {
     "object": {
       "mode": "100644",
@@ -4914,7 +4973,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "722d6ff77f4b2ff06491cae4305df32e01849c4e",
+      "oid": "47610222d7cfc5b3c6837f2860aea0fe24c43196",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5232,10 +5291,19 @@
         },
         "reason": "Explicitly register only the two new typed evidence handlers, no generic promotion or automatic strategy modifications.",
         "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "722d6ff77f4b2ff06491cae4305df32e01849c4e",
+          "type": "blob"
+        },
+        "reason": "Only add three typed nonpromoting handlers, preserve old registered planners and actual parent.",
+        "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md"
       }
     ],
-    "reason": "Only add three typed nonpromoting handlers, preserve old registered planners and actual parent.",
-    "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md",
+    "reason": "Register these four typed nonpromoting evidence schemas, original main queue and previous receipts unchanged.",
+    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -6430,7 +6498,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "8d4b7223a8ae89e08643b92bfb4b1e5d3d1fe291",
+      "oid": "60089fcc4bfaf6805878cabbc12881fa20b04727",
       "type": "blob"
     },
     "previous_reviews": [
@@ -6757,10 +6825,19 @@
         },
         "reason": "Advance immutable pointer to verified R189 evidence without changing previous receipts or main queue revision.",
         "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "8d4b7223a8ae89e08643b92bfb4b1e5d3d1fe291",
+          "type": "blob"
+        },
+        "reason": "Immutable pointer to verified R192 without changing earlier receipts or main queue revision.",
+        "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md"
       }
     ],
-    "reason": "Immutable pointer to verified R192 without changing earlier receipts or main queue revision.",
-    "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md",
+    "reason": "Immutable pointer to verified R196; preserve old receipt and release blocked.",
+    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -6932,6 +7009,16 @@
     },
     "reason": "Immutable actual evidence hashes and typed native/latch/composition/reach facts, distinct current R189 CI.",
     "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md",
+    "status": "A"
+  },
+  "katatank/rounds/R196.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "0e835d55424453cf0899cdf581a3dc57b7025b2e",
+      "type": "blob"
+    },
+    "reason": "Actual 67 private evidence file hashes and typed results, exact old CI and open issues; no new model.",
+    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -7910,7 +7997,7 @@
   "katatank/test_duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "e9a812936c0235052866a252f2c2ade5db38e161",
+      "oid": "0efdf94e523b2be4826fe133e857093031fbe1fc",
       "type": "blob"
     },
     "previous_reviews": [
@@ -7976,10 +8063,19 @@
         },
         "reason": "Add both new typed schemas to wrong-parent, changed-hash and unsafe-path negative controls.",
         "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "e9a812936c0235052866a252f2c2ade5db38e161",
+          "type": "blob"
+        },
+        "reason": "Add three typed schemas to wrong-parent, hash mutation and unsafe-path negative controls.",
+        "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md"
       }
     ],
-    "reason": "Add three typed schemas to wrong-parent, hash mutation and unsafe-path negative controls.",
-    "reference": "katatank/R192_NATIVE_BASELINE_LATCH_AND_REACH_FACTS.zh.md",
+    "reason": "Cover four new typed schemas wrong parent/hash/path negative controls.",
+    "reference": "katatank/R196_NATIVE_PREFIRE_GEOMETRY_SAFETY_FACTS.zh.md",
     "status": "A"
   },
   "katatank/test_duel_round.py": {

@@ -1,7 +1,7 @@
 {
-  "round": "R192",
-  "path": "katatank/rounds/R192.json",
-  "sha256": "dc950ef7ba988cbd75d99298f469d956a53ec702516706a11b3f132e95b35a8d",
+  "round": "R196",
+  "path": "katatank/rounds/R196.json",
+  "sha256": "ece70a8412e71a9a6968cc4f2144c1d42a5c989a3d2d6d986e723ae868197e77",
   "release": "BLOCKED",
   "open_task_ids": [
     "ACTION_RESOLUTION_PREINJURY",
@@ -87,10 +87,11 @@
     "WALL_ROUTE_BEFORE_FIRST_WINDOW",
     "PUBLIC_WALL_SUBCELL_MOVEMENT_INPUT",
     "TIMED_ZONE_WALL_ROUTE",
-    "COURSE_REACH_BEFORE_INJURY"
+    "COURSE_REACH_BEFORE_INJURY",
+    "SELF_HIT"
   ],
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "True new 8-map16-key native local Baby: 15 valid losses, 1 own timeout, 0 fire/window. R181 old16 stopped/latch6 all losses; R187 four-mode exact and R188 no possible witness in finite fixed budget. R191 rank and actual failure diagnostics pending. No new weights or promotion; all goals not reached."
+  "status": "No verified native win: actual prefire 2997 roots 1738 raw fire preferred but zero legal openings, 8580/11984 wall corrected. R191 rank and R193 wall no hits; moving-lock56×45 zero coverage, isolated self-damage2004 and whole56 groups>100. Fixed local suffix avoids8 self-hits but no enemy hits; no natural or learning from these. Redirect to original full-length on-policy multi-generation mechanism."
 }

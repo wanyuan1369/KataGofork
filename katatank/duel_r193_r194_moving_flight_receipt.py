@@ -1,0 +1,38 @@
+"""Synthetic moving-flight safety fixtures and independently failed historical coverage."""
+import collections,json,math,statistics
+from pathlib import Path
+from katatank.duel_course_review import H,read,need
+from katatank.duel_r73_findings_receipt import verify_files
+from katatank.duel_r175_receipt import jl
+SCHEMA='katatank-r193-r194-actual-moving-flight-no-coverage-v1'
+def run(root,manifest,parent):
+ root=Path(root).resolve();m=read(Path(manifest));need(m['schema']==SCHEMA and m['id']=='R193R194MovingFlightActualNoCoverage' and m['parent_receipt_sha256']==parent,'basis');f=verify_files(root,m);h=lambda k:H(f[k].read_bytes())
+ s,g,i=(read(f[k]) for k in ('fixture_summary','grid','fixture_independent'))
+ need(i['package_sha']==h('fixture_archive') and i['inputs']['registration.json']==s['registration_sha']==h('fixture_reg') and i['inputs']['grid-registration.json']==g['registration_sha']==h('grid_reg') and i['inputs']['grid-report.json']==h('grid') and i['fixed_fixture_count']==len(s['fixtures'])==6 and i['grid_count']==len(g['results'])==4 and i['all_fixture_rows_identical'] and i['source_tree']==s['source_tree'] and i['verdict']=='PASS_FIXED_ORIGINAL_C_FIXTURES_ONLY; production gate remains unapproved','fixed independent synthetic proof fixtures; no production')
+ ga=0;gf=0;shot=0
+ for a,b in zip(g['results'],i['grid']):
+  need(a['action']==b['action'] and not a['old'] and a['new']['accepted'] and b['accepted'] and a['action']['fire'] and abs(a['action']['move'])==.5 and abs(a['action']['turn'])==.25 and len(a['actual'])==10,'four genuine grid actions in one fixed synthetic scenario')
+  for q in a['actual']:
+   need(q['own_projectile_harm']==q['enemy_projectile_harm']==0,'actual no own damage but no enemy hit');ga+=1;gf+=len(q['rows']);shot+=q['shots']
+ need(ga==i['grid_actual_branches']==40 and gf==i['grid_actual_frames']==1900 and shot==32 and i['all_actual_frames']==2516 and i['all_ghost_frames']==3648,'actual four-release plus no-shot synthetic scopes')
+ r,v,u=(read(f[k]) for k in ('coverage_reg','coverage_summary','coverage_independent'))
+ need(r['fixture_grid']==h('grid') and r['fixture_summary']==h('fixture_summary') and r['independent_sha']==h('prefire_independent') and r['old_report_sha']==h('prefire_report') and r['source_registration_sha']==h('prefire_reg') and r['proof_source']==h('fixture_src') and v['registration_sha']==u['registration_sha']==h('coverage_reg') and u['summary_sha']==h('coverage_summary') and v['all_rows_sha']==u['rows_sha']==h('coverage_rows') and u['archive_sha']==h('coverage_archive') and u['source']==r['original_source'] and u['branch_source_tree']==v['source_tree']==s['source_tree'],'actual original source, seen roots and independent original C coverage')
+ rows=jl(f['coverage_rows']);near=read(f['prefire_aggregate'])['near_roots'];need(len(rows)==len(r['roots'])==len(near)==56 and [(z['key'],z['tick']) for z in r['roots']]==[(z['key'],z['tick']) for z in near],'all actual near roots no selective subsets')
+ first=collections.Counter();reason=collections.Counter();frames=collections.Counter();candidates=branches=harm=ha=harm_first=simul=0;ms=[];gm=[]
+ for q,w in zip(rows,r['roots']):
+  need(q['root']==w and not q['accepted'] and not q['accepted_not_probed'] and not q['probes'] and len(q['candidates'])==45,'all candidate actual scope, zero dynamic probe due zero proof')
+  gm.append(q['group_ms']);seen=[]
+  for b in q['candidates']:
+   seen.append(b['k']);need(not b['accepted'] and not b['old'] and b['action']['fire'] and len(b['branches'])==5 and [x['delay'] for x in b['branches']]==[0,1,2,3,10],'four possible releases plus no discharge, exact old/new strict false')
+   candidates+=1;first[b['reason']]+=1;ms.append(b['ms'])
+   damage=0;damagefirst=0
+   for x in b['branches']:
+    branches+=1;why=x['reason'] or 'accepted';reason[why]+=1;frames[why]+=x['frames']
+    need(x['self_harm'] in (0,1) and x['shots'] in (0,1) and x['frames']>0 and (x['delay']!=10 or (x['accepted'] and not x['shots'] and not x['self_harm'])),'true isolated physical finite prefix/no release, no dynamic win claim')
+    damage+=x['self_harm'];damagefirst+=why=='self_projectile_or_unknown_hp'
+    if why=='possible_push' and x['self_harm']:simul+=1
+   harm+=damage;ha+=damage>0;harm_first+=damagefirst>0
+  need(seen==list(range(8,97,2)),'actual all45 ordered fire action indices')
+ need(candidates==u['candidates']==2520 and branches==u['branches']==12600 and sum(frames.values())==109898 and dict(first)==u['first_reasons']==v['reasons'] and dict(reason)==u['release_reasons'] and dict(frames)==u['branch_frames'] and harm==u['harm_total']==2004 and ha==u['harm_actions']==574 and harm_first==u['reason_only_harm_actions']==566 and simul==u['simultaneous_push_first_harm_branches']==105 and u['actual_probes']==v['counts']['probes']==0 and v['counts']['accepted']==0,'corrected independent all physical self damage including simultaneous push-first, no dynamic probes')
+ need(all(math.isfinite(x) and x>=0 for x in ms+gm) and sum(x>100 for x in ms)==u['candidate_ms']['over100']==0 and sum(x>100 for x in gm)==u['group_ms']['over100']==56 and math.isclose(statistics.median(ms),u['candidate_ms']['median'],abs_tol=1e-9) and math.isclose(statistics.median(gm),u['group_ms']['median'],abs_tol=1e-9),'actual group deadline failures not individual candidate guarantee')
+ return dict(schema='katatank-r193-r194-moving-flight-no-coverage-review-v1',batch=m['id'],parent_receipt_sha256=parent,manifest_sha256=H(Path(manifest).read_bytes()),facts=dict(synthetic_fixed_fixture_count=6,synthetic_grid_actions=4,synthetic_grid_branches=40,synthetic_grid_shots=32,synthetic_grid_selfhits=0,synthetic_grid_enemyhits=0,actual_historical_near_roots=56,candidates=2520,branches=12600,isolated_harm_branches=2004,isolated_harm_actions=574,reason_only_harm_actions=566,simultaneous_push_first_harm=105,first_reasons=dict(first),release_reasons=dict(reason),finite_prefix_frames=sum(frames.values()),dynamic_actual_probes=0,actual_new_safe_windows=0,group_over100=56,candidate_over100=0),scope='Synthetic fixed6+4 grid original-C independent local sufficient-condition fixtures: 40 grid real trajectories, 32 emitted shots, zero enemy/own hits; late terminal cutoff and one non-grid continuous positive not general legal range. R194 all56 actual seen historical near roots, 2520 candidate ×5 isolated original C finite branches replayed independently in full12600 with exact recorded hashes; 2004 actual isolated self projectile damage including105 simultaneous possible-push first cause. Possible push is conservative rejection, not proof actual push. Zero passing candidates and zero dynamic probes, cannot claim zero dynamic injury/shot rate. Full-mask45 computation 56/56 exceeds local100ms. No new game, training, candidate deployment or proof arbitrary state/float/actual lock compliance.',may_promote=False,open=[dict(id='SELF_HIT',diagnosis='First4 move/turn then static lock has local synthetic no-self positives but no enemy hits. On all2520 actual seen near candidates, zero strict coverage and whole45 >100ms; 2004 finite isolated self-shot injuries including simultaneous push-first. Do not relax safety due conservative failure.',acceptance='No default modification. Small separate strict public finite movement suffix proof (pre-committed fallback, any replacement requires full new proof; explicit nonadaptive if no replacement), fixed true positive/negative original-C fixtures including genuine static self-hit and all releases, measured actual safe emission and enemy hit. If no genuine new hit, stop this family and shift to genuine short evasion value learning, not more uncontrolled geometry.')])

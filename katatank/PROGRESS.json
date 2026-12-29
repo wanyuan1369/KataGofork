@@ -400,15 +400,15 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R192.json",
+      "immutable_round": "katatank/rounds/R196.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
       "revision": 5,
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
-      "side_observations": 103,
-      "next_review": "r192-onehundredthree-next.json (actual 76 open research tasks, no auto deployment)",
+      "side_observations": 107,
+      "next_review": "r196-onehundredseven-next.json (actual 77 open research tasks, no auto deployment)",
       "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md"
     },
     "constraints": [
@@ -417,7 +417,7 @@
     ],
     "round_end": "R159 actual paired original terminal training and independently disclosed new ordinary assessment still completely fail. No default action-grid or experimental execution adoption; R160+ separate real ongoing stronger raw-response research remains pending independent complete admission.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R192.json",
+    "latest_evidence_ledger": "katatank/rounds/R196.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -565,8 +565,8 @@
         0
       ],
       "R158共同严格有效": 0,
-      "side_receipts": 103,
-      "research_open": 76,
+      "side_receipts": 107,
+      "research_open": 77,
       "external_controller_approved": false,
       "live": "BLOCKED",
       "R160_actual_full_games": 16,
@@ -676,7 +676,31 @@
       "R191_native_opponent_shots": 66,
       "R191_native_opponent_hits": 60,
       "R191_native_native_successes": 3332,
-      "R191_native_geometry_policy": "8 previously independent sealed ordinary maps now marked seen-development diagnostic after completed evaluation; exact geometry digest 9926d6da209dac12cda7fbf47b75fd2b9c4ab9c280dae6def0292952fe180244 excluded from future fresh tests, never present as a new blind cohort. No opponent actions as training labels, no copying source or weights."
+      "R191_native_geometry_policy": "8 previously independent sealed ordinary maps now marked seen-development diagnostic after completed evaluation; exact geometry digest 9926d6da209dac12cda7fbf47b75fd2b9c4ab9c280dae6def0292952fe180244 excluded from future fresh tests, never present as a new blind cohort. No opponent actions as training labels, no copying source or weights.",
+      "R191_necessary_rank_actual_edges": 8460,
+      "R191_necessary_rank_changed_layers": 60,
+      "R191_necessary_rank_true_windows": 0,
+      "R192_actual_prefire_seen_roots": 2997,
+      "R192_actual_prefire_applied_roots": 2996,
+      "R192_actual_prefire_raw_fire_argmax": 1738,
+      "R192_actual_prefire_near": 56,
+      "R192_actual_prefire_wall_frames": 8580,
+      "R192_actual_prefire_physics_frames": 11984,
+      "R193_actual_short_keys": 16,
+      "R193_wall_A": 65,
+      "R193_wall_B": 5,
+      "R193_short_actual_hits": 0,
+      "R194_moving_flight_candidates": 2520,
+      "R194_moving_flight_isolated_branches": 12600,
+      "R194_actual_isolated_self_harm_branches": 2004,
+      "R194_actual_isolated_harm_actions": 574,
+      "R194_dynamic_probes": 0,
+      "R194_new_certified_windows": 0,
+      "R194_all56_group_over100": 56,
+      "R195_local_actual_static_selfhits": 8,
+      "R195_local_moving_selfhits": 0,
+      "R195_local_enemyhits": 0,
+      "R196_direction": "Do not repeat failed geometric or safety candidate scans. Preserve hard self-hit gate and all failures. Authorized next focus actual original-KataGo generation/data windows/weighted sampling/multiple evolving model generations and complete natural opponent responses, not fixed one-model offline simulation; register source and small new full-length pilot before compute. Independent fresh Baby cohort only if qualified."
     },
     "current_actionable_tasks": [
       {
@@ -1180,8 +1204,14 @@
       {
         "status": "open",
         "id": "COURSE_REACH_BEFORE_INJURY",
-        "diagnosis": "216×45 actual first failures 7020 range and2700 first-release reachable disk not fully covered; 19 unique parents within112 still no shot. More distance crossings alone failed.",
-        "acceptance": "Separate fixed finite ranking comparison using first-release necessary coverage margin, preserve exact all four release geometry/full V3 and raw opponent; keep actual all edge/candidate/positive/negative. Do not interpret negative margin as sufficient. No natural follow-up unless actual gate and real C hit."
+        "diagnosis": "Four-frame wall route intervention substantially reduced actual historical short wall projection65→5, but only 7 decisions changed and 0 new certified windows/hits or injury benefit. Six of eight fixed pairs identical. No natural test warranted.",
+        "acceptance": "Stop this single-factor wall rule. Test independently registered viable self-safety/evasion with real first injury feedback and actual bounded original-C branch visits; keep mask/fire and full outcomes independent, require actual new legal emission/hit before full natural. No promotion by lower wall projection."
+      },
+      {
+        "status": "open",
+        "id": "SELF_HIT",
+        "diagnosis": "Fixed open-loop motion suffix avoids genuine self-reflected bullets in one synthetic corridor (8/8 real emissions safe vs8 old harm) but no enemy hits; no adaptive public-state replacement or general viability theorem. R194 all near history still rejected by prior moving-lock certificate.",
+        "acceptance": "Do not expand this zero-hit candidate or alter default safety. Shift to separately registered first-injury evasion learning/real PUCT, with actual source-correct safe windows and emission/hit needed before full natural tests."
       }
     ],
     "constraint_migration": "Root AGENTS.md restored exact independent original frozen object; ten additive 2P lines preserved verbatim in required_resume_constraints, still apply along with original AGENTS. New document needs independent path review."
