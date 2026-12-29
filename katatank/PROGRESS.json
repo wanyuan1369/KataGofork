@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R116.json",
+      "immutable_round": "katatank/rounds/R122.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -464,9 +464,9 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "R116: real restored evidence and two-seat preparation, processed four policy heads fit; active response still failed; no promotion.",
+    "round_end": "R122 proved current early policy ranking unchanged despite actual learning; no promotion, R123/R124 independent experiments.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R116.json",
+    "latest_evidence_ledger": "katatank/rounds/R122.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -578,38 +578,76 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R116.json",
+      "ledger": "katatank/rounds/R122.json",
       "release": "BLOCKED",
       "new_native_Baby_matches": 0,
       "R89_registered": 16,
       "R89_offline_losses": 3,
       "R89_strict_valid": 0,
       "R89_unobserved": 13,
-      "side_receipts": 55,
-      "R115_joint_roots": 405,
-      "R115_rows": 810,
-      "R115_samples": 48,
-      "R115_teacher_over100": 379,
-      "R116_baseline": [
-        0,
-        0,
-        4
-      ],
-      "R116_contact": [
-        0,
-        2,
+      "side_receipts": 58,
+      "R117_own_active_wins": 3,
+      "R117_type_advantage_wins": 3,
+      "R119_eval_valid": 24,
+      "R119_all_losses": true,
+      "R119_shots": [
+        1,
+        5,
         2
       ],
-      "R116_teacher_over100": 97,
-      "remote_controller_approved": false,
+      "R119_selfhit": 0,
+      "R119_timeouts": 0,
+      "R119_preinjury_window": 0,
+      "R121_unique_roots": 8,
+      "R121_new_exclusive_windows": 0,
+      "R122_all_same_argmax": 528,
+      "R122_battle_action33": 168,
+      "R122_strict_preinjury": 144,
+      "external_controller_approved": false,
       "live": "BLOCKED"
     },
     "current_actionable_tasks": [
       {
         "status": "open",
+        "id": "PREINJURY_POLICY_ARGMAX",
+        "diagnosis": "R122 all 528 legal argmax unchanged despite real logits changed, all168 battle rows choose action33 incl144 strictly preinjury. Current readout ranks5/5/4, not old single-ray limit. Local gradient conflicts on3/6,5/6,5/6 samples not causal proof.",
+        "acceptance": "New independent diverse response and both-side true search courses with distinct preinjury non33 valid alternatives and actual active hit. Compare original warmup or original early-temperature option singly, record movement target and argmax margins; require actual timed public-agent wins."
+      },
+      {
+        "status": "open",
+        "id": "ORIGINAL_STUDENT_WINDOW_AND_ACTIVE_STRENGTH",
+        "diagnosis": "R119 all 24 valid own-rival losses. Full matched original PVT improves shots 1→5 but no active win; extra joint opponent/soft improves fitted margin but only2 shots. All three zero preinjury windows.",
+        "acceptance": "Analyze actual preinjury state/action logits and physical movement reachability holding prior model/seed and opponent constant; advance only repeatable active wins, actual deadline and zero self injury. No repeat blind dosage."
+      },
+      {
+        "status": "open",
+        "id": "ACTION_RESOLUTION_PREINJURY",
+        "diagnosis": "R121 finer motion grid adds candidates only in one of eight distinct prior-injury physical roots, no exclusive window or earlier hit. No reason yet to enlarge action head.",
+        "acceptance": "Do not elevate action-resolution complexity without multiple new independent actual asymmetric window/active-win witnesses. Keep strict V3 safety."
+      },
+      {
+        "status": "open",
         "id": "PREINJURY_ACTIVE_WINDOW",
-        "diagnosis": "R116 lawful dynamic opponent prevents passive self-harm shortcut. Contact guide turns two losses into simultaneous-elimination draws; eight of eight never had a certified window strictly before first own injury; no victory.",
-        "acceptance": "Fixed legal preparation/type controls from tick0, same responding rival and map seeds, recorded full terminal active wins, safety/first injury, and measured timing; separate teacher vs deployed outcome; do not merge solely on draws."
+        "diagnosis": "All three R117 active wins heavy vs scout with 5:3 starting HP; all first injured before own window. Same-type heavy 4/4 losses and scout 2 draws 2 losses. Type advantage alone not method breakthrough.",
+        "acceptance": "Same-type, paired fresh original-C response diagnostics first demonstrate safe asymmetry before injury, then full active wins with timers and no self damage. Avoid repeating pure frontal contact."
+      },
+      {
+        "status": "open",
+        "id": "GUIDE_ACTION_DISTRIBUTION",
+        "diagnosis": "R118 two-sided true targets and 25 active hits with no selfhit, but all34 guided battle choices equal hint despite 34 alternative raw visit rows/32 alternative targets and actual sampled behavior. Near-deterministic low-temperature guide.",
+        "acceptance": "All six actual joint games R115+R118 used without winner selection; same fixed sample order and actual original learner ablation, independent fresh-map public policy paired test. No new official match or promotion before stronger strict results."
+      },
+      {
+        "status": "open",
+        "id": "UPSTREAM_CI",
+        "diagnosis": "New official shuffle.py exclusion semantics plus previous deterministic validation differences; candidate original files unchanged, current upstream comparison red.",
+        "acceptance": "Record exact upstream change; preserve global row IDs/window count for excluded historical data in any future dynamic shuffler adaptation, exclude only incoming samples, independently verify examples. Do not overwrite original master."
+      },
+      {
+        "status": "open",
+        "id": "RECOVERABLE_BATCH_EVIDENCE",
+        "diagnosis": "Cloud snapshot regressed, R113 missing and R109 only two registered games found.",
+        "acceptance": "Persist each full tape, weights, registration, reports and receipt before further batches. Preserve incomplete denominator and no reconstruction from chat numbers."
       },
       {
         "status": "open",
@@ -622,18 +660,6 @@
         "id": "FULL_PREPARATION_AND_JOINT_TARGETS",
         "diagnosis": "R115 actual tick0 two-seat search and processed opponent hard/soft plus player soft backprop verified on two natural games; one untracked-source dirty flag and almost all root clocks late. Q/optimistic and other unported objectives remain explicit gaps.",
         "acceptance": "Generate diverse legal full preparation, genuine multiple action labels and active engagements from independent own joint teachers; complete source/tape/terminal/TD, fit and actual public-only paired evaluation. Do not fabricate conditional rival labels."
-      },
-      {
-        "status": "open",
-        "id": "RECOVERABLE_BATCH_EVIDENCE",
-        "diagnosis": "Cloud snapshot regressed, R113 missing and R109 only two registered games found.",
-        "acceptance": "Persist each full tape, weights, registration, reports and receipt before further batches. Preserve incomplete denominator and no reconstruction from chat numbers."
-      },
-      {
-        "status": "open",
-        "id": "UPSTREAM_CI",
-        "diagnosis": "New official shuffle.py exclusion semantics plus previous deterministic validation differences; candidate original files unchanged, current upstream comparison red.",
-        "acceptance": "Record exact upstream change; preserve global row IDs/window count for excluded historical data in any future dynamic shuffler adaptation, exclude only incoming samples, independently verify examples. Do not overwrite original master."
       },
       {
         "status": "open",
@@ -1024,12 +1050,6 @@
         "id": "MIXED_FAILURE_STATE_PVT_COURSE",
         "diagnosis": "Actual offline soft-guided teacher recovered 7 of 16 registered prior failure roots, 5 pure active; 21 hits, no self damage. Control all 16 lose. Teacher clocks still unsuitable. This supplies 277 new actual guide rows from old student visited states, all losses retained.",
         "acceptance": "Combine all 580 original R79 guide and 277 R90 failure-state guide rows with separate exact independent source/role/row/TD bindings, fixed same original B4 fresh seed, identical sample dose/optimizer/warmup and explicit registered mechanics. Distinct source registry and true new holdout maps excluding both old corpora. Do not count curriculum continuation wins as standard Baby."
-      },
-      {
-        "status": "open",
-        "id": "ORIGINAL_STUDENT_WINDOW_AND_ACTIVE_STRENGTH",
-        "diagnosis": "Actual original processed player-soft learner now verified with all fixed real R92 rows, 36 real negative gates, full dose and 170 SWA. Actual 16/16 losses vs own rival, no shots/active improvement; previous passive win lost. Do not repeat dose as sole fix.",
-        "acceptance": "Keep optional isolated engineering profile, not candidate weight. Prioritize physically valid new wall/window teacher evidence and verify complete ordinary matches; other original auxiliary/head semantics still separate, no invented targets."
       },
       {
         "status": "open",

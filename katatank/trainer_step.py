@@ -270,7 +270,7 @@ class TrainerStep:
             from katatank.registered_mechanics import update_live
             update_live(self)
         result={"loss_sum":float(loss.detach()),"samples":self.state["global_step_samples"],"lookahead_counter":self.env["lookahead_counter"]}
-        if self.registered_course is not None or data.get("schema") in ("katatank-r75-conditional-pvt-v1","katatank-r78-stored-policy-reflection-v1","katatank-r80-conditional-course16-pvt-v1"):
+        if self.registered_course is not None or data.get("schema") in ("katatank-search-policy-target-v2","katatank-r75-conditional-pvt-v1","katatank-r78-stored-policy-reflection-v1","katatank-r80-conditional-course16-pvt-v1"):
             result.update(policy_loss_sum=float(parts[0].detach()),value_loss_sum=float(parts[1].detach()),td_loss_sum=float(parts[2].detach()))
         if self.registered_course=="katatank-r97-r92-processed-player-soft-pvt-v1":
             if len(parts)!=4:raise RuntimeError("R97 exact four objective parts")

@@ -1,14 +1,18 @@
 {
-  "round": "R116",
-  "path": "katatank/rounds/R116.json",
-  "sha256": "02295f96012f28a361355463e00cef123b11b0cae2b042c93a8dfa611b574eeb",
+  "round": "R122",
+  "path": "katatank/rounds/R122.json",
+  "sha256": "4e097b93f9a468fd4178e114e3abdfb461a7916b586cc4269cfd296fa2d9755a",
   "release": "BLOCKED",
   "open_task_ids": [
+    "PREINJURY_POLICY_ARGMAX",
+    "ORIGINAL_STUDENT_WINDOW_AND_ACTIVE_STRENGTH",
+    "ACTION_RESOLUTION_PREINJURY",
     "PREINJURY_ACTIVE_WINDOW",
+    "GUIDE_ACTION_DISTRIBUTION",
+    "UPSTREAM_CI",
+    "RECOVERABLE_BATCH_EVIDENCE",
     "RESPONSIVE_ACTIVE_COURSE",
     "FULL_PREPARATION_AND_JOINT_TARGETS",
-    "RECOVERABLE_BATCH_EVIDENCE",
-    "UPSTREAM_CI",
     "SEQUENCE_TRANSFER",
     "ELIGIBLE_POLICY_FIRE",
     "MOTION_REGRESSION",
@@ -74,7 +78,6 @@
     "EXACT_OFFLINE_RANK_THROUGHPUT",
     "REGISTERED_OPTIMIZER_STATE_AND_TELEMETRY",
     "MIXED_FAILURE_STATE_PVT_COURSE",
-    "ORIGINAL_STUDENT_WINDOW_AND_ACTIVE_STRENGTH",
     "NATIVE_NO_FIRE_WINDOW_FUNDAMENTAL",
     "WALL_ROUTE_BEFORE_FIRST_WINDOW",
     "PUBLIC_WALL_SUBCELL_MOVEMENT_INPUT",
@@ -83,5 +86,5 @@
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "Recovered evidence, actual R115 paired preparation and four-head six-step learner; R116 0 wins/2 draws/2 losses vs baseline four losses, all teacher clocks late. No official submission or Baby win. Fixed paired new R117/R118 study in progress."
+  "status": "R119 24/24 valid local losses; original PVT 5 hits but no win, four-head 2 hits. R121 fine action grid no new safe asymmetry; R122 all528 argmax equal, 168 battle action33. New R123/R124 registered studies; no native Baby or submission."
 }
