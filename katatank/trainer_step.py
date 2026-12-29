@@ -50,7 +50,7 @@ def upstream_functions(env):
         raise RuntimeError("lookahead boundary")
     return compile(body,SOURCE+":1905","exec")
 
-def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,optimistic=False,processed_player_soft=False):
+def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,optimistic=False,processed_player_soft=False,processed_joint_opponent=False):
     import torch
     from katago.train.metrics_pytorch import Metrics
     source=(data["schema"],data["source"])
@@ -60,6 +60,8 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     # unified root collector may use it only after a separately tracked test.
     if type(processed_player_soft)!=bool or (processed_player_soft and (source[0] in (INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,REFLECTED_SCHEMA,COURSE80_SCHEMA,COURSE87_SCHEMA,COURSE92_SCHEMA) or not processed or auxiliary or trajectory_auxiliary or optimistic)):
         raise ValueError("processed player-soft requires exclusive verified v2 profile")
+    if type(processed_joint_opponent)!=bool or (processed_joint_opponent and (source!=(V2,"simultaneous_marginal_search") or not processed_player_soft)):
+        raise ValueError("explicit intact V2 joint opponent requires player soft")
     if source[0]==COURSE97_SCHEMA and processed_player_soft is not True:
         raise ValueError("R97 requires explicit processed player-soft objective")
     from katatank.registered_course import source_metadata as course_payload,binding
@@ -101,6 +103,9 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     if processed_player_soft:
         from katatank.processed_player_soft import loss as soft_loss
         parts+=(8.*soft_loss(m,policy,l,torch.from_numpy(data["target_int16"][rows]).to(device),w),)
+    if processed_joint_opponent:
+        from katatank.processed_joint_opponent import loss as opponent_loss
+        parts+=opponent_loss(m,model,raw,i,p,data,rows,w)
     if auxiliary:
         from katatank.auxiliary_targets import auxiliary_losses
         soft,error=auxiliary_losses(m,policy,l,visits,model.postprocess_output(raw)[0],t,w)
@@ -115,7 +120,7 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     return parts
 
 class TrainerStep:
-    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False,trajectory_auxiliary=False,optimistic=False,optimizer_name="SGD",processed_player_soft=False,registered_course=None,registered_no_lr_warmup=False):
+    def __init__(self,model,batch_size,lr_scale=1.0,*,swa_period=None,auxiliary=False,trajectory_auxiliary=False,optimistic=False,optimizer_name="SGD",processed_player_soft=False,registered_course=None,registered_no_lr_warmup=False,processed_joint_opponent=False):
         import torch
         verify()
         from katago.train.metrics_pytorch import Metrics
@@ -132,6 +137,9 @@ class TrainerStep:
         if type(trajectory_auxiliary)!=bool:raise ValueError("trajectory auxiliary profile must be boolean")
         if type(optimistic)!=bool or (optimistic and not auxiliary):raise ValueError("optimistic requires error-head auxiliary training")
         if type(processed_player_soft)!=bool or (processed_player_soft and (auxiliary or trajectory_auxiliary or optimistic)):raise ValueError("exclusive processed player-soft profile")
+        if type(processed_joint_opponent)!=bool or (processed_joint_opponent and (not processed_player_soft or registered_course is not None)):
+            raise ValueError("explicit nonregistered joint opponent profile")
+        self.processed_joint_opponent=processed_joint_opponent
         self.processed_player_soft=processed_player_soft
         self.optimistic=optimistic
         self.trajectory_auxiliary=trajectory_auxiliary
@@ -228,7 +236,7 @@ class TrainerStep:
         elif recorded is not None or self.state.get("tank_course80_registry_sha") is not None:
             raise ValueError("registered course missing explicit optimizer authorization")
         self.model.train();self.optimizer.zero_grad(set_to_none=True)
-        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary,optimistic=self.optimistic,processed_player_soft=self.processed_player_soft)
+        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary,optimistic=self.optimistic,processed_player_soft=self.processed_player_soft,processed_joint_opponent=self.processed_joint_opponent)
         if self.adaptive:
             from katago.train.metrics_pytorch import Metrics
             from katago.train.metrics_logging import accumulate_metrics
@@ -267,4 +275,7 @@ class TrainerStep:
         if self.registered_course=="katatank-r97-r92-processed-player-soft-pvt-v1":
             if len(parts)!=4:raise RuntimeError("R97 exact four objective parts")
             result.update(player_soft_weighted_loss_sum=float(parts[3].detach()),player_soft_loss_sum=float(parts[3].detach()/8.))
+        if self.processed_joint_opponent:
+            if len(parts)!=6:raise ValueError("R115 six objective terms")
+            result.update(policy_loss_sum=float(parts[0].detach()),value_loss_sum=float(parts[1].detach()),td_loss_sum=float(parts[2].detach()),player_soft_weighted_loss_sum=float(parts[3].detach()),opponent_loss_sum=float(parts[4].detach()),opponent_soft_weighted_loss_sum=float(parts[5].detach()))
         return result

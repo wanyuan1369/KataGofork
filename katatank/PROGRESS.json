@@ -5,7 +5,7 @@
   "stages": {
     "official_source": {
       "status": "review_required",
-      "evidence": "Current live upstream 74ba865fe380a9b5805749a2feae04c693c4bda5 is one commit ahead of locked fork 7c2d949. Changes validation randomness in python/train.py and python/katago/train/data_processing_pytorch.py. The historical green run predates this difference; do not reset either branch or silently repin."
+      "evidence": "Live official 16c74994afef323d2de715f671547410fe948504 vs unchanged fork master7c2d949: python/katago/train/data_processing_pytorch.py, python/train.py, python/shuffle.py. Preserve verified pinned baseline; do not claim current parity."
     },
     "native_referee": {
       "status": "passed",
@@ -452,7 +452,7 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R107.json",
+      "immutable_round": "katatank/rounds/R116.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -464,10 +464,10 @@
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "R69: original-trajectory causal checks + independent real own-opponent student update; no new ordinary Baby wins or official evaluation.",
+    "round_end": "R116: real restored evidence and two-seat preparation, processed four policy heads fit; active response still failed; no promotion.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R107.json",
-    "upstream_drift_review": "New upstream loader was actually executed on a reproducible 128-row Go-schema fixture, no silent update of original master or adoption of Go transformations for tank fields.",
+    "latest_evidence_ledger": "katatank/rounds/R116.json",
+    "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
         "id": "FROM_START_TO_WINDOW",
@@ -578,29 +578,63 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R107.json",
+      "ledger": "katatank/rounds/R116.json",
       "release": "BLOCKED",
-      "new_responsive_Baby_matches": 3,
+      "new_native_Baby_matches": 0,
       "R89_registered": 16,
       "R89_offline_losses": 3,
       "R89_strict_valid": 0,
       "R89_unobserved": 13,
-      "side_receipts": 53,
-      "R101_exact_copy_roots": 11,
-      "R101_copy_speedup": 1.1108719516102623,
-      "R101_all_copy_attempts_over100": 44,
-      "R105_actual_zone_damage_frames": [
-        4499,
-        4559,
-        4619
+      "side_receipts": 55,
+      "R115_joint_roots": 405,
+      "R115_rows": 810,
+      "R115_samples": 48,
+      "R115_teacher_over100": 379,
+      "R116_baseline": [
+        0,
+        0,
+        4
       ],
-      "R105_late_finite_paths_found": 0,
-      "R105_early_neutral_witnesses": 4,
-      "baby_role_latest": "historical-evaluation-only",
+      "R116_contact": [
+        0,
+        2,
+        2
+      ],
+      "R116_teacher_over100": 97,
       "remote_controller_approved": false,
       "live": "BLOCKED"
     },
     "current_actionable_tasks": [
+      {
+        "status": "open",
+        "id": "PREINJURY_ACTIVE_WINDOW",
+        "diagnosis": "R116 lawful dynamic opponent prevents passive self-harm shortcut. Contact guide turns two losses into simultaneous-elimination draws; eight of eight never had a certified window strictly before first own injury; no victory.",
+        "acceptance": "Fixed legal preparation/type controls from tick0, same responding rival and map seeds, recorded full terminal active wins, safety/first injury, and measured timing; separate teacher vs deployed outcome; do not merge solely on draws."
+      },
+      {
+        "status": "open",
+        "id": "RESPONSIVE_ACTIVE_COURSE",
+        "diagnosis": "R106 route locally eliminated wall-impeded movement but lost both open controls, zero active route wins. R109 only one paired passive survival result and zero shots.",
+        "acceptance": "Pre-register new responsive-safe own rival, genuinely active wins across both seats and distinct geometry, full terminal original C/tape/TD and timing; no promotion from passive survival."
+      },
+      {
+        "status": "open",
+        "id": "FULL_PREPARATION_AND_JOINT_TARGETS",
+        "diagnosis": "R115 actual tick0 two-seat search and processed opponent hard/soft plus player soft backprop verified on two natural games; one untracked-source dirty flag and almost all root clocks late. Q/optimistic and other unported objectives remain explicit gaps.",
+        "acceptance": "Generate diverse legal full preparation, genuine multiple action labels and active engagements from independent own joint teachers; complete source/tape/terminal/TD, fit and actual public-only paired evaluation. Do not fabricate conditional rival labels."
+      },
+      {
+        "status": "open",
+        "id": "RECOVERABLE_BATCH_EVIDENCE",
+        "diagnosis": "Cloud snapshot regressed, R113 missing and R109 only two registered games found.",
+        "acceptance": "Persist each full tape, weights, registration, reports and receipt before further batches. Preserve incomplete denominator and no reconstruction from chat numbers."
+      },
+      {
+        "status": "open",
+        "id": "UPSTREAM_CI",
+        "diagnosis": "New official shuffle.py exclusion semantics plus previous deterministic validation differences; candidate original files unchanged, current upstream comparison red.",
+        "acceptance": "Record exact upstream change; preserve global row IDs/window count for excluded historical data in any future dynamic shuffler adaptation, exclude only incoming samples, independently verify examples. Do not overwrite original master."
+      },
       {
         "status": "open",
         "id": "SEQUENCE_TRANSFER",
@@ -678,12 +712,6 @@
         "id": "WARMSTART_TRANSFER",
         "diagnosis": "True continuation produced distinct weights but identical heldout action sequences and no emission.",
         "acceptance": "Use independent practices that create pre-first-hit public opportunity without narrowing to selected terminal hits. Keep starting weights/context and in-distribution/off-distribution controls separated."
-      },
-      {
-        "id": "UPSTREAM_CI",
-        "status": "open",
-        "diagnosis": "Prior audit-only commit 93ab913f binds real pinned pass/live fail. Independent behavior controller guard does not allow experimental branch. No honest independent pass.",
-        "acceptance": "Approve original source migration and candidate under exact independent verifier+SHA in a trusted scope; do not change pristine master or accept skipped jobs."
       },
       {
         "status": "open",

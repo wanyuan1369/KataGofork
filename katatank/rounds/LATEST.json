@@ -1,9 +1,14 @@
 {
-  "round": "R107",
-  "path": "katatank/rounds/R107.json",
-  "sha256": "59b54d1bfb2c2b7601155ba57186961092f96574a0c8c4850bf8154ca5242a74",
+  "round": "R116",
+  "path": "katatank/rounds/R116.json",
+  "sha256": "02295f96012f28a361355463e00cef123b11b0cae2b042c93a8dfa611b574eeb",
   "release": "BLOCKED",
   "open_task_ids": [
+    "PREINJURY_ACTIVE_WINDOW",
+    "RESPONSIVE_ACTIVE_COURSE",
+    "FULL_PREPARATION_AND_JOINT_TARGETS",
+    "RECOVERABLE_BATCH_EVIDENCE",
+    "UPSTREAM_CI",
     "SEQUENCE_TRANSFER",
     "ELIGIBLE_POLICY_FIRE",
     "MOTION_REGRESSION",
@@ -17,7 +22,6 @@
     "NN_ONLY_FIRE",
     "FIRST_DAMAGE",
     "WARMSTART_TRANSFER",
-    "UPSTREAM_CI",
     "ORIGINAL_STACK_TRANSFER",
     "REAL_NATIVE_WINS",
     "MULTISTEP_CREDIT",
@@ -79,5 +83,5 @@
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "R89 three completed offline native defeats no valid; R101 exact scoped performance probe all late; R105 earlier finite neutral original-C route evidence, no strength gain. New independent wall/zone course ongoing."
+  "status": "Recovered evidence, actual R115 paired preparation and four-head six-step learner; R116 0 wins/2 draws/2 losses vs baseline four losses, all teacher clocks late. No official submission or Baby win. Fixed paired new R117/R118 study in progress."
 }

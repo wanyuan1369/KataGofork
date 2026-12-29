@@ -1,7 +1,7 @@
 """Opt-in full 2P experimental selfplay, separate provenance envelope.
 No server map, no Baby, no claims of original Go configuration completeness.
 """
-import argparse,json,tempfile,hashlib
+import argparse,json,tempfile,hashlib,time,gzip
 from pathlib import Path
 import numpy as np,torch
 from katatank.duel_root_coverage_study import *
@@ -31,7 +31,7 @@ def collect(p,e,graph,libs,lib,out,*,initial_arena=None):
     initial=native_sha(a);rows=[];joint=[];counts=[];off=[0];replay=[];rv=[];traces=[];rg=[np.random.default_rng(s) for s in p['action_seeds']]
     with RootPriorContext(lib,p['root_seeds'],RootPriorConfig(p['prior_temp'],True,p['concentration'],p['mix'])) as ctx:
         while not a.terminal:
-            act=[]
+            now=time.perf_counter_ns();act=[]
             with GraphTable(graph) as t,RootPriorSimultaneousSearch(t,*libs,e,e.fingerprint.encode(),p['depth'],root_coverage_profile=p['coverage'],policy_target_profile=LCB_PROFILE,cpuct_exploration=p['cpuct'],root_prior=ctx) as s:
                 v=s.run(a,p['budget']);diag=[];tar=snapshot(s,v,diagnostics=diag)
                 for pair,c in sorted(s.root_joint_visits.items()):joint.append(pair);counts.append(c)
@@ -46,7 +46,12 @@ def collect(p,e,graph,libs,lib,out,*,initial_arena=None):
                     trace['seats'][i].update(behavior_weights=w.tolist(),behavior_prob=list(r.normalized_probabilities),behavior_u=u,chosen=int(r.chosen_index),lcb=diag[i])
                     rows.append(d)
             traces.append(trace);replay.append(act);a.advance([dict(ACTIONS[k]) for k in act])
-            if len(replay)%100==0:print('progress',len(replay),flush=True)
+            trace['actual_joint_ms']=(time.perf_counter_ns()-now)/1e6
+            if len(replay)%32==0:
+                tmp=out/'partial.tmp'
+                with gzip.open(tmp,'wt',compresslevel=3) as f:json.dump(dict(terminal=False,root_trace=traces,joint_replay=replay,state_sha=native_sha(a),tick=a.tick),f,separators=(',',':'))
+                tmp.replace(out/'partial.json.gz')
+                print('joint progress',len(replay),a.tick,flush=True)
     pts,_=a.scores();d={k:np.stack([r[k] for r in rows]) for k in rows[0]}
     d.update(schema='katatank-search-policy-target-v2',source='simultaneous_marginal_search',target_profile=LCB_PROFILE,target_cpuct=p['cpuct'],target_coverage_profile=p['coverage'],seed=p['seed'],playouts=p['budget'],model_fingerprint=e.fingerprint,initial_state_sha256=initial,terminal_state_sha256=native_sha(a),end_tick=a.tick,terminal_points=np.array([pts[i] for i in range(2)],np.float32),root_joint_offsets=np.array(off,np.int64),root_joint_actions=np.array(joint,np.int16),root_joint_counts=np.array(counts,np.int32),joint_replay=np.array(replay,np.int16),root_values=np.array(rv,np.float64))
     # Inner v2 is a learner view ONLY; full external envelope is mandatory for behavior.

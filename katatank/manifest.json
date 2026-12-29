@@ -492,7 +492,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "2d6ecf4afe049ebcc5a1d1f9baf396ee1e1a859b",
+      "oid": "cbe708e3df276e6bc77065538eaa37363f65da2f",
       "type": "blob"
     },
     "previous_reviews": [
@@ -693,10 +693,19 @@
         },
         "reason": "Record 50 checked non-promoting observations and actual R97 failed strength.",
         "reference": "Real R100 planner remains needs_new_reviewed_repair."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "2d6ecf4afe049ebcc5a1d1f9baf396ee1e1a859b",
+          "type": "blob"
+        },
+        "reason": "Record actual three native offline losses and 53 nonpromoting facts.",
+        "reference": "R89 remaining13 unobserved, no strict wins."
       }
     ],
-    "reason": "Record actual three native offline losses and 53 nonpromoting facts.",
-    "reference": "R89 remaining13 unobserved, no strict wins.",
+    "reason": "Record live three-source drift and new real failed teacher observations",
+    "reference": "Actual recovered Git refs and R115/R116 typed receipts",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -747,6 +756,16 @@
     },
     "reason": "Explain exact actual poison loss, partial denominator and finite early route existence.",
     "reference": "R101 measured small speedup, R105 earlier neutral witnesses only.",
+    "status": "A"
+  },
+  "katatank/R116_RESTORED_JOINT_RESPONSIVE.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "71266a6156c767b7a21b6307b07287c97308315a",
+      "type": "blob"
+    },
+    "reason": "Document recovered scoped evidence and distinct training adaptation boundaries",
+    "reference": "R114-R116 actual artifact manifest and independent evidence",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -1242,7 +1261,7 @@
   "katatank/checkpoint.py": {
     "object": {
       "mode": "100644",
-      "oid": "e3807b53d9d9d5c727b21cccd7026638fb4bc278",
+      "oid": "ad2f855bedbd28f6f5bf563685b2f7110fee8141",
       "type": "blob"
     },
     "previous_reviews": [
@@ -1299,10 +1318,19 @@
         },
         "reason": "Recognize third registered state marker as requiring outer checkpoint proof.",
         "reference": "R94 actual third-marker negative; prior clean historical checkpoint equal."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "e3807b53d9d9d5c727b21cccd7026638fb4bc278",
+          "type": "blob"
+        },
+        "reason": "Require explicit processed-player-soft authorization for only R97 registered checkpoint.",
+        "reference": "Actual R97 36 negative gates and checkpoint restore; old schema unchanged."
       }
     ],
-    "reason": "Require explicit processed-player-soft authorization for only R97 registered checkpoint.",
-    "reference": "Actual R97 36 negative gates and checkpoint restore; old schema unchanged.",
+    "reason": "Persist explicit opt-in joint opponent-loss profile and reject incompatible restores",
+    "reference": "R115 exact checkpoint and six steps; original train.py remains unchanged",
     "status": "A"
   },
   "katatank/checkpoint_smoke.py": {
@@ -2058,7 +2086,7 @@
   "katatank/duel_integrated_selfplay.py": {
     "object": {
       "mode": "100644",
-      "oid": "a4320b71cd7346887827524569417768f65a5b90",
+      "oid": "a77cfaff8029df95bad15b8759406077df2d9424",
       "type": "blob"
     },
     "previous_reviews": [
@@ -2070,10 +2098,19 @@
         },
         "reason": "Join original root temperature/noise, selection, LCB labels and separate behavior in two-player simultaneous collector.",
         "reference": "cpp/search/searchresults.cpp and cpp/program/play.cpp"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a4320b71cd7346887827524569417768f65a5b90",
+          "type": "blob"
+        },
+        "reason": "Allow registered initialized referee history for both seats, preserving default start path.",
+        "reference": "cpp/program/play.cpp L2625-2723 historical start semantics; r70-course-fork."
       }
     ],
-    "reason": "Allow registered initialized referee history for both seats, preserving default start path.",
-    "reference": "cpp/program/play.cpp L2625-2723 historical start semantics; r70-course-fork.",
+    "reason": "Record actual joint search wall time and durable partial trajectory every 32 roots",
+    "reference": "Actual R115 report 405 roots, no deployment timing inference",
     "status": "A"
   },
   "katatank/duel_integrated_verify.py": {
@@ -2614,6 +2651,46 @@
     },
     "reason": "Verify actual historical damage, late negatives and earlier neutral complete tape evidence.",
     "reference": "All four roots not independent games, no new training label.",
+    "status": "A"
+  },
+  "katatank/duel_r114_recovery_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "fc7c5d6eafb38cf82b3e330d465db1791db3f00e",
+      "type": "blob"
+    },
+    "reason": "Re-certify recovered archived evidence without inventing missing records",
+    "reference": "R114 restored archive, R106/109/110/112 source data and current official SHA",
+    "status": "A"
+  },
+  "katatank/duel_r115_fit.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "66f86e10b8f7942975683fd32b60fd1080db90d1",
+      "type": "blob"
+    },
+    "reason": "Reproduce six true original learner steps with full paired raw verification",
+    "reference": "R115 actual full source and checkpoint proof",
+    "status": "A"
+  },
+  "katatank/duel_r115_joint.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "1ee4de24b99aee20546659405e18cb3243f84e22",
+      "type": "blob"
+    },
+    "reason": "Reproduce actual two-seat preparation study with explicit research-root location",
+    "reference": "R115 registration and frozen generation source bundle",
+    "status": "A"
+  },
+  "katatank/duel_r115_r116_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "f391a98b2dcdf996ffe800b4276f38ca4a0a4805",
+      "type": "blob"
+    },
+    "reason": "Recompute actual paired root label and responsive game receipts, not strength promotion",
+    "reference": "R115 and R116 registered raw source hashes, original C audit",
     "status": "A"
   },
   "katatank/duel_r63_diagnose.py": {
@@ -3736,7 +3813,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "33a7e4be30342625b343d4e7750cedb1f01cd83f",
+      "oid": "ce176a658efd72fa7c01c788df54181388aa529d",
       "type": "blob"
     },
     "previous_reviews": [
@@ -3937,10 +4014,19 @@
         },
         "reason": "Dispatch four further independent typed receipts and keep existing automatic nonpromotion.",
         "reference": "Actual recomputation includes 50 reviewed observations."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "33a7e4be30342625b343d4e7750cedb1f01cd83f",
+          "type": "blob"
+        },
+        "reason": "Dispatch three additional typed nonpromoting receipts with old immutable parent.",
+        "reference": "Actual machine planner 53 observations, still needs new reviewed repair."
       }
     ],
-    "reason": "Dispatch three additional typed nonpromoting receipts with old immutable parent.",
-    "reference": "Actual machine planner 53 observations, still needs new reviewed repair.",
+    "reason": "Enroll new typed nonpromoting recovered and actual learner observations",
+    "reference": "Existing immutable receipt planner contract, R114 and R115R116",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -4924,6 +5010,16 @@
     "reference": "1_work.zip verified referee; pinned KataGo commit and upstream_interfaces.json",
     "status": "A"
   },
+  "katatank/processed_joint_opponent.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "236af59ccba75778d60aa5a79d95dc33d8a89fec",
+      "type": "blob"
+    },
+    "reason": "Pair actual simultaneous legal opposing seat labels, never copied conditional actions",
+    "reference": "R115 original-C replay and numeric two-seat joint count fixture",
+    "status": "A"
+  },
   "katatank/processed_player_soft.py": {
     "object": {
       "mode": "100644",
@@ -5077,7 +5173,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "1390e72e1b19519c9fc5742799dd9f1dc1d0bb81",
+      "oid": "35bb9c5b2dcb016e2b1a2d201794511c0fe8eb27",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5278,10 +5374,28 @@
         },
         "reason": "Bind latest actual nonpromoting evidence ledger, release blocked.",
         "reference": "R100 50 verified observations, source default unchanged."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "1390e72e1b19519c9fc5742799dd9f1dc1d0bb81",
+          "type": "blob"
+        },
+        "reason": "Advance exact current immutable ledger pointer without release.",
+        "reference": "No actual strict native win, 53 side observations."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "dc2442d1cb83bc7d90971d09937d15f44b902e0b",
+          "type": "blob"
+        },
+        "reason": "Point current protocol to immutable R116 checkpoint without promoting queue",
+        "reference": "duel_resume_evidence actual verified pointer and S7Q4 revision5"
       }
     ],
-    "reason": "Advance exact current immutable ledger pointer without release.",
-    "reference": "No actual strict native win, 53 side observations.",
+    "reason": "Public ledger contains artifact SHA only, not private Library identifiers",
+    "reference": "Verified R116 immutable receipt and private manifest retention boundary",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -5302,6 +5416,27 @@
     },
     "reason": "Record actual 119 artifact references and scoped native partial and geometry findings.",
     "reference": "R89 data fixed subset, no ongoing logs or opponent executable.",
+    "status": "A"
+  },
+  "katatank/rounds/R116.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "5df8c761bec953a97a993c66d89d032518aca0e0",
+      "type": "blob"
+    },
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "95900ed131d554f7504c742e6aebd057d271ddc1",
+          "type": "blob"
+        },
+        "reason": "Immutable current-round facts, exact evidence hashes and acceptance tasks",
+        "reference": "Actual 55-receipt planner and two new reviewed manifests"
+      }
+    ],
+    "reason": "Public ledger contains artifact SHA only, not private Library identifiers",
+    "reference": "Verified R116 immutable receipt and private manifest retention boundary",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -6415,6 +6550,16 @@
     "reference": "Added Tank adapter tests; katatank.policy_target_schema, katatank.puct_bridge, katatank.nn_model, katatank.simultaneous_search, katatank.search_data, katatank.graph_bridge, katatank.node_stats_bridge, katatank.fpu_bridge, katatank.child_selection, katatank.recompute_bridge, katatank.test_native_arena, katatank.td_targets, katatank.trainer_step; R63 committed source 39fb3d9d7e8e9103847f16b3a5382083e1dbdc0e",
     "status": "A"
   },
+  "katatank/test_processed_joint_opponent.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "bdc51ec087290b4ce9f7603c92f5a9269cfe324a",
+      "type": "blob"
+    },
+    "reason": "Reject incorrect pairing and one-seat conditional source while preserving default training",
+    "reference": "Actual R115 integration test and six real pairing negative controls",
+    "status": "A"
+  },
   "katatank/test_puct_bridge.py": {
     "object": {
       "mode": "100644",
@@ -6539,7 +6684,7 @@
   "katatank/trainer_step.py": {
     "object": {
       "mode": "100644",
-      "oid": "7d759bab0ba32d247ea945ee7d44cdb56f79261d",
+      "oid": "323d104945c990ab3e8c9f223492bc889ec4ef89",
       "type": "blob"
     },
     "previous_reviews": [
@@ -6614,10 +6759,19 @@
         },
         "reason": "Bind R92 actual registered row schema and retain all processed extra-target restrictions.",
         "reference": "Original V15 2040 SGD steps, external checker required; actual strength failed."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "7d759bab0ba32d247ea945ee7d44cdb56f79261d",
+          "type": "blob"
+        },
+        "reason": "Enable only separately registered exact original processed player-soft loss and telemetry.",
+        "reference": "Same original PVT plus head2 coefficient8, actual training completed but 16 losses."
       }
     ],
-    "reason": "Enable only separately registered exact original processed player-soft loss and telemetry.",
-    "reference": "Same original PVT plus head2 coefficient8, actual training completed but 16 losses.",
+    "reason": "Route real joint opponent hard and soft labels through unchanged original Metrics",
+    "reference": "Original metrics_pytorch.py:84,667,689 and actual R115 six update steps",
     "status": "A"
   },
   "katatank/training_window.py": {

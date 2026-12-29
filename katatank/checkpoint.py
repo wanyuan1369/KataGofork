@@ -103,7 +103,7 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
             raise ValueError("registered checkpoint save binding mismatch")
     state=dict(trainer.state,optimizer_name=trainer.optimizer_name,tank_schema=SCHEMA,tank_config_name=config_name,
                tank_optimizer_digest=optimizer_digest(trainer.optimizer.state_dict()),
-               tank_io=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT],tank_feature_schema=FEATURE_SCHEMA,tank_auxiliary=trainer.auxiliary,tank_processed_player_soft=trainer.processed_player_soft,tank_trajectory_auxiliary=trainer.trajectory_auxiliary,tank_optimistic=trainer.optimistic,tank_batch_size=trainer.batch_size,
+               tank_io=[SPATIAL,GLOBAL,POS_LEN,ACTION_COUNT],tank_feature_schema=FEATURE_SCHEMA,tank_auxiliary=trainer.auxiliary,tank_processed_player_soft=trainer.processed_player_soft,tank_processed_joint_opponent=trainer.processed_joint_opponent,tank_trajectory_auxiliary=trainer.trajectory_auxiliary,tank_optimistic=trainer.optimistic,tank_batch_size=trainer.batch_size,
                tank_lr_scale=trainer.lr_scale,tank_source=OID,tank_model_fingerprint=model_fingerprint(trainer.model))
     if trainer.env["no_lr_warmup"]:
         state["tank_no_lr_warmup"]=True
@@ -115,7 +115,7 @@ def save_checkpoint(trainer,path,config_name,*,allow_v17=False):
         trainer.running,state,{},path=str(path),skip_optimizer=False)
     return path
 
-def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*,allow_v17=False,expected_optimizer=None,expected_processed_player_soft=None,expected_no_lr_warmup=None,expected_registered_registry=None,expected_file_sha256=None):
+def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*,allow_v17=False,expected_optimizer=None,expected_processed_player_soft=None,expected_no_lr_warmup=None,expected_registered_registry=None,expected_file_sha256=None,expected_processed_joint_opponent=None):
     import torch
     check_sources()
     from katago.train import load_model
@@ -176,7 +176,10 @@ def load_checkpoint(path,device="cpu",expected_config=None,expected_batch=None,*
     processed_player_soft=s.get("tank_processed_player_soft",False)
     if type(processed_player_soft)!=bool:raise ValueError("invalid processed player-soft profile")
     if expected_processed_player_soft is not None and (type(expected_processed_player_soft)!=bool or processed_player_soft!=expected_processed_player_soft):raise ValueError("requested processed player-soft profile mismatch")
-    t=TrainerStep(model,batch,lr,swa_period=period,auxiliary=auxiliary,trajectory_auxiliary=trajectory_auxiliary,optimistic=optimistic,optimizer_name=opt,processed_player_soft=processed_player_soft,registered_course=registered_course,registered_no_lr_warmup=no_warmup if registered_course is not None else False)
+    processed_joint_opponent=s.get("tank_processed_joint_opponent",False)
+    if type(processed_joint_opponent)!=bool or (expected_processed_joint_opponent is not None and (type(expected_processed_joint_opponent)!=bool or expected_processed_joint_opponent!=processed_joint_opponent)):
+        raise ValueError("requested processed joint opponent profile mismatch")
+    t=TrainerStep(model,batch,lr,swa_period=period,auxiliary=auxiliary,trajectory_auxiliary=trajectory_auxiliary,optimistic=optimistic,optimizer_name=opt,processed_player_soft=processed_player_soft,registered_course=registered_course,registered_no_lr_warmup=no_warmup if registered_course is not None else False,processed_joint_opponent=processed_joint_opponent)
     if registered_course is not None and t.state["tank_registered_binding"]!=binding_meta:raise ValueError("checkpoint registered optimizer/profile mismatch")
     if t.adaptive:
         for k in ("modelnorm_normal_baseline","modelnorm_input_baseline"):
