@@ -1,14 +1,14 @@
 name: KataTank frozen experiment independent audit
 on:
   push:
-    branches: [audit-control-katatank-2p-r134]
+    branches: [audit-control-katatank-2p-r203]
 permissions:
   contents: read
 env:
-  CANDIDATE: 'f7fb4703fbbe216c178ad6367b9c7d4ce3dc43c8'
-  CANDIDATE_TREE: '8eb24896c7372175e7dbb32d3832148f9350f103'
+  CANDIDATE: '7b3b7400bd1e18b21dd899d79a960cab7a4709cc'
+  CANDIDATE_TREE: '193027016342aa01400559cf4d92631fe1c13af7'
   CANDIDATE_REF: 'refs/heads/katatank-2p-baby7-20261228'
-  CONTROL_REF: 'refs/heads/audit-control-katatank-2p-r134'
+  CONTROL_REF: 'refs/heads/audit-control-katatank-2p-r203'
 jobs:
   controller-staging:
     runs-on: ubuntu-latest

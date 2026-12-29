@@ -2,10 +2,10 @@
   "schema": 1,
   "scope": "read-only independent experimental evidence; no promotion",
   "controller_base": "27fd3badfe90f3f8547c5b0dbf6e188c4461839b",
-  "controller_branch": "audit-control-katatank-2p-r134",
+  "controller_branch": "audit-control-katatank-2p-r203",
   "candidate_ref": "refs/heads/katatank-2p-baby7-20261228",
-  "candidate_sha": "f7fb4703fbbe216c178ad6367b9c7d4ce3dc43c8",
-  "candidate_tree": "8eb24896c7372175e7dbb32d3832148f9350f103",
+  "candidate_sha": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+  "candidate_tree": "193027016342aa01400559cf4d92631fe1c13af7",
   "required_ancestor": "c25a35f81f6c2991c5018f7f5f8e523bb6e50bda",
   "old_controller_policy": "unchanged; live drift and unsupported paths remain failures",
   "required_jobs": [
