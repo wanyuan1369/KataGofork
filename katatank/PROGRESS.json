@@ -400,15 +400,15 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R179.json",
+      "immutable_round": "katatank/rounds/R185.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
       "revision": 5,
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
-      "side_observations": 92,
-      "next_review": "r179-ninetytwo-next.json (actual 75 open research tasks, no auto deployment)",
+      "side_observations": 98,
+      "next_review": "r185-ninetyeight-next.json (actual 75 open research tasks, no auto deployment)",
       "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md"
     },
     "constraints": [
@@ -417,7 +417,7 @@
     ],
     "round_end": "R159 actual paired original terminal training and independently disclosed new ordinary assessment still completely fail. No default action-grid or experimental execution adoption; R160+ separate real ongoing stronger raw-response research remains pending independent complete admission.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R179.json",
+    "latest_evidence_ledger": "katatank/rounds/R185.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -565,7 +565,7 @@
         0
       ],
       "R158共同严格有效": 0,
-      "side_receipts": 92,
+      "side_receipts": 98,
       "research_open": 75,
       "external_controller_approved": false,
       "live": "BLOCKED",
@@ -618,7 +618,28 @@
       "R176_strict_valid": 0,
       "R177_real_registered_keys": 48,
       "R178_real_registered_terminal_visits": 64,
-      "R177_R178_result_status": "not included in this checkpoint"
+      "R177_R178_result_status": "not included in this checkpoint",
+      "R178_actual_natural": 64,
+      "R178_actual_one_step": 64,
+      "R178_related_natural_wins": 17,
+      "R178_actual_unique_rows": 107,
+      "R178_actual_repeated_rows": 662,
+      "R178_strict_valid": 0,
+      "R182_failed_cache_credit": 0,
+      "R182c_actual_new_unique_natural": 10,
+      "R182c_actual_cache_hits": 54,
+      "R182c_actual_macro_visits": 64,
+      "R177_actual_attempts": 49,
+      "R177_natural": 48,
+      "R177_strict_valid_losses": 11,
+      "R177_wall_over100": 154,
+      "R177_thread_over100_same_calls": 138,
+      "R180_matched_calls": 315,
+      "R180_low_overhead_calls": 15,
+      "R181_first_start_failure_zeros": 2,
+      "R181_registered_new_keys": 32,
+      "R181_new_completed_strength": "not included in this checkpoint",
+      "R183_R184_R186_full_producer_scope": "pending independent typed optimization evidence"
     },
     "current_actionable_tasks": [
       {
@@ -642,8 +663,8 @@
       {
         "status": "open",
         "id": "STATE_CONDITIONED_POLICY_FEATURES",
-        "diagnosis": "R171 local existing contact exchange reduces enemy terminal HP but still loss. R176 corrected four A/six path B actual natural results: two new genuine active survivor wins, all other paths/controls lose. New wins same historical map and both teacher-invalid; original sampled policy can disagree with true path execution.",
-        "acceptance": "Use all four frozen roots and predeclared candidate first-action/path subset, real complete natural terminal rollout backup vs matched actual short-NN Q, original visited support/PUCT-LCB labels kept distinct from forced execution and terminal outcome. Actual 16 visits per root rather than artificial chosen-path counts, retain complete failed branches, route mismatch, clocks, and correlations. Only after independent rederivation and diverse actual held ordinary transfer consider new original learner."
+        "diagnosis": "Real natural terminal backup shifts true visited action35 P support (.2941→.9333 and .1053→1) and selected behavior on the two known winning roots; two negative-control roots unchanged. However all64 rollouts deterministic, unique10 groups107 rows (662 repeated), same old map and teacher-invalid. No new ordinary strength or independent training volume.",
+        "acceptance": "Before broad new actual self-owned courses, validate exactly deterministic terminal leaf caching under full native/model/code/map/seat/variant/seed/response identity; compare real PUCT backed visits, native first edge and original processed targets to this complete actual reference; cache only validated equal leaves, record actual full natural games separately. Then use prospective finite physical action proposals on newly registered maps, greater independent true PVT and terminal variation, no duplicate count inflation or Baby action supervision."
       },
       {
         "status": "open",
@@ -654,8 +675,8 @@
       {
         "status": "open",
         "id": "FIRST_COMBAT_DEADLINE",
-        "diagnosis": "All48 complete; 40 actual wall-clock invalid (12 only own,13 only opponent,15 both); 98 own and86 enemy over100 roots, 3 natural active wins invalid, none all-strict paired triads. Opt-in exact dual cache insufficient under current concurrency; actual thread CPU not recorded, cannot attribute scheduler vs code.",
-        "acceptance": "Pre-register all same48 serial fixed single-core resources and actual thread CPU/process CPU/wall clocks per invocation; retain previous independent original result and all invalids, compare exact unchanged tape/action/state and actual clock distributions, no cherry-picking the 3 natural wins or retroactively replacing failures. No official resource equivalence claim."
+        "diagnosis": "Actual uninstrumented replay on fixed original slow/control calls and low-overhead stage clocks find own short certificate45-test aggregate21–65ms vs actual NN3–4ms; enemy finite candidate loop38–85ms plus mask8–34ms. Different host allows many old calls under100, some actual CPU slow; one control residual unexplained. Existing decisions and old timeout judgments unchanged.",
+        "acceptance": "Separate exact single-variable optimizations for own V3 certificate and own raw opponent finite candidate loop. Preserve every original check, legality, arithmetic/iteration order and complete proof; store both raw result objects, five arrays and actual logits, independent boundary fixtures/hidden twins. Compare full315 fixed historical calls and then every14704 original public root, AB/BA actual CPU/wall/cold; reject any difference, no revised historical wins or deadline guarantee."
       },
       {
         "status": "open",
@@ -720,8 +741,8 @@
       {
         "status": "open",
         "id": "RECOVERABLE_BATCH_EVIDENCE",
-        "diagnosis": "Cloud snapshot regressed, R113 missing and R109 only two registered games found.",
-        "acceptance": "Persist each full tape, weights, registration, reports and receipt before further batches. Preserve incomplete denominator and no reconstruction from chat numbers."
+        "diagnosis": "R181 first fixed A/B keys actually failed before first physical decision by connecting original MCTS graph library as public clearance evaluator. Initial preflight tick0 only did not check main entrypoint after setup. Zero completed natural and zero recorded root rows.",
+        "acceptance": "Preserve failed initial source/registration/logs and original 32 fixed keys. Isolate actual public graph vs original compiled search graph interfaces, test main actual tick0+one legal preparation transition with real16 visits, PVT and native hashes as a clearly separate integration fixture, then explicitly register corrected source and fixed full order. No relabeling incomplete prior attempts, no incidental geometry/pose/value changes."
       },
       {
         "status": "open",

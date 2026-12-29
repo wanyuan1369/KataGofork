@@ -1,7 +1,7 @@
 {
-  "round": "R179",
-  "path": "katatank/rounds/R179.json",
-  "sha256": "29045ba34ef9bc896846df67aed9c58b1b5950b1c82064367bfd3f8c6e52e001",
+  "round": "R185",
+  "path": "katatank/rounds/R185.json",
+  "sha256": "972bd6e328a0627b98237dff4414d4131dcd835baebe3a71d5dfe7cda4fd673e",
   "release": "BLOCKED",
   "open_task_ids": [
     "ACTION_RESOLUTION_PREINJURY",
@@ -91,5 +91,5 @@
   "private_verified_queue_seed": "S7Q4",
   "private_queue_revision": 5,
   "private_receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-  "status": "R174 all48 complete8 strict losses/40 invalid, R175 fixed local value pairs improve direction but policy collapse; R176 two same-old-map active natural path wins all strict invalid. Actual serial and terminal-return experiments separately pre-registered; no Baby or official."
+  "status": "R178 actual terminal-root P change on only two old roots, no strict winner. R182 failure then exact same-key10-new/54-hit equivalence; R177 all48 actual serial11 valid losses; R180 real performance hotspot; R181 startup two failed attempts preserved, corrected new-course registration/optimization full producer scopes pending typed complete audit. No Baby or model promotion."
 }

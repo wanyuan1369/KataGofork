@@ -54,8 +54,14 @@ class CurrentEvidenceNegativeControls(unittest.TestCase):
   from katatank.duel_r174_eval_receipt import SCHEMA as Q
   from katatank.duel_r176_paths_receipt import SCHEMA as R
   from katatank.duel_r175_value_receipt import SCHEMA as S
+  from katatank.duel_r178_receipt import SCHEMA as T
+  from katatank.duel_r177_receipt import SCHEMA as U
+  from katatank.duel_r180_receipt import SCHEMA as V
+  from katatank.duel_r182_receipt import SCHEMA as W
+  from katatank.duel_r179_ingress_receipt import SCHEMA as X
+  from katatank.duel_r181_startup_receipt import SCHEMA as Y
   from hashlib import sha256
-  pairs=((A,'R139RealJointFitAndTransfer'),(B,'R140FiniteSearchCoverage'),(C,'R141R146PhysicsAndFullCourse'),(D,'R142OptInFixedBatchDiagnostics'),(E,'R145ActualTurnDecodeCollapse'),(F,'R149FrozenPolicySampling'),(G,'R148R151ActionResolutionAndFailure'),(H,'R154R156ActualValueEvidence'),(I,'R157RealPairedValueFit'),(J,'R152UpstreamActualShuffleDrift'),(K,'R158ActualThreeModelFailure'),(L,'R160ActualRawResponsiveFullCourse'),(M,'R166ActualRawTerminalContrast'),(N,'R167ActualBothSeatTerminalVFit'),(O,'R175ExactDiagnosticsAndResponseScope'),(P,'R174CorrectOld37Motion'),(Q,'R174ActualThreeModelOrdinaryEvaluation'),(R,'R171R176RealNaturalPathContrasts'),(S,'R175ActualValueDirectionAndPolicyCollapse'))
+  pairs=((A,'R139RealJointFitAndTransfer'),(B,'R140FiniteSearchCoverage'),(C,'R141R146PhysicsAndFullCourse'),(D,'R142OptInFixedBatchDiagnostics'),(E,'R145ActualTurnDecodeCollapse'),(F,'R149FrozenPolicySampling'),(G,'R148R151ActionResolutionAndFailure'),(H,'R154R156ActualValueEvidence'),(I,'R157RealPairedValueFit'),(J,'R152UpstreamActualShuffleDrift'),(K,'R158ActualThreeModelFailure'),(L,'R160ActualRawResponsiveFullCourse'),(M,'R166ActualRawTerminalContrast'),(N,'R167ActualBothSeatTerminalVFit'),(O,'R175ExactDiagnosticsAndResponseScope'),(P,'R174CorrectOld37Motion'),(Q,'R174ActualThreeModelOrdinaryEvaluation'),(R,'R171R176RealNaturalPathContrasts'),(S,'R175ActualValueDirectionAndPolicyCollapse'),(T,'R178ActualTerminalReturnRootSearch'),(U,'R177ActualAllKeySerialResourceContrast'),(V,'R180ActualHistoricalCallResourceProfile'),(W,'R182StrictLockedTerminalCache'),(X,'R179ActualSourceIngressDuplicateScope'),(Y,'R181ActualStartupIntegrationFailure'))
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);mf=root/'manifest.json';p=root/'proof.json';p.write_text('changed')
    for schema,key in pairs:
