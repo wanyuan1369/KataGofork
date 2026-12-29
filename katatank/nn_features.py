@@ -10,8 +10,8 @@ import numpy as np
 from katatank.contract import BATTLE_ACTIONS,TANK_TYPES,legal_actions
 
 FEATURE_PROFILE=os.environ.get("KATATANK_FEATURE_PROFILE","v1")
-if FEATURE_PROFILE not in ("v1","subcell-v2","subcell-v2-pickup128","egocentric-v1","wall-motion-v1"):raise ValueError("unknown feature profile")
-FEATURE_SCHEMA={"v1":"katatank-public-observation-v1","subcell-v2":"katatank-public-subcell-v2","subcell-v2-pickup128":"katatank-public-subcell-v2-pickup128-v1","egocentric-v1":"katatank-public-egocentric19-v1","wall-motion-v1":"katatank-public-wall-motion-v1"}[FEATURE_PROFILE]
+if FEATURE_PROFILE not in ("v1","subcell-v2","subcell-v2-pickup128","egocentric-v1","wall-motion-v1","action-geometry-v1"):raise ValueError("unknown feature profile")
+FEATURE_SCHEMA={"v1":"katatank-public-observation-v1","subcell-v2":"katatank-public-subcell-v2","subcell-v2-pickup128":"katatank-public-subcell-v2-pickup128-v1","egocentric-v1":"katatank-public-egocentric19-v1","wall-motion-v1":"katatank-public-wall-motion-v1","action-geometry-v1":"katatank-public-action-geometry-v1"}[FEATURE_PROFILE]
 POS_LEN=19
 SPATIAL=4+6*6
 TANK_FIELDS=21
@@ -150,6 +150,11 @@ def encode_subcell_v2_reference(obs,configuration,fire_cache=None):
     return _encode_legacy_public(obs,configuration,fire_cache,feature_profile="subcell-v2")
 
 def encode_public(obs,configuration,fire_cache=None):
+    if FEATURE_PROFILE=="action-geometry-v1":
+        if len(obs["players"])!=2:raise ValueError("action geometry schema is 2P only")
+        sp,g,l,cell,prep=encode_subcell_v2_reference(obs,configuration,fire_cache)
+        from katatank.duel_action_geometry_features import insert
+        return insert(obs,sp,cell),g,l,cell,prep
     if FEATURE_PROFILE=="wall-motion-v1":
         if len(obs["players"])!=2:raise ValueError("wall-motion schema is 2P only")
         sp,g,l,cell,prep=encode_subcell_v2_reference(obs,configuration,fire_cache)

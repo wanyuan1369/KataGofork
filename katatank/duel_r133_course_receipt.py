@@ -1,0 +1,33 @@
+"""Exact timed own-rival ordinary full games, not a trained or native win."""
+import collections,json
+from pathlib import Path
+from katatank.duel_course_review import H,read,need
+from katatank.duel_r73_findings_receipt import verify_files
+SCHEMA='katatank-r133-full-own-route-contact-v1'
+def run(root,manifest,parent):
+ root=Path(root).resolve();m=read(Path(manifest));need(m['schema']==SCHEMA and m['id']=='R133NaturalOwnRouteContact' and m['parent_receipt_sha256']==parent,'basis');f=verify_files(root,m);h=lambda k:H(f[k].read_bytes())
+ r=read(f['reg']);s=read(f['summary']);a=read(f['ind']);mp=read(f['maps']);g=read(f['graph'])
+ need(r['maps_sha']==h('maps') and r['graph_proofs_sha']==h('graph') and a['registration_sha']==h('reg') and not r['source']['dirty'] and len(mp)==len(g)==4 and len(r['keys'])==32,'registered all matched natural virtual-game scope')
+ rows={};ind={tuple(x['key']):x for x in a['facts']};need(len(ind)==len(a['facts'])==32,'independent all natural terminal')
+ for part in ('part0','part1'):
+    q=read(f[part]);need(q['registration_sha']==h('reg') and q['source']==r['source'],'matching source')
+    for x in q['facts']:
+       key=(x['index'],x['seat'],x['own'],x['rival']);d=f[part].parent/'-'.join(map(str,key));y=ind[key];i,seat,own,opp=key
+       need(key not in rows and x==read(d/'report.json') and x['trace_sha']==H((d/'trace.json.gz').read_bytes()) and x['registration_sha']==h('reg') and x['source']==r['source'] and x['map_sha']==mp[i]['map_sha'] and x['terminal'],'actual raw complete source')
+       need(x['state_sha']==y['terminal_sha'] and x['tick']==y['tick'] and x['score']==y['score'] and x['valid']==y['valid']==(sum(x['over100'])==0) and x['over100']==y['over100'] and x['peak']==y['peak'] and x['preinjury_windows']==y['prewindows'] and x['preinjury_requests']==y['pre_requests'] and x['preinjury_emitted']==y['pre_emitted'] and x['motion']['frames']==y['frames'] and x['terminal_hp']==[y['final_hp'][seat],y['final_hp'][1-seat]] and x['own_emitted']==y['shots'][seat] and x['enemy_emitted']==y['shots'][1-seat] and x['own_hits']==y['hits'][seat] and x['self_hits']==y['self_hits'][seat]==0 and x['enemy_self_hits']==y['self_hits'][1-seat]==0 and x['clean_active_win']==y['active'] and x['terminal_cause']==y['cause'],'independent original C events and actual clocks')
+       if x['clean_active_win']:need(y['start_hp']==[3,3] and y['valid'] and y['final_hp'][seat]>0 and y['final_hp'][1-seat]==0 and sum(y['storm'])==0 and len([e for e in y['events'] if e['owner']==seat and e['victim']==1-seat])==3,'same initial HP pure actual active elimination')
+       rows[key]=x
+ need(set(rows)==set(map(tuple,r['keys']))==set(ind) and sum(x['valid'] for x in rows.values())==19 and sum(y['rootcount'] for y in ind.values())==25675 and sum(y['frames'] for y in ind.values())==100728 and sum(y['disappeared'] for y in ind.values())==72,'full source independent physical replay')
+ stats={}
+ for own,opp in (('contact','chase'),('route','chase'),('contact','graph'),('route','graph')):
+    k=own+':'+opp;u=[x for (i,j,a,b),x in rows.items() if (a,b)==(own,opp)];v=[x for x in u if x['valid']];z=s['summary'][k];stats[k]=z
+    exact=dict(total=8,valid=len(v),invalid=8-len(v),win=sum(x['score']==100 for x in v),draw=sum(x['score']==50 for x in v),loss=sum(x['score']==0 for x in v),clean_active=sum(x['clean_active_win'] for x in v))
+    need(exact==read(f['ind'])['summary'][k] and all(z[t]==n for t,n in exact.items()) and z['self_hits']==0 and z['actual_hits']==sum(x['own_hits'] for x in v) and z['actual_shots']==sum(x['own_emitted'] for x in v) and z['strict_first_windows']==sum(x['preinjury_windows'] for x in v) and z['own_wall_frames']==sum(x['motion']['own_wall_projection_frames'] for x in u),'complete subgroup actual outcome')
+ paired=sum(rows[(i,j,'contact',opp)]['valid'] and rows[(i,j,'route',opp)]['valid'] for i in range(4) for j in (0,1) for opp in ('chase','graph'));need(paired==a['matched_pairs_valid']==7,'only seven valid matched pairs')
+ need({k for k,x in rows.items() if x['clean_active_win']}=={(1,0,'contact','graph'),(2,1,'contact','graph')} and stats['route:graph']['draw']==5 and stats['route:graph']['clean_active']==stats['route:graph']['strict_first_windows']==0,'no active route promotion')
+ need(any(x['path'].endswith('r127-fit/transfer-maps.json') for x in r['excluded_metadata']) and len(r['excluded_metadata'])==165,'actual broad metadata-scan boundary retained')
+ return dict(schema='katatank-r133-full-own-route-contact-review-v1',batch=m['id'],parent_receipt_sha256=parent,manifest_sha256=H(Path(manifest).read_bytes()),facts=dict(all=32,strict_valid=19,clock_invalid=13,both_valid_pairs=7,independent_decisions=25675,independent_battle_frames=100728,independent_disappearing_bullets=72,summary=stats,metadata_text_read_count=165),scope='Original-C independent all32 natural games, only19 strict-valid, only7 paired keys both valid, true no self damage, two same initial HP clean active contact wins against own graph-rival. Route navigation improves wall and graph occupancy but strongest own-rival five valid draws and no preinjury windows; no Baby, no original learning labels, no official or formal blind claim. Producer registration read raw text of 165 known metadata files collecting existing hashes; no historical actions or training on these maps; do not claim gate-closed geometries in the read set unread.',may_promote=False,open=[
+    dict(id='ORDINARY_LONG_RANGE_TRANSFER',diagnosis='Complete32 natural matched own games; route fixes walls yet not early certified engagement/active outcomes, 13 clock invalid and only7 paired valid. Contact yields two same-health true active wins against own graph response.',acceptance='Isolate actual first-window and response behavior from same-HP active games, build independent mixed responsive full natural course with original joint search, preserve original full-game PVT/TD and clock invalids. Reproduce clean active wins across new ordinary maps before Baby challenge.'),
+    dict(id='FIRST_COMBAT_DEADLINE',diagnosis='13/32 natural own-rule games not strict valid at actual measured clocks, no timing acceptance.',acceptance='Predeclare isolated representative runtime measurement, keep every assigned key and actual timeout with original result.'),
+    dict(id='CLOSED_MAP_METADATA_BOUNDARY',diagnosis='R133 broad metadata text scan 165 entries includes old gate-closed transfer and additional development map records. Scope is digest exclusion, not blind evidence; future read only independent digest list.',acceptance='Independent maker supplies digest-only exclusion/registration and verifier confirms; developer must not traverse/read closed map text or future tapes.')
+ ])

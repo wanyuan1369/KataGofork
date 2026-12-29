@@ -492,7 +492,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "7f49f8ef08e150ad66dbba8b8cce0003021cce1f",
+      "oid": "dcc58a2ce1989b74aa8c07bce5fc40e5ec1ad39b",
       "type": "blob"
     },
     "previous_reviews": [
@@ -720,10 +720,19 @@
         },
         "reason": "Expose actual current action collapse and no native win",
         "reference": "R119 timed local results and R121–R122 matched causal diagnostics"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "7f49f8ef08e150ad66dbba8b8cce0003021cce1f",
+          "type": "blob"
+        },
+        "reason": "Expose true small active improvement distinct from Baby and failed data transfer",
+        "reference": "R124 and R125 independent evidence"
       }
     ],
-    "reason": "Expose true small active improvement distinct from Baby and failed data transfer",
-    "reference": "R124 and R125 independent evidence",
+    "reason": "Accurate blocked stage and next-round pointer to 64 actual observations and failed full native tests",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -804,6 +813,26 @@
     },
     "reason": "Record verified empirical early-temperature and original warmup option evidence",
     "reference": "R123 through R125 actual independent results, no promotion",
+    "status": "A"
+  },
+  "katatank/R132_NATIVE_FAILURE_GEOMETRY_AND_DEPLOYMENT.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "a2c241f81462e3219fee6e7e698b2d8135b76ed9",
+      "type": "blob"
+    },
+    "reason": "Verified R126–R132 actual failures, timing distinctions, mathematical feature proof and scope boundaries",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/R133_FULL_ORDINARY_OWN_CONTROLS.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "e5d771cef530636f3bfd337ec7789b0f4f558ced",
+      "type": "blob"
+    },
+    "reason": "Full actual natural own-rival results and independently confirmed event attribution, no promotion",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -1620,6 +1649,16 @@
     "reference": "Tank-specific adapters; cpp/dataio/trainingwrite.cpp fillValueTDTargets, cpp/search, and python/train.py at 7c2d949c89872bcb040e8ee1189cd3193ee4a3bb. See katatank/DUEL_2P.md.",
     "status": "A"
   },
+  "katatank/duel_action_geometry_features.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "07e9e1f80d79bc5c939f8889248a54adb7d4df33",
+      "type": "blob"
+    },
+    "reason": "Opt-in original virtual-game 2Pv1 mathematical four-frame static geometry, not a shot or future enemy guarantee",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
   "katatank/duel_actionable_root_study.py": {
     "object": {
       "mode": "100644",
@@ -2373,11 +2412,22 @@
   "katatank/duel_numpy_export_probe.py": {
     "object": {
       "mode": "100644",
-      "oid": "22e1e5d3f0a2d455129d00b1b3d411dfe3091c1f",
+      "oid": "fb1b6509ef9abf395589108ccbc37f400b11dadb",
       "type": "blob"
     },
-    "reason": "Tank-specific adapter/research boundary: Restricted single-file export for one original V15 b2c16 primary policy head. The software result is a research/deployment capability, not a strong model. The original model is the oracle: the frozen exported program has no torch runtime and sees ONLY the original public observation, instant-contact profile.",
-    "reference": "R63 committed source 22e1e5d3f0a2d455129d00b1b3d411dfe3091c1f; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "22e1e5d3f0a2d455129d00b1b3d411dfe3091c1f",
+          "type": "blob"
+        },
+        "reason": "Tank-specific adapter/research boundary: Restricted single-file export for one original V15 b2c16 primary policy head. The software result is a research/deployment capability, not a strong model. The original model is the oracle: the frozen exported program has no torch runtime and sees ONLY the original public observation, instant-contact profile.",
+        "reference": "R63 committed source 22e1e5d3f0a2d455129d00b1b3d411dfe3091c1f; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim."
+      }
+    ],
+    "reason": "Constrain explicit original no-warmup checkpoint restore and float32 cast needed by real standalone export",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
     "status": "A"
   },
   "katatank/duel_numpy_export_verify.py": {
@@ -2403,11 +2453,22 @@
   "katatank/duel_numpy_fullflight_export.py": {
     "object": {
       "mode": "100644",
-      "oid": "92c58ebd930dd78ae7fe7395ecd0b6fa118073ee",
+      "oid": "53d416c1e6c5770d60da3938bfad0494060b316c",
       "type": "blob"
     },
-    "reason": "Export known frozen policy with the exact original game witness for local Linux x86_64, not website approval.",
-    "reference": "katatank/duel_numpy_subcell_export.py and katatank/duel_flight_oracle.py",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "92c58ebd930dd78ae7fe7395ecd0b6fa118073ee",
+          "type": "blob"
+        },
+        "reason": "Export known frozen policy with the exact original game witness for local Linux x86_64, not website approval.",
+        "reference": "katatank/duel_numpy_subcell_export.py and katatank/duel_flight_oracle.py"
+      }
+    ],
+    "reason": "Extract actual legacy subcell feature encoder for original V3 public standalone operation",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
     "status": "A"
   },
   "katatank/duel_numpy_fullflight_shrink.py": {
@@ -2868,6 +2929,106 @@
     },
     "reason": "Reproduce same game order true low/high source training ablation",
     "reference": "R125 24 all-loss actual public evaluation and true optimizer updates",
+    "status": "A"
+  },
+  "katatank/duel_r126_native.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "36519056f3608bba5782fb27fa78f5082705dfdf",
+      "type": "blob"
+    },
+    "reason": "Freeze actual standard-size original virtual-game native isolation diagnostic with fixed opponent source integrity",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/duel_r126_native_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "c6c38b118cee0d819c479af8c73c986366cdb075",
+      "type": "blob"
+    },
+    "reason": "Require actual all 16 assigned outcomes including two invalid first calls and independent native replay",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/duel_r127_r129_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "d4a72d3b84a6778e2dbd65ba6351301b40ebedac",
+      "type": "blob"
+    },
+    "reason": "Bind paired original schedule analysis to old red gate and actual 32 all-loss transfer results",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/duel_r128_geometry_conversion.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "1617c70f62f1effb413c4dee56961d45a096f016",
+      "type": "blob"
+    },
+    "reason": "Actual source-only conversion of public features with unchanged original targets and independent physical trace verification",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/duel_r128_r130_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "0ade77791dc2b1011b6b6e983c525cca3304af2d",
+      "type": "blob"
+    },
+    "reason": "Verify actual initial weight equality, 1344-step same-dose arms, zero paired action difference and all sixteen losses",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/duel_r131_deployment.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "962f11284dedaf55ccd4479aeb4162dfced11932",
+      "type": "blob"
+    },
+    "reason": "Reproducible own public observation replay and explicit cold compile diagnosis without new matches",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/duel_r131_r132_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "32492154548282c078f58aedfac7cee6c835bfca",
+      "type": "blob"
+    },
+    "reason": "Check true local replay and preserved independent timing violation plus 57 capped movement branches",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/duel_r132_route.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "f9b2b10ff4bd6f81ebd84432377e9c1c21bffa32",
+      "type": "blob"
+    },
+    "reason": "Record opt-in public route diagnostic and actual historical original-C geometry, no closed map access; direct imports",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/duel_r133_course.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "61ad1c915fbe1d11b5315f3b185bb5ff2dbcff10",
+      "type": "blob"
+    },
+    "reason": "Expose own full natural rule diagnostic while requiring independently supplied digest-only exclusion, not broad historical metadata reads",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/duel_r133_course_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "4d5744a97011bee3d782be002f8d1f163d92e368",
+      "type": "blob"
+    },
+    "reason": "Require all 32 raw natural outcomes and independent original-C attribution, strict timeout exclusions and only two actual active own wins",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
     "status": "A"
   },
   "katatank/duel_r63_diagnose.py": {
@@ -3990,7 +4151,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "a8a0917d92b60c088f2e98dfe72f64a54224a9c5",
+      "oid": "3a2fbd144e6052040ba5d4a5a1da3926a1aa9f8c",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4218,10 +4379,19 @@
         },
         "reason": "Enroll three new typed nonpromoting studies into immutable planner",
         "reference": "R117–R122 actual 58 receipt plan"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a8a0917d92b60c088f2e98dfe72f64a54224a9c5",
+          "type": "blob"
+        },
+        "reason": "Enroll actual original schedule and temperature course nonpromoting receipt",
+        "reference": "R125 planner actual 59 observations"
       }
     ],
-    "reason": "Enroll actual original schedule and temperature course nonpromoting receipt",
-    "reference": "R125 planner actual 59 observations",
+    "reason": "Register five new typed nonpromoting actual evidence validators",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -5014,7 +5184,7 @@
   "katatank/nn_features.py": {
     "object": {
       "mode": "100644",
-      "oid": "e02b915e9c7a547cad9c5484653d733f5435b7fd",
+      "oid": "639f3aed463490ee9cf94d865ffa05cea3c80b0b",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5044,10 +5214,19 @@
         },
         "reason": "Merge optional root-scoped public cache and distinct new egocentric public spatial projection, default old unchanged.",
         "reference": "Original cache bf706f74, geometry fbe7eba9, old source retained."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "e02b915e9c7a547cad9c5484653d733f5435b7fd",
+          "type": "blob"
+        },
+        "reason": "Expose explicit opt-in new 2P observation schema, preserve previous/default paths.",
+        "reference": "Original V3 legal mask unchanged; old registered checkpoint rejects new schema."
       }
     ],
-    "reason": "Expose explicit opt-in new 2P observation schema, preserve previous/default paths.",
-    "reference": "Original V3 legal mask unchanged; old registered checkpoint rejects new schema.",
+    "reason": "Add geometry profile without altering old default or other feature schema",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
     "status": "A"
   },
   "katatank/nn_model.py": {
@@ -5368,7 +5547,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "cd3641f77c8115fcb0224ec389844cb01aa2ab8b",
+      "oid": "d9053f934bd83388681280c058601092c7ca7248",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5605,10 +5784,19 @@
         },
         "reason": "Link current blocked checkpoint and immutable main receipt",
         "reference": "Actual duel_resume_evidence verification"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "cd3641f77c8115fcb0224ec389844cb01aa2ab8b",
+          "type": "blob"
+        },
+        "reason": "Point immutable blocked R125 without changing accepted main queue",
+        "reference": "Actual duel_resume_evidence verification"
       }
     ],
-    "reason": "Point immutable blocked R125 without changing accepted main queue",
-    "reference": "Actual duel_resume_evidence verification",
+    "reason": "Immutable R133 chain link to R132 and exact main-queue anchor",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -5670,6 +5858,26 @@
     },
     "reason": "Immutable new round and exact artifacts with next tasks",
     "reference": "Actual R125 59 receipt plan and full original C evidence",
+    "status": "A"
+  },
+  "katatank/rounds/R132.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "d7f5567343f897deedaae3a24f30ebcb9f9ad436",
+      "type": "blob"
+    },
+    "reason": "Content-addressed real R126–R132 receipts and all artifacts, including recorded timeouts and independent scope",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
+    "status": "A"
+  },
+  "katatank/rounds/R133.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "da34a6bc1a5613f9858a04d00b67867f56b0bad3",
+      "type": "blob"
+    },
+    "reason": "Content-addressed full natural R133 traces, independent original-C audit and actual next plan",
+    "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting",
     "status": "A"
   },
   "katatank/rounds/R48.json": {

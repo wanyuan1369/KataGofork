@@ -43,11 +43,11 @@ def _linear(x,w,b=None):
  return z if b is None else z+b
 def _sum(x,dims=None,keep=False):return np.sum(x,axis=None if dims is None else tuple(dims),keepdims=keep)
 """
-def export(checkpoint,out,*,encoder_source=None,header=None):
+def export(checkpoint,out,*,encoder_source=None,header=None,expected_no_lr_warmup=None):
  import torch,numpy as np
  from katatank.checkpoint import load_checkpoint
  torch.set_num_threads(1)
- trained=load_checkpoint(checkpoint,expected_config='b2c16');m=trained.model.eval()
+ trained=load_checkpoint(checkpoint,expected_config='b2c16',expected_no_lr_warmup=expected_no_lr_warmup);m=trained.model.eval()
  class Head(torch.nn.Module):
   def __init__(self,m):super().__init__();self.m=m
   def forward(self,s,g):return self.m(s,g)[0][0][:,:37,:]
@@ -83,12 +83,15 @@ def export(checkpoint,out,*,encoder_source=None,header=None):
    elif t=='aten.rsub.Scalar':val='('+a[1]+'-'+a[0]+')'
    elif t in pair:val='('+a[0]+pair[t]+a[1]+')'
    elif t in ('aten.relu.default','aten.relu_.default'):val='np.maximum('+a[0]+',0)'
+   elif t=='aten._to_copy.default':
+    if len(obj.args)!=1 or obj.kwargs!={'dtype':torch.float32}:raise ValueError('unsupported _to_copy' )
+    val=a[0]+'.astype(np.float32,copy=True)'
    elif t=='aten.to.dtype':
     if obj.args[1]!=torch.float32:raise ValueError('cast')
     val=a[0]+'.astype(np.float32,copy=False)'
    elif t=='aten.max.dim' and select==0:val='np.max('+a[0]+',axis='+a[1]+')'
    else:raise ValueError(('unsupported policy operator',t,obj.args,obj.kwargs))
-   if obj.kwargs and not (t in ('aten.sum.dim_IntList','aten.sum.default') and obj.kwargs=={'dtype':torch.float32}):raise ValueError(('kwargs',t,obj.kwargs))
+   if obj.kwargs and not (t in ('aten.sum.dim_IntList','aten.sum.default','aten._to_copy.default') and obj.kwargs=={'dtype':torch.float32}):raise ValueError(('kwargs',t,obj.kwargs))
    lines.append(' '+name+'='+val);cache[key]=name;return name
   if isinstance(obj,(list,tuple)):return '['+','.join(rec(x,gm,outer) for x in obj)+']'
   if isinstance(obj,(str,bool,float,int)) or obj is None:return repr(obj)

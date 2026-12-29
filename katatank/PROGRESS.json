@@ -29,11 +29,11 @@
     },
     "export": {
       "status": "pending",
-      "blocker": "Public network inputs verified; native search still privileged. No <=10MB single Python or 100ms/online parity proof."
+      "blocker": "R131 local own V3 single file actual replay parity 1488/1488. One independent direct >100ms; official resource and ABI equivalence not proven."
     },
     "strength_benchmark": {
       "status": "pending",
-      "blocker": "Local experimental checkpoints exist. No verified strength improvement, public deployment or 5000-game evidence."
+      "blocker": "R126 strict native Baby 14 losses, 2 first-call invalid. R133 own-rival full 32 games 19 strict-valid; contact 2 clean active vs graph, route graph 5 strict-valid simultaneous draws. No native win; mixed responsive curriculum requires new evidence."
     }
   },
   "last_failure": {
@@ -49,11 +49,7 @@
     "No private opponent sources or credentials in public repo",
     "No automatic official arena submission"
   ],
-  "latest_failure": {
-    "run": 51921657094,
-    "issue": "Checkpoint 41 omitted optimistic constructor parameter, four training jobs failed.",
-    "resolution": "Checkpoint 42 run 51925460715 passed both CodeQL analyses and all executed behavioral jobs."
-  },
+  "latest_failure": "R133: navigation reduced wall movement loss yet did not improve active wins vs stronger own graph response; 13 time invalid. Actual original source CI still R125 1 green/5 red/1 skipped; new source must run.",
   "review": {
     "pr": 1,
     "base": "review-baseline",
@@ -452,13 +448,15 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R125.json",
+      "immutable_round": "katatank/rounds/R133.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
       "revision": 5,
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
-      "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\""
+      "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
+      "side_observations": 64,
+      "next_review": "r133-sixtyfour-next.json (actual failure, no automatic deployment)"
     },
     "constraints": [
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
@@ -466,7 +464,7 @@
     ],
     "round_end": "R125: actual R124 original schedule option improves rare post-injury local behavior; R125 high early-temp training-source transfer failed, no promotion.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R125.json",
+    "latest_evidence_ledger": "katatank/rounds/R133.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {

@@ -46,7 +46,10 @@ def template(map_json,tank_type):
  return bytes(a.S)
 '''
     flight=sources('katatank/duel_flight_oracle.py',['full_flight']).replace('R=load();s=R.CMatchState','s=CMatchState').replace('compiler().kt_witness','_lib.kt_witness')
-    enc=sources('katatank/nn_features.py',['POS_LEN','SPATIAL','TANK_FIELDS','GLOBAL','ACTIONS','ACTION_COUNT','encode_public'])
+    enc=sources('katatank/nn_features.py',['POS_LEN','SPATIAL','TANK_FIELDS','GLOBAL','ACTIONS','ACTION_COUNT','_encode_legacy_public'])
+    old='def _encode_legacy_public(obs,configuration,fire_cache=None,*,feature_profile):'
+    assert enc.count(old)==1
+    enc=enc.replace(old,'def encode_public(obs,configuration,fire_cache=None):')
     start=enc.index('    if not terminal:');end=enc.index('    iy,ix=valid_cell(me["x"],me["y"])',start)
     enc=enc[:start]+'''    if fire_cache is not None:raise ValueError("standalone public only")
     if n!=2:raise ValueError("2P only")
