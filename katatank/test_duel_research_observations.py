@@ -31,3 +31,25 @@ class Review(unittest.TestCase):
   with patch('katatank.duel_research_observations.derive',side_effect=self.obj):
    z=enroll(self.root,self.p,'p');(self.root/'research-observations'/z['file']).write_text('{}')
    with self.assertRaisesRegex(ValueError,'changed'):current(self.root,'p')
+
+class CurrentEvidenceNegativeControls(unittest.TestCase):
+ def test_new_evidence_rejects_wrong_parent_or_changed_artifact(self):
+  from katatank.duel_research_observations import derive
+  from katatank.duel_r139_receipt import SCHEMA as A
+  from katatank.duel_r140_receipt import SCHEMA as B
+  from katatank.duel_r141_r146_receipt import SCHEMA as C
+  from katatank.duel_r142_receipt import SCHEMA as D
+  from katatank.duel_r145_receipt import SCHEMA as E
+  from katatank.duel_r149_receipt import SCHEMA as F
+  from hashlib import sha256
+  pairs=((A,'R139RealJointFitAndTransfer'),(B,'R140FiniteSearchCoverage'),(C,'R141R146PhysicsAndFullCourse'),(D,'R142OptInFixedBatchDiagnostics'),(E,'R145ActualTurnDecodeCollapse'),(F,'R149FrozenPolicySampling'))
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);mf=root/'manifest.json';p=root/'proof.json';p.write_text('changed')
+   for schema,key in pairs:
+    with self.subTest(schema=schema):
+     v=dict(schema=schema,id=key,parent_receipt_sha256='expected',artifacts={'sample':dict(file='proof.json',sha256=sha256(b'original').hexdigest())})
+     mf.write_text(json.dumps(v))
+     with self.assertRaisesRegex(ValueError,'basis'):derive(root,mf,'other')
+     with self.assertRaisesRegex(ValueError,'changed sample'):derive(root,mf,'expected')
+     v['artifacts']['sample']['file']='../outside.json';mf.write_text(json.dumps(v))
+     with self.assertRaises((ValueError,OSError)):derive(root,mf,'expected')

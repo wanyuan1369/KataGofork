@@ -50,7 +50,7 @@ def upstream_functions(env):
         raise RuntimeError("lookahead boundary")
     return compile(body,SOURCE+":1905","exec")
 
-def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,optimistic=False,processed_player_soft=False,processed_joint_opponent=False):
+def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,optimistic=False,processed_player_soft=False,processed_joint_opponent=False,verified_batch=None):
     import torch
     from katago.train.metrics_pytorch import Metrics
     source=(data["schema"],data["source"])
@@ -71,8 +71,11 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
         raise ValueError("R97 requires explicit processed player-soft objective")
     from katatank.registered_course import source_metadata as course_payload,binding
     if course_payload(data) and source not in ((COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE),(COURSE97_SCHEMA,COURSE97_SOURCE)):raise ValueError("course80 source relabeling")
+    if verified_batch is not None:
+        from katatank.duel_verified_batch import require_loss_ticket
+        require_loss_ticket(verified_batch,model,data,td,rows,unsupported=not processed or auxiliary or trajectory_auxiliary or optimistic or processed_player_soft or processed_joint_opponent)
     if processed:
-        validate_targets(data)
+        if verified_batch is None:validate_targets(data)
         if auxiliary or trajectory_auxiliary or optimistic:raise ValueError("v2 auxiliary/optimistic targets not yet adapted")
     if source in ((COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE),(COURSE97_SCHEMA,COURSE97_SOURCE)):
         module,_=binding(source[0])
@@ -211,7 +214,7 @@ class TrainerStep:
         self.env["no_lr_warmup"]=enabled
         self.env["update_and_return_lr_and_wd"]("never")
         establish(self)
-    def step(self,data,td,rows,*,timing_batch=None):
+    def step(self,data,td,rows,*,timing_batch=None,verified_context=None):
         import torch
         from katago.train.trainloop_helpers import clip_gradients_and_record
         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
@@ -247,8 +250,13 @@ class TrainerStep:
             m.validate_schedule(data,rows,self.state["global_step_samples"],self.batch_size)
         elif recorded is not None or self.state.get("tank_course80_registry_sha") is not None:
             raise ValueError("registered course missing explicit optimizer authorization")
+        ticket=None
+        if verified_context is not None:
+            from katatank.duel_verified_batch import VerifiedBatchContext
+            if type(verified_context) is not VerifiedBatchContext:raise ValueError("R142 invalid context")
+            ticket=verified_context.begin(self,data,td,rows,timing_batch)
         self.model.train();self.optimizer.zero_grad(set_to_none=True)
-        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary,optimistic=self.optimistic,processed_player_soft=self.processed_player_soft,processed_joint_opponent=self.processed_joint_opponent)
+        parts=loss_parts(self.model,data,td,rows,auxiliary=self.auxiliary,trajectory_auxiliary=self.trajectory_auxiliary,optimistic=self.optimistic,processed_player_soft=self.processed_player_soft,processed_joint_opponent=self.processed_joint_opponent,verified_batch=ticket)
         if self.adaptive:
             from katago.train.metrics_pytorch import Metrics
             from katago.train.metrics_logging import accumulate_metrics
@@ -298,4 +306,5 @@ class TrainerStep:
             result.update(policy_loss_sum=float(parts[0].detach()),value_loss_sum=float(parts[1].detach()),td_loss_sum=float(parts[2].detach()),player_soft_weighted_loss_sum=float(parts[3].detach()),opponent_loss_sum=float(parts[4].detach()),opponent_soft_weighted_loss_sum=float(parts[5].detach()))
         if self.research_no_lr_warmup:
             result.update(research_lr=research_pre_lr,research_wd=research_pre_wd,research_clip_cap=cap,research_preclip_norm=research_gnorm)
+        if ticket is not None:verified_context.finish(ticket,self)
         return result

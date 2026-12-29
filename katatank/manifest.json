@@ -513,7 +513,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "7f4526a045489c35ce3e018915f7b742d12ce947",
+      "oid": "bc86d2a94dee2e1d1d558a510e5b48f386fc596a",
       "type": "blob"
     },
     "previous_reviews": [
@@ -768,10 +768,19 @@
         },
         "reason": "Expose verified historical first-window asymmetry, no new win, current feedback anchor",
         "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "7f4526a045489c35ce3e018915f7b742d12ce947",
+          "type": "blob"
+        },
+        "reason": "Actual natural failures, verified single-seat original learner and preserved constraint/queue pointer",
+        "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept"
       }
     ],
-    "reason": "Actual natural failures, verified single-seat original learner and preserved constraint/queue pointer",
-    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "reason": "Bind actual immutable independent research failures, source and queue continuation evidence without changing pristine or release",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -892,6 +901,16 @@
     },
     "reason": "Record actual native mask coverage failure, full own raw response challenge, true single-seat pipeline and independent rejected audit",
     "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/R152_ACTUAL_TRANSFER_FAILURE_AND_FIXED_BATCH.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "92313379fd9835e1434580f21eb648fd6ec36654",
+      "type": "blob"
+    },
+    "reason": "Bind actual immutable independent research failures, source and queue continuation evidence without changing pristine or release",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -3321,6 +3340,106 @@
     "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
+  "katatank/duel_r139_fit.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "5c822d2a118d627d3db910836a73d29b1795f173",
+      "type": "blob"
+    },
+    "reason": "Preserve actual four genuine unique course original PVT training and frozen independently revealed matched evaluation source with full public state evidence",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/duel_r139_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "592e45c6402cfe770eb75bb37c8b309f5737a41c",
+      "type": "blob"
+    },
+    "reason": "Review actual original-C raw evidence, explicitly independently derived previous finite/full-game scope, no promotion on incomplete or failing outcomes",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/duel_r140_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "1a6fe7239add9e14e52cae34227954bb47de618e",
+      "type": "blob"
+    },
+    "reason": "Review actual original-C raw evidence, explicitly independently derived previous finite/full-game scope, no promotion on incomplete or failing outcomes",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/duel_r141_r146_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "6a2a28223469a801ddbcabaacbd67e6dbad459a7",
+      "type": "blob"
+    },
+    "reason": "Review actual original-C raw evidence, explicitly independently derived previous finite/full-game scope, no promotion on incomplete or failing outcomes",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/duel_r142_equivalence.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "3d4ccc6a18c354c507fb526b85c53cf5768862ad",
+      "type": "blob"
+    },
+    "reason": "Preserve precisely scoped R142 true fixed-corpus diagnostic after ordinary misuse rejection and independent original math equivalence; no default bypass",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/duel_r142_profile.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "ce1764722f80a9a573dc25e4e89292f319f6babe",
+      "type": "blob"
+    },
+    "reason": "Preserve precisely scoped R142 true fixed-corpus diagnostic after ordinary misuse rejection and independent original math equivalence; no default bypass",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/duel_r142_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "54e7dcfa59a10c27fe689c6b31dfe6ae8501ca23",
+      "type": "blob"
+    },
+    "reason": "Review actual original-C raw evidence, explicitly independently derived previous finite/full-game scope, no promotion on incomplete or failing outcomes",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/duel_r145_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "23b09ab4f5e6fda88f414602842947a8660c635e",
+      "type": "blob"
+    },
+    "reason": "Review actual original-C raw evidence, explicitly independently derived previous finite/full-game scope, no promotion on incomplete or failing outcomes",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/duel_r149_prior_sample.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "1f556cadbb9a3f2d3c2095857a12dcb9d2599864",
+      "type": "blob"
+    },
+    "reason": "Preserve fixed same-grid frozen model legal masked prior sampling experiment and all raw evidence, no default or strength adoption",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/duel_r149_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "b7dca8edcb3867d20862477b965d97a64e60591f",
+      "type": "blob"
+    },
+    "reason": "Review actual original-C raw evidence, explicitly independently derived previous finite/full-game scope, no promotion on incomplete or failing outcomes",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
   "katatank/duel_r63_diagnose.py": {
     "object": {
       "mode": "100644",
@@ -4441,7 +4560,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "8231825ab614308ee79987665f5e19dcaba64741",
+      "oid": "e9df960964d47f39c3795596f8cd5eeff2153fb1",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4696,10 +4815,19 @@
         },
         "reason": "Enroll independently validated R134 nonpromoting observation into actual feedback planner",
         "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "8231825ab614308ee79987665f5e19dcaba64741",
+          "type": "blob"
+        },
+        "reason": "Register eight actual side evidence validators without promotion",
+        "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept"
       }
     ],
-    "reason": "Register eight actual side evidence validators without promotion",
-    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "reason": "Review actual original-C raw evidence, explicitly independently derived previous finite/full-game scope, no promotion on incomplete or failing outcomes",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -4871,6 +4999,16 @@
     },
     "reason": "Tank-specific adapter/research boundary: Read-only behavioral audit of two pinned KataGo data readers. CPU-only. Uses a manufactured Go-schema validation shard: this is a verification of upstream behavior, not a training example or a tank game. Nothing is synced.",
     "reference": "R63 committed source 380874b660c835755e55772a13c3ca15df76fc45; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "status": "A"
+  },
+  "katatank/duel_verified_batch.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "35d3b6057be3c7012f3b056bbc0a4b209ac0a79b",
+      "type": "blob"
+    },
+    "reason": "Preserve precisely scoped R142 true fixed-corpus diagnostic after ordinary misuse rejection and independent original math equivalence; no default bypass",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
     "status": "A"
   },
   "katatank/duel_wall_motion_features.py": {
@@ -5884,7 +6022,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "31b45f5f58adcdc3bab24cffea5026e669a9dc9b",
+      "oid": "b32e5a4974b646185b7e5f6c37c2284e1a5ea15f",
       "type": "blob"
     },
     "previous_reviews": [
@@ -6148,10 +6286,19 @@
         },
         "reason": "Link immutable R134 evidence to correct prior and preserved private queue",
         "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "31b45f5f58adcdc3bab24cffea5026e669a9dc9b",
+          "type": "blob"
+        },
+        "reason": "Immutable R138 pointer to prior actual R134 and primary queue anchor",
+        "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept"
       }
     ],
-    "reason": "Immutable R138 pointer to prior actual R134 and primary queue anchor",
-    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "reason": "Bind actual immutable independent research failures, source and queue continuation evidence without changing pristine or release",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -6253,6 +6400,16 @@
     },
     "reason": "Complete actual eight typed evidence receipts independently verified, honest unresolved tasks",
     "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/rounds/R152.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "0c9100810d42b9b84899fb7be592ff09cec3f5a0",
+      "type": "blob"
+    },
+    "reason": "Bind actual immutable independent research failures, source and queue continuation evidence without changing pristine or release",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -7231,11 +7388,22 @@
   "katatank/test_duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "554a0f7f306da558af43793c0ead086596d7f55d",
+      "oid": "389517082d5fae98b5ca0820a85e3e75178ec026",
       "type": "blob"
     },
-    "reason": "Regression/negative-control test module test_duel_research_observations; test cases Review. Inventory registration only, not a test verdict.",
-    "reference": "Added Tank adapter tests; katatank.duel_course_review, katatank.duel_research_observations; R63 committed source 554a0f7f306da558af43793c0ead086596d7f55d",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "554a0f7f306da558af43793c0ead086596d7f55d",
+          "type": "blob"
+        },
+        "reason": "Regression/negative-control test module test_duel_research_observations; test cases Review. Inventory registration only, not a test verdict.",
+        "reference": "Added Tank adapter tests; katatank.duel_course_review, katatank.duel_research_observations; R63 committed source 554a0f7f306da558af43793c0ead086596d7f55d"
+      }
+    ],
+    "reason": "Actual six newly typed observations require incorrect basis, missing or changed evidence to fail closed",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
     "status": "A"
   },
   "katatank/test_duel_round.py": {
@@ -7533,7 +7701,7 @@
   "katatank/trainer_step.py": {
     "object": {
       "mode": "100644",
-      "oid": "28f53bc3896a7ac32954e678f5f4faa636ed4394",
+      "oid": "dc2fc291da888f80a3220313fd639b64d6afa5df",
       "type": "blob"
     },
     "previous_reviews": [
@@ -7644,10 +7812,19 @@
         },
         "reason": "Use original no_lr_warmup boolean in isolated original-PVT test and measure actual clip LR WD",
         "reference": "Original train.py exact warmup schedule; R124 actual 576 steps and independent AST"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "28f53bc3896a7ac32954e678f5f4faa636ed4394",
+          "type": "blob"
+        },
+        "reason": "Explicit independently verified R137 receipt-bound own PVT scope, unchanged generic original optimization",
+        "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept"
       }
     ],
-    "reason": "Explicit independently verified R137 receipt-bound own PVT scope, unchanged generic original optimization",
-    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "reason": "Retain R137 original single-seat binding and original default; add strictly opt-in externally authorized R142 short diagnostic path, verified exact old computations",
+    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
     "status": "A"
   },
   "katatank/training_window.py": {
