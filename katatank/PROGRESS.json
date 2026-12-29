@@ -33,7 +33,7 @@
     },
     "strength_benchmark": {
       "status": "pending",
-      "blocker": "R126 native Baby 14 strict losses, 2 own first-call invalid. R133 own full 32 games 19 strict-valid, two active contact wins. R134 independent first-window asymmetric contact vs synchronous route geometry. No new win or general causal certainty."
+      "blocker": "No verified Baby win: R126 14 valid losses. R136 true stronger self-owned raw response exposed four clean equal-HP 0-hit losses; R137 exact single-seat original PVT/TD pipe complete but one natural near loss; R138 finite immediate damage avoidance not whole-game improvement."
     }
   },
   "last_failure": {
@@ -49,7 +49,7 @@
     "No private opponent sources or credentials in public repo",
     "No automatic official arena submission"
   ],
-  "latest_failure": "R134: all seven historical valid pairs diverge at battle tick60; later actual geometry not same-state counterfactual. New full mixed course and learner transfer required. R133 actual GitHub still 286 tests 1 green/5 red/1 skipped.",
+  "latest_failure": "R138: actual game evidence shows original same-V3 opponent has real coverage gap; new valid raw response challenges it. Independent fixed audit on prior f7fb actually 3 green/2 red/0 skip, 470 paths pending. Keep red.",
   "review": {
     "pr": 1,
     "base": "review-baseline",
@@ -448,15 +448,16 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R134.json",
+      "immutable_round": "katatank/rounds/R138.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
       "revision": 5,
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
-      "side_observations": 65,
-      "next_review": "r134-sixtyfive-next.json (actual failure, no automatic deployment)"
+      "side_observations": 73,
+      "next_review": "r138-seventythree-next.json (actual open research backlog, no auto deployment)",
+      "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md"
     },
     "constraints": [
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
@@ -464,7 +465,7 @@
     ],
     "round_end": "R125: actual R124 original schedule option improves rare post-injury local behavior; R125 high early-temp training-source transfer failed, no promotion.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R134.json",
+    "latest_evidence_ledger": "katatank/rounds/R138.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -1065,6 +1066,7 @@
         "diagnosis": "Actual standard loss: 825 roots stationary behind corner, 824 chose idle, predictable future zone death. Late 91 four-frame counterfactual samples only final margin improvement and no HP save. Shortest path alone loses one HP; all late timed-grid roots fail finite constraints; four earlier fixed times actual neutral original-C arrival in152 frames and held full HP through4740.",
         "acceptance": "Generate independent fresh wall-rich timed-zone course with real responding own rival and unchanged V3/original root-search/TD, no history labels. Demonstrate early physical escape and actual active improvement with full terminal/time evidence; no universal guarantee or passive survival called victory."
       }
-    ]
+    ],
+    "constraint_migration": "Root AGENTS.md restored exact independent original frozen object; ten additive 2P lines preserved verbatim in required_resume_constraints, still apply along with original AGENTS. New document needs independent path review."
   }
 }

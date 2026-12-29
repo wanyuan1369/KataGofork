@@ -159,6 +159,8 @@ COURSE92_SCHEMA="katatank-r92-two-source-conditional-course16-pvt-v1"
 COURSE92_SOURCE="r79_r90_verified_own_conditional_marginal_search"
 from katatank.course97_row_commitment import SCHEMA as COURSE97_SCHEMA,SOURCE as COURSE97_SOURCE
 def validate_targets(data):
+    from katatank.r137_conditioned_scope import SCHEMA as R137_SCHEMA, structural as r137_structural
+    if data.get("schema")==R137_SCHEMA:r137_structural(data)
     if data.get("schema")==COURSE97_SCHEMA:
         from katatank.course97_row_commitment import check_source
         check_source(data)
@@ -172,7 +174,7 @@ def validate_targets(data):
         return validate_targets(dict(data,schema=COURSE80_SCHEMA,source=COURSE80_SOURCE))
 
     if data.get("schema")==REFLECTED_SCHEMA:return validate_reflected_stored_targets(data)
-    if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,COURSE80_SCHEMA,COURSE92_SCHEMA) or data["target_profile"] not in (PROFILE,LCB_PROFILE) or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
+    if data["schema"] not in (SCHEMA,OFF_POLICY_SCHEMA,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,COURSE80_SCHEMA,COURSE92_SCHEMA,R137_SCHEMA) or data["target_profile"] not in (PROFILE,LCB_PROFILE) or data["target_cpuct"] not in (1.,1.1) or data["target_coverage_profile"] not in ("baseline","upstream-selfplay1-coverage-diagnostic"):raise ValueError("unknown target policy profile")
     v=data["search_visits"];n=len(v)
     if data["schema"]==CONDITIONAL_SCHEMA:
         hero=data.get("hero_seat");mode=data.get("conditional_mode");receipt=data.get("corpus_receipt_sha")

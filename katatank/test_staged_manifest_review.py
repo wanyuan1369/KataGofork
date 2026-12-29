@@ -27,3 +27,12 @@ class ExplicitManifest(unittest.TestCase):
  def test_unsafe_stage(self):
   for k in ('outside','katatank/../f.py','katatank/audit.py'):
    with self.assertRaises(ValueError):prepare(self.base,self.tip,{**self.stage,k:self.new},self.old)
+
+ def test_exact_frozen_agents_restore_only(self):
+  from katatank.staged_manifest_review import FROZEN_AGENTS
+  f={'mode':'100644','type':'blob','oid':FROZEN_AGENTS}
+  tip=dict(self.tip,**{'AGENTS.md':self.obj});old=dict(self.old,**{'AGENTS.md':{'status':'A','reason':'prior explicit added reason','reference':'prior source','object':self.obj}})
+  stage=dict(self.stage,**{'AGENTS.md':f});self.assertEqual(prepare(self.base,tip,stage,old)['AGENTS.md'],f)
+  # Arbitrary changed root instructions or adding a nonexisting AGENTS remain prohibited.
+  with self.assertRaises(ValueError):prepare(self.base,tip,dict(self.stage,**{'AGENTS.md':self.new}),old)
+  with self.assertRaises(ValueError):prepare(self.base,self.tip,dict(self.stage,**{'AGENTS.md':f}),self.old)

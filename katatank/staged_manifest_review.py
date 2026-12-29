@@ -4,6 +4,7 @@ No auto-description, auto-accept, force, git add, git commit, fetch or push.
 import argparse,hashlib,json,os,re,subprocess,tempfile
 from pathlib import Path,PurePosixPath
 BASE='7c2d949c89872bcb040e8ee1189cd3193ee4a3bb'
+FROZEN_AGENTS='bc12539a6daf09ccd02793200db63c1791337d7d'
 FILE='katatank/manifest.json'; OID=re.compile(r'[a-f0-9]{40}\Z')
 H=lambda b:hashlib.sha256(b).hexdigest()
 def need(v,msg):
@@ -29,7 +30,10 @@ def prepare(original,tip,stage,old,path=FILE):
  delta={}
  for p,o in stage.items():
   if tip.get(p)==o:continue
-  need(safe(p) and p!=path and o['mode']=='100644' and o['type']=='blob' and bool(OID.fullmatch(o['oid'])),'unsupported staged path/object: '+p)
+  # Explicit root-approved restoration to the old independent frozen object only.
+  # Do not permit arbitrary new or modified root-level instructions.
+  restore_frozen_agents=(p=='AGENTS.md' and p in prior and p in old and o==dict(mode='100644',type='blob',oid=FROZEN_AGENTS))
+  need((safe(p) or restore_frozen_agents) and p!=path and o['mode']=='100644' and o['type']=='blob' and bool(OID.fullmatch(o['oid'])),'unsupported staged path/object: '+p)
   need(p not in ('katatank/audit.py','katatank/KATAGO.lock.json') and not p.endswith('/audit.py'),'locked audit definitions cannot be updated through this tool')
   delta[p]=o
  return delta

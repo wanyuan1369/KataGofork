@@ -232,11 +232,22 @@
   "AGENTS.md": {
     "object": {
       "mode": "100644",
-      "oid": "b9b906a890e82229ca0747a0af3a0b5987ca7cfe",
+      "oid": "bc12539a6daf09ccd02793200db63c1791337d7d",
       "type": "blob"
     },
-    "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
-    "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "b9b906a890e82229ca0747a0af3a0b5987ca7cfe",
+          "type": "blob"
+        },
+        "reason": "Exact upstream FPU component and persistent GitHub agent review contract",
+        "reference": "cpp/search/searchexplorehelpers.cpp lines 265–321; controller 7933f1ba6a2e554c183785f36a2ea4ce0c595542; prior CI 51895510130; PR #1"
+      }
+    ],
+    "reason": "Restore exact original independent frozen object, all added 2P constraints moved verbatim, original master untouched",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/2P_KATAGO_LINEAGE.zh.md": {
@@ -247,6 +258,16 @@
     },
     "reason": "Review documentation: KataTank 2P：沿用 KataGo 的部分，与不能宣称复刻的部分; retain adaptation scope, known limitations and reproduction guidance.",
     "reference": "R63 documentation object 29aefb39857c33727b4662203d936f9f14613443",
+    "status": "A"
+  },
+  "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "88cd86ac6b5792ba65d2ade5ff863982ba02cf0f",
+      "type": "blob"
+    },
+    "reason": "Preserve all ten later user 2P constraints verbatim and require verified evidence resume",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/AUXILIARY_PORT.md": {
@@ -492,7 +513,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "2e3d44e7ff7bb75b2ea5c0b6bd9288a5528a3705",
+      "oid": "7f4526a045489c35ce3e018915f7b742d12ce947",
       "type": "blob"
     },
     "previous_reviews": [
@@ -738,10 +759,19 @@
         },
         "reason": "Accurate blocked stage and next-round pointer to 64 actual observations and failed full native tests",
         "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "2e3d44e7ff7bb75b2ea5c0b6bd9288a5528a3705",
+          "type": "blob"
+        },
+        "reason": "Expose verified historical first-window asymmetry, no new win, current feedback anchor",
+        "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training"
       }
     ],
-    "reason": "Expose verified historical first-window asymmetry, no new win, current feedback anchor",
-    "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
+    "reason": "Actual natural failures, verified single-seat original learner and preserved constraint/queue pointer",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -852,6 +882,16 @@
     },
     "reason": "Record independent exact original virtual-game first-window replay and limited scope",
     "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
+    "status": "A"
+  },
+  "katatank/R138_ACTUAL_RAW_RESPONSE_AND_SINGLE_SEAT_PVT.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "7ab07d2db136992ba78feb94c914aa766ff4386d",
+      "type": "blob"
+    },
+    "reason": "Record actual native mask coverage failure, full own raw response challenge, true single-seat pipeline and independent rejected audit",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -2421,11 +2461,22 @@
   "katatank/duel_next_plan.py": {
     "object": {
       "mode": "100644",
-      "oid": "2f01c2f0050f1a73b90e68787f791c0426b161a2",
+      "oid": "04f957a83893d99a259dc91de2a859554fc693ed",
       "type": "blob"
     },
-    "reason": "Tank-specific adapter/research boundary: One bounded continuation from a hash-bound receipt and local reviewed recipes. Never create code, submit to a site, guess an absent recipe or loop a failure.",
-    "reference": "R63 committed source 2f01c2f0050f1a73b90e68787f791c0426b161a2; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "2f01c2f0050f1a73b90e68787f791c0426b161a2",
+          "type": "blob"
+        },
+        "reason": "Tank-specific adapter/research boundary: One bounded continuation from a hash-bound receipt and local reviewed recipes. Never create code, submit to a site, guess an absent recipe or loop a failure.",
+        "reference": "R63 committed source 2f01c2f0050f1a73b90e68787f791c0426b161a2; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim."
+      }
+    ],
+    "reason": "Derive real actionable open research backlog from verified receipts preserving earlier history, no auto approval",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/duel_numpy_export_probe.py": {
@@ -3070,6 +3121,16 @@
     "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
     "status": "A"
   },
+  "katatank/duel_r134_control_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "2047f50d1e090681f6e57c1ca3c67c31b5503de5",
+      "type": "blob"
+    },
+    "reason": "Check fixed GitHub independent actual job logs and static/live fail",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
   "katatank/duel_r134_dual_gate.py": {
     "object": {
       "mode": "100644",
@@ -3078,6 +3139,186 @@
     },
     "reason": "Recompute both seats public legality on actual selected prior original-C observed first windows",
     "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
+    "status": "A"
+  },
+  "katatank/duel_r135_copy_combo.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "1b43e635397860b983540aaa09681fb791a7ed07",
+      "type": "blob"
+    },
+    "reason": "Actual optional existing contexts equivalence on four old fixed roots",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r135_course_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "1a49628e9032138e8e3254e9e36d1ab08142539d",
+      "type": "blob"
+    },
+    "reason": "Real complete eight natural offline courses/four exact duplicate pairs plus original joint target accounting",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r135_eight.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "6d5dbebbd4111a9f603ce0f2afd177756dc57bc9",
+      "type": "blob"
+    },
+    "reason": "Actual separate eight-visit fixed-profile repeat, not equal strength or full runtime",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r135_mixed_joint_course.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "0e83c344099dc7e9562496b2b7186237e24b6db6",
+      "type": "blob"
+    },
+    "reason": "Actual complete original joint-source collector with true 8 visits and zero actual trigger",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r135_native_gate_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "37d44665c8a9ab76548788b65ca3742857a5e5f8",
+      "type": "blob"
+    },
+    "reason": "Actual historical native response mismatch, no copying opponent labels or claim impossible fire",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r135_performance_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "dfa57b1d563e241863f51445b76d19107f31c83e",
+      "type": "blob"
+    },
+    "reason": "Verify measured root cache and copy unchanged semantics and fixed 8-visit separate timing",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r135_profile.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "2ef48c0af247bf00c640e5b6c60e2027a06fe557",
+      "type": "blob"
+    },
+    "reason": "Actual four fixed original physics roots with existing opt-in cache only",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r136_cap.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "05428dc84e1f6c5cce2e46c4e4a302ca495dfde3",
+      "type": "blob"
+    },
+    "reason": "Actual scaled original cap draw and root visit/value/behavior; no training admission",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r136_fixtures.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "cb4538786b7c56b42a515dbb315f0fbe4b31f6a3",
+      "type": "blob"
+    },
+    "reason": "Actual original virtual-game C positive risk and occluded/forced reflection negative controls",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r136_matches.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "55b8a80299aa50767ae761e0196c81a219d1cd0f",
+      "type": "blob"
+    },
+    "reason": "Actual 16 fixed original-C natural raw opponent challenge and both clocks, unchanged own V3",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r136_method_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "e1da22631711017c377a1e8af02d906d14e4e2a4",
+      "type": "blob"
+    },
+    "reason": "Verify actual four cap-root and separate two finite continuous response interface proofs",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r136_raw_response_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "8d46e61cdcf3113410dbb2923848ec65dd5bc1ce",
+      "type": "blob"
+    },
+    "reason": "Verify independently reproduced all16 original-C natural results and actual timing/projectiles",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r136_raw_rival.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "3ec507614ab7f1d066f75c26a27a8330e811b357",
+      "type": "blob"
+    },
+    "reason": "Self-authored public finite virtual-game lawful continuous risk response, no private opponent copy",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r137_conditioned_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "42cfa4e8e867b9d4fb324a345c78fecc910aaacf",
+      "type": "blob"
+    },
+    "reason": "Verify actual 23 own roots through natural loss and six-step original PVT learner checkpoint, no fake opponent labels",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r137_course.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "8e4b1b8c439fa29c4d02910144d9492e77677691",
+      "type": "blob"
+    },
+    "reason": "Actual independent single-seat natural course collector with exact external receipt, portable research base only",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r137_response_search.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "89cc7172b705039da87e0e359195715ff9d0b2ee",
+      "type": "blob"
+    },
+    "reason": "Deterministic self-owned public risk response and actual own-only search visits, not opponent labels",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r138_avoidance.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "569d552b4aa2526509a1f8d119d542d0efa3d816",
+      "type": "blob"
+    },
+    "reason": "Actual fixed four historical injury roots enumerated original finite physical alternatives with live response",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
+  "katatank/duel_r138_avoidance_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "daeddbbb40e92aac64a10b63ad7335928252f966",
+      "type": "blob"
+    },
+    "reason": "Verify independently reproduced 240 bounded branches, not whole-game guarantee",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/duel_r63_diagnose.py": {
@@ -4200,7 +4441,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "bc0a151ba23c77c81ce8249323bacd4bbafdd6b4",
+      "oid": "8231825ab614308ee79987665f5e19dcaba64741",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4446,10 +4687,19 @@
         },
         "reason": "Register five new typed nonpromoting actual evidence validators",
         "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "bc0a151ba23c77c81ce8249323bacd4bbafdd6b4",
+          "type": "blob"
+        },
+        "reason": "Enroll independently validated R134 nonpromoting observation into actual feedback planner",
+        "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training"
       }
     ],
-    "reason": "Enroll independently validated R134 nonpromoting observation into actual feedback planner",
-    "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
+    "reason": "Register eight actual side evidence validators without promotion",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -5357,10 +5607,20 @@
     "reference": "R63 committed source b17256b259ff6fb24b72121c0224f5140cbcaf3b; original pinned KataGo 7c2d949 and Tank game interface; no upstream equivalence claim.",
     "status": "A"
   },
+  "katatank/playout_cap_experiment.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "017d8b9a8137323ac722407fb8418ab022614304",
+      "type": "blob"
+    },
+    "reason": "Explicit original cap randomization initial row weight/noise and synthetic surprise formula, not default",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
+    "status": "A"
+  },
   "katatank/policy_target_schema.py": {
     "object": {
       "mode": "100644",
-      "oid": "6d8405a21a9f604f3ce1f0f921ccc9181665e1f2",
+      "oid": "2655a1c41ee12c2a685e9d1fdc9b0835208af905",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5426,10 +5686,19 @@
         },
         "reason": "Bind exact R92 source with original integrated conditional PVT targets and strict registry.",
         "reference": "R92 actual labels independently recomputed, no auxiliary/optimistic claim."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "6d8405a21a9f604f3ce1f0f921ccc9181665e1f2",
+          "type": "blob"
+        },
+        "reason": "Admit exact R97 registered source separate from old processed target recipes.",
+        "reference": "Original int16 target and fixed corpus preserved, no arbitrary extra objectives."
       }
     ],
-    "reason": "Admit exact R97 registered source separate from old processed target recipes.",
-    "reference": "Original int16 target and fixed corpus preserved, no arbitrary extra objectives.",
+    "reason": "Explicit R137 single-seat original target profile, existing profiles untouched",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/preflight.sh": {
@@ -5500,6 +5769,16 @@
     },
     "reason": "Retain original Go-specific implementations with explicit tank runtime activation policy and independently enumerate all original loss objectives and paths",
     "reference": "python/katago/train/metrics_pytorch.py L78–324, L887–931; controller ae3b19f2377f8675d83dd6f68cc25073ca65836c",
+    "status": "A"
+  },
+  "katatank/r137_conditioned_scope.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "035b940f655ea71f53eba2a57dbb32542c804807",
+      "type": "blob"
+    },
+    "reason": "Exact one-seat source payload fields/row/TD/terminal and verified external receipt authorization",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/recompute_bridge.py": {
@@ -5605,7 +5884,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "e54656ad0e1d79cdac58bb1de7908934a498c17e",
+      "oid": "31b45f5f58adcdc3bab24cffea5026e669a9dc9b",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5860,10 +6139,19 @@
         },
         "reason": "Immutable R133 chain link to R132 and exact main-queue anchor",
         "reference": "R126 to R133 frozen virtual-game source results; actual 64-observation queue, independent verification and source SHA accounting"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "e54656ad0e1d79cdac58bb1de7908934a498c17e",
+          "type": "blob"
+        },
+        "reason": "Link immutable R134 evidence to correct prior and preserved private queue",
+        "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training"
       }
     ],
-    "reason": "Link immutable R134 evidence to correct prior and preserved private queue",
-    "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
+    "reason": "Immutable R138 pointer to prior actual R134 and primary queue anchor",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -5955,6 +6243,16 @@
     },
     "reason": "Bind all actual exact first-window replay, independent evidence and 65-observation plan by content hash",
     "reference": "R134 actual historic R133 tapes and independent original-C 720 predicate verification; no new matches or training",
+    "status": "A"
+  },
+  "katatank/rounds/R138.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "05569666a6a94f58522962ab98468c3c3301374a",
+      "type": "blob"
+    },
+    "reason": "Complete actual eight typed evidence receipts independently verified, honest unresolved tasks",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -6371,11 +6669,22 @@
   "katatank/staged_manifest_review.py": {
     "object": {
       "mode": "100644",
-      "oid": "dd5ad07f1fdd6205e371f8d37451de0aea8a0557",
+      "oid": "1e4e25e150f1f8f6be38c7c91d181f72ac0430f3",
       "type": "blob"
     },
-    "reason": "Require explicit per-file reviewer descriptions anchored to exact staged blob; no automated approvals.",
-    "reference": "katatank/audit.py and katatank/test_staged_manifest_review.py",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "dd5ad07f1fdd6205e371f8d37451de0aea8a0557",
+          "type": "blob"
+        },
+        "reason": "Require explicit per-file reviewer descriptions anchored to exact staged blob; no automated approvals.",
+        "reference": "katatank/audit.py and katatank/test_staged_manifest_review.py"
+      }
+    ],
+    "reason": "Allow only exact old independently frozen AGENTS blob restoration after explicit review; arbitrary root-level files remain prohibited",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/standalone_match_worker.py": {
@@ -6701,11 +7010,22 @@
   "katatank/test_duel_next_plan.py": {
     "object": {
       "mode": "100644",
-      "oid": "cc291581c24e6301d2c044138481ae2137a0c907",
+      "oid": "0240f3b7a02c75e2ed88c05d5969499b05d69650",
       "type": "blob"
     },
-    "reason": "Regression/negative-control test module test_duel_next_plan; test cases NextPlan, WindowContinuation. Inventory registration only, not a test verdict.",
-    "reference": "Added Tank adapter tests; katatank.duel_next_plan, katatank.duel_feedback; R63 committed source cc291581c24e6301d2c044138481ae2137a0c907",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "cc291581c24e6301d2c044138481ae2137a0c907",
+          "type": "blob"
+        },
+        "reason": "Regression/negative-control test module test_duel_next_plan; test cases NextPlan, WindowContinuation. Inventory registration only, not a test verdict.",
+        "reference": "Added Tank adapter tests; katatank.duel_next_plan, katatank.duel_feedback; R63 committed source cc291581c24e6301d2c044138481ae2137a0c907"
+      }
+    ],
+    "reason": "Three real positive and negative research backlog tests preserve prior verified runner behavior",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/test_duel_performance_cycle.py": {
@@ -7162,11 +7482,22 @@
   "katatank/test_staged_manifest_review.py": {
     "object": {
       "mode": "100644",
-      "oid": "25a347fb92f8780860f49a349944ee55d83262f2",
+      "oid": "ed459a49afb806e28c0d05d47d12d84b16c15b7c",
       "type": "blob"
     },
-    "reason": "Reject wrong Git object, unrelated staged changes and unreviewed descriptions while preserving earlier reasons.",
-    "reference": "katatank/staged_manifest_review.py",
+    "previous_reviews": [
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "25a347fb92f8780860f49a349944ee55d83262f2",
+          "type": "blob"
+        },
+        "reason": "Reject wrong Git object, unrelated staged changes and unreviewed descriptions while preserving earlier reasons.",
+        "reference": "katatank/staged_manifest_review.py"
+      }
+    ],
+    "reason": "Real positive exact frozen restoration and two negative arbitrary/additional root instructions",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/test_td_targets.py": {
@@ -7202,7 +7533,7 @@
   "katatank/trainer_step.py": {
     "object": {
       "mode": "100644",
-      "oid": "86d23d210418f346bdd657a88afad708e65b5df3",
+      "oid": "28f53bc3896a7ac32954e678f5f4faa636ed4394",
       "type": "blob"
     },
     "previous_reviews": [
@@ -7304,10 +7635,19 @@
         },
         "reason": "Record original PVT components for intact V2 outside extra-head profile",
         "reference": "Actual R119 equal-data 576-step telemetry, no loss algorithm change"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "86d23d210418f346bdd657a88afad708e65b5df3",
+          "type": "blob"
+        },
+        "reason": "Use original no_lr_warmup boolean in isolated original-PVT test and measure actual clip LR WD",
+        "reference": "Original train.py exact warmup schedule; R124 actual 576 steps and independent AST"
       }
     ],
-    "reason": "Use original no_lr_warmup boolean in isolated original-PVT test and measure actual clip LR WD",
-    "reference": "Original train.py exact warmup schedule; R124 actual 576 steps and independent AST",
+    "reason": "Explicit independently verified R137 receipt-bound own PVT scope, unchanged generic original optimization",
+    "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept",
     "status": "A"
   },
   "katatank/training_window.py": {

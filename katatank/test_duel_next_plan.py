@@ -47,3 +47,26 @@ class WindowContinuation(unittest.TestCase):
  def test_nonstandard_scope_never_masquerades_as_diagnostic(self):
   from katatank.duel_window_continuation import derive
   with self.assertRaisesRegex(ValueError,'different analysis scope'):derive('.',{'round_id':'near'})
+
+class PracticeRepairBacklog(unittest.TestCase):
+ def item(self,batch,key,description):
+  return dict(id=batch,receipt_sha256='1'*64,manifest_sha256='2'*64,scope='verified bounded practice evidence',may_promote=False,open=[dict(id=key,diagnosis=description,acceptance='An actual distinct matched repair')])
+ def test_all_open_diagnoses_retained_without_closing_primary(self):
+  from katatank.duel_next_plan import practice_repair_backlog
+  b={'receipt_sha256':'3'*64}
+  rows=[self.item('R1','NO_FIRE','early observed failure'),self.item('R2','NATIVE_OPPONENT_RESPONSE_COVERAGE','new observed native gap'),self.item('R3','NO_FIRE','later observed failure')]
+  x=practice_repair_backlog(rows,b)
+  self.assertEqual(x['basis'],b);self.assertEqual(x['source_observations'],3);self.assertEqual(x['open_count'],2)
+  self.assertFalse(x['auto_execute']);self.assertFalse(x['closes_main_queue']);self.assertTrue(x['requires_reviewed_recipe'])
+  n=next(t for t in x['tasks'] if t['id']=='NO_FIRE');self.assertEqual([v['diagnosis'] for v in n['history']],['early observed failure','later observed failure']);self.assertEqual(n['latest']['batch'],'R3');self.assertEqual(n['state'],'needs_reviewed_repair')
+ def test_missing_or_unverified_evidence_never_creates_task(self):
+  from katatank.duel_next_plan import practice_repair_backlog
+  x=self.item('R1','NO_FIRE','real')
+  for y in (dict(x,receipt_sha256='bad'),dict(x,may_promote=True),dict(x,open=[dict(id='NO_FIRE',diagnosis='',acceptance='a')])):
+   with self.assertRaises(ValueError):practice_repair_backlog([y],{})
+  with self.assertRaises(ValueError):practice_repair_backlog([x,x],{})
+ def test_later_observation_without_issue_does_not_close_it(self):
+  from katatank.duel_next_plan import practice_repair_backlog
+  x=self.item('R1','NO_FIRE','real');y=dict(self.item('R2','NO_FIRE','other'),open=[])
+  b=practice_repair_backlog([x,y],{})
+  self.assertEqual(b['open_count'],1);self.assertEqual(b['tasks'][0]['latest']['batch'],'R1')

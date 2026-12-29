@@ -55,7 +55,12 @@ def loss_parts(model,data,td,rows,*,auxiliary=False,trajectory_auxiliary=False,o
     from katago.train.metrics_pytorch import Metrics
     source=(data["schema"],data["source"])
     from katatank.policy_target_schema import SCHEMA as V2,OFF_POLICY_SCHEMA,OFF_RAW_SCHEMA,OFF_SOURCE,INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE,REFLECTED_SCHEMA,REFLECTED_SOURCE,COURSE80_SCHEMA,COURSE80_SOURCE,COURSE87_SCHEMA,COURSE87_SOURCE,COURSE92_SCHEMA,COURSE92_SOURCE,COURSE97_SCHEMA,COURSE97_SOURCE,validate_targets
-    processed=source in ((V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE),(INTEGRATED_SCHEMA,"simultaneous_marginal_search"),(CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE),(REFLECTED_SCHEMA,REFLECTED_SOURCE),(COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE),(COURSE97_SCHEMA,COURSE97_SOURCE))
+    from katatank.r137_conditioned_scope import SCHEMA as R137_SCHEMA,SOURCE as R137_SOURCE,MARKER as R137_MARKER,assert_bound as r137_bound
+    if R137_MARKER in data and source!=(R137_SCHEMA,R137_SOURCE):raise ValueError("R137 source relabeling")
+    if source==(R137_SCHEMA,R137_SOURCE):
+        if auxiliary or trajectory_auxiliary or optimistic or processed_player_soft or processed_joint_opponent:raise ValueError("R137 exclusive own PVT")
+        r137_bound(data,td,rows)
+    processed=source in ((R137_SCHEMA,R137_SOURCE),(V2,"simultaneous_marginal_search"),(OFF_POLICY_SCHEMA,OFF_SOURCE),(INTEGRATED_SCHEMA,"simultaneous_marginal_search"),(CONDITIONAL_SCHEMA,CONDITIONAL_SOURCE),(REFLECTED_SCHEMA,REFLECTED_SOURCE),(COURSE80_SCHEMA,COURSE80_SOURCE),(COURSE87_SCHEMA,COURSE87_SOURCE),(COURSE92_SCHEMA,COURSE92_SOURCE),(COURSE97_SCHEMA,COURSE97_SOURCE))
     # Soft-head evidence is scoped to the previous verified v2 profile; the
     # unified root collector may use it only after a separately tracked test.
     if type(processed_player_soft)!=bool or (processed_player_soft and (source[0] in (INTEGRATED_SCHEMA,CONDITIONAL_SCHEMA,REFLECTED_SCHEMA,COURSE80_SCHEMA,COURSE87_SCHEMA,COURSE92_SCHEMA) or not processed or auxiliary or trajectory_auxiliary or optimistic)):
@@ -210,6 +215,10 @@ class TrainerStep:
         import torch
         from katago.train.trainloop_helpers import clip_gradients_and_record
         if len(rows)!=self.batch_size:raise ValueError("fixed batch size")
+        from katatank.r137_conditioned_scope import SCHEMA as R137_SCHEMA,SOURCE as R137_SOURCE,MARKER as R137_MARKER,before_step as r137_before,after_step as r137_after
+        is_r137=(data.get("schema"),data.get("source"))==(R137_SCHEMA,R137_SOURCE)
+        if R137_MARKER in data and not is_r137:raise ValueError("R137 source relabeling")
+        if is_r137:r137_before(self,data,td,rows,timing_batch)
         from katatank.registered_course import binding,profile,source_metadata,exact_source
         course_schema="katatank-r80-conditional-course16-pvt-v1"
         course=data.get("schema") in (course_schema,"katatank-r87-verified-egocentric-course16-pvt-v1","katatank-r92-two-source-conditional-course16-pvt-v1","katatank-r97-r92-processed-player-soft-pvt-v1") or source_metadata(data)
@@ -277,8 +286,9 @@ class TrainerStep:
         if self.registered_course is not None:
             from katatank.registered_mechanics import update_live
             update_live(self)
+        if is_r137:r137_after(self)
         result={"loss_sum":float(loss.detach()),"samples":self.state["global_step_samples"],"lookahead_counter":self.env["lookahead_counter"]}
-        if self.registered_course is not None or data.get("schema") in ("katatank-search-policy-target-v2","katatank-r75-conditional-pvt-v1","katatank-r78-stored-policy-reflection-v1","katatank-r80-conditional-course16-pvt-v1"):
+        if is_r137 or self.registered_course is not None or data.get("schema") in ("katatank-search-policy-target-v2","katatank-r75-conditional-pvt-v1","katatank-r78-stored-policy-reflection-v1","katatank-r80-conditional-course16-pvt-v1"):
             result.update(policy_loss_sum=float(parts[0].detach()),value_loss_sum=float(parts[1].detach()),td_loss_sum=float(parts[2].detach()))
         if self.registered_course=="katatank-r97-r92-processed-player-soft-pvt-v1":
             if len(parts)!=4:raise RuntimeError("R97 exact four objective parts")

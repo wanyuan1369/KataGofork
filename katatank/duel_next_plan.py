@@ -22,6 +22,37 @@ def basis(store):
   avail=sorted((k for k,v in q['issues'].items() if v['state'] in ('open','unknown')),key=lambda k:(q['issues'][k]['priority'],k))
   if set(avail)!=set(z['next']) or len(avail)!=len(z['next']):raise ValueError('queue open list mismatch')
   return q,avail,dict(parent=rid,revision=q['revision'],receipt_sha256=H(raw),review_sha256=review_sha)
+def practice_repair_backlog(observed,context):
+ """Derive actionable reviewed-repair requests from verified side evidence.
+
+ Receipt observations are explicitly nonpromoting. Their open issues cannot
+ close an accepted main-queue task or authorize a new command. Preserve every
+ earlier diagnosis even when a newer one changes the concrete acceptance.
+ """
+ tasks={};batches=set()
+ for item in observed:
+  batch=item.get('id');receipt=item.get('receipt_sha256');manifest=item.get('manifest_sha256')
+  if not isinstance(batch,str) or not re.fullmatch('[A-Za-z0-9-]{1,50}',batch) or batch in batches or item.get('may_promote') is not False:
+   raise ValueError('unbound or duplicate nonpromoting observation')
+  if not all(isinstance(x,str) and re.fullmatch('[0-9a-f]{64}',x) for x in (receipt,manifest)):
+   raise ValueError('nonpromoting repair requires exact observation evidence hashes')
+  batches.add(batch);issues=set()
+  for row in item['open']:
+   key=row.get('id')
+   if not isinstance(key,str) or not re.fullmatch('[A-Z][A-Z0-9_]{1,100}',key) or key in issues or set(row)!={'id','diagnosis','acceptance'}:
+    raise ValueError('invalid/doubled nonpromoting open issue')
+   if not all(isinstance(row[k],str) and row[k].strip() for k in ('diagnosis','acceptance')):
+    raise ValueError('nonpromoting issue missing concrete diagnosis or acceptance')
+   issues.add(key)
+   ev=dict(batch=batch,receipt_sha256=receipt,manifest_sha256=manifest,scope=item['scope'],diagnosis=row['diagnosis'],acceptance=row['acceptance'])
+   entry=tasks.setdefault(key,dict(id=key,state='needs_reviewed_repair',may_promote=False,history=[]))
+   entry['history'].append(ev)
+   entry['latest']=ev
+ # Stable ordered IDs for human/agent review, not an inferred execution priority.
+ # Main queue/recipe runners remain separately authorized; none of these is an
+ # executable recipe only because a diagnostic produced it.
+ return dict(schema='katatank-practice-repair-backlog-v1',basis=context,source_observations=len(observed),open_count=len(tasks),tasks=[tasks[k] for k in sorted(tasks)],auto_execute=False,requires_reviewed_recipe=True,closes_main_queue=False)
+
 def plan(store,catalog):
  cp=Path(catalog).resolve();c=json.loads(cp.read_bytes());root=cp.parent
  if c.get('schema')!='katatank-reviewed-recipe-catalog-v1' or not isinstance(c.get('recipes'),list):raise ValueError('unreviewed catalog format')
@@ -71,6 +102,7 @@ def plan(store,catalog):
    observed=current(root,context['receipt_sha256'])
    if context['receipt_sha256']=='557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa' and not observed:raise ValueError('missing reviewed development receipt')
    result['nonpromoting_practice_observations']=observed
+   result['research_repair_backlog']=practice_repair_backlog(observed,context)
    for task in result['tasks']:
     if task['id'] in ('NO_FIRE','NO_WINDOW','NN_ONLY_FIRE','NATIVE_WINS'):
      task['practice_requirements']=[dict(batch=x['id'],receipt_sha256=x['receipt_sha256'],open=[u['id'] for u in x['open']]) for x in observed]
