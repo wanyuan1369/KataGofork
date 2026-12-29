@@ -400,15 +400,15 @@
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R185.json",
+      "immutable_round": "katatank/rounds/R189.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
       "revision": 5,
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
-      "side_observations": 98,
-      "next_review": "r185-ninetyeight-next.json (actual 75 open research tasks, no auto deployment)",
+      "side_observations": 100,
+      "next_review": "r189-onehundred-next.json (actual 76 open research tasks, no auto deployment)",
       "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md"
     },
     "constraints": [
@@ -417,7 +417,7 @@
     ],
     "round_end": "R159 actual paired original terminal training and independently disclosed new ordinary assessment still completely fail. No default action-grid or experimental execution adoption; R160+ separate real ongoing stronger raw-response research remains pending independent complete admission.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R185.json",
+    "latest_evidence_ledger": "katatank/rounds/R189.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -565,8 +565,8 @@
         0
       ],
       "R158共同严格有效": 0,
-      "side_receipts": 98,
-      "research_open": 75,
+      "side_receipts": 100,
+      "research_open": 76,
       "external_controller_approved": false,
       "live": "BLOCKED",
       "R160_actual_full_games": 16,
@@ -638,8 +638,22 @@
       "R180_low_overhead_calls": 15,
       "R181_first_start_failure_zeros": 2,
       "R181_registered_new_keys": 32,
-      "R181_new_completed_strength": "not included in this checkpoint",
-      "R183_R184_R186_full_producer_scope": "pending independent typed optimization evidence"
+      "R181_new_completed_strength": "first4 natural, 4 losses zero fire; no strict valid",
+      "R183_R184_R186_full_producer_scope": "R184/R186 typed independently verified as defined, no default merge or old deadline rewrite",
+      "R184_actual_own_callbacks": 14704,
+      "R184_actual_short_bools": 1426288,
+      "R184_actual_own_positive_independent": 36,
+      "R184_new_wall_over100": 34,
+      "R186_actual_enemy_callbacks": 14704,
+      "R186_actual_positive_independent": 263,
+      "R186_new_wall_over100": 23,
+      "R186_actual_new_wall_peak_ms": 413.033459,
+      "R181_v3_first4_natural": 4,
+      "R181_v3_first4_loss": 4,
+      "R181_v3_first4_strict_valid": 0,
+      "R181_v3_first4_own_shots": 0,
+      "R181_v3_first4_distinct_tracks": 2,
+      "R181_v3_snapshot_pending": 28
     },
     "current_actionable_tasks": [
       {
@@ -675,8 +689,8 @@
       {
         "status": "open",
         "id": "FIRST_COMBAT_DEADLINE",
-        "diagnosis": "Actual uninstrumented replay on fixed original slow/control calls and low-overhead stage clocks find own short certificate45-test aggregate21–65ms vs actual NN3–4ms; enemy finite candidate loop38–85ms plus mask8–34ms. Different host allows many old calls under100, some actual CPU slow; one control residual unexplained. Existing decisions and old timeout judgments unchanged.",
-        "acceptance": "Separate exact single-variable optimizations for own V3 certificate and own raw opponent finite candidate loop. Preserve every original check, legality, arithmetic/iteration order and complete proof; store both raw result objects, five arrays and actual logits, independent boundary fixtures/hidden twins. Compare full315 fixed historical calls and then every14704 original public root, AB/BA actual CPU/wall/cold; reject any difference, no revised historical wins or deadline guarantee."
+        "diagnosis": "Own exact historical candidate123 to34 and enemy47 to23 new warm wall calls >100; enemy peak rises315.609 to413.033; original184 untouched. Need actual end-to-end combined interaction, cold and latency tail.",
+        "acceptance": "R187 fixed315 mixed own/opponent four-arm combination with all original proofs/features/masks/logits/value/actions and boundaries/hidden twins equal, explicit separate artifact, independent recheck; only then fixed full new natural standard Baby evaluation exact identity and all original timing validity. No retroactive adjudication or guarantee."
       },
       {
         "status": "open",
@@ -1139,6 +1153,12 @@
         "id": "TIMED_ZONE_WALL_ROUTE",
         "diagnosis": "Actual standard loss: 825 roots stationary behind corner, 824 chose idle, predictable future zone death. Late 91 four-frame counterfactual samples only final margin improvement and no HP save. Shortest path alone loses one HP; all late timed-grid roots fail finite constraints; four earlier fixed times actual neutral original-C arrival in152 frames and held full HP through4740.",
         "acceptance": "Generate independent fresh wall-rich timed-zone course with real responding own rival and unchanged V3/original root-search/TD, no history labels. Demonstrate early physical escape and actual active improvement with full terminal/time evidence; no universal guarantee or passive survival called victory."
+      },
+      {
+        "status": "open",
+        "id": "COURSE_REACH_BEFORE_INJURY",
+        "diagnosis": "Four actual losses/zero shots; original once at tick696/60 consumed without short-cert witness, no macro and paired policies identical. No general reachability theorem. Two other independent trajectories, not four independent games.",
+        "acceptance": "Complete fixed32 denominator without midrun rule changes; separately registered R188 finite first preinjury 288/178/112 thresholds, explicit missing triggers and budget, actual full original C candidate/mask/geometry diagnostics. Only later new complete active course outcomes and independently admitted meaningful nonduplicate PVT/TD, strict evaluation."
       }
     ],
     "constraint_migration": "Root AGENTS.md restored exact independent original frozen object; ten additive 2P lines preserved verbatim in required_resume_constraints, still apply along with original AGENTS. New document needs independent path review."

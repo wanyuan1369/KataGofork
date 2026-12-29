@@ -513,7 +513,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "1e60f542312beb8a216b2a8a4123229b76710ba7",
+      "oid": "f6c13fcfa2eb44f59e83f311490a0c8e9deaac5c",
       "type": "blob"
     },
     "previous_reviews": [
@@ -813,10 +813,19 @@
         },
         "reason": "Bind actual side-observation queue and preserve all unresolved tasks",
         "reference": "92 side receipts and 75 true open tasks; old private exact S7Q4 revision5"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "1e60f542312beb8a216b2a8a4123229b76710ba7",
+          "type": "blob"
+        },
+        "reason": "Advance exact immutable fact queue/pointer without deployment",
+        "reference": "98 side receipts/75 open, S7Q4 revision5 preserved"
       }
     ],
-    "reason": "Advance exact immutable fact queue/pointer without deployment",
-    "reference": "98 side receipts/75 open, S7Q4 revision5 preserved",
+    "reason": "Record actual R184/R186 complete historical scope and R181 first-four failures; preserved queue revision and no promotion.",
+    "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -987,6 +996,16 @@
     },
     "reason": "Describe actual localized terminal root result, strict cache failure/recovery, paired runtime failure/diagnosis, startup and pending results",
     "reference": "R178/R182/R177/R180/R179 source data/R181 actual zero-root case",
+    "status": "A"
+  },
+  "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "705ff97e53880bd19d91c79ffaedf43c6586634f",
+      "type": "blob"
+    },
+    "reason": "Human readable evidence boundaries, actual timings and four lost natural courses; no opponent copy or old score rerating.",
+    "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -3686,6 +3705,16 @@
     "reference": "184 original timeouts/315 real re-calls/15 limited top-level actual clocks",
     "status": "A"
   },
+  "katatank/duel_r181_course_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "6c7427ff2873ba2020f43c873937cfa5072578cc",
+      "type": "blob"
+    },
+    "reason": "Nonpromoting receipt verify first four fixed natural source and archive, raw root records and independent C/PVT/TD scope, duplicate paths and strict invalidity.",
+    "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md",
+    "status": "A"
+  },
   "katatank/duel_r181_startup_receipt.py": {
     "object": {
       "mode": "100644",
@@ -3704,6 +3733,16 @@
     },
     "reason": "Verify real strict cache failure, recovered historical binary identity, actual new complete natural10 and54 same-key cache references",
     "reference": "exact file/typed rows/new complete tape citation and original64 macro labels; no new game count inflation",
+    "status": "A"
+  },
+  "katatank/duel_r184_r186_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "fede2c8d3b4f1ec5898e99e36008f13b9750ad20",
+      "type": "blob"
+    },
+    "reason": "Nonpromoting independently bound full older game callbacks and positive proof scope with actual clock tails; no altered mechanics/rerating.",
+    "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md",
     "status": "A"
   },
   "katatank/duel_r63_diagnose.py": {
@@ -4826,7 +4865,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "a80689d2a61c8855048e07b464258f0fbccf1200",
+      "oid": "838fc84a29d1bf809915bccd0cdde6337e8ab7c3",
       "type": "blob"
     },
     "previous_reviews": [
@@ -5126,10 +5165,19 @@
         },
         "reason": "Type three new actual nonpromoting review schemas and current queue integration",
         "reference": "No promotion; source-bound actual nonpromotion evidence"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "a80689d2a61c8855048e07b464258f0fbccf1200",
+          "type": "blob"
+        },
+        "reason": "Register six new typed nonpromoting facts into actual next-work queue",
+        "reference": "no default strategy/learner deployment or automatic code repair"
       }
     ],
-    "reason": "Register six new typed nonpromoting facts into actual next-work queue",
-    "reference": "no default strategy/learner deployment or automatic code repair",
+    "reason": "Explicitly register only the two new typed evidence handlers, no generic promotion or automatic strategy modifications.",
+    "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -6324,7 +6372,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "41fdc3eef1779318418afc199008ed60fa937181",
+      "oid": "741a36ac5c884ef100d76e0293585e2f8b5e6024",
       "type": "blob"
     },
     "previous_reviews": [
@@ -6633,10 +6681,19 @@
         },
         "reason": "Advance verified exact immutable public round R179 pointer",
         "reference": "Resume and full historical hash audit"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "41fdc3eef1779318418afc199008ed60fa937181",
+          "type": "blob"
+        },
+        "reason": "Advance immutable R185 chain pointer with same actual private S7Q4 receipt",
+        "reference": "full chain audit passed"
       }
     ],
-    "reason": "Advance immutable R185 chain pointer with same actual private S7Q4 receipt",
-    "reference": "full chain audit passed",
+    "reason": "Advance immutable pointer to verified R189 evidence without changing previous receipts or main queue revision.",
+    "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -6788,6 +6845,16 @@
     },
     "reason": "Add exact current evidence hashes and original pending registries, preserve old rounds and unresolved scopes",
     "reference": "2791 actual artifact references, prior CI fail with actual upstream diff",
+    "status": "A"
+  },
+  "katatank/rounds/R189.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "eea5c5cde4132c23b7e7c1d02026f020e14ea802",
+      "type": "blob"
+    },
+    "reason": "Immutable actual 537 evidence hashes and typed facts tied to current private queue and separate real CI; save unresolved tasks.",
+    "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -7766,7 +7833,7 @@
   "katatank/test_duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "9ade6fa2cb14de7040145a107b9c3fd6021f65a5",
+      "oid": "a75ff2950d557e554044462b23baa66a2b899b20",
       "type": "blob"
     },
     "previous_reviews": [
@@ -7814,10 +7881,19 @@
         },
         "reason": "Extend wrong-parent/artifact mutation negative checks for actual new handlers",
         "reference": "Exact CI unit command 291 passed"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "9ade6fa2cb14de7040145a107b9c3fd6021f65a5",
+          "type": "blob"
+        },
+        "reason": "Add wrong-parent/file-mutation negative controls for all six new actual schema handlers",
+        "reference": "current exact CI list291 successful"
       }
     ],
-    "reason": "Add wrong-parent/file-mutation negative controls for all six new actual schema handlers",
-    "reference": "current exact CI list291 successful",
+    "reason": "Add both new typed schemas to wrong-parent, changed-hash and unsafe-path negative controls.",
+    "reference": "katatank/R189_COMPLETE_HISTORICAL_PERFORMANCE_AND_COURSE_FACTS.zh.md",
     "status": "A"
   },
   "katatank/test_duel_round.py": {
