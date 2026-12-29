@@ -1,0 +1,19 @@
+{
+  "schema": "R203-exact-research-source-archive-v1",
+  "scope": "Exact private-execution research implementations copied byte-for-byte. Public checks validate these hashes and summary arithmetic only, not source data/physical replay, external sign-off or deployment. Private evidence is not in Git.",
+  "source_sha256": {
+    "aggregate.py": "4786b4974c3d981b29e6bf8e4c8211c677ee5322f12f3bbc536eb07cc2cbadb5",
+    "approval_chain_check.py": "351a64e336f4e8821ce93f17d19100dd018d9a6202eff3f45b76d4d4d534446a",
+    "next.py": "c092fc4c93ac852875f5b1f299adfb3833c3077e9fa75dadc0d0864c223b5e19",
+    "diagnose.py": "71331432ae2e859f3bec19f6deeaa0c7b9e9c3468f64edd46567f296b017cf08",
+    "geometry_summary.py": "b592db0200732f074497e06db880ce10833a7203c5367b99d28a09a06102517b",
+    "independent_geometry_check.py": "a65f4f6e2e24b018b44a46d3acd69854e8aa7d936b2e1df92eb0d275b85d2653",
+    "independent_final_check.py": "592288d98f8a21609d22dace95f0848de0d24fa8fcbfd18489e03b4516064753",
+    "independent_funnel_check.py": "e4f64dd29ef1ea2701aeb2bd81b5944ce96f2bdc29133480b4084d04ffd7939a"
+  },
+  "original_learning_source_commit": "c3e343fcc13ecf7ef29aaa11aa3cc06452e04866",
+  "original_learning_source_tree": "e3ae178d230f45445fad310596f68cade57378cd",
+  "registration_sha256": "462be8876a74fd2d9386d8e86b2951080ffa4ba2dc2aea10d649c506463d5ba8",
+  "gate_sha256": "877c4d16aa002d813fe844523bd3e5dc50e09cd49e62e2fa2dc93acef1e7aba2",
+  "gate_detail_sha256": "9ba008aaf1c0f0100fdb5d2f2497062e4d797ca0b3c00a75855be000b20ed32b"
+}

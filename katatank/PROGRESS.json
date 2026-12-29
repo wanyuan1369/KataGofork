@@ -383,6 +383,299 @@
         },
         "train_rows": 128,
         "fixture_only": true
+      },
+      "R203_fixed48_failed_teacher_course": {
+        "facts": {
+          "scope": "2P own offline responsive training course; not Baby or deployment",
+          "games": 48,
+          "registered_games": 48,
+          "unique_owned_rows": 4745,
+          "independent_physical_games": 48,
+          "original_physical_frames": 18862,
+          "actual_search_children": 11628,
+          "beam_structure_edges": 674826,
+          "independent_beam_physical_edges": 55516,
+          "by_mode": {
+            "control": {
+              "clean_active": 4,
+              "draws": 0,
+              "games": 24,
+              "losses": 20,
+              "own_hits": 13,
+              "own_reflection_injury": 0,
+              "own_shots": 13,
+              "owned_rows": 2538,
+              "positive_clean_fire_rows": 21,
+              "positive_clean_games": 4,
+              "response_over100": 0,
+              "search_over100": 790,
+              "strict_preinjury_hit_roots": 6,
+              "strong_clean_active": 3,
+              "wins": 4
+            },
+            "guide": {
+              "clean_active": 7,
+              "draws": 0,
+              "games": 24,
+              "losses": 16,
+              "own_hits": 24,
+              "own_reflection_injury": 0,
+              "own_shots": 24,
+              "owned_rows": 2207,
+              "positive_clean_fire_rows": 38,
+              "positive_clean_games": 7,
+              "response_over100": 0,
+              "search_over100": 711,
+              "strict_preinjury_hit_roots": 22,
+              "strong_clean_active": 7,
+              "wins": 8
+            }
+          },
+          "teacher_facts": {
+            "layouts": 4,
+            "net_extra_clean_active": 3,
+            "own_reflection_injury": 0,
+            "positive_clean_fire_rows": 38,
+            "positive_games": 7,
+            "strict_preinjury_hits": 22,
+            "strong_extra_clean_active": 4
+          },
+          "layout_net_clean": [
+            -1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "fixed_teacher_thresholds": {
+            "net_extra_clean_active": 4,
+            "layouts": 3,
+            "strong_extra_clean_active": 1,
+            "positive_clean_fire_rows": 32,
+            "positive_games": 4,
+            "strict_preinjury_hits": 8,
+            "own_reflection_injury": 0
+          },
+          "teacher_checks": {
+            "layouts": true,
+            "net_extra_clean_active": false,
+            "own_reflection_injury": true,
+            "positive_clean_fire_rows": true,
+            "positive_games": true,
+            "strict_preinjury_hits": true,
+            "strong_extra_clean_active": true
+          },
+          "teacher_status": "FAIL",
+          "approval_chain_status": "FAIL",
+          "training_admission": false,
+          "writer_executed": false,
+          "optimizer_authorized": false,
+          "optimizer_steps": 0,
+          "auto_deploy": false,
+          "new_Baby_games": 0,
+          "official_submissions": 0,
+          "strict_deployment_valid_games": 0,
+          "teacher_decisions_over100": 1501,
+          "opponent_response_over100": 0
+        },
+        "diagnosis": {
+          "scope": "Exact old action tapes, original C replay and independent row/trace audit; post-divergence comparisons are associations, not causal claims. No new match or labels.",
+          "roots": 4745,
+          "battle": 4025,
+          "funnel": {
+            "preparation": 720,
+            "battle_no_legal_V3_fire": 3929,
+            "fire_visit_not_selected": 11,
+            "legal_no_fire_visit": 30,
+            "emitted_hit": 37,
+            "selected_fire_not_emitted": 18
+          },
+          "no_emission": {
+            "cooldown_all_frames": 18
+          },
+          "actual_emission": 37,
+          "actual_hits": 37,
+          "strict_hit_roots": 28,
+          "close_without_legal_fire": 2349,
+          "wall_projection_frames": 0,
+          "raw_value_terminal_contrast": {
+            "0": {
+              "roots": 3292,
+              "raw_positive": 3288,
+              "search_wl_positive": 3254
+            },
+            "100": {
+              "roots": 1453,
+              "raw_positive": 1453,
+              "search_wl_positive": 1453
+            }
+          },
+          "paired": {
+            "pairs": 24,
+            "same_before_state_roots": 463,
+            "common_ticks": 1719,
+            "pairs_action_diverged": 24,
+            "pairs_state_diverged": 24,
+            "same_state_action_or_fire_visit_diff": 24
+          },
+          "full_battle_hint_behavior": {
+            "control": {
+              "battle": 2178,
+              "full": 560,
+              "full_multi_visit": 560,
+              "full_hint_visited": 177,
+              "full_hint_chosen": 18,
+              "raw_positive": 2538,
+              "positive_clean_fire_rows": 21,
+              "close_without_legal_fire": 1184,
+              "actual_battle_initial_types": {
+                "cruiser": 20,
+                "barrage": 2,
+                "heavy": 1,
+                "assault": 1
+              }
+            },
+            "guide": {
+              "battle": 1847,
+              "full": 503,
+              "full_multi_visit": 503,
+              "full_hint_visited": 503,
+              "full_hint_chosen": 499,
+              "raw_positive": 2203,
+              "positive_clean_fire_rows": 38,
+              "close_without_legal_fire": 1165,
+              "actual_battle_initial_types": {
+                "cruiser": 20,
+                "barrage": 2,
+                "heavy": 1,
+                "assault": 1
+              }
+            }
+          },
+          "geometry": {
+            "control-old": {
+              "battle": 233,
+              "legal_fire": 6,
+              "actual_hits": 3,
+              "preinjury_legal": 0,
+              "strict_hits": 0,
+              "clean": 1,
+              "first_injury_median_among_injured": 104.0,
+              "median_geometry": {
+                "distance": 86.68168644885657,
+                "heading_error": 1.2511037350936784,
+                "enemy_heading_error": 0.09209553592982189,
+                "own_path_speed": 119.99999999999973,
+                "enemy_path_speed": 164.99999999999974,
+                "relative_radial_closing_speed": 68.19231733039445,
+                "own_radial_contribution": -17.45512616240987,
+                "enemy_radial_contribution": 163.10707043550195
+              },
+              "median_preinjury": {
+                "distance": 127.71849066064071,
+                "heading_error": 0.9784309512015363,
+                "enemy_heading_error": 0.0798929671506854,
+                "own_path_speed": 119.99999999999984,
+                "enemy_path_speed": 165.00000000000006,
+                "relative_radial_closing_speed": 110.13988954220466,
+                "own_radial_contribution": -52.29158813683853,
+                "enemy_radial_contribution": 164.49436218718247
+              }
+            },
+            "guide-old": {
+              "battle": 377,
+              "legal_fire": 5,
+              "actual_hits": 1,
+              "preinjury_legal": 4,
+              "strict_hits": 1,
+              "clean": 0,
+              "first_injury_median_among_injured": 100.0,
+              "median_geometry": {
+                "distance": 62.547886970744315,
+                "heading_error": 0.9899999999999999,
+                "enemy_heading_error": 0.09881052274108838,
+                "own_path_speed": 119.99999999999974,
+                "enemy_path_speed": 164.99999999999926,
+                "relative_radial_closing_speed": 48.506647325777514,
+                "own_radial_contribution": -42.35298531483423,
+                "enemy_radial_contribution": 118.80728287738492
+              },
+              "median_preinjury": {
+                "distance": 67.0834703403509,
+                "heading_error": 0.9401796632535637,
+                "enemy_heading_error": 0.08304941032282454,
+                "own_path_speed": 119.99999999999972,
+                "enemy_path_speed": 164.99999999999955,
+                "relative_radial_closing_speed": 54.061904713178635,
+                "own_radial_contribution": -42.04487890712343,
+                "enemy_radial_contribution": 148.58228890327746
+              }
+            },
+            "control-strong": {
+              "battle": 1945,
+              "legal_fire": 31,
+              "actual_hits": 10,
+              "preinjury_legal": 21,
+              "strict_hits": 6,
+              "clean": 3,
+              "first_injury_median_among_injured": 678.0,
+              "median_geometry": {
+                "distance": 106.71959171789308,
+                "heading_error": 1.566690319833144,
+                "enemy_heading_error": 0.049456117076768245,
+                "own_path_speed": 119.9999999999998,
+                "enemy_path_speed": 0.0,
+                "relative_radial_closing_speed": 4.0190346360896,
+                "own_radial_contribution": 0.0,
+                "enemy_radial_contribution": 0.0
+              },
+              "median_preinjury": {
+                "distance": 108.77022681918724,
+                "heading_error": 1.554857344613528,
+                "enemy_heading_error": 0.04858470340749354,
+                "own_path_speed": 119.99999999999982,
+                "enemy_path_speed": 0.0,
+                "relative_radial_closing_speed": 4.9381079637799985,
+                "own_radial_contribution": 0.0,
+                "enemy_radial_contribution": 0.0
+              }
+            },
+            "guide-strong": {
+              "battle": 1470,
+              "legal_fire": 54,
+              "actual_hits": 23,
+              "preinjury_legal": 51,
+              "strict_hits": 21,
+              "clean": 7,
+              "first_injury_median_among_injured": 284,
+              "median_geometry": {
+                "distance": 98.51163196998326,
+                "heading_error": 1.3885333362337144,
+                "enemy_heading_error": 0.0742391962551121,
+                "own_path_speed": 119.99999999999984,
+                "enemy_path_speed": 0.0,
+                "relative_radial_closing_speed": 1.4691974253519646,
+                "own_radial_contribution": 3.889460393687818,
+                "enemy_radial_contribution": 0.0
+              },
+              "median_preinjury": {
+                "distance": 106.78171819997621,
+                "heading_error": 1.3485804520610514,
+                "enemy_heading_error": 0.069259319845874,
+                "own_path_speed": 119.99999999999987,
+                "enemy_path_speed": 0.0,
+                "relative_radial_closing_speed": 1.4691974253519646,
+                "own_radial_contribution": 4.679171554877781,
+                "enemy_radial_contribution": 0.0
+              }
+            }
+          },
+          "all_original_hit_birth_same_frame": 37,
+          "source_repair_target": "Safely reach the first legal attack window against both fast pursuing and often stationary own responsive opponents; do not enlarge certificate by assertion. Gate failed by old opponent net -1 despite strong net +4. Next proposed pre-registration only; no new experiment approved.",
+          "legal_policy_note": "Stored raw_policy is already legal-masked; unmasked fire preference not available."
+        },
+        "release": "BLOCKED"
       }
     },
     "blockers": [
@@ -393,14 +686,15 @@
       "Upstream SHA differs. Same-owner controller/static analysis is not third-party certification.",
       "Earlier S0/S1/S2 training was done during development, not from proven clean GitHub source. Earlier NPZ marginals lack full joint-root transcript. Do not retroactively call a historical run verified from a later frozen revision.",
       "2P action grid has 30 battle actions + 7 prep, observation is lossy 19x19; compare continuous action support vs credit assignment and input resolution on development, not on blind.",
-      "All 751 sparring return targets were loss. Search alone did not fix this. New development requires positive and negative ground truth from genuine games and multiple strength levels."
+      "All 751 sparring return targets were loss. Search alone did not fix this. New development requires positive and negative ground truth from genuine games and multiple strength levels.",
+      "R203 exact teacher course net active gain +3<+4. Dual evidence gate and post-course feedback fail closed, no writer/optimizer. Old R202 history 11 missing explicitly; full historical observation planner not restored."
     ],
-    "next": "R160 one actual synthetic own offline active win (all16 strict-invalid); R166 two related paired contrasts same prior course, R167 both actual terminal-V arms trained but strength not yet verified; R174 corrected 45 finite motion arms, no new natural wins or Baby.",
+    "next": "R203 fixed48 fully native-C replayed own course, 4745 roots. Guide raw8/24 vs control4/24; clean7 vs4, net+3<+4, both gates FAIL. 3929/4025 battle roots no V3 fire window; 37 emitted and all hit, 18 cooldown blocks, zero self reflection. Independent geometry and cohort stratification completed. No writer/optimizer/Baby/official submissions; next candidate prereg only. Historical R202 59/70 recovered, 11 missing, old observation planner not restored.",
     "failure_repaired": "First sparring save failed: tank_config_name is not retained in the trainer object. Fixed by reading the verified base checkpoint and preserving opponent map history in both player-specific and generic split fields. Reanalysed the four existing tapes rather than counting new matches.",
     "next_round_protocol": {
-      "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
+      "entry": "In recovered private research workspace run the frozen post-course next.py on exact actual gate/chain/external anchors; public source copies in katatank/r203_final_research_source; no automatic writer or learner.",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R202.json",
+      "immutable_round": "katatank/rounds/R203.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
@@ -408,16 +702,18 @@
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
       "side_observations": 120,
-      "next_review": "r202-onehundredtwenty-next.json (actual 78 open tasks, no deployment)",
-      "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md"
+      "next_review": "R203 final48-next (FAIL; actual diagnostic completed); R202 old 120 index unavailable, new recovery append plus R203 separate current nonpromoting evidence.",
+      "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md",
+      "historical_prior_entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
+      "side_observations_currently_verified": false
     },
     "constraints": [
       "Game: user allows public high-level references and limited, documented initial parameters. No copying or retuning Baby code/logic/weights. None of its parameters were used here.",
       "Zero self-projectile damage AND nonzero genuine native opponent offense. Development promotion also needs repeatable wins on multiple maps/seats, no fallback/timeout, separately locked blind maps and independent approval."
     ],
-    "round_end": "R159 actual paired original terminal training and independently disclosed new ordinary assessment still completely fail. No default action-grid or experimental execution adoption; R160+ separate real ongoing stronger raw-response research remains pending independent complete admission.",
+    "round_end": "R203 fixed48 fully native-C replayed own course, 4745 roots. Guide raw8/24 vs control4/24; clean7 vs4, net+3<+4, both gates FAIL. 3929/4025 battle roots no V3 fire window; 37 emitted and all hit, 18 cooldown blocks, zero self reflection. Independent geometry and cohort stratification completed. No writer/optimizer/Baby/official submissions; next candidate prereg only. Historical R202 59/70 recovered, 11 missing, old observation planner not restored.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R202.json",
+    "latest_evidence_ledger": "katatank/rounds/R203.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -529,7 +825,7 @@
       }
     ],
     "current_evidence": {
-      "ledger": "katatank/rounds/R159.json",
+      "ledger": "katatank/rounds/R203.json",
       "release": "BLOCKED",
       "new_native_Baby_matches": 0,
       "R148_optional_action_count": 97,
@@ -896,7 +1192,17 @@
       "R203_course_independent_technical": "3e8a49292529e7169832ebccd60cd3751ffcf93caedf7111dfdbd430c08141b9",
       "R203_course_registered": 48,
       "R203_course_stage0_only_approval": "e870a78133fe544beaf33512ef420318c34ddf49b00a0697de74a3a1a9daffc8",
-      "R202_direction": "All six natural course batches sequential only after actual verified archive/retrieval and per-stage original-C independent review, teacher true clean-active/fire/strict-before-injury/no-self gates and original all48 writer-selected guide useful-fire coverage before training. Retain every failed/partial/unstarted key and no original safety relax. No held map access or Baby copying. Separate optional value projection causal experiment only later, not current guide."
+      "R202_direction": "All six natural course batches sequential only after actual verified archive/retrieval and per-stage original-C independent review, teacher true clean-active/fire/strict-before-injury/no-self gates and original all48 writer-selected guide useful-fire coverage before training. Retain every failed/partial/unstarted key and no original safety relax. No held map access or Baby copying. Separate optional value projection causal experiment only later, not current guide.",
+      "R203_actual_course_games": 48,
+      "R203_owned_rows": 4745,
+      "R203_net_clean_gain": 3,
+      "R203_teacher_FAIL": true,
+      "R203_actual_diagnostic": true,
+      "R203_writer_executed": false,
+      "R203_new_Baby_matches": 0,
+      "R202_prior_private_recovered": 59,
+      "R202_prior_private_missing": 11,
+      "old_observation_planner_recovered": false
     },
     "current_actionable_tasks": [
       {
@@ -1412,8 +1718,14 @@
       {
         "status": "open",
         "id": "ORIGINAL_LIVE_GENERATION_LEARNING",
-        "diagnosis": "Actual independent technical guide/control source and true fixtures registered after verified sparse attack/value findings, no full new course outcome yet.",
-        "acceptance": "Execute all six fixed batches only sequential actual archive+retrieval and independent per-stage verification. All48 must finish and pass predeclared actual net clean-active across layouts/strong, real positive fire/strict-preinjury hit and zero own reflected injury gates; writer selected genuine guide clean-fire coverage before any training. Stop failed/unstarted explicitly without adjusting thresholds or copying opponent."
+        "diagnosis": "R203 full fixed48 original C and independent per-stage/dual evidence complete; clean guide7/control4 net+3 below +4 only. 96 legal fire/4025 battle, 37 actual shots all hit, 18 cooldown blocks; useful course source, no writer/no optimizer. Original terminal value calibration remains unresolved (3288/3292 losing rows raw WL positive).",
+        "acceptance": "Use R203 exact post-failure diagnostics and new single-factor preregistration; retain all failed outcomes, do not alter frozen gate or promote. Separate value calibration proposal requires real labels and independent new evaluation. No Baby copy/site submission."
+      },
+      {
+        "status": "open",
+        "id": "R203_CERTIFICATE_FIRST_WINDOW_AND_HINT_MISMATCH_AUDIT",
+        "diagnosis": "48 offline curriculum games failed exact net active gate +3<4. 3929/4025 battle roots lacked V3 legal fire; 2349 were within 112; all 37 actual shots hit, 18 blocked solely by cooldown. Strong own responder guide net+4 but older fast pursuer net-1. First divergence is own move/turn at same state with same opponent action, no fire-visit difference. Old opponent actual median path speed165 vs own120, strong opponent median0. V3 sufficient proof refusal is not physical impossibility. Prior values stay positive on most losing rows.",
+        "acceptance": "Before any further experiment, independently classify original V3 candidate rejection on the real prior roots (necessary failure vs sufficient proof unknown), then pre-register a single-factor original KataGo teacher mechanism or new course that addresses pre-injury window reach under actual fast responder motion without sacrificing old or strong outcomes. Fixed new evidence/thresholds and parent authorization before new natural games; no weakening of V3, no blind optimizer, no opponent copying."
       }
     ],
     "constraint_migration": "Root AGENTS.md restored exact independent original frozen object; ten additive 2P lines preserved verbatim in required_resume_constraints, still apply along with original AGENTS. New document needs independent path review."

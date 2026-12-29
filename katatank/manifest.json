@@ -12,7 +12,7 @@
   ".github/workflows/katatank-2p-evidence.yml": {
     "object": {
       "mode": "100644",
-      "oid": "95353146a3ec30b797bd2ea0a6a6288d9309f117",
+      "oid": "92cfc89bae23c69f4a602d1a9a960d1a0324d419",
       "type": "blob"
     },
     "previous_reviews": [
@@ -213,10 +213,19 @@
         },
         "reason": "Add standard-library original soft binding and wall geometry checks.",
         "reference": "284 actual local stdlib checks pass; no external control changes."
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "95353146a3ec30b797bd2ea0a6a6288d9309f117",
+          "type": "blob"
+        },
+        "reason": "Add scoped primitive copy fallback and independence tests.",
+        "reference": "286 actual local stdlib tests pass; unchanged third-party controller."
       }
     ],
-    "reason": "Add scoped primitive copy fallback and independence tests.",
-    "reference": "286 actual local stdlib tests pass; unchanged third-party controller.",
+    "reason": "Only add R203 public arithmetic/hash negative-control unittest to existing evidence-contract; retain required comparator/controller verdicts.",
+    "reference": "R203 public contract actual local 300-test workflow; independent controller and live upstream remain blocked.",
     "status": "A"
   },
   ".github/workflows/katatank-audit.yml": {
@@ -513,7 +522,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "c94f60fe286f78bd5a66adfe6a63b6d079c9d08e",
+      "oid": "9a569508949698f74d9b3e0e794ed6c1e2bc0b77",
       "type": "blob"
     },
     "previous_reviews": [
@@ -885,10 +894,19 @@
         },
         "reason": "Actual fixed48 same-dose retention failure strict denominators, original-reader gap and next course conditions, no release.",
         "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "c94f60fe286f78bd5a66adfe6a63b6d079c9d08e",
+          "type": "blob"
+        },
+        "reason": "Actual source attack/value audits, predeclared next course gate, no stage outcome or strength claim.",
+        "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval"
       }
     ],
-    "reason": "Actual source attack/value audits, predeclared next course gate, no stage outcome or strength claim.",
-    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "reason": "Current exact nonpromoting R203 course failure and post-failure original action diagnosis, preserve existing history.",
+    "reference": "Actual fixed48 dual-gate result and independently audited original C/geometry; prior private 11 gaps remain.",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -1149,6 +1167,16 @@
     },
     "reason": "Actual quantitative training-source scarcity/real physical and value calibration findings and noncausal scope, technical course prereg.",
     "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "status": "A"
+  },
+  "katatank/R203_FIXED48_TEACHER_FAILURE_AND_FIRE_DIAGNOSIS.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "e526ba82b425ab861166ea8ae183ae6e064fb90d",
+      "type": "blob"
+    },
+    "reason": "Human-readable exact scope, nonpromotion, opponent roles, physical evidence and actual failure diagnosis.",
+    "reference": "Original frozen course gate detail, independently reviewed raw motion and event provenance; no Baby or release.",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -4058,6 +4086,16 @@
     "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
     "status": "A"
   },
+  "katatank/duel_r203_public_contract.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "3d90a71d90edeb37180f0e9b0c67f30795e5e739",
+      "type": "blob"
+    },
+    "reason": "Public arithmetic and exact source-digest contract; does not imply private physical replay.",
+    "reference": "Fixed numeric teacher protocol and actual sanitized 48 row scope; no historical planner or release claims.",
+    "status": "A"
+  },
   "katatank/duel_r203_shuffle_restore_receipt.py": {
     "object": {
       "mode": "100644",
@@ -6965,6 +7003,106 @@
     "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
     "status": "A"
   },
+  "katatank/r203_final_research_source/SCOPE.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "a25cf45c48801b272e116ced9e213a32034cbce3",
+      "type": "blob"
+    },
+    "reason": "Document frozen private-input source copies and public CI limits; no private files or storage IDs.",
+    "reference": "R203 independent agent and actual private work evidence scope.",
+    "status": "A"
+  },
+  "katatank/r203_final_research_source/SOURCE.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "85123254cd0736f1a952a3865f0952abc861ec44",
+      "type": "blob"
+    },
+    "reason": "Record exact hashes for copied verified research source and original registration/gate identity.",
+    "reference": "Original R160 c3e343 tree and locked R203 registration/gate; source copies not new policy.",
+    "status": "A"
+  },
+  "katatank/r203_final_research_source/aggregate.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "55ce09fd05f49a52b57e50dd863b324a96e373bb",
+      "type": "blob"
+    },
+    "reason": "Byte-identical actual six-stage teacher gate; complete only after all 48 real archive and independent evidence.",
+    "reference": "Frozen aggregate SHA4786b4974c3d981b29e6bf8e4c8211c677ee5322f12f3bbc536eb07cc2cbadb5.",
+    "status": "A"
+  },
+  "katatank/r203_final_research_source/approval_chain_check.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "eea0fc5567c6ccabb8bba0ff84c4a828f718c9fd",
+      "type": "blob"
+    },
+    "reason": "Byte-identical independently authored additional exact approval, external anchor and producer chain check.",
+    "reference": "Frozen independent check SHA351a64e336f4e8821ce93f17d19100dd018d9a6202eff3f45b76d4d4d534446a.",
+    "status": "A"
+  },
+  "katatank/r203_final_research_source/diagnose.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "6a613cb982e6958a1058b12600357ac388b2aa24",
+      "type": "blob"
+    },
+    "reason": "Byte-identical actual 4745 original actions read-only C replay and firing funnel diagnosis, no new match.",
+    "reference": "Frozen diagnostic SHA71331432ae2e859f3bec19f6deeaa0c7b9e9c3468f64edd46567f296b017cf08.",
+    "status": "A"
+  },
+  "katatank/r203_final_research_source/geometry_summary.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "4331d34d159d8c9eac2dbd026358c4d3a905e319",
+      "type": "blob"
+    },
+    "reason": "Exact executed actual geometry and radial-motion stratification over archived course root rows.",
+    "reference": "Actual source SHAb592db0200732f074497e06db880ce10833a7203c5367b99d28a09a06102517b.",
+    "status": "A"
+  },
+  "katatank/r203_final_research_source/independent_final_check.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "f951d71459c23fc1779086714f7f9a140ad445b6",
+      "type": "blob"
+    },
+    "reason": "Exact independent final gate/roster/arm counts verifier, no simulated new games.",
+    "reference": "Actual independent source SHA592288d98f8a21609d22dace95f0848de0d24fa8fcbfd18489e03b4516064753.",
+    "status": "A"
+  },
+  "katatank/r203_final_research_source/independent_funnel_check.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "3f5b3eaa1cd589ee333d56ffc2fe80cd3374c967",
+      "type": "blob"
+    },
+    "reason": "Exact independent full-row/trace sampled firing-funnel and original cooldown order verifier.",
+    "reference": "Actual independent source SHAe4f64dd29ef1ea2701aeb2bd81b5944ce96f2bdc29133480b4084d04ffd7939a.",
+    "status": "A"
+  },
+  "katatank/r203_final_research_source/independent_geometry_check.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "aba362b14d47c2e999b1a0f4ff36fcd417a58cc8",
+      "type": "blob"
+    },
+    "reason": "Exact independent distance, path-speed, radial decomposition and same-state pair arithmetic verifier.",
+    "reference": "Actual independent source SHAa65f4f6e2e24b018b44a46d3acd69854e8aa7d936b2e1df92eb0d275b85d2653.",
+    "status": "A"
+  },
+  "katatank/r203_final_research_source/next.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "f01bf734c1600424b272f92bc45fd2c01dfb80f7",
+      "type": "blob"
+    },
+    "reason": "Byte-identical actual fail-closed post-course feedback producing diagnosis only, no training permission.",
+    "reference": "Frozen feedback source SHAc092fc4c93ac852875f5b1f299adfb3833c3077e9fa75dadc0d0864c223b5e19.",
+    "status": "A"
+  },
   "katatank/recompute_bridge.py": {
     "object": {
       "mode": "100644",
@@ -7068,7 +7206,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "65af0fe36bc855c4d60f08ee92165deb1c8a0a9b",
+      "oid": "776e3fe82dda9290165b8c5da07455456f41a155",
       "type": "blob"
     },
     "previous_reviews": [
@@ -7449,10 +7587,19 @@
         },
         "reason": "Point at actual R201 blocked checkpoint.",
         "reference": "R201 actual fixed48 two independent ordinary audits and original upstream exclusion fixture; no external controller approval"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "65af0fe36bc855c4d60f08ee92165deb1c8a0a9b",
+          "type": "blob"
+        },
+        "reason": "Point at actual R202 blocked checkpoint.",
+        "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval"
       }
     ],
-    "reason": "Point at actual R202 blocked checkpoint.",
-    "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "reason": "Advance public resume pointer to exact R203 research ledger without advancing authoritative S7Q4 queue.",
+    "reference": "Current private 73 referenced artifacts and original S7Q4 receipt; historical full audit explicitly blocked.",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -7684,6 +7831,16 @@
     },
     "reason": "Immutable independent real data/value/technical prereg evidence ledger and prior exact red workflow.",
     "reference": "R202 actual training-only source/value audits and independently verified technical course registration; not external controller approval",
+    "status": "A"
+  },
+  "katatank/rounds/R203.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "1380c7eabeac37e96f7296e107b49cacf0162704",
+      "type": "blob"
+    },
+    "reason": "New immutable sanitized research checkpoint for full48 course gate failure, exact original-fire diagnostic and new open tasks.",
+    "reference": "Actual final independent 48/4745 roots, complete dual FAIL, original R202 missing proofs not substituted.",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -8517,6 +8674,16 @@
     },
     "reason": "Test independent primitive alias shape, scope and unsupported copy fallback.",
     "reference": "Real stdlib focused tests plus original 284 tests unchanged.",
+    "status": "A"
+  },
+  "katatank/test_duel_r203_public_checkpoint.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "90c68267ae48db84dde57229bfc8d030755065f3",
+      "type": "blob"
+    },
+    "reason": "Positive actual public contract plus eight negative controls against false promotion, raw-win swap, threshold and history errors.",
+    "reference": "R203 true result and copied-source SHA; evidence-contract job tests only public arithmetic/metadata.",
     "status": "A"
   },
   "katatank/test_duel_r73_receipts.py": {
