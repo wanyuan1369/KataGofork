@@ -395,68 +395,20 @@
       "2P action grid has 30 battle actions + 7 prep, observation is lossy 19x19; compare continuous action support vs credit assignment and input resolution on development, not on blind.",
       "All 751 sparring return targets were loss. Search alone did not fix this. New development requires positive and negative ground truth from genuine games and multiple strength levels."
     ],
-    "next": [
-      {
-        "id": "NO_FIRE",
-        "state": "open",
-        "target": "duel_fire_funnel, duel_timing, duel_forward_cert, duel_flight_oracle",
-        "acceptance": "Cause missing shots from unmasked intent through proven geometry to emitted events. Obtain repeatable native Baby hits and wins without own damage or invalid games. Passing paired synthetic examples is insufficient."
-      },
-      {
-        "id": "T47-hard-safety",
-        "state": "implemented_pending_broad_validation",
-        "task": "Require zero own-projectile damage, not just zero fatal selfshots; report actual fired shots and enemy hits alongside wins, and reject a no-offense abstainer. Compare clean public action mask and unchanged baseline."
-      },
-      {
-        "id": "T46-0",
-        "state": "required",
-        "task": "Require clean pinned source/tree and collect full joint visit counts, complete tape, seed/spawn/rules hashes. Run strict replay gate and write actual status. Do not promote earlier batches by re-labelling them."
-      },
-      {
-        "id": "T45-1",
-        "state": "open",
-        "task": "Freeze all seed/geometry roles outside shared context. Reserve new independently supplied blind geometry; enforce train/test leak checks before/after restart."
-      },
-      {
-        "id": "T45-2",
-        "state": "tested_no_promotion",
-        "task": "Because genuine sparring trajectories show no opponent HP decrease, compare higher-search-budget reanalysis of exactly the same four tapes with identical base weights and SGD budget. Check paired logs and persist actual outcome.",
-        "result": "Coverage rose 6/751 → 696/751 multi-action roots; S2 initially 0/4 (not a proof of universal strength)."
-      },
-      {
-        "id": "T45-3",
-        "state": "next_experiment",
-        "task": "Use rank results from actual self-play and public lower-tier opponents alongside real Baby. Keep sources, per-source wins and used training samples separate; do not clone opponent actions, invent rewards or publish model until broader paired positive results. Use frozen gate/timing."
-      },
-      {
-        "id": "T45-4",
-        "state": "open",
-        "task": "Audit changed upstream validation RNG and pin new baseline only after explicit review and tests. Preserve master unchanged."
-      },
-      {
-        "id": "T45-5",
-        "state": "open",
-        "task": "Only after development gate clears, freeze a public-only single-file export and independent blind maps with original opponent, validate timeout/memory/identity, before scaling acceptance."
-      },
-      {
-        "id": "T46-6",
-        "state": "blocked",
-        "task": "Independent authority must approve a scope-specific ref/SHA for controller review. Keep current controller intact and avoid claiming third-party certification."
-      }
-    ],
+    "next": "R160 one actual synthetic own offline active win (all16 strict-invalid); R166 two related paired contrasts same prior course, R167 both actual terminal-V arms trained but strength not yet verified; R174 corrected 45 finite motion arms, no new natural wins or Baby.",
     "failure_repaired": "First sparring save failed: tank_config_name is not retained in the trainer object. Fixed by reading the verified base checkpoint and preserving opponent map history in both player-specific and generic split fields. Reanalysed the four existing tapes rather than counting new matches.",
     "next_round_protocol": {
       "entry": "python -m katatank.duel_next_plan --store \"$PRIVATE/round-queue\" --catalog \"$PRIVATE/next-recipe-catalog-v2.json\"",
       "latest": "katatank/rounds/LATEST.json",
-      "immutable_round": "katatank/rounds/R159.json",
+      "immutable_round": "katatank/rounds/R175.json",
       "queue": "private/round-queue/queue.json",
       "storage": "Each round requires actual raw match logs, matched setup hash/seed/seat, safety events, firing funnel, model checkpoint and source-specific CI. Hash mismatch or missing evidence opens a blocking EVIDENCE record. A new round needs the previous exact claim. Nothing automatically merges/publishes.",
       "last_actual_private_round": "S7Q4",
       "revision": 5,
       "receipt_sha256": "557eedf5e6eaf56dde18b19591613d39dd211f557a6c21baf3d0a1f1370e64aa",
       "read_only_verification": "python -m katatank.duel_resume_evidence --root . --private \"$PRIVATE\"",
-      "side_observations": 84,
-      "next_review": "r159-eightyfour-next.json (actual 75 open research tasks, no auto deployment)",
+      "side_observations": 89,
+      "next_review": "r175-eightynine-next.json (actual 75 open research tasks, no auto deployment)",
       "required_resume_constraints": "katatank/2P_RESEARCH_RESUME_CONSTRAINTS.md"
     },
     "constraints": [
@@ -465,7 +417,7 @@
     ],
     "round_end": "R159 actual paired original terminal training and independently disclosed new ordinary assessment still completely fail. No default action-grid or experimental execution adoption; R160+ separate real ongoing stronger raw-response research remains pending independent complete admission.",
     "backbone_trial": "Same 384 full-terminal search rows, 48 updates each: V15 16 valid losses, V17 14 valid losses plus 2 candidate timeouts. No firing visits. Do not scale architecture before fixing label support.",
-    "latest_evidence_ledger": "katatank/rounds/R159.json",
+    "latest_evidence_ledger": "katatank/rounds/R175.json",
     "upstream_drift_review": "Official16c74994 new shuffle exclusion semantics independently tested on 4096 randomized / 8 explicit / 3571 default comparisons; deterministic Go validation drift still separate; no pin/master update.",
     "r55_open_tasks": [
       {
@@ -613,10 +565,30 @@
         0
       ],
       "R158共同严格有效": 0,
-      "side_receipts": 84,
+      "side_receipts": 89,
       "research_open": 75,
       "external_controller_approved": false,
-      "live": "BLOCKED"
+      "live": "BLOCKED",
+      "R160_actual_full_games": 16,
+      "R160_offline_active_wins": 1,
+      "R160_strict_valid": 0,
+      "R166_related_actual_suffixes": 6,
+      "R166_new_independent_courses": 0,
+      "R167_actual_roots": 1369,
+      "R167_actual_steps_per_arm": 696,
+      "R167_actual_samples_per_arm": 5568,
+      "R167_peer_supervised_action_rows": 0,
+      "R167_independent_audit": true,
+      "R167_new_strength_verified": false,
+      "R174_old37_finite_arms": 45,
+      "R174_new_window_counts": [
+        4,
+        3,
+        3
+      ],
+      "R162_new_proof_certificates": 0,
+      "R173_mismatched_unique_states": 98,
+      "R175_exact_archive_roots": 7120
     },
     "current_actionable_tasks": [
       {
@@ -640,8 +612,8 @@
       {
         "status": "open",
         "id": "STATE_CONDITIONED_POLICY_FEATURES",
-        "diagnosis": "R157 controlled complete true game PVT and value/TD-only improve neither frozen25 historical value directions (both remain25/25 negative, more negative magnitude) nor any of24 actual new ordinary raw-response full games, all own firing zero; all16 child tapes changed. A single mutual-death score contrast insufficient for general value learning.",
-        "acceptance": "Obtain materially more diverse complete genuine strong independent raw-response courses with active survival outcomes, no fabricated HP reward; prove actual original value target diversity/physical public response and held new game advantage before any further ranked model promotion."
+        "diagnosis": "R174 corrected literal old37 finite reenactment verifies four new root windows by pure distance and 11 clean hits total; pose route 3 new windows and five clean hits, no improvement; limited one-window physical probes only.",
+        "acceptance": "Preregister all actual positive root paths and complete paired original true-visit natural games, compare against original actor under exact same old37 dynamic response; retain same-action true policy labels separate from forced execution and all strict-invalid clocks. No direct train admission from probe or overlap with held ordinary map geometry."
       },
       {
         "status": "open",
@@ -652,8 +624,8 @@
       {
         "status": "open",
         "id": "FIRST_COMBAT_DEADLINE",
-        "diagnosis": "R158 precompiled externally, recorded fresh startup and first battle did not universally fail, but actual full-game clocks yield22/24 strict invalid, mostly own raw response overhead, zero common strictly valid triads. No strict strength estimate beyond observed failure.",
-        "acceptance": "Measure exact old-mask-only raw response and own candidate inference legal proof under fixed legitimate clock, preserve all old invalids, then newly preregister full games without semantic change or timing exclusions. Do not equate external prebuild with official 100ms resource compatibility."
+        "diagnosis": "Exact old37-mask-only raw response and own static cache separately preserve all7120 archived decisions; masks/commands/full5 features unchanged. Raw archive cross-environment62 vs79 >100, controlled encoder A/B1 vs1 >100, cold build remains. No new competitive timings.",
+        "acceptance": "Only opt-in combined exact frozen evaluator; use new fixed ordinary all-key full natural runs, retain every timeout, independent C replay and actual first/step clocks, no retroactive reclassification."
       },
       {
         "status": "open",
@@ -736,8 +708,8 @@
       {
         "status": "open",
         "id": "RESPONSIVE_ACTIVE_COURSE",
-        "diagnosis": "R106 route locally eliminated wall-impeded movement but lost both open controls, zero active route wins. R109 only one paired passive survival result and zero shots.",
-        "acceptance": "Pre-register new responsive-safe own rival, genuinely active wins across both seats and distinct geometry, full terminal original C/tape/TD and timing; no promotion from passive survival."
+        "diagnosis": "Actual 16 stronger own raw response courses only one active natural offline win (cruiser4HP vs scout3HP, terminal2:0), other15 all fail, 13 zero windows, all pre-first-injury windows0, all teacher over100. Genuine PVT/TD rows mostly negative; sole3 projectile emissions at 60/68/80 in one game, tick64 request cooldown zero.",
+        "acceptance": "All three actual emission roots fixed equally into same-context visited fire/off complete natural independent raw-response continuations, supervised actual terminal only, no claim of independent games. For balanced value course derive both public perspectives of full real games with true terminal labels; raw opponent absent own search P/TD cannot invent or copy raw action labels. Exact equal-dose original loss and new ordinary independent strength required."
       },
       {
         "status": "open",
@@ -916,8 +888,8 @@
       {
         "status": "open",
         "id": "REACH_FIRST_SAFE_WINDOW",
-        "diagnosis": "On these fixed movelists a single extra shot sometimes registers contact but never wins; 18 cause own damage and 49 are still airborne at the terminal.",
-        "acceptance": "On separately generated course maps learn motion into a certified pre-damage window; compare a standard, responsive original opponent independently. Never feed recorded adversary futures or rollouts of this development roster to the learner."
+        "diagnosis": "Across actual varied full near/mid authored strong raw response conditions, 13/16 no eligible window; 15/16 no fire; all first injury before any earlier certificate window. Existing lone net active trade validates one local fire sequence not sufficient approach.",
+        "acceptance": "Fixed all failed actual root positions and same finite time/beam legal complete candidate comparison, original short-proof residual + passable public route versus existing distance/angle heuristic. Original V3 certificate only admission; real shot/damage/termination and extent of finite proof explicit."
       },
       {
         "id": "STANDALONE_DEPLOYMENT",
