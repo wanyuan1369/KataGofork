@@ -513,7 +513,7 @@
   "katatank/PROGRESS.json": {
     "object": {
       "mode": "100644",
-      "oid": "bc86d2a94dee2e1d1d558a510e5b48f386fc596a",
+      "oid": "01e2ed420d09758a2083427c9341eefe5a494f6c",
       "type": "blob"
     },
     "previous_reviews": [
@@ -777,10 +777,19 @@
         },
         "reason": "Actual natural failures, verified single-seat original learner and preserved constraint/queue pointer",
         "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "bc86d2a94dee2e1d1d558a510e5b48f386fc596a",
+          "type": "blob"
+        },
+        "reason": "Bind actual immutable independent research failures, source and queue continuation evidence without changing pristine or release",
+        "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked"
       }
     ],
-    "reason": "Bind actual immutable independent research failures, source and queue continuation evidence without changing pristine or release",
-    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "reason": "Bind actual immutable original value-learner failure, paired raw data and independent complete new ordinary results; preserve previous exact releases and open queue",
+    "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change",
     "status": "A"
   },
   "katatank/PUBLIC_FEATURES_PORT.md": {
@@ -911,6 +920,16 @@
     },
     "reason": "Bind actual immutable independent research failures, source and queue continuation evidence without changing pristine or release",
     "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/R159_VALUE_LEARNING_REAL_FAILURE.zh.md": {
+    "object": {
+      "mode": "100644",
+      "oid": "154ae9577e5ee1d2a7f5d96384c4070d4eb3477e",
+      "type": "blob"
+    },
+    "reason": "Bind actual immutable original value-learner failure, paired raw data and independent complete new ordinary results; preserve previous exact releases and open queue",
+    "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change",
     "status": "A"
   },
   "katatank/R63_ORIGINAL_POLICY.zh.md": {
@@ -3420,6 +3439,16 @@
     "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
     "status": "A"
   },
+  "katatank/duel_r148_r151_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "447af1bab7e7cefc896093c169ef01e8cac5322d",
+      "type": "blob"
+    },
+    "reason": "Validate exact archived actual original-C and source evidence with independent values, actual learner and full natural opponent games; explicit nonpromotion",
+    "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change",
+    "status": "A"
+  },
   "katatank/duel_r149_prior_sample.py": {
     "object": {
       "mode": "100644",
@@ -3438,6 +3467,46 @@
     },
     "reason": "Review actual original-C raw evidence, explicitly independently derived previous finite/full-game scope, no promotion on incomplete or failing outcomes",
     "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/duel_r152_upstream_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "69c3f70371d73fbd940fbbed01c02a5855e2e562",
+      "type": "blob"
+    },
+    "reason": "Validate exact archived actual original-C and source evidence with independent values, actual learner and full natural opponent games; explicit nonpromotion",
+    "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change",
+    "status": "A"
+  },
+  "katatank/duel_r154_r156_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "203bd988dbfcba59e9520d32ef9c658e45736d6b",
+      "type": "blob"
+    },
+    "reason": "Validate exact archived actual original-C and source evidence with independent values, actual learner and full natural opponent games; explicit nonpromotion",
+    "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change",
+    "status": "A"
+  },
+  "katatank/duel_r157_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "25d145ad8279623583c05f3c8502ca14e63668ef",
+      "type": "blob"
+    },
+    "reason": "Validate exact archived actual original-C and source evidence with independent values, actual learner and full natural opponent games; explicit nonpromotion",
+    "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change",
+    "status": "A"
+  },
+  "katatank/duel_r158_receipt.py": {
+    "object": {
+      "mode": "100644",
+      "oid": "5a0d2cde55f30291c9d3613645ab66414a30f823",
+      "type": "blob"
+    },
+    "reason": "Validate exact archived actual original-C and source evidence with independent values, actual learner and full natural opponent games; explicit nonpromotion",
+    "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change",
     "status": "A"
   },
   "katatank/duel_r63_diagnose.py": {
@@ -4560,7 +4629,7 @@
   "katatank/duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "e9df960964d47f39c3795596f8cd5eeff2153fb1",
+      "oid": "72667d6763da8e89550df1e8b5545fadd1e5b66d",
       "type": "blob"
     },
     "previous_reviews": [
@@ -4824,10 +4893,19 @@
         },
         "reason": "Register eight actual side evidence validators without promotion",
         "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "e9df960964d47f39c3795596f8cd5eeff2153fb1",
+          "type": "blob"
+        },
+        "reason": "Review actual original-C raw evidence, explicitly independently derived previous finite/full-game scope, no promotion on incomplete or failing outcomes",
+        "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked"
       }
     ],
-    "reason": "Review actual original-C raw evidence, explicitly independently derived previous finite/full-game scope, no promotion on incomplete or failing outcomes",
-    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "reason": "Validate exact archived actual original-C and source evidence with independent values, actual learner and full natural opponent games; explicit nonpromotion",
+    "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change",
     "status": "A"
   },
   "katatank/duel_resume_evidence.py": {
@@ -6022,7 +6100,7 @@
   "katatank/rounds/LATEST.json": {
     "object": {
       "mode": "100644",
-      "oid": "b32e5a4974b646185b7e5f6c37c2284e1a5ea15f",
+      "oid": "f99cccab7f36cf26b0de60624809cd11ec180e80",
       "type": "blob"
     },
     "previous_reviews": [
@@ -6295,10 +6373,19 @@
         },
         "reason": "Immutable R138 pointer to prior actual R134 and primary queue anchor",
         "reference": "Actual R135 to R138 virtual-game raw evidence, independent physical verification and original PVT, immutable old auditor failure kept"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "b32e5a4974b646185b7e5f6c37c2284e1a5ea15f",
+          "type": "blob"
+        },
+        "reason": "Bind actual immutable independent research failures, source and queue continuation evidence without changing pristine or release",
+        "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked"
       }
     ],
-    "reason": "Bind actual immutable independent research failures, source and queue continuation evidence without changing pristine or release",
-    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "reason": "Bind actual immutable original value-learner failure, paired raw data and independent complete new ordinary results; preserve previous exact releases and open queue",
+    "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change",
     "status": "A"
   },
   "katatank/rounds/R100.json": {
@@ -6410,6 +6497,16 @@
     },
     "reason": "Bind actual immutable independent research failures, source and queue continuation evidence without changing pristine or release",
     "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "status": "A"
+  },
+  "katatank/rounds/R159.json": {
+    "object": {
+      "mode": "100644",
+      "oid": "fca5471b16194e5395c1e74c1f9ccef7bc8034a1",
+      "type": "blob"
+    },
+    "reason": "Bind actual immutable original value-learner failure, paired raw data and independent complete new ordinary results; preserve previous exact releases and open queue",
+    "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change",
     "status": "A"
   },
   "katatank/rounds/R48.json": {
@@ -7388,7 +7485,7 @@
   "katatank/test_duel_research_observations.py": {
     "object": {
       "mode": "100644",
-      "oid": "389517082d5fae98b5ca0820a85e3e75178ec026",
+      "oid": "c65d85b957945c1471b0c5bbb249d81a41415269",
       "type": "blob"
     },
     "previous_reviews": [
@@ -7400,10 +7497,19 @@
         },
         "reason": "Regression/negative-control test module test_duel_research_observations; test cases Review. Inventory registration only, not a test verdict.",
         "reference": "Added Tank adapter tests; katatank.duel_course_review, katatank.duel_research_observations; R63 committed source 554a0f7f306da558af43793c0ead086596d7f55d"
+      },
+      {
+        "object": {
+          "mode": "100644",
+          "oid": "389517082d5fae98b5ca0820a85e3e75178ec026",
+          "type": "blob"
+        },
+        "reason": "Actual six newly typed observations require incorrect basis, missing or changed evidence to fail closed",
+        "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked"
       }
     ],
-    "reason": "Actual six newly typed observations require incorrect basis, missing or changed evidence to fail closed",
-    "reference": "R152 pinned actual local 291 evidence and 17 original training tests; R139/R140/R141/R142/R143/R144/R145/R146/R149 independent evidence recorded, upstream and controller remain blocked",
+    "reason": "Fail closed on wrong basis and missing/changed/escaped proof for all newly reviewed exact observations",
+    "reference": "R159 actual independent R148/R150/R151/R154/R155/R156/R157/R158 and R152 upstream source findings; 291 actual candidate evidence checks, no default experimental actor promotion, no original code change",
     "status": "A"
   },
   "katatank/test_duel_round.py": {

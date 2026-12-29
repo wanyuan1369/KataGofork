@@ -1,0 +1,40 @@
+"""Actual authorized equal-dose grid97 PVT versus value/TD-only diagnostic."""
+import collections,json,math
+from pathlib import Path
+from katatank.duel_course_review import H,read,need
+from katatank.duel_r73_findings_receipt import verify_files
+from katatank.duel_ray_receipt import numeric
+SCHEMA='katatank-r157-real-paired-value-fit-v1'
+def run(root,manifest,parent):
+ root=Path(root).resolve();m=read(Path(manifest));need(m['schema']==SCHEMA and m['id']=='R157RealPairedValueFit' and m['parent_receipt_sha256']==parent,'basis');f=verify_files(root,m);h=lambda k:H(f[k].read_bytes())
+ r=read(f['registration']);a=read(f['independent']);z=read(f['summary']);auth=read(f['authorization']);neg=read(f['negatives']);rev=read(f['r156_independent']);v=read(f['reveal']);need(not r['source']['dirty'] and r['source']==a['source']==z['source']==auth['source']==neg['source'] and r['parent']==a['parent_sha']==auth['parent']==h('parent') and r['fp']==a['parent_fp'] and auth['approve_training'] and auth['independent_full_replay'] and auth['independent_sha']==a['review_sha']==h('r156_independent') and auth['producer_registration_sha']==h('r156_registration') and a['registration_sha']==z['registration_sha']==h('registration') and z['approval_sha']==h('authorization'),'exact independently authorized complete real source')
+ need(r['steps']==z['steps_per_arm']==a['steps']==192 and r['samples']==z['samples_per_arm']==a['exposures']==1536 and r['per_game_seat']==a['per_group']==96 and a['game_seat_groups']==16 and a['rows']==z['rows']==370 and a['manifest_files']==402 and len(r['manifest'])==8 and len(r['rows'])==8 and r['objectives']==auth['objective_modes']==['pvt','value-td'],'explicit two equal arms, all eight nonselected real courses')
+ need([x['off_on_score'] for x in rev['pairs']]==[[0,0],[0,50],[0,0],[100,100]] and rev['totals']['games']==8 and rev['totals']['rows']==370,'one natural ranking contrast retained plus all other outcomes')
+ seats={};rs={};B=f['r156_registration'].parent;foot=0
+ for k,files in r['manifest'].items():
+  d=B/k;need(len(files)>0 and all(H((d/n).read_bytes())==v for n,v in files.items()),'all original bound source files')
+  n=len(r['rows'][k]);seats[k]=numeric(d/'learner.npz','seat',(n,),'<i8','q');rs[k]=set(range(n));need(all(s in (0,1) for s in seats[k]),'actual seat source');foot+=len(files)
+ need(foot==402 and sum(len(x) for x in seats.values())==370,'actual canonical group sizes' )
+ need(neg['samples']==neg['actual_optimizer_steps']==0 and len(neg['facts'])==a['negative_controls_recorded']==34 and all(x['loss_calls']==x['optimizer_calls']==0 and x['state_unchanged'] for x in neg['facts']) and z['negative_sha']==h('negatives'),'actual all negative hook outcomes')
+ F={};first={}
+ for mode in ('pvt','value-td'):
+  p=f[mode+'_report'];q=read(p);d=p.parent;steps=[json.loads(s) for s in (d/'steps.jsonl').read_text().splitlines()]
+  need(q['source']==r['source'] and q['mode']==mode and q['registration_sha']==h('registration') and q['approval_sha']==h('authorization') and q['independent_sha']==h('r156_independent') and q['steps_sha']==H((d/'steps.jsonl').read_bytes()) and q['initial']==r['fp'] and q['steps']==len(steps)==len(r['order'])==192 and q['samples']==1536,'actual same exact order and initial across two fits')
+  exposure=collections.Counter();seen=collections.defaultdict(set);maxerr=0
+  for i,(x,pair) in enumerate(zip(steps,r['order'])):
+   key,ids=pair;need(x['step']==i and x['key']==key and x['rows']==ids and len(ids)==8 and all(j in rs[key] for j in ids),'actual registered 192 batch schedule')
+   e=collections.Counter(seats[key][j] for j in ids);need(e=={0:4,1:4},'each fixed batch exact seat balance')
+   seen[key].update(ids)
+   for s,k in e.items():exposure[key,s]+=k
+   v0=x['metrics'];P=v0['policy_loss_sum'];V=v0['value_loss_sum'];T=v0['td_loss_sum'];loss=(.93*P if mode=='pvt' else 0.)+.6*V+.6*T;error=abs(v0['loss_sum']-loss);maxerr=max(error,maxerr)
+   need(error<=5e-6 and all(math.isfinite(k) for k in (P,V,T,v0['loss_sum'],v0['research_preclip_norm'])) and v0['samples']==8*(i+1) and v0['lookahead_counter']==(i+1)%6 and v0['research_preclip_norm']<=v0['research_clip_cap'],'actual original loss arithmetic, not artificial HP rewards')
+   grad=[y for k,y in x['grad_norms'].items() if k.startswith('policy_head.')];need(len(grad)==9 and (all(y is None for y in grad) if mode=='value-td' else all(y is not None for y in grad)),'actual direct policy gradient difference only')
+  need(len(exposure)==16 and all(x==96 for x in exposure.values()) and dict(seen)==rs,'full all groups equally exposed and no cherry pick')
+  first[mode]={k:steps[0]['metrics'][k] for k in ('policy_loss_sum','value_loss_sum','td_loss_sum')};ind=a['arms'][mode]
+  need(ind['clipped']==0 and math.isclose(ind['max_objective_error'],maxerr,abs_tol=1e-10) and len(ind['snapshots'])==len(q['snapshots'])==2,'independent loss and snapshot verification')
+  for x,y,step in zip(q['snapshots'],ind['snapshots'],(96,192)):
+   need(x['step']==y['step']==step and x['sha']==y['sha']==H((d/(str(step)+'.ckpt')).read_bytes()) and x['samples']==y['samples']==8*step and x['fp']==y['fp'] and x['optimizer']==y['optimizer'] and x['swa_fp']==y['swa_fp'] and x['swa_n']==y['swa_n']==step//12,'actual model/optimizer/SWA snapshots independently loaded and fingerprinted')
+  F[mode]=dict(final=q['snapshots'][-1],changed=ind['snapshots'][-1]['changed'],momentum_slots=ind['snapshots'][-1]['momentum_slots'],unchanged_policy_tensors=ind['snapshots'][-1]['unchanged_policy_tensors'],max_objective_error=maxerr)
+ need(first['pvt']==first['value-td'] and F['pvt']['changed']==F['pvt']['momentum_slots']==35 and F['value-td']['changed']==F['value-td']['momentum_slots']==26 and F['value-td']['unchanged_policy_tensors']==9,'same initial loss decomposition, original value-only ablation exact')
+ need(v['review_sha']==h('independent') and v['evaluator_freeze_sha']==a['evaluator_freeze_sha']==h('evaluator_freeze') and v['evaluator_source']==a['evaluator_source'] and v['models']['parent']['sha']==h('parent') and v['models']['pvt']['sha']==F['pvt']['final']['sha'] and v['models']['value-only']['sha']==F['value-td']['final']['sha'] and v['models']['pvt']['expected_no_lr_warmup'] and v['models']['value-only']['expected_no_lr_warmup'] and not v['models']['parent']['expected_no_lr_warmup'],'exact independent reveal only after all frozen, not training data')
+ return dict(schema='katatank-r157-real-paired-value-fit-review-v1',batch=m['id'],parent_receipt_sha256=parent,manifest_sha256=H(Path(manifest).read_bytes()),facts=dict(rows=370,steps_per_arm=192,samples_per_arm=1536,game_seat_groups=16,exposure_group=96,negative_controls=34,arms=F,independent_reveal_receipt=h('reveal')),scope='Actual 384 optimizer updates in two separately authorized original-grid97 learners, same parent raw weights, fresh original SGD no-warmup, real complete eight R156 natural game labels including all failed/paired outcomes, one ranking contrast from mutual death. Both explicit PVT and only remove direct policy loss (shared trunk can still change policy); no HP reward. Independent file, weight/SWA/optimizer/canonical rows/schedule/arithmetic audit did not rerun optimizer. R158 reveal bound after both freeze; no result in this receipt.',may_promote=False,open=[dict(id='STATE_CONDITIONED_POLICY_FEATURES',diagnosis='R157 two actual192-step original learners on all370 true paired natural-game labels, one genuine terminal score contrast, no invented HP reward; independent four weights/schedule equal, PVT35 tensors vs value-only26 and 9 direct policy unchanged. This proves a controlled fit not corrected value or new game strength.',acceptance='After freeze use all25 already-seen real R155 physical value pairs solely for diagnosis, and independent 4 new ordinary maps dual-seat x all3 models against fixed own raw continuous responder; no geometry to training or selective model dropping. Require actual active wins/no self harm and strict times before promotion.')])

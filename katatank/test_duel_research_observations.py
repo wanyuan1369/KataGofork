@@ -41,8 +41,13 @@ class CurrentEvidenceNegativeControls(unittest.TestCase):
   from katatank.duel_r142_receipt import SCHEMA as D
   from katatank.duel_r145_receipt import SCHEMA as E
   from katatank.duel_r149_receipt import SCHEMA as F
+  from katatank.duel_r148_r151_receipt import SCHEMA as G
+  from katatank.duel_r154_r156_receipt import SCHEMA as H
+  from katatank.duel_r157_receipt import SCHEMA as I
+  from katatank.duel_r152_upstream_receipt import SCHEMA as J
+  from katatank.duel_r158_receipt import SCHEMA as K
   from hashlib import sha256
-  pairs=((A,'R139RealJointFitAndTransfer'),(B,'R140FiniteSearchCoverage'),(C,'R141R146PhysicsAndFullCourse'),(D,'R142OptInFixedBatchDiagnostics'),(E,'R145ActualTurnDecodeCollapse'),(F,'R149FrozenPolicySampling'))
+  pairs=((A,'R139RealJointFitAndTransfer'),(B,'R140FiniteSearchCoverage'),(C,'R141R146PhysicsAndFullCourse'),(D,'R142OptInFixedBatchDiagnostics'),(E,'R145ActualTurnDecodeCollapse'),(F,'R149FrozenPolicySampling'),(G,'R148R151ActionResolutionAndFailure'),(H,'R154R156ActualValueEvidence'),(I,'R157RealPairedValueFit'),(J,'R152UpstreamActualShuffleDrift'),(K,'R158ActualThreeModelFailure'))
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);mf=root/'manifest.json';p=root/'proof.json';p.write_text('changed')
    for schema,key in pairs:
