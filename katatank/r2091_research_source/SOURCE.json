@@ -1,0 +1,598 @@
+{
+  "audit": {
+    "all_new_paths_require_independent_registration": true,
+    "no_existing_audit_rule_change": true,
+    "pre_checkpoint_candidate_CI_run": 52529745537,
+    "pre_checkpoint_candidate_jobs": {
+      "failure": 5,
+      "skipped": 1,
+      "success": 1
+    },
+    "pre_checkpoint_independent_jobs": {
+      "failure": 2,
+      "skipped": 0,
+      "success": 3
+    },
+    "pre_checkpoint_independent_run": 52532329636,
+    "pre_checkpoint_independent_unregistered": 616,
+    "scope": "Separate same-user-controlled independent reviewer, not external institution; new exact candidate CI not yet executed at local checkpoint creation.",
+    "upstream_drift_files": [
+      "python/shuffle.py",
+      "python/train.py",
+      "python/katago/train/data_processing_pytorch.py"
+    ]
+  },
+  "base_refs": {
+    "candidate_parent": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+    "candidate_parent_tree": "193027016342aa01400559cf4d92631fe1c13af7",
+    "fork_master": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
+    "independent_control_frozen": "1fff877cb46e060ba699200e624964dd10a56048",
+    "official": "16c74994afef323d2de715f671547410fe948504"
+  },
+  "candidate_old_consumers": [
+    {
+      "assessment": "Baseline previously registered; no exclusion/offset. Explicit trusted manifest order, unlike filesystem mtime discovery.",
+      "git_blob": "163bea6fe7a93a1acf2359e1ce44864254648dc3",
+      "independent_route": "not_in_616_static_inventory (previous fixed allowlist)",
+      "line_scope": {
+        "manifest_order_and_replay": [
+          35,
+          52
+        ],
+        "old_pinned_blob": [
+          15,
+          33
+        ],
+        "selector_total_offset_zero": [
+          54,
+          68
+        ],
+        "verify_then_permute_refs": [
+          75,
+          100
+        ]
+      },
+      "lines": 118,
+      "path": "katatank/training_window.py",
+      "pending_approval": false,
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "a4f5f43ccb6ac29baf92a382681ece56b3f8be2deb5eb5235242d5120b6992fd"
+    },
+    {
+      "assessment": "Disk store preserves existing verified row payloads; uses old selector, then permutes only selected reference rows.",
+      "git_blob": "b4acfb68f8a917a6e1097d1ad13f80068900a64f",
+      "independent_route": "not_in_616_static_inventory (previous fixed allowlist)",
+      "line_scope": {
+        "read_selected_batches": [
+          106,
+          125
+        ],
+        "verified_records": [
+          37,
+          74
+        ],
+        "window_and_shuffle_refs": [
+          76,
+          104
+        ]
+      },
+      "lines": 128,
+      "path": "katatank/disk_window.py",
+      "pending_approval": false,
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "dd152416739a130704ba6e6fe66196687ff2c28d8cccdd8178254dccaeea8603"
+    },
+    {
+      "assessment": "Two-phase shuffle accepts selected counts, not historical ledger; old source pin and unchanged functions, not current full CLI scanner.",
+      "git_blob": "379f72417a0a437e9037f5261a576807b3f9a14d",
+      "independent_route": "not_in_616_static_inventory (previous fixed allowlist)",
+      "line_scope": {
+        "extract_original_ast": [
+          19,
+          36
+        ],
+        "final_membership": [
+          137,
+          149
+        ],
+        "ref_loader_and_header": [
+          38,
+          71
+        ],
+        "selected_counts_only": [
+          94,
+          128
+        ]
+      },
+      "lines": 150,
+      "path": "katatank/two_phase_shuffle.py",
+      "pending_approval": false,
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "f2a4a4cdaafed2b56b4cd4e9d8d585badc062ba587214f57e484aeab3e52e4c4"
+    },
+    {
+      "assessment": "Existing tests not new exclusion lineage or source drift evidence; no tests executed this session.",
+      "git_blob": "57e6e529eb396b1d8092206e2c2d369590ae6209",
+      "independent_route": "not_in_616_static_inventory (previous fixed allowlist)",
+      "line_scope": {
+        "negative_cleanup": [
+          26,
+          34
+        ],
+        "training_smoke": [
+          35,
+          50
+        ],
+        "wave_and_sampling": [
+          8,
+          25
+        ]
+      },
+      "lines": 52,
+      "path": "katatank/shuffle_smoke.py",
+      "pending_approval": false,
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "47b3c469b07eddb298757aea421c6d1816f916184dcb36c465db852accf5880f"
+    },
+    {
+      "assessment": "Frozen research source calls original helpers only, seed isolated, add_to_data_rows=0.",
+      "git_blob": "67ec08ff2e5abf4c449abaf5917437a3771cd47b",
+      "independent_route": "python-unbound-review",
+      "line_scope": {
+        "original_shuffle": [
+          114,
+          134
+        ],
+        "scalar_original_window": [
+          135,
+          143
+        ],
+        "source_pins": [
+          12,
+          24
+        ]
+      },
+      "lines": 144,
+      "path": "katatank/r197_research_source/duel_r197_writer.py",
+      "pending_approval": true,
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "9f54e5c0b7e74a2802159577ed961cfa2cb417b0e241c5381b93df4641641706"
+    },
+    {
+      "assessment": "R197 uses verified source manifests and direct NPZ to learner; totals writer copies, newest whole-file selection, no exclude/offset.",
+      "git_blob": "4558ca75cbff6772f08bdd3e0558a64614d44236",
+      "independent_route": "python-unbound-review",
+      "line_scope": {
+        "npz_load": [
+          23,
+          23
+        ],
+        "read_sources_select": [
+          112,
+          132
+        ],
+        "selected_exposures": [
+          136,
+          151
+        ]
+      },
+      "lines": 201,
+      "path": "katatank/r197_research_source/duel_r197_learner.py",
+      "pending_approval": true,
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "ef9b51a9695a35717aa5e8f7bc9b8d14f7c85322416caa3c4db9abe75d4038cd"
+    },
+    {
+      "assessment": "R200 retention override intentionally differs from default KataGo window, selects all writer copies; no exclude/offset.",
+      "git_blob": "d64a177324fddf30693d266dc2f4cdadbc024343",
+      "independent_route": "python-unbound-review",
+      "line_scope": {
+        "exact_preflight_order": [
+          147,
+          165
+        ],
+        "npz_load": [
+          23,
+          23
+        ],
+        "retention_override": [
+          120,
+          143
+        ]
+      },
+      "lines": 215,
+      "path": "katatank/r200_research_source/retention-learner.py",
+      "pending_approval": true,
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "c7a556b3728ea46b6542391c1b890890e3e6a906e4b93916ea98e93707ec1dd4"
+    },
+    {
+      "assessment": "Public evidence gate validates historical fixed fixture; not reusable production reader.",
+      "git_blob": "9bcbb1d5dc49aeb86949fdec8d1d36a50212561d",
+      "independent_route": "workflow-static-test-closure",
+      "line_scope": {
+        "archived_source_and_counts": [
+          6,
+          16
+        ],
+        "explicit_scope": [
+          17,
+          17
+        ]
+      },
+      "lines": 17,
+      "path": "katatank/duel_r203_shuffle_restore_receipt.py",
+      "pending_approval": true,
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "bb3889a1f8b64c30e474107ec12327d356636d52f5090ca2f7db3f42d9d01761"
+    },
+    {
+      "assessment": "Historical static/isolated upstream receipt, not production reader.",
+      "git_blob": "69c3f70371d73fbd940fbbed01c02a5855e2e562",
+      "independent_route": "workflow-static-test-closure",
+      "line_scope": {
+        "source_compare_and_prior_fixture": [
+          8,
+          15
+        ]
+      },
+      "lines": 15,
+      "path": "katatank/duel_r152_upstream_receipt.py",
+      "pending_approval": true,
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "a0f0ef328ae85afa15903764a74124c7811028b42dd4f55a24244d112f1c4b8e"
+    },
+    {
+      "actual_patch_headers": [
+        "diff --git a/katatank/checkpoint.py b/katatank/checkpoint.py",
+        "diff --git a/katatank/duel_r197_learner.py b/katatank/duel_r197_learner.py",
+        "diff --git a/katatank/duel_r197_preflight.py b/katatank/duel_r197_preflight.py",
+        "diff --git a/katatank/duel_r197_writer.py b/katatank/duel_r197_writer.py",
+        "diff --git a/katatank/policy_target_schema.py b/katatank/policy_target_schema.py",
+        "diff --git a/katatank/trainer_step.py b/katatank/trainer_step.py"
+      ],
+      "assessment": "Unregistered patch is historical diff, not current runtime code or independent approval. Contains six patch headers.",
+      "git_blob": "f6beafd773e2a70b0befd092f629121615549c8f",
+      "independent_route": "unknown-format",
+      "line_scope": {},
+      "lines": 561,
+      "path": "katatank/r197_research_source/writer-learner.patch",
+      "pending_approval": true,
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "d02387a736170f062a57d427b8e5207c51ac30c28a1c8d9adc339b40ecb4b8fb"
+    },
+    {
+      "actual_patch_headers": [
+        "diff --git a/katatank/duel_r197_learner.py b/katatank/duel_r197_learner.py",
+        "diff --git a/katatank/duel_r200_retention_preflight.py b/katatank/duel_r200_retention_preflight.py"
+      ],
+      "assessment": "Unregistered historical diff; changes research learner/preflight, not original shuffle. Two patch headers.",
+      "git_blob": "c63b73b3219dc2824aa570343bbb33c4ac5fdd7b",
+      "independent_route": "unknown-format",
+      "line_scope": {},
+      "lines": 147,
+      "path": "katatank/r200_research_source/retention-source.patch",
+      "pending_approval": true,
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "ea42d077ca4e6ea37ffc09978dccbbd4990cd06c29481cd40939fd85f3aed337"
+    }
+  ],
+  "no_Baby_win_claim": true,
+  "no_default_integration": true,
+  "no_live_equivalence_claim": true,
+  "no_promotion": true,
+  "proof_facts": {
+    "archive_of_actual_inputs": "Private owner-controlled evidence, not published here; runner requires exact registered bytes.",
+    "comparison_note": "324 identical old fixture files; 12 only absolute scanner log paths differ; 2 differ from newly appended duplicate-ZIP member timestamp and manifest digest. Payloads and rejection same. Not all original bytes identical.",
+    "historical_24_writer_metadata": {
+      "default_desired": 611,
+      "no_actual_exclusion": true,
+      "total_copies": 2492,
+      "whole_file_used": 616
+    },
+    "old_protected_sources": [
+      {
+        "bytes": 1722,
+        "oid": "87f0affd0eafe8bfe80a5fba563e821f2a7a0655",
+        "path": "katatank/contract.py",
+        "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+        "sha256": "11eb9c6d4ff9d474bcf67e21ad7a2dc1ab54d5d2264ae12e10f5ed422537b2b6"
+      },
+      {
+        "bytes": 7220,
+        "oid": "b4acfb68f8a917a6e1097d1ad13f80068900a64f",
+        "path": "katatank/disk_window.py",
+        "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+        "sha256": "dd152416739a130704ba6e6fe66196687ff2c28d8cccdd8178254dccaeea8603"
+      },
+      {
+        "bytes": 11558,
+        "oid": "639f3aed463490ee9cf94d865ffa05cea3c80b0b",
+        "path": "katatank/nn_features.py",
+        "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+        "sha256": "c34a5f8589bc24d48af1d771add64f68a7f63d9b36808ad06e4d59fba3cf6876"
+      },
+      {
+        "bytes": 18437,
+        "oid": "61a0ab438d38f68b9b426e2c19db822ade2c2cf5",
+        "path": "katatank/synchronous_training.py",
+        "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+        "sha256": "7cfe3643901aeea28f6d52476781a267e52ee476aafc3ddc52a21ce6b3aef272"
+      },
+      {
+        "bytes": 25430,
+        "oid": "dc2fc291da888f80a3220313fd639b64d6afa5df",
+        "path": "katatank/trainer_step.py",
+        "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+        "sha256": "8f4fd6c040da300fcb3a12af4232b48bec1d4810d06d1f319455e071bf3267b7"
+      },
+      {
+        "bytes": 6734,
+        "oid": "163bea6fe7a93a1acf2359e1ce44864254648dc3",
+        "path": "katatank/training_window.py",
+        "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+        "sha256": "a4f5f43ccb6ac29baf92a382681ece56b3f8be2deb5eb5235242d5120b6992fd"
+      },
+      {
+        "bytes": 8130,
+        "oid": "379f72417a0a437e9037f5261a576807b3f9a14d",
+        "path": "katatank/two_phase_shuffle.py",
+        "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+        "sha256": "f2a4a4cdaafed2b56b4cd4e9d8d585badc062ba587214f57e484aeab3e52e4c4"
+      },
+      {
+        "bytes": 14905,
+        "oid": "d0f8dfe4c928a38514718b69da8087e1f778eaa3",
+        "path": "python/katago/train/data_processing_pytorch.py",
+        "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+        "sha256": "374df65b15c11f2c83c033a259527e61fa4ca96cb70247d936dbb459bd297c9d"
+      },
+      {
+        "bytes": 67044,
+        "oid": "25c11680e0a61f47c3863e8ebf67464505d30cd1",
+        "path": "python/shuffle.py",
+        "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+        "sha256": "e8dc0c8ae84ebd595066c5befe11cf366cfaddfb993cc843bc2400681f2fbb2b"
+      },
+      {
+        "bytes": 121254,
+        "oid": "a425910d96c0c7f66940e212b7c976bb1babf7d3",
+        "path": "python/train.py",
+        "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+        "sha256": "a9489d220bd711086660a43c0a382791241f33d0859c4a5d04ab5f8598fbb307"
+      }
+    ],
+    "original_AST_historical_and_new_independent": 13,
+    "original_readable_exclusion": {
+      "official_eligible": 70,
+      "official_excluded": 60,
+      "official_range": [
+        100,
+        230
+      ],
+      "official_total": 130,
+      "old_range": [
+        100,
+        170
+      ],
+      "old_total": 70
+    },
+    "r2091_seeded_refs_exact": 580,
+    "training_search_games_optimizer_steps": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "r209": {
+    "code_sha256": {
+      "manifest_row_plan.py": "de966ea1a7c7ce9e054a8849e47c0800dec301aa9d804fcb749b9a919b3ff1e0",
+      "test_manifest_row_plan.py": "49507bd7967afcff52c26ddeffdd3220cf3aea57e614bfc4a9ca5ee603b712a7"
+    },
+    "counts": {
+      "historical_pass": 4,
+      "historical_total": 4,
+      "negative_pass": 36,
+      "negative_total": 36,
+      "positive_pass": 8,
+      "positive_total": 8,
+      "supplemental_pass": 4,
+      "supplemental_total": 4
+    },
+    "defect": "Direct unverified preview claimed used=1, but actual 90 references materialized; full verify entry rejected. Old defect retained, not a production pass.",
+    "independent_witness_sha256": "bed84b301dbca47e1b247a1c23a4aec54e38e7920c965c8799c3506139fc557c",
+    "registration_sha256": "381e5e4ff4576f77faad654d81a0816bb77ff32bba6e67c19d7c89880ec92b81",
+    "result_sha256": "c2382553c777d2ec511928d15fdc7c51557389ef0a88830c8c5f55ef4f826e63"
+  },
+  "r2091": {
+    "code_sha256": {
+      "manifest_row_plan.py": "c653ae37c3e0a7be7892916d6a2617b778916e5f6a217c79c5dc305171891654",
+      "test_manifest_row_plan.py": "6eed7078355368d8a6d0074eee0f60172ea59f5231a5fe55bc50b49daba857f4"
+    },
+    "counts": {
+      "allocation_calls": 0,
+      "hardening_pass": 18,
+      "hardening_total": 18,
+      "historical_pass": 4,
+      "historical_total": 4,
+      "negative_pass": 36,
+      "negative_total": 36,
+      "positive_pass": 8,
+      "positive_total": 8,
+      "supplemental_pass": 4,
+      "supplemental_total": 4,
+      "trap_cases": 6
+    },
+    "fixture_comparison": {
+      "both_duplicate_member_payloads_byte_equal": true,
+      "conclusion": "Same negative semantic, not identical complete archive bytes.",
+      "independently_reexecuted_old_and_new": "row header mismatch: duplicate ZIP member",
+      "new_appended_zip_timestamp": "2026-12-30 07:46:16",
+      "new_manifest_sha256": "722cdd27656cda4032d6835e73c86b16e3a27e5ccd6b6a87872007c48b661dd6",
+      "original_appended_zip_timestamp": "2026-12-30 07:41:18",
+      "original_manifest_sha256": "30eb58115b274b1c00897164c52039a9449d9ba7f3b2ce1ecad28d66f242361c",
+      "paths": [
+        "supplemental_fixtures/S03_DUPLICATE_ZIP/mutated_manifest.json",
+        "supplemental_fixtures/S03_DUPLICATE_ZIP/source/old.npz"
+      ]
+    },
+    "independent_observations": {
+      "actual_hardening_rejections": 18,
+      "allocation_calls": 0,
+      "independent_randomstate_rows_matched": 580,
+      "old_52_results_matched": true,
+      "old_fixture_comparison": {
+        "different": 2,
+        "exact_bytes": 324,
+        "oracle_absolute_path_only_changed_and_normalized_equal": 12
+      },
+      "positive_authenticated_preview_and_verify_calls": 8,
+      "preallocation_traps_armed": 6,
+      "protected_old_source_paths": 10
+    },
+    "independent_witness_sha256": "234000cfb7aa5725bacfd8339e4b91735844f3346cd1a85a63d04b93aa8052e4",
+    "old_semantics_equal": {
+      "historical": true,
+      "negatives": true,
+      "original_caveats": true,
+      "positive": true,
+      "supplemental": true
+    },
+    "preview_scope": "Public preview requires manifest bytes, external trusted digest, root and pinned source. Authenticated planning then true count/unique/interval/bounds before refs. Strict receipt canonical bytes. External digest authority is a trust boundary.",
+    "registration_sha256": "cf078dcf3a7a489ad045d1853902244a514032073cd8e35269a5bba175d34ce1",
+    "result_sha256": "729167f86894d5e2dd51aa469761abbda175c32c9f67a6a850237b83a4bbfd6c"
+  },
+  "schema": "katatank-r2091-nonpromotion-checkpoint-v1",
+  "source_line_mapping": [
+    {
+      "fork": [
+        414,
+        435
+      ],
+      "observed": "Original compute_desired_num_rows AST unchanged; power-law uses U+add_to_data_rows, then int and clamps.",
+      "official": [
+        414,
+        435
+      ],
+      "scope": "helpers"
+    },
+    {
+      "fork": null,
+      "observed": "New wrapper catches failures and returns None; no guessed count.",
+      "official": [
+        698,
+        704
+      ],
+      "scope": "read excluded unknown count"
+    },
+    {
+      "fork": [
+        783,
+        793
+      ],
+      "observed": "-exclude leaves counted history; -add-to-data-rows includes missing (not already counted). New help text; actual offset implementation already in fork.",
+      "official": [
+        791,
+        801
+      ],
+      "scope": "flags"
+    },
+    {
+      "fork": [
+        966,
+        1030
+      ],
+      "observed": "Readable or summarized known excluded rows stay in all_files; summarized count can survive absence without stat. Unknown corrupt excludes uncounted; original warning permissive. No claim current adapter verifies such summary.",
+      "official": [
+        974,
+        1046
+      ],
+      "scope": "summary/unsummarized scanner"
+    },
+    {
+      "fork": [
+        1039,
+        1078
+      ],
+      "observed": "mtime ascending/reverse; known positive rows counted; U=min(random_rows,min_rows)+postrandom rows, both include excluded new.",
+      "official": [
+        1057,
+        1098
+      ],
+      "scope": "sort/count"
+    },
+    {
+      "fork": [
+        1085,
+        1094
+      ],
+      "observed": "min_rows checks loaded available total-excluded, NOT U or offset.",
+      "official": [
+        1106,
+        1117
+      ],
+      "scope": "availability gate"
+    },
+    {
+      "fork": [
+        1096,
+        1116
+      ],
+      "observed": "Unchanged original numeric helper; positive prefix offset adds int(A) to row endpoints; max_end starts total+A, not last selected row end.",
+      "official": [
+        1120,
+        1140
+      ],
+      "scope": "window & offset"
+    },
+    {
+      "fork": [
+        1118,
+        1148
+      ],
+      "observed": "Excluded rows decrement end_row without use; stop at used>=desired, whole-file overshoot; skip_mtime runs earlier and does not decrement so is separate semantics.",
+      "official": [
+        1142,
+        1178
+      ],
+      "scope": "whole-file selection"
+    },
+    {
+      "fork": [
+        1154,
+        1177
+      ],
+      "observed": "Shuffle selected files only; keep_prob=min(used,keep_target)/used. Further md5/bucket/file mechanics separate; proposed adapter does not implement full CLI.",
+      "official": [
+        1184,
+        1207
+      ],
+      "scope": "post-selection"
+    }
+  ],
+  "source_oracle": {
+    "candidate": {
+      "git_blob": "25c11680e0a61f47c3863e8ebf67464505d30cd1",
+      "lines": 1335,
+      "path": "python/shuffle.py",
+      "ref": "7b3b7400bd1e18b21dd899d79a960cab7a4709cc",
+      "sha256": "e8dc0c8ae84ebd595066c5befe11cf366cfaddfb993cc843bc2400681f2fbb2b"
+    },
+    "fork": {
+      "git_blob": "25c11680e0a61f47c3863e8ebf67464505d30cd1",
+      "lines": 1335,
+      "path": "python/shuffle.py",
+      "ref": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
+      "sha256": "e8dc0c8ae84ebd595066c5befe11cf366cfaddfb993cc843bc2400681f2fbb2b"
+    },
+    "official": {
+      "git_blob": "d5b9bb32db97719e0fb189c193bda89efbb05dc8",
+      "lines": 1365,
+      "path": "python/shuffle.py",
+      "ref": "16c74994afef323d2de715f671547410fe948504",
+      "sha256": "651ea7499001aea35d1c2c7a101d61520d7d8a9b2b890f17d934f4e23133725d"
+    }
+  },
+  "status": "LOCAL_OPT_IN_COMPONENT_ONLY_NOT_DEFAULT_INTEGRATED"
+}

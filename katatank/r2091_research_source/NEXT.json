@@ -1,0 +1,122 @@
+{
+  "authorization": {
+    "allowlist_write": false,
+    "auto_execute": false,
+    "deployment": false,
+    "game": false,
+    "master_write": false,
+    "promotion": false,
+    "search": false,
+    "training": false
+  },
+  "independent_witness_sha256": "234000cfb7aa5725bacfd8339e4b91735844f3346cd1a85a63d04b93aa8052e4",
+  "parent_recovery_feedback_sha256": "ce1e89241102a2c8fc5742d599329324742c943b0a7e59f72d7c18e436c6199e",
+  "schema": "katatank-next-task-queue-r2091-sanitized-v1",
+  "source_result_sha256": "729167f86894d5e2dd51aa469761abbda175c32c9f67a6a850237b83a4bbfd6c",
+  "tasks": [
+    {
+      "acceptance": "Never overwrite original failure or combine with formal gate; any new experiment must register separately.",
+      "auto_execute": false,
+      "diagnosis": "Original R205 interrupted on CAP. R205.1 mixed-version development failed teacher gates: net clean +1, old opponent 0, positive layouts2, positive fire rows21. No training.",
+      "id": "R205_STRICT_ORIGINAL",
+      "next_action": "No rerun authorized.",
+      "status": "FAIL_IMMUTABLE"
+    },
+    {
+      "acceptance": "Same preregistered gate has not passed; no repeated blind depth tuning.",
+      "auto_execute": false,
+      "diagnosis": "1008 paired roots verified, equal 2415 real edges and 2415 event probes each; total windows7→8, below net +4 gate; 239 depth>1, 3 new branch hits not natural wins.",
+      "id": "R206_RECURSIVE",
+      "next_action": "Keep original failed verdict.",
+      "status": "FAIL_NO_ADMISSION"
+    },
+    {
+      "acceptance": "Full original referee robust one-policy/all-compatible-states/opponent responses through projectile lifetime plus runtime proof, not finite no-injury paths.",
+      "auto_execute": false,
+      "diagnosis": "R207 static/moving proof duplicates historical mechanisms or lacks executable nonempty robust viable set. Not mathematical impossibility. V3 unchanged.",
+      "id": "V3_ROBUST_RELEASE",
+      "next_action": "No expansion authorized.",
+      "status": "REJECT_NO_NONEMPTY_CERTIFICATE"
+    },
+    {
+      "acceptance": "Produce independent reproducible same-root own continuous nonfire trajectory with new valid safe window before precedent changing action grid.",
+      "auto_execute": false,
+      "diagnosis": "Finite existing evidence lacks own off-grid nonfire proof. R146 fine hits already historical grid97; R206 own offgrid0 each. Enemy offgrid does not prove own action gain.",
+      "id": "CONTINUOUS_ACTION_COVERAGE",
+      "next_action": "No expansion or new search.",
+      "status": "REJECT_INSUFFICIENT_LOCAL_EVIDENCE"
+    },
+    {
+      "acceptance": "Explicit versioned provenance, exact action mapping/weight compatibility/candidate legal observation and independent test before migration.",
+      "auto_execute": false,
+      "diagnosis": "Public frozen GitHub contract legacy 37 versus private historical 97. Historical weights/positive labels cannot establish deployed public behavior.",
+      "id": "PUBLIC_PRIVATE_CONTRACT",
+      "next_action": "Separate future controlled registration; do not merge grids or label public source97.",
+      "status": "OPEN_SOURCE_CONFIGURATION_MISMATCH"
+    },
+    {
+      "acceptance": "Independent actual per-path SHA, behavioral purpose/source closure, relevant tests and isolated negative controls accepted by separate fixed controller. No bulk whitelist.",
+      "auto_execute": false,
+      "diagnosis": "616 unregistered paths independently catalogued before R209.1; every newly added checkpoint path separately pending; no broad approval or allowlist.",
+      "id": "INDEPENDENT_616",
+      "next_action": "Start small original shuffle semantic work package, if separately authorized.",
+      "status": "OPEN_NO_ALLOWLIST_APPROVAL"
+    },
+    {
+      "acceptance": "Independent fixed-source fixtures and manifest-bound strict negative controls; preserve no-exclude results and original math, explicit scope. No training/deploy/repin.",
+      "auto_execute": false,
+      "diagnosis": "R209/R209.1 exact original semantic test and hardened preview interface verified locally; current original default trainer, writer, source pin, full CLI, and production exclusion pipeline remain unchanged.",
+      "id": "UPSTREAM_SHUFFLE_EXCLUDE",
+      "next_action": "Independent candidate registration and separate integration proposal only; no implicit default change.",
+      "status": "LOCAL_OPT_IN_SEMANTIC_PASS_PRODUCTION_UNINTEGRATED"
+    },
+    {
+      "acceptance": "Independent Tank-valid transforms, deterministic seed fixture, exact source mapping, preserve current training default.",
+      "auto_execute": false,
+      "diagnosis": "Other upstream drift changes Go validation reader symmetry/history RNG only; current Tank direct tensors bypass reader; Go first-five history slots do not equal Tank features.",
+      "id": "UPSTREAM_SEEDED_VALIDATION",
+      "next_action": "Do not apply Go history mask.",
+      "status": "OPEN_NOT_AUTO_APPLIED"
+    },
+    {
+      "acceptance": "Original/master preserved; each independent required run genuinely binds exact target and source, no missing evidence/skip counted green.",
+      "auto_execute": false,
+      "diagnosis": "Actual prior official/fork 3 drift; prior candidate red 1/5/1 and independent red 3/2/0. Frozen verifier target is parent; current checkpoint CI must be actually read, no reused green.",
+      "id": "UPSTREAM_CI",
+      "next_action": "Keep live read-only monitoring and all failed jobs.",
+      "status": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "acceptance": "Recover actual originals and hash-check; do not reconstruct missing proof from messages. New packet does not rewrite old next.json.",
+      "auto_execute": false,
+      "diagnosis": "Last R204 strict gate historical 83 sources missing; current recovered subset and archived witnesses do not eliminate prior gap; private R207 previous locally generated queue not recovered after reset.",
+      "id": "HISTORICAL_REGISTRY_GAP",
+      "next_action": "Use new R208 closure only; keep history gap.",
+      "status": "OPEN_NOT_FULLY_RECOVERED"
+    },
+    {
+      "acceptance": "Official referee normal starts, frozen native opponent integrity, strict timing, zero own reflected damage, full predefined distinct matched maps/denominator.",
+      "auto_execute": false,
+      "diagnosis": "No new Baby game or strength evidence in R205–R208; course/local branches/failed proofs not standard/full-strength wins.",
+      "id": "BABY_STANDARD_WIN",
+      "next_action": "Do not deploy, spend official quota, or claim full wins.",
+      "status": "OPEN_NO_VERIFIED_WIN"
+    },
+    {
+      "acceptance": "Only newly authenticated opt-in path validated; independent runtime integration and external digest trust remain prerequisites.",
+      "auto_execute": false,
+      "diagnosis": "R209 direct unverified preview exceeded declared count; R209.1 actual verified18/18 additional negatives, six allocation traps0, 580 references and prior52 results same.",
+      "id": "R209_PREVIEW_INTERFACE_BOUNDARY",
+      "next_action": "Keep original failure and local patch evidence; do not count as full production reader/security equivalence.",
+      "status": "LOCAL_FIX_VERIFIED_ORIGINAL_DEFECT_RETAINED"
+    },
+    {
+      "acceptance": "Verify exact candidate parent/tree/blobs and count actual CI new SHA, fixed independent target and unregistered paths remain pending.",
+      "auto_execute": false,
+      "diagnosis": "Append-only research source and sanitized facts; original source pins/default/CI rules not touched.",
+      "id": "R2091_NONPROMOTION_CHECKPOINT",
+      "next_action": "Independent per-path review; no automatic training or release.",
+      "status": "AWAIT_ACTUAL_REMOTE_COMPARE_AND_CI"
+    }
+  ]
+}
