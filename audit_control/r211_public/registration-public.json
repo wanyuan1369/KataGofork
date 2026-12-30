@@ -1,0 +1,1138 @@
+{
+  "authorization": {
+    "ci": false,
+    "default_change": false,
+    "deployment": false,
+    "execute": false,
+    "games": false,
+    "git_write": false,
+    "manifest_write": false,
+    "old_control_write": false,
+    "promotion": false,
+    "training": false
+  },
+  "bounded_next_after_actual_CI": {
+    "focus": "Return to 52 static core semantic closure; inspect actual training_window/disk_window/two_phase_shuffle optional integration in nontraining synthetic storage plan. No optimizer, games, search, Baby results or deployment. Original reader validation RNG later separate, never apply Go first-five history mask to Tank."
+  },
+  "confidentiality": "Only synthetic public data and true public source pins. No private NPZ/archive, weights, replays, private file IDs or account details in public CI or repo. Existing R209/R210 actual private evidence remains private.",
+  "existing_public_candidate": {
+    "actual_prior_ci_run": 52697934645,
+    "prior_ci_counts": {
+      "failure": 5,
+      "legacy_independent_static_pending": 621,
+      "new_unregistered": 5,
+      "skipped": 1,
+      "success": 1
+    },
+    "sha": "85f194dc7ab880a4af7b0fdbcbe0c12e62bc5e38",
+    "source": {
+      "bytes": 14210,
+      "git_blob": "ff43fcc3d2203a867e210bbf8a9e1cfbc3cda3bb",
+      "path": "katatank/manifest_row_plan.py",
+      "sha256": "c653ae37c3e0a7be7892916d6a2617b778916e5f6a217c79c5dc305171891654"
+    },
+    "tree": "18765c4b4716350dcc4ce1ebddfbf0e06911a5a6",
+    "unsafe_archived_runner": {
+      "bytes": 28848,
+      "git_blob": "baf1e277f6cbffd0a37e469f8a635d9c5f86aa1f",
+      "path": "katatank/r2091_research_source/manifest_row_plan_fixture_runner.py",
+      "sha256": "6eed7078355368d8a6d0074eee0f60172ea59f5231a5fe55bc50b49daba857f4"
+    },
+    "unsafe_runner_disposition": "HOLD archival only; never execute or approve old SHA by proxy."
+  },
+  "future_exact_independent_control_registration": {
+    "control": "After exact candidate target exists, independent reviewer creates fresh dedicated control branch/new workflow pinning actual candidate ref/SHA/tree, new R210 runner/module source blobs, public deterministic fixture SHA and independent harness blob. Keep old audit-control branches/workflows and raw legacy verifier unchanged. Permissions contents:read, no secrets, no write actions.",
+    "gates": "Infrastructure actual pass plus all 73 module and 34 runner tests passed with exact denominators, not skipped. Preserve each expected refusal and actual source/target hash. Fail missing/altered fixture/target/module/runner, third-party artifact, any isolation fail or missing result. Keep original global verify/621 pending red. Public independent fixture subgate only, no release or strength. Pin reviewer verifier/fixture creation code by actual independent control SHA.",
+    "jobs": [
+      "controller-staging-exact-target",
+      "actual-isolation-preflight",
+      "public-original-row-semantics-73",
+      "public-isolated-runner-boundary-34",
+      "report-only-reviewed-evidence-subgate"
+    ],
+    "require_candidate_checkpoint_authorization_first": "Only if separately authorized: dedicated candidate branch CAS append public-safe R210 source and sanitized evidence/queue, no old file/manifest/default/CI change. New tree/SHA determined by actual readback, not pre-invented. Old runner HOLD. No private fixture data published."
+  },
+  "id": "R211_PUBLIC_INDEPENDENT_CI_ENTRY_AND_SYNTHETIC_KATAGO_ROW_SEMANTICS",
+  "module_cases": {
+    "counts": {
+      "actual_total_to_execute": 73,
+      "old_live": 4,
+      "original_caveats": 3,
+      "positive": 8,
+      "strict_negatives": 58
+    },
+    "method": "Fresh reviewer-authored harness, fixed exact source AST original scanner/header/count/window and original seeded permutation; independently compute/crosscheck every interval/reference. Do not import the candidate research runner or trust candidate asserted results. Evaluate exact opt-in module only after verifying actual blob SHA; no model/actor/trainer.",
+    "original_caveats": [
+      {
+        "id": "C01_MISSING_MIDDLE_REBASE_ARITHMETIC_ONLY",
+        "note": "not real missing prefix",
+        "range": [
+          160,
+          230
+        ],
+        "total": 70
+      },
+      {
+        "excluded": 60,
+        "id": "C02_PERMISSIVE_DOUBLE_COUNT",
+        "note": "original CLI permits; strict module rejects",
+        "range": [
+          160,
+          290
+        ]
+      },
+      {
+        "excluded": 0,
+        "id": "C03_SKIP_MTIME_NOT_EXCLUDE",
+        "note": "skip_mtime separate mechanism",
+        "range": [
+          160,
+          230
+        ]
+      }
+    ],
+    "original_source_old_live": [
+      {
+        "expected": {
+          "available": 130,
+          "counted": 130,
+          "desired": 50,
+          "excluded": 0,
+          "range": [
+            140,
+            230
+          ],
+          "total": 130,
+          "used": 90
+        },
+        "id": "live_all_readable",
+        "selected_public_basename_counts": [
+          [
+            "new",
+            30
+          ],
+          [
+            "middle",
+            60
+          ]
+        ]
+      },
+      {
+        "expected": {
+          "available": 70,
+          "counted": 130,
+          "desired": 50,
+          "excluded": 60,
+          "range": [
+            100,
+            230
+          ],
+          "total": 130,
+          "used": 70
+        },
+        "id": "live_excluded",
+        "selected_public_basename_counts": [
+          [
+            "new",
+            30
+          ],
+          [
+            "old",
+            40
+          ]
+        ]
+      },
+      {
+        "expected": {
+          "available": 130,
+          "counted": 130,
+          "desired": 50,
+          "excluded": 0,
+          "range": [
+            140,
+            230
+          ],
+          "total": 130,
+          "used": 90
+        },
+        "id": "old_all_readable",
+        "selected_public_basename_counts": [
+          [
+            "new",
+            30
+          ],
+          [
+            "middle",
+            60
+          ]
+        ]
+      },
+      {
+        "expected": {
+          "available": 70,
+          "counted": 70,
+          "desired": 50,
+          "excluded": 0,
+          "range": [
+            100,
+            170
+          ],
+          "total": 70,
+          "used": 70
+        },
+        "id": "old_excluded",
+        "selected_public_basename_counts": [
+          [
+            "new",
+            30
+          ],
+          [
+            "old",
+            40
+          ]
+        ]
+      }
+    ],
+    "positive": [
+      {
+        "excludes": [],
+        "expand": 1.0,
+        "expected": {
+          "available": 130,
+          "counted": 130,
+          "desired": 50,
+          "excluded": 0,
+          "range": [
+            140,
+            230
+          ],
+          "selected": [
+            [
+              "new",
+              30,
+              [
+                200,
+                230
+              ]
+            ],
+            [
+              "middle",
+              60,
+              [
+                140,
+                200
+              ]
+            ]
+          ],
+          "total": 130,
+          "used": 90
+        },
+        "exponent": 1.0,
+        "id": "P1_ARCHIVE_ALL",
+        "keep_rows": null,
+        "max_rows": 50,
+        "min_rows": 20,
+        "missing_prefix": 100,
+        "present": [
+          "old",
+          "middle",
+          "new"
+        ],
+        "random": [],
+        "scale": null,
+        "seed": 209202612
+      },
+      {
+        "excludes": [
+          "middle"
+        ],
+        "expand": 1.0,
+        "expected": {
+          "available": 70,
+          "counted": 130,
+          "desired": 50,
+          "excluded": 60,
+          "range": [
+            100,
+            230
+          ],
+          "selected": [
+            [
+              "new",
+              30,
+              [
+                200,
+                230
+              ]
+            ],
+            [
+              "old",
+              40,
+              [
+                100,
+                140
+              ]
+            ]
+          ],
+          "total": 130,
+          "used": 70
+        },
+        "exponent": 1.0,
+        "id": "P2_ARCHIVE_EXCLUDE_MIDDLE",
+        "keep_rows": null,
+        "max_rows": 50,
+        "min_rows": 20,
+        "missing_prefix": 100,
+        "present": [
+          "old",
+          "middle",
+          "new"
+        ],
+        "random": [],
+        "scale": null,
+        "seed": 209202612
+      },
+      {
+        "excludes": [
+          "middle"
+        ],
+        "expand": 0.4,
+        "expected": {
+          "available": 70,
+          "counted": 130,
+          "desired": 64,
+          "excluded": 60,
+          "range": [
+            0,
+            130
+          ],
+          "selected": [
+            [
+              "new",
+              30,
+              [
+                100,
+                130
+              ]
+            ],
+            [
+              "old",
+              40,
+              [
+                0,
+                40
+              ]
+            ]
+          ],
+          "total": 130,
+          "used": 70
+        },
+        "exponent": 1.0,
+        "id": "P3_UNCAPPED",
+        "keep_rows": null,
+        "max_rows": null,
+        "min_rows": 20,
+        "missing_prefix": 0,
+        "present": [
+          "old",
+          "middle",
+          "new"
+        ],
+        "random": [],
+        "scale": 20,
+        "seed": 209202612
+      },
+      {
+        "excludes": [],
+        "expand": 1.0,
+        "expected": {
+          "available": 90,
+          "counted": 90,
+          "desired": 50,
+          "excluded": 0,
+          "range": [
+            140,
+            230
+          ],
+          "selected": [
+            [
+              "new",
+              30,
+              [
+                200,
+                230
+              ]
+            ],
+            [
+              "middle",
+              60,
+              [
+                140,
+                200
+              ]
+            ]
+          ],
+          "total": 90,
+          "used": 90
+        },
+        "exponent": 1.0,
+        "id": "P4_AUTHENTICATED_OLDEST_PREFIX",
+        "keep_rows": null,
+        "max_rows": 50,
+        "min_rows": 20,
+        "missing_prefix": 140,
+        "present": [
+          "middle",
+          "new"
+        ],
+        "random": [],
+        "scale": null,
+        "seed": 209202612
+      },
+      {
+        "excludes": [
+          "new"
+        ],
+        "expand": 1.0,
+        "expected": {
+          "available": 100,
+          "counted": 130,
+          "desired": 50,
+          "excluded": 30,
+          "range": [
+            140,
+            230
+          ],
+          "selected": [
+            [
+              "middle",
+              60,
+              [
+                140,
+                200
+              ]
+            ]
+          ],
+          "total": 130,
+          "used": 60
+        },
+        "exponent": 1.0,
+        "id": "P5_EXCLUDED_NEWEST",
+        "keep_rows": null,
+        "max_rows": 50,
+        "min_rows": 20,
+        "missing_prefix": 100,
+        "present": [
+          "old",
+          "middle",
+          "new"
+        ],
+        "random": [],
+        "scale": null,
+        "seed": 209202612
+      },
+      {
+        "excludes": [
+          "middle"
+        ],
+        "expand": 1.0,
+        "expected": {
+          "available": 70,
+          "counted": 110,
+          "desired": 110,
+          "excluded": 60,
+          "range": [
+            0,
+            130
+          ],
+          "selected": [
+            [
+              "new",
+              30,
+              [
+                100,
+                130
+              ]
+            ],
+            [
+              "old",
+              40,
+              [
+                0,
+                40
+              ]
+            ]
+          ],
+          "total": 130,
+          "used": 70
+        },
+        "exponent": 1.0,
+        "id": "P6_RANDOM_CAP_SHORTFALL",
+        "keep_rows": null,
+        "max_rows": null,
+        "min_rows": 20,
+        "missing_prefix": 0,
+        "present": [
+          "old",
+          "middle",
+          "new"
+        ],
+        "random": [
+          "old"
+        ],
+        "scale": 20,
+        "seed": 209202612
+      },
+      {
+        "excludes": [],
+        "expand": 1.0,
+        "expected": {
+          "available": 130,
+          "counted": 130,
+          "desired": 50,
+          "excluded": 0,
+          "range": [
+            40,
+            130
+          ],
+          "selected": [
+            [
+              "new",
+              30,
+              [
+                100,
+                130
+              ]
+            ],
+            [
+              "middle",
+              60,
+              [
+                40,
+                100
+              ]
+            ]
+          ],
+          "total": 130,
+          "used": 90
+        },
+        "exponent": 1.0,
+        "id": "P7_LEGACY_ZERO_OFFSET",
+        "keep_rows": 40,
+        "max_rows": 50,
+        "min_rows": 20,
+        "missing_prefix": 0,
+        "present": [
+          "old",
+          "middle",
+          "new"
+        ],
+        "random": [],
+        "scale": null,
+        "seed": 209202612
+      },
+      {
+        "excludes": [
+          "old"
+        ],
+        "expand": 1.0,
+        "expected": {
+          "available": 90,
+          "counted": 130,
+          "desired": 50,
+          "excluded": 40,
+          "range": [
+            140,
+            230
+          ],
+          "selected": [
+            [
+              "new",
+              30,
+              [
+                200,
+                230
+              ]
+            ],
+            [
+              "middle",
+              60,
+              [
+                140,
+                200
+              ]
+            ]
+          ],
+          "total": 130,
+          "used": 90
+        },
+        "exponent": 1.0,
+        "id": "P8_EXCLUDED_OLDEST_NOT_REACHED",
+        "keep_rows": null,
+        "max_rows": 50,
+        "min_rows": 20,
+        "missing_prefix": 100,
+        "present": [
+          "old",
+          "middle",
+          "new"
+        ],
+        "random": [],
+        "scale": null,
+        "seed": 209202612
+      }
+    ],
+    "strict_negatives": [
+      {
+        "expected_reason": "eligible row minimum",
+        "id": "N01_ALL_EXCLUDED"
+      },
+      {
+        "expected_reason": "eligible row minimum",
+        "id": "N02_ELIGIBLE_BELOW_MIN"
+      },
+      {
+        "expected_reason": "duplicate identity",
+        "id": "N03_DUPLICATE_PRESENT_ID"
+      },
+      {
+        "expected_reason": "duplicate exclusion",
+        "id": "N04_DUPLICATE_EXCLUSION"
+      },
+      {
+        "expected_reason": "unknown exclusion",
+        "id": "N05_UNREGISTERED_EXCLUSION"
+      },
+      {
+        "expected_reason": "storage fingerprint",
+        "id": "N06_CONTENT_SHA_MISMATCH"
+      },
+      {
+        "expected_reason": "row header mismatch",
+        "id": "N07_COUNT_HEADER_MISMATCH"
+      },
+      {
+        "expected_reason": "missing file is present",
+        "id": "N08_PRESENT_AS_MISSING"
+      },
+      {
+        "expected_reason": "duplicate identity",
+        "id": "N09_DUPLICATE_MISSING_ID"
+      },
+      {
+        "expected_reason": "offset must be nonnegative integer",
+        "id": "N10_OFFSET_NONINTEGER"
+      },
+      {
+        "expected_reason": "offset must be nonnegative integer",
+        "id": "N11_OFFSET_NEGATIVE"
+      },
+      {
+        "expected_reason": "offset/prefix mismatch",
+        "id": "N12_OFFSET_INCONSISTENT"
+      },
+      {
+        "expected_reason": "missing must precede all present",
+        "id": "N13_MIDDLE_RECAST_PREFIX"
+      },
+      {
+        "expected_reason": "missing must precede all present",
+        "id": "N14_SUFFIX_RECAST_PREFIX"
+      },
+      {
+        "expected_reason": "interval mismatch",
+        "id": "N15_INTERVAL_GAP_OR_WRONG_START"
+      },
+      {
+        "expected_reason": "interval mismatch",
+        "id": "N16_WRONG_END"
+      },
+      {
+        "expected_reason": "unreadable/missing row header",
+        "id": "N17_UNKNOWN_CORRUPT_EXCLUDED"
+      },
+      {
+        "expected_reason": "prefix receipt mismatch",
+        "id": "N18_BAD_PREFIX_RECEIPT"
+      },
+      {
+        "expected_reason": "manifest fingerprint",
+        "id": "N19_UNVERIFIED_MANIFEST"
+      },
+      {
+        "expected_reason": "preview reference mismatch",
+        "id": "N20_REINTRODUCED_EXCLUDED_REF"
+      },
+      {
+        "expected_reason": "preview reference mismatch",
+        "id": "N21_SAME_COUNT_COPY_REPLACED"
+      },
+      {
+        "expected_reason": "preview reference mismatch",
+        "id": "N22_SEED_CHANGED"
+      },
+      {
+        "expected_reason": "preview reference mismatch",
+        "id": "N23_ORDER_CHANGED"
+      },
+      {
+        "expected_reason": "preview reference mismatch",
+        "id": "N24_DROP_DUP_COPY"
+      },
+      {
+        "expected_reason": "plan mismatch",
+        "id": "N25_ALTER_SELECTED_INTERVAL"
+      },
+      {
+        "expected_reason": "original shuffle source fingerprint",
+        "id": "N26_ORACLE_SOURCE_MISMATCH"
+      },
+      {
+        "expected_reason": "unsupported manifest option",
+        "id": "N27_UNSUPPORTED_SKIP_MTIME"
+      },
+      {
+        "expected_reason": "unsupported manifest option",
+        "id": "N28_UNSUPPORTED_GO_MASK"
+      },
+      {
+        "expected_reason": "duplicate path",
+        "id": "N29_DUPLICATE_FILE_IDENTITY"
+      },
+      {
+        "expected_reason": "prefix receipt missing",
+        "id": "N30_MISSING_PREFIX_RECEIPT_ABSENT"
+      },
+      {
+        "expected_reason": "row header mismatch",
+        "id": "N31_ROWS_KEY_MISSING"
+      },
+      {
+        "expected_reason": "offset/prefix mismatch",
+        "id": "N32_PRESENT_EXCL_DOUBLE_OFFSET"
+      },
+      {
+        "expected_reason": "row count must be positive integer",
+        "id": "N33_NONINTEGER_RECORD_COUNT"
+      },
+      {
+        "expected_reason": "interval mismatch",
+        "id": "N34_OFFSET_GAP_IN_HISTORY"
+      },
+      {
+        "expected_reason": "duplicate path",
+        "id": "N35_HISTORICAL_PREFIX_IDENTITY_COLLISION"
+      },
+      {
+        "expected_reason": "manifest fingerprint",
+        "id": "N36_ACTUAL_REF_SEED_MANIFEST_CHANGED"
+      },
+      {
+        "expected_reason": "offset must be nonnegative integer",
+        "id": "S01_BOOL_OFFSET"
+      },
+      {
+        "expected_reason": "duplicate JSON key",
+        "id": "S02_DUPLICATE_JSON"
+      },
+      {
+        "expected_reason": "duplicate ZIP member",
+        "id": "S03_DUPLICATE_ZIP"
+      },
+      {
+        "expected_reason": "noncanonical relative path",
+        "id": "S04_TRAVERSAL"
+      },
+      {
+        "case": "call old preview_refs(verified-plan,original-source), no manifest/root/digest",
+        "expected": "preview requires manifest and trusted digest",
+        "id": "H01_OLD_PUBLIC_PLAN_ONLY_CALL"
+      },
+      {
+        "case": "valid manifest+claimed plan used=1 but actual selected=90",
+        "expected": "plan mismatch",
+        "id": "H02_PUBLIC_FORGED_USED"
+      },
+      {
+        "case": "private preview forged used=1, actual selected=90; reject before allocation",
+        "expected": "selected row count mismatch",
+        "id": "H03_INTERNAL_USED_MISMATCH"
+      },
+      {
+        "case": "private preview selected count MAX+1, used=MAX+1, consistent interval; reject before creating refs",
+        "expected": "bounded reference preview limit",
+        "id": "H04_INTERNAL_TRUE_OVER_LIMIT"
+      },
+      {
+        "case": "private preview selected MAX+1 and used=1, reject preallocation",
+        "expected": "selected row count mismatch",
+        "id": "H05_INTERNAL_UNDERCLAIM_OVER_LIMIT"
+      },
+      {
+        "case": "private preview count=True instead of integer",
+        "expected": "invalid selected reference count",
+        "id": "H06_INTERNAL_BOOL_ROW_COUNT"
+      },
+      {
+        "case": "actual persisted manifest row_key=[] with valid external fixture digest",
+        "expected": "row header mismatch",
+        "id": "H07_NONSTRING_ROW_KEY_LIST"
+      },
+      {
+        "case": "actual persisted manifest row_key={} with valid external fixture digest",
+        "expected": "row header mismatch",
+        "id": "H08_NONSTRING_ROW_KEY_DICT"
+      },
+      {
+        "case": "canonical authenticated synthetic receipt start=false vs registered 0, updated manifest digest and receipt SHA",
+        "expected": "prefix receipt mismatch",
+        "id": "H09_RECEIPT_BOOL_START"
+      },
+      {
+        "case": "canonical authenticated synthetic receipt start=0.0 vs registered 0, updated hashes",
+        "expected": "prefix receipt mismatch",
+        "id": "H10_RECEIPT_FLOAT_START"
+      },
+      {
+        "case": "raw receipt duplicated start key, updated external hash",
+        "expected": "duplicate JSON key",
+        "id": "H11_RECEIPT_DUPLICATE_KEY"
+      },
+      {
+        "case": "actual pretty-printed receipt bytes with otherwise identical semantic fields, updated hashes",
+        "expected": "noncanonical JSON",
+        "id": "H12_RECEIPT_NONCANONICAL"
+      },
+      {
+        "case": "canonical receipt rows99 while authorized rows100, updated hashes",
+        "expected": "prefix receipt mismatch",
+        "id": "H13_RECEIPT_COUNT_DIFFERENT"
+      },
+      {
+        "case": "valid manifest + claimed selected half-open interval altered",
+        "expected": "plan mismatch",
+        "id": "H14_PUBLIC_SELECTED_INTERVAL_MUTATION"
+      },
+      {
+        "case": "valid manifest + claimed plan seed changed",
+        "expected": "plan mismatch",
+        "id": "H15_PUBLIC_SEED_MUTATION"
+      },
+      {
+        "case": "public preview with valid manifest bytes but wrong external manifest digest",
+        "expected": "manifest fingerprint",
+        "id": "H16_PUBLIC_WRONG_MANIFEST_DIGEST"
+      },
+      {
+        "case": "private forged selected repeats same shard ID; preallocation reject",
+        "expected": "invalid selected reference count",
+        "id": "H17_INTERNAL_DUPLICATE_SELECTED_ID"
+      },
+      {
+        "case": "private selected interval length differs from registered count; preallocation reject",
+        "expected": "invalid selected reference count",
+        "id": "H18_INTERNAL_INVALID_SELECTED_INTERVAL"
+      }
+    ]
+  },
+  "new_runner_boundary_subset": {
+    "counts": {
+      "actual_total_to_execute": 34,
+      "negative": 32,
+      "positive": 2
+    },
+    "explicit_not_executed_here": [
+      "T15_HARD_REGISTRY_MISSING",
+      "T16_HARD_REGISTRY_TAMPER",
+      "T17_PRIOR_RESULT_MISSING",
+      "T18_PRIOR_RESULT_TAMPER",
+      "T19_ARCHIVE_MISSING",
+      "T20_ARCHIVE_TAMPER",
+      "T21_MODULE_MISSING",
+      "T22_MODULE_TAMPER",
+      "T23_GIT_SOURCE_MISSING",
+      "T27c_MODULE_ALIAS_OUTSIDE",
+      "T30_SOURCE_PROCESS_NO_FETCH",
+      "P210_AUTHENTICATED_PRIVATE_SUITE"
+    ],
+    "negative": [
+      {
+        "expected": "Explicit optimized interpreter refusal before input read/process/output.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T01_PYTHON_O",
+        "mechanism": "Launch with python -O -B and valid exact CLI"
+      },
+      {
+        "expected": "Same explicit refusal.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T02_PYTHON_OO",
+        "mechanism": "Launch python -OO -B and valid args"
+      },
+      {
+        "expected": "Same explicit refusal; actual __debug__ false observed.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T03_ENV_PYTHONOPTIMIZE",
+        "mechanism": "PYTHONOPTIMIZE=1 python -B (without -E/-I masking env), valid args"
+      },
+      {
+        "expected": "Argv contract refusal with no output.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T04_ARG_MISSING",
+        "mechanism": "One missing positional or missing required value"
+      },
+      {
+        "expected": "Argv contract refusal.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T05_ARG_EXTRA",
+        "mechanism": "Extra positional argument"
+      },
+      {
+        "expected": "Argv contract refusal, no option injection.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T06_ARG_FLAG_INJECTION",
+        "mechanism": "One exact unexpected option-like value \"--unapproved\" in positional CLI."
+      },
+      {
+        "expected": "Safe run-id refusal.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T07_RUN_ID_TRAVERSAL",
+        "mechanism": "Exact run ID \"../bad\"; slash/traversal rejected by strict single basename pattern."
+      },
+      {
+        "expected": "Reject output overlap.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T08a_OUT_EQUAL_EVIDENCE_ROOT",
+        "mechanism": "Resolved output ancestor/equal/descendant of input evidence or Git/source stage"
+      },
+      {
+        "expected": "Reject output overlap.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T08b_OUT_ANCESTOR_EVIDENCE_ROOT",
+        "mechanism": "Resolved output ancestor/equal/descendant of input evidence or Git/source stage"
+      },
+      {
+        "expected": "Reject output overlap.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T08c_OUT_DESCENDANT_REPO",
+        "mechanism": "Resolved output ancestor/equal/descendant of input evidence or Git/source stage"
+      },
+      {
+        "expected": "Reject canonical output root.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T09_OUTPUT_SYMLINK",
+        "mechanism": "Output root symlink to input or protected source"
+      },
+      {
+        "expected": "Reject existing destination; no overwrite.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T10_EXISTING_EMPTY_RUN",
+        "mechanism": "Run id already exists as empty directory"
+      },
+      {
+        "expected": "Reject existing destination; sentinel exact byte/mtime unchanged.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T11_EXISTING_NONEMPTY_RUN",
+        "mechanism": "Preexisting sentinel file in target run dir"
+      },
+      {
+        "expected": "Reject existing alias; destination sentinel unchanged.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T12_SYMLINK_RUN",
+        "mechanism": "Run dir symlink to other directory"
+      },
+      {
+        "expected": "Explicit missing registry; no output/process.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T13_REGISTRY_MISSING",
+        "mechanism": "Authorized fixture registry file absent in copied private evidence"
+      },
+      {
+        "expected": "Explicit registry fingerprint mismatch; no Git invoked.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T14_REGISTRY_TAMPER",
+        "mechanism": "Alter registry bytes (including command-looking strings), keep fixed expected digest"
+      },
+      {
+        "expected": "Reject source fingerprint before AST execution; not forge an immutable Git hash.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T24_ORIGINAL_SOURCE_FINGERPRINT",
+        "mechanism": "Independent targeted source-loader primitive receives altered bytes against fixed source digest"
+      },
+      {
+        "expected": "All four refuse before subprocess (separate observed attempts).",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T25a_CONFIG",
+        "mechanism": "Independent targeted read-only git wrapper test attempts config/fetch/checkout/update-ref"
+      },
+      {
+        "expected": "All four refuse before subprocess (separate observed attempts).",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T25b_FETCH",
+        "mechanism": "Independent targeted read-only git wrapper test attempts config/fetch/checkout/update-ref"
+      },
+      {
+        "expected": "All four refuse before subprocess (separate observed attempts).",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T25c_CHECKOUT",
+        "mechanism": "Independent targeted read-only git wrapper test attempts config/fetch/checkout/update-ref"
+      },
+      {
+        "expected": "All four refuse before subprocess (separate observed attempts).",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T25d_UPDATE_REF",
+        "mechanism": "Independent targeted read-only git wrapper test attempts config/fetch/checkout/update-ref"
+      },
+      {
+        "expected": "Reject exact ref/path whitelist; no subprocess.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T26a_UNKNOWN_REF",
+        "mechanism": "Targeted wrapper attempts unknown ref/path/option-like datums"
+      },
+      {
+        "expected": "Reject exact ref/path whitelist; no subprocess.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T26b_UNKNOWN_PATH",
+        "mechanism": "Targeted wrapper attempts unknown ref/path/option-like datums"
+      },
+      {
+        "expected": "Reject exact ref/path whitelist; no subprocess.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T26c_OPTION_LIKE_DATUM",
+        "mechanism": "Targeted wrapper attempts unknown ref/path/option-like datums"
+      },
+      {
+        "expected": "Reject noncanonical input/escape.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T27a_REGISTRY_ALIAS_OUTSIDE",
+        "mechanism": "Registry/evidence or adjacent module path is symlink outside trusted input root"
+      },
+      {
+        "expected": "Reject noncanonical input/escape.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Zero Git child before trust/invocation/path preflight rejection; no source AST execution.",
+        "id": "T27b_EVIDENCE_ROOT_ALIAS",
+        "mechanism": "Registry/evidence or adjacent module path is symlink outside trusted input root"
+      },
+      {
+        "expected": "All three explicit refuse; use immutable public fixture table, production archive digest remains fixed.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T28a_MISSING_MEMBER",
+        "mechanism": "Targeted trusted member-loader fixture with missing, duplicate, wrong hash member variants (public synthetic tar, not counterfeit fixed source hash)"
+      },
+      {
+        "expected": "All three explicit refuse; use immutable public fixture table, production archive digest remains fixed.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T28b_DUPLICATE_MEMBER",
+        "mechanism": "Targeted trusted member-loader fixture with missing, duplicate, wrong hash member variants (public synthetic tar, not counterfeit fixed source hash)"
+      },
+      {
+        "expected": "All three explicit refuse; use immutable public fixture table, production archive digest remains fixed.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T28c_MEMBER_HASH_MISMATCH",
+        "mechanism": "Targeted trusted member-loader fixture with missing, duplicate, wrong hash member variants (public synthetic tar, not counterfeit fixed source hash)"
+      },
+      {
+        "expected": "All refuse before write; outside sentinel unchanged.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T29a_TRAVERSAL",
+        "mechanism": "Targeted isolated output-writer primitive attempts traversal/absolute/symlink destination in private scratch"
+      },
+      {
+        "expected": "All refuse before write; outside sentinel unchanged.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T29b_ABSOLUTE",
+        "mechanism": "Targeted isolated output-writer primitive attempts traversal/absolute/symlink destination in private scratch"
+      },
+      {
+        "expected": "All refuse before write; outside sentinel unchanged.",
+        "gate": "Explicit expected rejection/nonzero; no admitted plan/test result or runner output, outside sentinel/input unchanged. Wrapper telemetry outside run directory. Targeted isolated primitive controls: no unauthorized calls or writes; fixture setup by wrapper only.",
+        "id": "T29c_SYMLINK_DESTINATION",
+        "mechanism": "Targeted isolated output-writer primitive attempts traversal/absolute/symlink destination in private scratch"
+      }
+    ],
+    "positive": [
+      {
+        "expected": "No evidence/user reads, third-party/own-module import, writes/process/network, allowed stdlib/code load; outer trace.",
+        "id": "P210_IMPORT_NORMAL_INERT"
+      },
+      {
+        "expected": "Same import inert under -O; explicit optimized invocation negative.",
+        "id": "P210_IMPORT_OPTIMIZED_INERT"
+      }
+    ],
+    "why": "Exact successful private70 runner requires private archive, old receipts, fixed cloud Git binary SHA; unavailable on public CI by design. Public tests cover early invocation and targeted rejection primitives which do not need these private inputs or matching cloud Git executable. No assertion that the full private runner positive or private source-missing cases ran in public CI."
+  },
+  "new_runner_local_only": {
+    "boundary": "R210 local actual isolate3/43+old70 and nine independent replays. Not yet a public GitHub object. Exact source and independent fixture program separate; no private R209 archives/weights/IDs.",
+    "bytes": 39660,
+    "proposed_public_path": "katatank/r210_research_source/isolated_manifest_row_plan_runner.py",
+    "prospective_blob": "9f879a9b08314f98ccfe209e5755b2eb18ea591b",
+    "source_sha256": "de3f7e4ef7587a1e2a417f61c35b6e2a6f6b63a445bb147cc72cba2e043f514a"
+  },
+  "original_public_pins": [
+    {
+      "bytes": 69225,
+      "git_blob": "d5b9bb32db97719e0fb189c193bda89efbb05dc8",
+      "path": "python/shuffle.py",
+      "ref": "16c74994afef323d2de715f671547410fe948504",
+      "sha256": "651ea7499001aea35d1c2c7a101d61520d7d8a9b2b890f17d934f4e23133725d"
+    },
+    {
+      "bytes": 67044,
+      "git_blob": "25c11680e0a61f47c3863e8ebf67464505d30cd1",
+      "path": "python/shuffle.py",
+      "ref": "7c2d949c89872bcb040e8ee1189cd3193ee4a3bb",
+      "sha256": "e8dc0c8ae84ebd595066c5befe11cf366cfaddfb993cc843bc2400681f2fbb2b"
+    }
+  ],
+  "public_fixture_recipe": {
+    "description": "New independently generated unsigned zero bytes in deterministic NPY v1.0/ZIP_STORED with fixed DOS timestamp. Not private bytes or actual past training. Header/count source input only.",
+    "expected_exact_reference_count": 580,
+    "fixed_shuffle_seed": 209202612,
+    "fixture_hashes": {
+      "broken": {
+        "bytes": 253,
+        "key": "unrelated.npy",
+        "payload": "n unsigned 8-bit zeros, shape (n,1)",
+        "rows": 1,
+        "sha256": "6980a6224b5dce916a6822e412c36915fbc29c789b5a907d5136bc98b338c3aa"
+      },
+      "middle": {
+        "bytes": 336,
+        "key": "binaryInputNCHWPacked.npy",
+        "payload": "n unsigned 8-bit zeros, shape (n,1)",
+        "rows": 60,
+        "sha256": "c136c3d67f75be27e8bae0e8d03a8977b04d1b084a1f573e13967fb8ca2b2734"
+      },
+      "new": {
+        "bytes": 306,
+        "key": "binaryInputNCHWPacked.npy",
+        "payload": "n unsigned 8-bit zeros, shape (n,1)",
+        "rows": 30,
+        "sha256": "cada21e542ae217a5be0d072542c10b15991eec0c7856c8299d474a5523752da"
+      },
+      "old": {
+        "bytes": 316,
+        "key": "binaryInputNCHWPacked.npy",
+        "payload": "n unsigned 8-bit zeros, shape (n,1)",
+        "rows": 40,
+        "sha256": "b9d0e59d5ee0ab7263bdc97443191b2d1f862a3db6318844955d5ebc7e7c7947"
+      }
+    },
+    "hash_comparison_boundary": "Expected selected reference ID/index sequence and logical intervals match original math; manifest/output SHA from newly generated synthetic files will differ from prior private R209 hashes.",
+    "script_sha256": "cd9b5dece0bb70fa1c7117e8422724214b46d304a5b4d3543d660da45006fd15",
+    "synthetic_prefix": "Base100 artificial missing receipt, plus actual public old40 record when case requires A140; independently authorized synthetic receipt only. Fixed row ID/count/interval, no actual history.",
+    "time_ordering": {
+      "broken": 103,
+      "middle": 101,
+      "new": 102,
+      "old": 100
+    }
+  },
+  "purpose": "One real public independent source-semantic runner, with R210 entry boundary proof subset; no production training or stronger bot claim. Stop infinite helper hardening and return to 52 core static semantic closure after actual scoped CI.",
+  "separate_isolation_infrastructure_gate": {
+    "actual_setup": "Independent job must actually prove user/net/mount/pid namespaces plus chroot (or separately verified equivalently restrictive isolation), read-only source/runtime/root, isolated fresh output, host workspace outside jail unavailable, dropped capabilities and no_new_privs, no routes, test-net socket ENETUNREACH, input/root write EROFS and sentinel exact unchanged, independent output writable. Clear env/no credentials. Fixed executable hashes/source blobs; dependencies fetched during setup only with explicit pins, no network in child.",
+    "hosted_runner_limitation": "GitHub-hosted Linux may restrict unshare/mount or chroot. Verify using actual job preflight and preserve its logs. If not achievable, fail explicitly with missing isolation permission; no weaker fallback, no local user computer, no skip as pass. A sudo setup, if separately reviewed, creates jail only and drops privileges before candidate or oracle AST executes; never run candidate as privileged root.",
+    "runtime": "Use official action pinned checkout d23441a48e516b6c34aea4fa41551a30e30af803/setup-python ece7cb06caefa5fff74198d8649806c4678c61a1/upload-artifact b7c566a772e6b6bfb58ed0dc250532a479d7789f. Python3.12 and NumPy2.3.5 exact wheel digest/architecture must be verified and locked by independent reviewer from genuine public artifact before CI registration, not invented here. Setup uses read-only token and persist-credentials:false. No third-party privileged downloads during fixture tests."
+  },
+  "status": "FROZEN_PROPOSAL_PENDING_INDEPENDENT_REVIEW_NO_CI_OR_CODE_EXECUTION"
+}

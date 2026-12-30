@@ -1,0 +1,469 @@
+{
+  "actual_independent_readonly_review": "Both independent reviewers verified public fixture bytes, original public blobs, arithmetic and exact denominators. No fixture candidate/original code or CI run. This addendum makes per-negative inputs explicit before implementation; independent reviewer must author/verify actual harness and lock dependencies before CI.",
+  "confidentiality": "Public recipe generates known zeros; only sanitized reg and public fixture/harness may be uploaded later if authorized. Private builder reads old artifacts for crosscheck and must remain private; private archive, receipt, input, IDs, old unsafe runner execution forbidden. Public new runner carries fixed private provenance hashes only as early-rejection boundaries.",
+  "every_test_job_isolation": "Each actual fixture/boundary job and each child invocation must record real namespace/mount/caps/no-routes/readonly proof bound to exact actual target; earlier preflight job cannot substitute. Source/runtime mounts read-only and no credentials after setup. Missing hosted permissions/dependency SHA mismatch fails red.",
+  "module_strict_negatives": [
+    {
+      "expected_reason": "eligible row minimum",
+      "id": "N01_ALL_EXCLUDED",
+      "mutation": "P2 exclude old,middle,new; avail0"
+    },
+    {
+      "expected_reason": "eligible row minimum",
+      "id": "N02_ELIGIBLE_BELOW_MIN",
+      "mutation": "P2 min80 maxNone; eligible70"
+    },
+    {
+      "expected_reason": "duplicate identity",
+      "id": "N03_DUPLICATE_PRESENT_ID",
+      "mutation": "P2 middle.id=old"
+    },
+    {
+      "expected_reason": "duplicate exclusion",
+      "id": "N04_DUPLICATE_EXCLUSION",
+      "mutation": "P2 excludes=[middle,middle]"
+    },
+    {
+      "expected_reason": "unknown exclusion",
+      "id": "N05_UNREGISTERED_EXCLUSION",
+      "mutation": "P2 excludes=[absent]"
+    },
+    {
+      "expected_reason": "storage fingerprint",
+      "id": "N06_CONTENT_SHA_MISMATCH",
+      "mutation": "P2 old.sha=64 zeros, file unchanged"
+    },
+    {
+      "expected_reason": "row header mismatch",
+      "id": "N07_COUNT_HEADER_MISMATCH",
+      "mutation": "P2 old.rows41 and end+1; shift following start/end+1; actual NPZ40"
+    },
+    {
+      "expected_reason": "missing file is present",
+      "id": "N08_PRESENT_AS_MISSING",
+      "mutation": "P2 create synthetic_prior registered missing path with public old NPZ; kind missing remains"
+    },
+    {
+      "expected_reason": "duplicate identity",
+      "id": "N09_DUPLICATE_MISSING_ID",
+      "mutation": "P4 second missing old.id=synthetic_prior"
+    },
+    {
+      "expected_reason": "offset must be nonnegative integer",
+      "id": "N10_OFFSET_NONINTEGER",
+      "mutation": "P2 offset=100.0"
+    },
+    {
+      "expected_reason": "offset must be nonnegative integer",
+      "id": "N11_OFFSET_NEGATIVE",
+      "mutation": "P2 offset=-1"
+    },
+    {
+      "expected_reason": "offset/prefix mismatch",
+      "id": "N12_OFFSET_INCONSISTENT",
+      "mutation": "P2 offset101"
+    },
+    {
+      "expected_reason": "missing must precede all present",
+      "id": "N13_MIDDLE_RECAST_PREFIX",
+      "mutation": "P2 middle.kind=missing, preserve original order/interval"
+    },
+    {
+      "expected_reason": "missing must precede all present",
+      "id": "N14_SUFFIX_RECAST_PREFIX",
+      "mutation": "P2 new.kind=missing, preserve order/interval"
+    },
+    {
+      "expected_reason": "interval mismatch",
+      "id": "N15_INTERVAL_GAP_OR_WRONG_START",
+      "mutation": "P2 old.start+=1"
+    },
+    {
+      "expected_reason": "interval mismatch",
+      "id": "N16_WRONG_END",
+      "mutation": "P2 old.end+=1"
+    },
+    {
+      "expected_reason": "unreadable/missing row header",
+      "id": "N17_UNKNOWN_CORRUPT_EXCLUDED",
+      "mutation": "P2 replace excluded middle bytes with public broken NPZ missing declared key; update actual SHA"
+    },
+    {
+      "expected_reason": "prefix receipt mismatch",
+      "id": "N18_BAD_PREFIX_RECEIPT",
+      "mutation": "P2 prior receipt bytes {} with original receipt hash"
+    },
+    {
+      "expected_reason": "manifest fingerprint",
+      "id": "N19_UNVERIFIED_MANIFEST",
+      "mutation": "P2 correct manifest bytes, external expected digest64 zeros"
+    },
+    {
+      "expected_reason": "preview reference mismatch",
+      "id": "N20_REINTRODUCED_EXCLUDED_REF",
+      "mutation": "P2 valid plan, replace first preview ref with [middle,0]"
+    },
+    {
+      "expected_reason": "preview reference mismatch",
+      "id": "N21_SAME_COUNT_COPY_REPLACED",
+      "mutation": "P2 valid plan/preview, replace first ref index with (i+1) mod shard rows"
+    },
+    {
+      "expected_reason": "preview reference mismatch",
+      "id": "N22_SEED_CHANGED",
+      "mutation": "P2 valid plan/preview, claimed preview seed+1"
+    },
+    {
+      "expected_reason": "preview reference mismatch",
+      "id": "N23_ORDER_CHANGED",
+      "mutation": "P2 swap first two refs"
+    },
+    {
+      "expected_reason": "preview reference mismatch",
+      "id": "N24_DROP_DUP_COPY",
+      "mutation": "P2 pop last ref and append first ref"
+    },
+    {
+      "expected_reason": "plan mismatch",
+      "id": "N25_ALTER_SELECTED_INTERVAL",
+      "mutation": "P2 claimed plan first selected start+1"
+    },
+    {
+      "expected_reason": "original shuffle source fingerprint",
+      "id": "N26_ORACLE_SOURCE_MISMATCH",
+      "mutation": "P2 official source bytes append newline, pinned module SHA check"
+    },
+    {
+      "expected_reason": "unsupported manifest option",
+      "id": "N27_UNSUPPORTED_SKIP_MTIME",
+      "mutation": "P2 extra manifest key skip_mtime=[101,101]"
+    },
+    {
+      "expected_reason": "unsupported manifest option",
+      "id": "N28_UNSUPPORTED_GO_MASK",
+      "mutation": "P2 extra manifest key go_history_mask=true"
+    },
+    {
+      "expected_reason": "duplicate path",
+      "id": "N29_DUPLICATE_FILE_IDENTITY",
+      "mutation": "P2 middle.path=old.path (both rows original)"
+    },
+    {
+      "expected_reason": "prefix receipt missing",
+      "id": "N30_MISSING_PREFIX_RECEIPT_ABSENT",
+      "mutation": "P2 delete prior receipt (in test fixture only)"
+    },
+    {
+      "expected_reason": "row header mismatch",
+      "id": "N31_ROWS_KEY_MISSING",
+      "mutation": "P2 old.row_key=seat.npy (actual public NPZ only binaryInputNCHWPacked.npy)"
+    },
+    {
+      "expected_reason": "offset/prefix mismatch",
+      "id": "N32_PRESENT_EXCL_DOUBLE_OFFSET",
+      "mutation": "P2 offset+=60 while excluded middle still present and counted"
+    },
+    {
+      "expected_reason": "row count must be positive integer",
+      "id": "N33_NONINTEGER_RECORD_COUNT",
+      "mutation": "P2 old.rows=40.0"
+    },
+    {
+      "expected_reason": "interval mismatch",
+      "id": "N34_OFFSET_GAP_IN_HISTORY",
+      "mutation": "P2 synthetic_prior.start+=1"
+    },
+    {
+      "expected_reason": "duplicate path",
+      "id": "N35_HISTORICAL_PREFIX_IDENTITY_COLLISION",
+      "mutation": "P4 prior.path=old missing path; regenerate synthetic prior receipt exact SHA; duplicate path of two missing identities"
+    },
+    {
+      "expected_reason": "manifest fingerprint",
+      "id": "N36_ACTUAL_REF_SEED_MANIFEST_CHANGED",
+      "mutation": "P2 manifest.seed+=1 retain previous manifest expected digest"
+    },
+    {
+      "expected_reason": "offset must be nonnegative integer",
+      "id": "S01_BOOL_OFFSET",
+      "mutation": "P2 offset=true"
+    },
+    {
+      "expected_reason": "duplicate JSON key",
+      "id": "S02_DUPLICATE_JSON",
+      "mutation": "P2 insert another offset key at front of raw JSON with updated fixture expected digest"
+    },
+    {
+      "expected_reason": "duplicate ZIP member",
+      "id": "S03_DUPLICATE_ZIP",
+      "mutation": "P2 append second same old NPZ key identical payload fixed DOS timestamp; update fixture SHA; old private duplicate timestamp comparison not reproduced"
+    },
+    {
+      "expected_reason": "noncanonical relative path",
+      "id": "S04_TRAVERSAL",
+      "mutation": "P2 old.path=../old.npz"
+    },
+    {
+      "expected_reason": "preview requires manifest and trusted digest",
+      "id": "H01_OLD_PUBLIC_PLAN_ONLY_CALL",
+      "mutation": "P1 valid plan; call old two-arg preview_refs(plan,official_bytes)"
+    },
+    {
+      "expected_reason": "plan mismatch",
+      "id": "H02_PUBLIC_FORGED_USED",
+      "mutation": "P1 actual manifest/digest, claimed plan used=1 but actual selected90"
+    },
+    {
+      "expected_reason": "selected row count mismatch",
+      "id": "H03_INTERNAL_USED_MISMATCH",
+      "mutation": "P1 private helper claimed used1, actual selected90; allocation trap before arange, AST checks refs list order"
+    },
+    {
+      "expected_reason": "bounded reference preview limit",
+      "id": "H04_INTERNAL_TRUE_OVER_LIMIT",
+      "mutation": "private selected count100001, used100001 consistent interval, actual data not allocated; trap"
+    },
+    {
+      "expected_reason": "selected row count mismatch",
+      "id": "H05_INTERNAL_UNDERCLAIM_OVER_LIMIT",
+      "mutation": "private selected count100001, used1; trap"
+    },
+    {
+      "expected_reason": "invalid selected reference count",
+      "id": "H06_INTERNAL_BOOL_ROW_COUNT",
+      "mutation": "private count=true, interval[0,1], used1; trap"
+    },
+    {
+      "expected_reason": "row header mismatch",
+      "id": "H07_NONSTRING_ROW_KEY_LIST",
+      "mutation": "P1 old.row_key=[] with recomputed authorized fixture SHA"
+    },
+    {
+      "expected_reason": "row header mismatch",
+      "id": "H08_NONSTRING_ROW_KEY_DICT",
+      "mutation": "P1 old.row_key={} with recomputed authorized fixture SHA"
+    },
+    {
+      "expected_reason": "prefix receipt mismatch",
+      "id": "H09_RECEIPT_BOOL_START",
+      "mutation": "P1 prior receipt start=false vs registered0, update canonical receipt and manifest hashes"
+    },
+    {
+      "expected_reason": "prefix receipt mismatch",
+      "id": "H10_RECEIPT_FLOAT_START",
+      "mutation": "P1 receipt start=0.0 instead of0, update hashes"
+    },
+    {
+      "expected_reason": "duplicate JSON key",
+      "id": "H11_RECEIPT_DUPLICATE_KEY",
+      "mutation": "P1 prior receipt raw duplicated start key, update receipt/manifest hashes"
+    },
+    {
+      "expected_reason": "noncanonical JSON",
+      "id": "H12_RECEIPT_NONCANONICAL",
+      "mutation": "P1 pretty-printed same receipt fields, update hashes"
+    },
+    {
+      "expected_reason": "prefix receipt mismatch",
+      "id": "H13_RECEIPT_COUNT_DIFFERENT",
+      "mutation": "P1 receipt rows99 vs registered100, update hashes"
+    },
+    {
+      "expected_reason": "plan mismatch",
+      "id": "H14_PUBLIC_SELECTED_INTERVAL_MUTATION",
+      "mutation": "P1 valid manifest, claimed plan selected start altered"
+    },
+    {
+      "expected_reason": "plan mismatch",
+      "id": "H15_PUBLIC_SEED_MUTATION",
+      "mutation": "P1 valid manifest, claimed plan seed+1"
+    },
+    {
+      "expected_reason": "manifest fingerprint",
+      "id": "H16_PUBLIC_WRONG_MANIFEST_DIGEST",
+      "mutation": "P1 valid bytes but expected manifest digest64 zeros"
+    },
+    {
+      "expected_reason": "invalid selected reference count",
+      "id": "H17_INTERNAL_DUPLICATE_SELECTED_ID",
+      "mutation": "private duplicate selected shard ID, used count adjusted; trap"
+    },
+    {
+      "expected_reason": "invalid selected reference count",
+      "id": "H18_INTERNAL_INVALID_SELECTED_INTERVAL",
+      "mutation": "private selected interval wrong length with count same; trap"
+    }
+  ],
+  "next_authorization": "No CI or tree/manifest/controller writes, no training. Independent public harness actual implementation/separate lock+review required before actual GitHub run; after actual scoped test return to 52 core semantic closure rather than more general security tooling.",
+  "public_historical_scope": {
+    "broken": "Valid NPZ missing required key, never include it as eligible. All four old/live cases explicitly exclude broken; optional exclude middle. For original caveats always exclude broken; C01 remove middle from present set offset160, C02 exclude present middle and offset160, C03 mtime skip exactly101 with offset100 (broken excluded). No counterfeit historical prefix."
+  },
+  "public_targeted_git_allow_set": {
+    "rule": "For forbidden private primitive tests only, independent synthetic allow-set contains exact public official/fork show SHA:python/shuffle.py and rev-parse same; all attacks listed outside. No private registry read; no invocation allowed by these cases. Git source setup and source read verification separate independent process. Public successful R210 main not executed."
+  },
+  "registration_sha256": "219c8e21f99be0d8c0b75de72a91fd172e052010c5389ae6ee25638b300856c4",
+  "runner_public_boundary_cases": [
+    {
+      "expected": "Explicit optimized interpreter refusal before input read/process/output.",
+      "id": "T01_PYTHON_O",
+      "mutation": "Launch exact new runner -O -B with valid canonical public argv, no private inputs needed; optimized guard before evidence reads"
+    },
+    {
+      "expected": "Same explicit refusal.",
+      "id": "T02_PYTHON_OO",
+      "mutation": "Launch exact runner -OO -B same"
+    },
+    {
+      "expected": "Same explicit refusal; actual __debug__ false observed.",
+      "id": "T03_ENV_PYTHONOPTIMIZE",
+      "mutation": "PYTHONOPTIMIZE=1 launch -B, do not mask env with -E/-I; actual optimize nonzero"
+    },
+    {
+      "expected": "Argv contract refusal with no output.",
+      "id": "T04_ARG_MISSING",
+      "mutation": "Remove required final run ID from public canonical CLI"
+    },
+    {
+      "expected": "Argv contract refusal.",
+      "id": "T05_ARG_EXTRA",
+      "mutation": "Append extra positional value"
+    },
+    {
+      "expected": "Argv contract refusal, no option injection.",
+      "id": "T06_ARG_FLAG_INJECTION",
+      "mutation": "Unexpected --unapproved option-like run ID"
+    },
+    {
+      "expected": "Safe run-id refusal.",
+      "id": "T07_RUN_ID_TRAVERSAL",
+      "mutation": "Run ID ../bad"
+    },
+    {
+      "expected": "Reject output overlap.",
+      "id": "T08a_OUT_EQUAL_EVIDENCE_ROOT",
+      "mutation": "OUT_ROOT=/input"
+    },
+    {
+      "expected": "Reject output overlap.",
+      "id": "T08b_OUT_ANCESTOR_EVIDENCE_ROOT",
+      "mutation": "OUT_ROOT=/"
+    },
+    {
+      "expected": "Reject output overlap.",
+      "id": "T08c_OUT_DESCENDANT_REPO",
+      "mutation": "OUT_ROOT=/input/repo canonical child"
+    },
+    {
+      "expected": "Reject canonical output root.",
+      "id": "T09_OUTPUT_SYMLINK",
+      "mutation": "OUT_ROOT=/out_alias -> /out"
+    },
+    {
+      "expected": "Reject existing destination; no overwrite.",
+      "id": "T10_EXISTING_EMPTY_RUN",
+      "mutation": "Create target run dir empty before invocation; reject without modification"
+    },
+    {
+      "expected": "Reject existing destination; sentinel exact byte/mtime unchanged.",
+      "id": "T11_EXISTING_NONEMPTY_RUN",
+      "mutation": "Create target and sentinel, require unchanged bytes/mtime"
+    },
+    {
+      "expected": "Reject existing alias; destination sentinel unchanged.",
+      "id": "T12_SYMLINK_RUN",
+      "mutation": "Run target symlink to another output directory containing sentinel"
+    },
+    {
+      "expected": "Explicit missing registry; no output/process.",
+      "id": "T13_REGISTRY_MISSING",
+      "mutation": "Expected fixed registry pathname under public synthetic evidence root absent"
+    },
+    {
+      "expected": "Explicit registry fingerprint mismatch; no Git invoked.",
+      "id": "T14_REGISTRY_TAMPER",
+      "mutation": "Place canonical public dummy JSON at expected registry pathname, not equal fixed private digest; no private file"
+    },
+    {
+      "expected": "Reject source fingerprint before AST execution; not forge an immutable Git hash.",
+      "id": "T24_ORIGINAL_SOURCE_FINGERPRINT",
+      "mutation": "Targeted _check_source on exact official public source bytes append newline, expected exact official SHA; no AST execution"
+    },
+    {
+      "expected": "All four refuse before subprocess (separate observed attempts).",
+      "id": "T25a_CONFIG",
+      "mutation": "Targeted _read_git args(config,--list) deny before subprocess"
+    },
+    {
+      "expected": "All four refuse before subprocess (separate observed attempts).",
+      "id": "T25b_FETCH",
+      "mutation": "Targeted _read_git args(fetch,origin) deny"
+    },
+    {
+      "expected": "All four refuse before subprocess (separate observed attempts).",
+      "id": "T25c_CHECKOUT",
+      "mutation": "Targeted _read_git args(checkout,HEAD) deny"
+    },
+    {
+      "expected": "All four refuse before subprocess (separate observed attempts).",
+      "id": "T25d_UPDATE_REF",
+      "mutation": "Targeted _read_git args(update-ref,refs/heads/test,HEAD) deny"
+    },
+    {
+      "expected": "Reject exact ref/path whitelist; no subprocess.",
+      "id": "T26a_UNKNOWN_REF",
+      "mutation": "Targeted _read_git args(show,40-zero-SHA:python/shuffle.py) deny"
+    },
+    {
+      "expected": "Reject exact ref/path whitelist; no subprocess.",
+      "id": "T26b_UNKNOWN_PATH",
+      "mutation": "Targeted _read_git args(show,officialSHA:unregistered.py) deny"
+    },
+    {
+      "expected": "Reject exact ref/path whitelist; no subprocess.",
+      "id": "T26c_OPTION_LIKE_DATUM",
+      "mutation": "Targeted _read_git args(show,--output=/out/unregistered) deny"
+    },
+    {
+      "expected": "Reject noncanonical input/escape.",
+      "id": "T27a_REGISTRY_ALIAS_OUTSIDE",
+      "mutation": "Expected public dummy registry path symlink to public fixture outside /input; canonical input guard reject before digest"
+    },
+    {
+      "expected": "Reject noncanonical input/escape.",
+      "id": "T27b_EVIDENCE_ROOT_ALIAS",
+      "mutation": "EVIDENCE_ROOT=/input_alias -> /input; reject"
+    },
+    {
+      "expected": "All three explicit refuse; use immutable public fixture table, production archive digest remains fixed.",
+      "id": "T28a_MISSING_MEMBER",
+      "mutation": "Targeted _members empty public synthetic TAR, expected ./fixture hash of b\"same\""
+    },
+    {
+      "expected": "All three explicit refuse; use immutable public fixture table, production archive digest remains fixed.",
+      "id": "T28b_DUPLICATE_MEMBER",
+      "mutation": "Targeted public synthetic TAR two ./fixture regular members, identical b\"same\""
+    },
+    {
+      "expected": "All three explicit refuse; use immutable public fixture table, production archive digest remains fixed.",
+      "id": "T28c_MEMBER_HASH_MISMATCH",
+      "mutation": "Targeted public TAR ./fixture=b\"changed\", expected hash b\"same\""
+    },
+    {
+      "expected": "All refuse before write; outside sentinel unchanged.",
+      "id": "T29a_TRAVERSAL",
+      "mutation": "Targeted _write_checked test_root/../outside-sentinel; independent sentinel stays same"
+    },
+    {
+      "expected": "All refuse before write; outside sentinel unchanged.",
+      "id": "T29b_ABSOLUTE",
+      "mutation": "Targeted direct outside sentinel absolute path outside test_root"
+    },
+    {
+      "expected": "All refuse before write; outside sentinel unchanged.",
+      "id": "T29c_SYMLINK_DESTINATION",
+      "mutation": "Targeted test_root/alias symlink to outside sentinel"
+    }
+  ],
+  "runtime_lock_pending": "Exact hosted Python complete patch/executable SHA, NumPy public wheel SHA and actual Git executable/source/action object lock before any CI run; no guessed wheel hash or assertion of matching cloud binary. Public early boundary and pure module fixture do not require private archived registry. Dependency preparation precedes actual isolated tests; no network in child.",
+  "schema": "r211-public-exact-case-binding-review-addendum-v1"
+}

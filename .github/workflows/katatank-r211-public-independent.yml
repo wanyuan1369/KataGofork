@@ -1,0 +1,135 @@
+name: R211 public independent synthetic row and runner evidence
+on:
+  push:
+    branches: [audit-control-katatank-2p-r211-public]
+permissions:
+  contents: read
+concurrency:
+  group: r211-public-fixed-target
+  cancel-in-progress: false
+jobs:
+  controller-staging-exact-target:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact reviewer scope and public runtime sources
+        shell: bash
+        run: bash audit_control/r211_public/prepare_public.sh
+      - name: Actual isolated staging capability proof, not candidate approval
+        shell: bash
+        run: bash audit_control/r211_public/launch_public.sh probe
+      - name: Preserve actual staging evidence
+        if: always()
+        shell: bash
+        run: python3 -B audit_control/r211_public/collect_evidence.py "$RUNNER_TEMP/r211-$GITHUB_RUN_ID-$GITHUB_JOB-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: r211-staging-actual
+          path: ${{ runner.temp }}/r211-${{ github.run_id }}-${{ github.job }}-${{ github.run_attempt }}/actual-evidence.zip
+          if-no-files-found: error
+
+  actual-isolation-preflight:
+    needs: [controller-staging-exact-target]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - shell: bash
+        run: bash audit_control/r211_public/prepare_public.sh
+      - name: Actual independent job kernel isolation
+        shell: bash
+        run: bash audit_control/r211_public/launch_public.sh probe
+      - if: always()
+        shell: bash
+        run: python3 -B audit_control/r211_public/collect_evidence.py "$RUNNER_TEMP/r211-$GITHUB_RUN_ID-$GITHUB_JOB-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: r211-preflight-actual
+          path: ${{ runner.temp }}/r211-${{ github.run_id }}-${{ github.job }}-${{ github.run_attempt }}/actual-evidence.zip
+          if-no-files-found: error
+
+  public-original-row-semantics-73:
+    needs: [actual-isolation-preflight]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - shell: bash
+        run: bash audit_control/r211_public/prepare_public.sh
+      - name: Job-specific isolation eligibility, not substitute for test proof
+        shell: bash
+        run: bash audit_control/r211_public/launch_public.sh probe
+      - name: Actual public source semantics 73 cases under verified isolation
+        shell: bash
+        run: bash audit_control/r211_public/launch_public.sh module
+      - if: always()
+        shell: bash
+        run: python3 -B audit_control/r211_public/collect_evidence.py "$RUNNER_TEMP/r211-$GITHUB_RUN_ID-$GITHUB_JOB-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: r211-module-actual
+          path: ${{ runner.temp }}/r211-${{ github.run_id }}-${{ github.job }}-${{ github.run_attempt }}/actual-evidence.zip
+          if-no-files-found: error
+
+  public-isolated-runner-boundary-34:
+    needs: [actual-isolation-preflight]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - shell: bash
+        run: bash audit_control/r211_public/prepare_public.sh
+      - name: Job-specific isolation eligibility, not substitute for child proof
+        shell: bash
+        run: bash audit_control/r211_public/launch_public.sh probe
+      - name: Actual public runner boundaries 34 cases with child isolation proofs
+        shell: bash
+        run: bash audit_control/r211_public/launch_public.sh boundary
+      - if: always()
+        shell: bash
+        run: python3 -B audit_control/r211_public/collect_evidence.py "$RUNNER_TEMP/r211-$GITHUB_RUN_ID-$GITHUB_JOB-$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: r211-boundary-actual
+          path: ${{ runner.temp }}/r211-${{ github.run_id }}-${{ github.job }}-${{ github.run_attempt }}/actual-evidence.zip
+          if-no-files-found: error
+
+  report-only-reviewed-evidence-subgate:
+    needs: [controller-staging-exact-target, actual-isolation-preflight, public-original-row-semantics-73, public-isolated-runner-boundary-34]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Reject missing, skipped or failed required scoped jobs; not a release verdict
+        env:
+          STAGING: ${{ needs.controller-staging-exact-target.result }}
+          ISOLATION: ${{ needs.actual-isolation-preflight.result }}
+          MODULE: ${{ needs.public-original-row-semantics-73.result }}
+          BOUNDARY: ${{ needs.public-isolated-runner-boundary-34.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'staging=%s isolation=%s module=%s boundary=%s\n' "$STAGING" "$ISOLATION" "$MODULE" "$BOUNDARY"
+          echo 'Scoped public synthetic evidence only; no private70, no old runner approval, no global audit waiver or promotion.'
+          test "$STAGING" = success && test "$ISOLATION" = success && test "$MODULE" = success && test "$BOUNDARY" = success
